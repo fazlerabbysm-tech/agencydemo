@@ -19,20 +19,47 @@ export interface ContactTemplateData {
   siteBaseUrl?: string;
 }
 
-function buildBrandLogoRow(siteBaseUrl: string): string {
+function buildBrandLogoRow(
+  siteBaseUrl: string,
+  size: "header" | "footer" = "header"
+): string {
   const safeBase = escapeHtml(siteBaseUrl.replace(/\/$/, ""));
+  const imgSize = size === "header" ? 34 : 28;
+  const barHeight = size === "header" ? 22 : 18;
+  const fontSize = size === "header" ? 18 : 16;
+  const marginBottom = size === "header" ? "18px" : "0";
   return `
-    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0;">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 ${marginBottom} 0;">
       <tr>
         <td style="vertical-align:middle;">
-          <img src="${safeBase}/email-logo.png" alt="Katella Digital" width="34" height="34" style="display:block;width:34px;height:34px;border-radius:8px;border:0;" />
+          <img src="${safeBase}/email-logo.png" alt="Katella Digital" width="${imgSize}" height="${imgSize}" style="display:block;width:${imgSize}px;height:${imgSize}px;border-radius:7px;border:0;" />
         </td>
-        <td style="vertical-align:middle;padding:0 12px;">
-          <div style="width:1px;height:22px;background:rgba(255,255,255,0.34);"></div>
+        <td style="vertical-align:middle;padding:0 11px;">
+          <div style="width:1px;height:${barHeight}px;background:rgba(255,255,255,0.34);"></div>
         </td>
-        <td style="vertical-align:middle;font-size:18px;line-height:1;color:#ffffff;letter-spacing:-0.3px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+        <td style="vertical-align:middle;font-size:${fontSize}px;line-height:1;color:#ffffff;letter-spacing:-0.3px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
           <strong style="font-weight:800;color:#ffffff;">Katella</strong> <span style="font-weight:400;color:rgba(255,255,255,0.92);">Digital</span>
         </td>
+      </tr>
+    </table>`;
+}
+
+function buildSocialPillsHtml(): string {
+  const pills = siteConfig.socials.map((social) => {
+    const label = escapeHtml(social.label);
+    const hasUrl = social.href.startsWith("http");
+    const pillStyle =
+      "display:inline-block;padding:6px 12px;border-radius:999px;background-color:rgba(255,255,255,0.07);border:1px solid rgba(255,154,176,0.28);color:#ffe4ea;font-size:11.5px;font-weight:600;letter-spacing:0.2px;text-decoration:none;line-height:1.2;";
+    if (hasUrl) {
+      return `<td style="padding:0 6px 6px 0;"><a href="${escapeHtml(social.href)}" target="_blank" rel="noopener noreferrer" style="${pillStyle}">${label}</a></td>`;
+    }
+    return `<td style="padding:0 6px 6px 0;"><span style="${pillStyle}">${label}</span></td>`;
+  });
+
+  return `
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0;">
+      <tr>
+        ${pills.join("")}
       </tr>
     </table>`;
 }
@@ -64,8 +91,11 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
   const safePhoneDisplay = escapeHtml(siteConfig.phone);
   const safeHours = escapeHtml(siteConfig.hours);
   const safeSiteBaseUrl = escapeHtml(siteBaseUrl);
+  const currentYear = new Date().getFullYear();
 
-  const logoRow = buildBrandLogoRow(siteBaseUrl);
+  const headerLogoRow = buildBrandLogoRow(siteBaseUrl, "header");
+  const footerLogoRow = buildBrandLogoRow(siteBaseUrl, "footer");
+  const socialPillsHtml = buildSocialPillsHtml();
 
   const subject = `Thank you for contacting Katella Digital, ${data.name.trim().split(/\s+/)[0] || data.name.trim()}`;
 
@@ -84,121 +114,120 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
           <!-- Top Branded Crimson Satin Header -->
           <tr>
             <td style="background:#1c0207;background:linear-gradient(125deg,#060000 0%,#2F000A 36%,#9A0E28 74%,#C71F42 100%);padding:32px 34px 30px 34px;text-align:left;">
-              ${logoRow}
+              ${headerLogoRow}
               <p style="margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff9ab0;">
                 INQUIRY CONFIRMATION
               </p>
               <h1 style="margin:0 0 8px 0;font-size:24px;line-height:1.25;font-weight:800;color:#ffffff;letter-spacing:-0.4px;">
                 Thank you for reaching out, ${firstName}.
               </h1>
-              <p style="margin:0;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.84);">
-                We&apos;ve received your inquiry and our Anaheim strategy team is reviewing your project details.
+              <p style="margin:0;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.86);">
+                We&apos;ve received your inquiry and our team is already on it.
               </p>
             </td>
           </tr>
 
-          <!-- Main Body -->
+          <!-- Clean & Simple Main Body -->
           <tr>
-            <td style="padding:32px 34px 26px 34px;color:#231015;font-size:15px;line-height:1.7;">
-              <p style="margin:0 0 18px 0;">
+            <td style="padding:32px 34px 30px 34px;color:#231015;font-size:15px;line-height:1.7;">
+              <p style="margin:0 0 14px 0;">
                 Hi <strong>${safeName}</strong>,
               </p>
               <p style="margin:0 0 22px 0;color:#3d2027;">
-                Thank you for contacting <strong>Katella Digital</strong> regarding <strong style="color:#b81739;">${safeService}</strong>. A senior strategist from our team is personally reviewing your submission so we can come back with relevant, practical ideas tailored to your goals.
+                Thank you for contacting <strong>Katella Digital</strong> regarding <strong style="color:#b81739;">${safeService}</strong>. We have received your message and a member of our team will get back to you within <strong style="color:#16070b;">24 hours</strong>.
               </p>
 
               <!-- Inquiry Summary Card -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 26px 0;background-color:#fdf5f7;border:1px solid #f2dce2;border-left:4px solid #C71F42;border-radius:10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 22px 0;background-color:#fdf5f7;border:1px solid #f2dce2;border-left:4px solid #C71F42;border-radius:10px;">
                 <tr>
                   <td style="padding:18px 20px;">
-                    <p style="margin:0 0 12px 0;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#9A0E28;">
+                    <p style="margin:0 0 10px 0;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#9A0E28;">
                       YOUR SUBMISSION SUMMARY
                     </p>
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size:13.5px;line-height:1.55;">
                       <tr>
-                        <td style="padding:5px 0;color:#6f4d56;font-weight:600;width:130px;vertical-align:top;">Service</td>
-                        <td style="padding:5px 0;color:#16070b;font-weight:700;">${safeService}</td>
+                        <td style="padding:4px 0;color:#6f4d56;font-weight:600;width:130px;vertical-align:top;">Service</td>
+                        <td style="padding:4px 0;color:#16070b;font-weight:700;">${safeService}</td>
                       </tr>
                       <tr>
-                        <td style="padding:5px 0;color:#6f4d56;font-weight:600;vertical-align:top;">Email</td>
-                        <td style="padding:5px 0;color:#16070b;">${safeEmail}</td>
+                        <td style="padding:4px 0;color:#6f4d56;font-weight:600;vertical-align:top;">Email</td>
+                        <td style="padding:4px 0;color:#16070b;"><a href="mailto:${safeEmail}" style="color:#16070b;text-decoration:none;">${safeEmail}</a></td>
                       </tr>
                       <tr>
-                        <td style="padding:5px 0;color:#6f4d56;font-weight:600;vertical-align:top;">Phone</td>
-                        <td style="padding:5px 0;color:#16070b;">${safePhone}</td>
+                        <td style="padding:4px 0;color:#6f4d56;font-weight:600;vertical-align:top;">Phone</td>
+                        <td style="padding:4px 0;color:#16070b;">${safePhone}</td>
                       </tr>
                       <tr>
-                        <td style="padding:5px 0;color:#6f4d56;font-weight:600;vertical-align:top;">Response Time</td>
-                        <td style="padding:5px 0;color:#16070b;">Within 1 business day</td>
+                        <td style="padding:4px 0;color:#6f4d56;font-weight:600;vertical-align:top;">Response Time</td>
+                        <td style="padding:4px 0;color:#b81739;font-weight:700;">Within 24 hours</td>
                       </tr>
                     </table>
                   </td>
                 </tr>
               </table>
 
-              <!-- What Happens Next -->
-              <p style="margin:0 0 14px 0;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#16070b;">
-                What Happens Next
-              </p>
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 26px 0;">
-                <tr>
-                  <td style="width:32px;vertical-align:top;padding:0 0 14px 0;">
-                    <div style="width:24px;height:24px;border-radius:999px;background-color:#fce7ec;color:#C71F42;font-size:11px;font-weight:800;line-height:24px;text-align:center;">01</div>
-                  </td>
-                  <td style="vertical-align:top;padding:0 0 14px 10px;font-size:14px;line-height:1.6;color:#3d2027;">
-                    <strong style="color:#16070b;">Senior Strategy Review</strong> — We audit your goals, market, and current digital footprint.
-                  </td>
-                </tr>
-                <tr>
-                  <td style="width:32px;vertical-align:top;padding:0 0 14px 0;">
-                    <div style="width:24px;height:24px;border-radius:999px;background-color:#fce7ec;color:#C71F42;font-size:11px;font-weight:800;line-height:24px;text-align:center;">02</div>
-                  </td>
-                  <td style="vertical-align:top;padding:0 0 14px 10px;font-size:14px;line-height:1.6;color:#3d2027;">
-                    <strong style="color:#16070b;">Personal Follow-Up</strong> — We reach out directly to schedule a focused discovery call at your convenience.
-                  </td>
-                </tr>
-                <tr>
-                  <td style="width:32px;vertical-align:top;padding:0;">
-                    <div style="width:24px;height:24px;border-radius:999px;background-color:#fce7ec;color:#C71F42;font-size:11px;font-weight:800;line-height:24px;text-align:center;">03</div>
-                  </td>
-                  <td style="vertical-align:top;padding:0 0 0 10px;font-size:14px;line-height:1.6;color:#3d2027;">
-                    <strong style="color:#16070b;">Clear Growth Roadmap</strong> — You get a practical plan, timeline, and transparent next steps.
-                  </td>
-                </tr>
-              </table>
-
-              <!-- CTA Button -->
-              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 22px 0;">
-                <tr>
-                  <td style="border-radius:999px;background-color:#C71F42;">
-                    <a href="${safeSiteBaseUrl}/portfolio" style="display:inline-block;padding:12px 26px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">
-                      Explore Our Work &rarr;
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <p style="margin:0;font-size:13.5px;line-height:1.6;color:#6f4d56;">
-                Have additional details, links, or a brief to share? Simply reply directly to this email and it will reach our team right away.
+              <p style="margin:0;font-size:14px;line-height:1.65;color:#5c3c45;">
+                If you&apos;d like to add any extra details in the meantime, simply reply directly to this email.
               </p>
             </td>
           </tr>
 
-          <!-- Agency Contact & Address Footer -->
+          <!-- Luxury Crimson Branded Signature Footer -->
           <tr>
-            <td style="background-color:#120307;padding:24px 34px;color:rgba(255,255,255,0.78);font-size:12.5px;line-height:1.75;">
-              <p style="margin:0 0 6px 0;font-size:14px;font-weight:800;color:#ffffff;letter-spacing:-0.2px;">
-                Katella Digital <span style="font-weight:400;color:rgba(255,255,255,0.55);font-size:12px;">&middot; Full-Service Digital Marketing Agency</span>
+            <td style="background:#140206;background:linear-gradient(135deg,#080002 0%,#26020B 52%,#6A0A20 100%);border-top:3px solid #C71F42;padding:28px 34px 26px 34px;color:rgba(255,255,255,0.82);font-size:12.5px;line-height:1.65;">
+              <!-- Footer Brand Row -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0;">
+                <tr>
+                  <td style="vertical-align:middle;">
+                    ${footerLogoRow}
+                    <p style="margin:6px 0 0 0;font-size:11.5px;color:rgba(255,220,228,0.68);letter-spacing:0.3px;">
+                      Full-Service Digital Marketing, Branding &amp; Web Engineering
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Contact Info Grid Card -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0;background-color:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:12px;">
+                <tr>
+                  <td style="padding:14px 18px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size:12.5px;line-height:1.6;">
+                      <tr>
+                        <td style="padding:3px 0;width:72px;color:#ff9ab0;font-weight:700;vertical-align:top;">Address</td>
+                        <td style="padding:3px 0;color:#f7e6ea;">
+                          <a href="https://maps.google.com/?q=1660+W+Palm+Ln,+Anaheim,+CA+92802" target="_blank" rel="noopener noreferrer" style="color:#f7e6ea;text-decoration:none;">${safeAddress}</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:3px 0;color:#ff9ab0;font-weight:700;vertical-align:top;">Phone</td>
+                        <td style="padding:3px 0;color:#f7e6ea;">
+                          <a href="${escapeHtml(siteConfig.phoneHref)}" style="color:#ffffff;text-decoration:none;font-weight:600;">${safePhoneDisplay}</a>
+                          <span style="color:rgba(255,255,255,0.35);padding:0 8px;">|</span>
+                          <span style="color:rgba(255,220,228,0.75);">${safeHours}</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:3px 0;color:#ff9ab0;font-weight:700;vertical-align:top;">Email</td>
+                        <td style="padding:3px 0;color:#f7e6ea;">
+                          <a href="mailto:${safeCompanyEmail}" style="color:#ffffff;text-decoration:none;font-weight:600;">${safeCompanyEmail}</a>
+                          <span style="color:rgba(255,255,255,0.35);padding:0 8px;">|</span>
+                          <a href="${safeSiteBaseUrl}" target="_blank" rel="noopener noreferrer" style="color:#ff9ab0;text-decoration:none;font-weight:600;">katella.digital</a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Social Links Row -->
+              <p style="margin:0 0 9px 0;font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,190,205,0.72);">
+                CONNECT WITH US
               </p>
-              <p style="margin:0 0 8px 0;color:rgba(255,255,255,0.72);">
-                <strong style="color:#ffffff;">Office:</strong> ${safeAddress}<br />
-                <strong style="color:#ffffff;">Phone:</strong> <a href="${escapeHtml(siteConfig.phoneHref)}" style="color:#ff9ab0;text-decoration:none;">${safePhoneDisplay}</a> &nbsp;&middot;&nbsp;
-                <strong style="color:#ffffff;">Email:</strong> <a href="mailto:${safeCompanyEmail}" style="color:#ff9ab0;text-decoration:none;">${safeCompanyEmail}</a><br />
-                <strong style="color:#ffffff;">Website:</strong> <a href="${safeSiteBaseUrl}" style="color:#ff9ab0;text-decoration:none;">katella.digital</a> &nbsp;&middot;&nbsp;
-                <strong style="color:#ffffff;">Hours:</strong> ${safeHours}
-              </p>
-              <p style="margin:12px 0 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);font-size:11px;color:rgba(255,255,255,0.48);">
-                You are receiving this email because you submitted an inquiry on katella.digital.
+              ${socialPillsHtml}
+
+              <!-- Bottom Hairline Copyright -->
+              <p style="margin:14px 0 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:11px;color:rgba(255,220,228,0.52);">
+                &copy; ${currentYear} Katella Digital &middot; You received this confirmation because you submitted an inquiry on katella.digital.
               </p>
             </td>
           </tr>
@@ -213,28 +242,22 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
 
 Thank you for contacting Katella Digital regarding ${data.service.trim()}.
 
-We've received your inquiry and a senior strategist from our Anaheim team is reviewing your project details.
+We have received your message and a member of our team will get back to you within 24 hours.
 
 YOUR SUBMISSION SUMMARY
 - Service: ${data.service.trim()}
 - Email: ${data.email.trim()}
 - Phone: ${data.phone.trim()}
-- Response Time: Within 1 business day
+- Response Time: Within 24 hours
 
-WHAT HAPPENS NEXT
-1. Senior Strategy Review — We audit your goals, market, and current digital footprint.
-2. Personal Follow-Up — We reach out directly to schedule a focused discovery call.
-3. Clear Growth Roadmap — You get a practical plan, timeline, and transparent next steps.
-
-Need to add anything? Just reply directly to this email.
+If you'd like to add any extra details in the meantime, simply reply directly to this email.
 
 ---
-Katella Digital — Full-Service Digital Marketing Agency
-Office: ${fullAddress}
-Phone: ${siteConfig.phone}
+Katella Digital — Full-Service Digital Marketing, Branding & Web Engineering
+Address: ${fullAddress}
+Phone: ${siteConfig.phone} (${siteConfig.hours})
 Email: ${companyEmail}
 Website: ${siteBaseUrl}
-Hours: ${siteConfig.hours}
 `;
 
   return { subject, html, text };
@@ -259,7 +282,7 @@ export function buildContactLeadAlertEmail(data: ContactTemplateData): {
   const safePhone = escapeHtml(data.phone.trim());
   const safeService = escapeHtml(data.service.trim());
   const safeDetails = escapeHtml(data.details.trim());
-  const logoRow = buildBrandLogoRow(siteBaseUrl);
+  const logoRow = buildBrandLogoRow(siteBaseUrl, "header");
 
   const subject = `New Lead: ${data.name.trim()} — ${data.service.trim()}`;
 
