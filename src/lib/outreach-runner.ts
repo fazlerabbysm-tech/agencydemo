@@ -8,9 +8,21 @@ import {
   type OutreachProspect,
   type OutreachSendLog,
 } from "@/lib/admin-store";
-import { renderPersonalizedEmail, sendOutreachEmail } from "@/lib/email-engine";
+import {
+  fetchBrevoListContacts,
+  renderPersonalizedEmail,
+  sendOutreachEmail,
+} from "@/lib/email-engine";
 
 export type BatchMode = "auto" | "followups" | "new";
+
+export interface BrevoSyncSummary {
+  ok: boolean;
+  fetched: number;
+  added: number;
+  updated: number;
+  error?: string;
+}
 
 export interface BatchRunResult {
   sent: number;
@@ -22,7 +34,100 @@ export interface BatchRunResult {
   dailyLimit: number;
   remainingToday: number;
   hasMoreDue: boolean;
+  autoSyncedAdded?: number;
   logs: OutreachSendLog[];
+}
+
+/**
+ * Incrementally merges contacts from a Brevo list into the Admin DB.
+ * Preserves existing sent/follow-up stages & unsubscribes while automatically adding newly added contacts.
+ */
+export async function syncBrevoListIntoDb(
+  db: AdminDatabase,
+  listId: number,
+  listName?: string
+): Promise<BrevoSyncSummary> {
+  const synced = await fetchBrevoListContacts(listId);
+  if (!synced.ok) {
+    return {
+      ok: false,
+      fetched: 0,
+      added: 0,
+      updated: 0,
+      error: synced.error || "Failed to fetch Brevo contacts.",
+    };
+  }
+
+  const existingByEmail = new Map(
+    db.prospects.map((p) => [p.email.toLowerCase(), p])
+  );
+
+  let added = 0;
+  let updated = 0;
+  const now = new Date().toISOString();
+  const resolvedListName =
+    listName || db.settings.activeBrevoListName || `Brevo List #${listId}`;
+
+  for (const c of synced.contacts) {
+    const existing = existingByEmail.get(c.email);
+    if (existing) {
+      let changed = false;
+      if (!existing.firstName && c.firstName) {
+        existing.firstName = c.firstName;
+        changed = true;
+      }
+      if (!existing.businessName && c.businessName) {
+        existing.businessName = c.businessName;
+        changed = true;
+      }
+      if (!existing.businessType && c.businessType) {
+        existing.businessType = c.businessType;
+        changed = true;
+      }
+      if (!existing.problem && c.problem) {
+        existing.problem = c.problem;
+        changed = true;
+      }
+      if (!existing.city && c.city) {
+        existing.city = c.city;
+        changed = true;
+      }
+      if (!existing.website && c.website) {
+        existing.website = c.website;
+        changed = true;
+      }
+      if (changed) updated++;
+    } else {
+      const created: OutreachProspect = {
+        id: generateId("pr"),
+        email: c.email,
+        firstName: c.firstName,
+        businessName: c.businessName,
+        businessType: c.businessType,
+        problem: c.problem,
+        city: c.city,
+        website: c.website,
+        brevoListId: listId,
+        brevoListName: resolvedListName,
+        stage: 0,
+        status: "active",
+        createdAt: now,
+      };
+      db.prospects.push(created);
+      existingByEmail.set(c.email, created);
+      added++;
+    }
+  }
+
+  db.settings.activeBrevoListId = listId;
+  db.settings.activeBrevoListName = resolvedListName;
+
+  return {
+    ok: true,
+    fetched: synced.contacts.length,
+    added,
+    updated,
+  };
 }
 
 export function isFollowUpDue(prospect: OutreachProspect, nowMs: number): boolean {
@@ -96,11 +201,30 @@ export function countOutreachStats(db: AdminDatabase, nowMs = Date.now()) {
 export async function runOutreachBatch(options?: {
   mode?: BatchMode;
   batchSize?: number;
+  autoSyncBrevo?: boolean;
 }): Promise<BatchRunResult> {
   const mode: BatchMode = options?.mode || "auto";
   const requestedBatch = Math.min(Math.max(options?.batchSize || 15, 1), 25);
 
   const db = await readAdminDb();
+
+  // Automatically pull newly added contacts from the active Brevo list as it grows
+  let autoSyncedAdded = 0;
+  if (
+    options?.autoSyncBrevo !== false &&
+    db.settings.activeBrevoListId &&
+    process.env.BREVO_API_KEY
+  ) {
+    const syncRes = await syncBrevoListIntoDb(
+      db,
+      db.settings.activeBrevoListId,
+      db.settings.activeBrevoListName
+    );
+    if (syncRes.ok) {
+      autoSyncedAdded = syncRes.added;
+    }
+  }
+
   const todayKey = getTodayKey();
   const brevoCap = Math.max(0, db.settings.brevoDailyLimit ?? 300);
   const resendCap = Math.max(0, db.settings.resendDailyLimit ?? 100);
@@ -121,6 +245,7 @@ export async function runOutreachBatch(options?: {
   const remainingQuota = Math.max(0, dailyLimit - sentToday);
 
   if (remainingQuota === 0) {
+    if (autoSyncedAdded > 0) await writeAdminDb(db);
     return {
       sent: 0,
       failed: 0,
@@ -131,6 +256,7 @@ export async function runOutreachBatch(options?: {
       dailyLimit,
       remainingToday: 0,
       hasMoreDue: false,
+      autoSyncedAdded,
       logs: [],
     };
   }
@@ -247,6 +373,7 @@ export async function runOutreachBatch(options?: {
     dailyLimit,
     remainingToday,
     hasMoreDue: remainingToday > 0 && stillEligible > 0,
+    autoSyncedAdded,
     logs: runLogs,
   };
 }

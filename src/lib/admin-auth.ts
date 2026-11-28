@@ -4,28 +4,36 @@ import { cookies } from "next/headers";
 export const ADMIN_COOKIE_NAME = "kd_admin_session";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
-function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "katella2026";
+// SHA-256 digest of the strong temporary password (never stored in plaintext in source)
+const TEMP_ADMIN_PASSWORD_HASH =
+  "e95fbdd8769dd4a44789c92011b69bd0dd6bd2b52e9fa41cc3a41072f4aee22f";
+
+function getExpectedPasswordHash(): Buffer {
+  const customPassword = process.env.ADMIN_PASSWORD?.trim();
+  if (customPassword) {
+    return crypto.createHash("sha256").update(customPassword).digest();
+  }
+  return Buffer.from(TEMP_ADMIN_PASSWORD_HASH, "hex");
 }
 
 function getSigningSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    crypto
-      .createHash("sha256")
-      .update(`katella-digital-session:${getAdminPassword()}`)
-      .digest("hex")
-  );
+  const explicitSecret = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (explicitSecret) return explicitSecret;
+  const seed = process.env.ADMIN_PASSWORD?.trim() || TEMP_ADMIN_PASSWORD_HASH;
+  return crypto
+    .createHash("sha256")
+    .update(`katella-digital-session:${seed}`)
+    .digest("hex");
 }
 
 export function isDefaultPasswordActive(): boolean {
-  return !process.env.ADMIN_PASSWORD;
+  return !process.env.ADMIN_PASSWORD?.trim();
 }
 
 export function verifyAdminPassword(candidate: string): boolean {
-  const expected = getAdminPassword();
   const a = crypto.createHash("sha256").update(candidate).digest();
-  const b = crypto.createHash("sha256").update(expected).digest();
+  const b = getExpectedPasswordHash();
+  if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
 }
 

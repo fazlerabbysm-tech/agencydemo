@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
       <p style="margin:20px 0 8px 0;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6f4d56;">Project Goals &amp; Details</p>
       <div style="background:#fdf4f6;border-left:3px solid #E81C49;padding:16px 18px;border-radius:0 10px 10px 0;white-space:pre-wrap;color:#1f0a0f;font-size:14px;line-height:1.65;">${safeDetails}</div>
       <p style="margin:20px 0 0 0;color:#7e5d66;font-size:12px;">
-        Submitted: ${new Date().toISOString()} &middot; Hit Reply to email ${safeName} directly, or open <strong>/admin</strong> to manage this lead.
+        Submitted: ${new Date().toISOString()} &middot; Hit Reply to email ${safeName} directly, or open your <strong>private Katella Digital CRM dashboard</strong> to manage this lead.
       </p>
     </div>
   </div>

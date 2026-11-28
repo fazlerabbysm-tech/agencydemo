@@ -320,14 +320,25 @@ export async function sendOutreachEmail(params: {
     if (hasResend) order.push("resend");
     else if (hasBrevo) order.push("brevo");
   } else {
-    // Auto-Split mode: Brevo (up to 300/day) + Resend (up to 100/day) = 400/day
+    // Auto-Split mode: proportionally balance Brevo (300/day) & Resend (100/day) = 400/day
+    // so both verified domain senders warm up and deliver together from Email #1, with instant failover.
     const brevoHasRoom = hasBrevo && brevoUsed < brevoCap;
     const resendHasRoom = hasResend && resendUsed < resendCap;
 
-    if (brevoHasRoom) order.push("brevo");
-    if (resendHasRoom) order.push("resend");
+    if (brevoHasRoom && resendHasRoom) {
+      const brevoRatio = brevoCap > 0 ? brevoUsed / brevoCap : 1;
+      const resendRatio = resendCap > 0 ? resendUsed / resendCap : 1;
+      if (brevoRatio <= resendRatio) {
+        order.push("brevo", "resend");
+      } else {
+        order.push("resend", "brevo");
+      }
+    } else if (brevoHasRoom) {
+      order.push("brevo");
+    } else if (resendHasRoom) {
+      order.push("resend");
+    }
 
-    // If neither has quota left under split caps, still respect overall caller cap only if explicit
     if (order.length === 0) {
       return {
         ok: false,
@@ -509,7 +520,7 @@ function pickAttr(
 
 export async function fetchBrevoListContacts(
   listId: number,
-  maxContacts = 1500
+  maxContacts = 5000
 ): Promise<{ ok: boolean; contacts: BrevoMappedContact[]; error?: string }> {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) {
@@ -562,13 +573,21 @@ export async function fetchBrevoListContacts(
             "FIRST_NAME",
             "NAME",
             "CONTACT_NAME",
+            "OWNER",
+            "OWNER_NAME",
           ]),
           businessName: pickAttr(attrs, [
             "BUSINESS_NAME",
+            "BUSINESSNAME",
             "COMPANY",
             "COMPANY_NAME",
+            "COMPANYNAME",
             "BUSINESS",
             "ORG",
+            "ORGANIZATION",
+            "BRAND",
+            "SHOP_NAME",
+            "STORE_NAME",
           ]),
           businessType: pickAttr(attrs, [
             "BUSINESS_TYPE",

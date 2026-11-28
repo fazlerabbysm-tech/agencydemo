@@ -914,12 +914,9 @@ export default function AdminDashboard() {
 
           {defaultPasswordActive && (
             <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-3.5 text-[11px] text-amber-200/90 leading-relaxed">
-              <strong>Setup Mode:</strong> Default password is{" "}
-              <code className="rounded bg-black/40 px-1.5 py-0.5 text-white">
-                katella2026
-              </code>
-              . Set <code className="text-white">ADMIN_PASSWORD</code> in Vercel
-              Environment Variables before going live.
+              <strong>Temporary Password Active:</strong> Set your permanent{" "}
+              <code className="text-white">ADMIN_PASSWORD</code> in Vercel
+              Environment Variables whenever you&apos;re ready to rotate access.
             </div>
           )}
 

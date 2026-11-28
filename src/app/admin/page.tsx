@@ -1,7 +1,5 @@
-import AdminDashboard from "@/components/admin/admin-dashboard";
+import { notFound } from "next/navigation";
 
-export const dynamic = "force-dynamic";
-
-export default function AdminPage() {
-  return <AdminDashboard />;
+export default function DisabledAdminRoute() {
+  notFound();
 }
