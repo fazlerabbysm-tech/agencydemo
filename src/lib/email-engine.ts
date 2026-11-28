@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
+import { buildBrandedSignatureFooterHtml } from "@/lib/contact-email-templates";
 import type {
   DailyProviderUsage,
   EmailTemplateStep,
@@ -72,9 +73,10 @@ export function resolveSenderSignOff(
 }
 
 /**
- * Renders outreach emails in a clean, lightweight 1-to-1 personal format
- * engineered specifically to land in Primary Inbox (no heavy marketing banners,
- * no CTA buttons, no tracking-heavy HTML tables, no List-Unsubscribe triggers).
+ * Renders outreach emails in a clean, lightweight 1-to-1 personal body paired
+ * with the branded Katella Digital crimson signature footer — with ZERO
+ * unsubscribe links/headers (uses a natural human reply-to-stop note instead)
+ * to maximize Primary Inbox deliverability.
  */
 export function renderPersonalizedEmail(
   template: EmailTemplateStep,
@@ -85,6 +87,9 @@ export function renderPersonalizedEmail(
   settings: OutreachSettings,
   fromEmail?: string
 ): { subject: string; html: string; text: string } {
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url
+  ).replace(/\/$/, "");
   const subject = interpolateTokens(template.subject, prospect);
   const plainBody = interpolateTokens(template.body, prospect);
   const signOffName = resolveSenderSignOff(
@@ -102,6 +107,11 @@ export function renderPersonalizedEmail(
     })
     .join("");
 
+  const signatureFooterHtml = buildBrandedSignatureFooterHtml(
+    baseUrl,
+    `If this isn&apos;t relevant right now, simply reply &ldquo;not interested&rdquo; or &ldquo;stop&rdquo; and we won&apos;t follow up again.`
+  );
+
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -110,21 +120,19 @@ export function renderPersonalizedEmail(
   <title>${escapeHtml(subject)}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#1a1a1a;">
-  <div style="max-width:620px;padding:8px 0;">
+  <div style="max-width:600px;padding:10px 4px;">
     ${paragraphsHtml}
-    <p style="margin:18px 0 0 0;">
+    <p style="margin:18px 0 22px 0;">
       Best,<br />
-      <strong>${escapeHtml(signOffName)}</strong><br />
-      <span style="color:#555555;font-size:13.5px;">Katella Digital &middot; Anaheim, CA &middot; ${escapeHtml(siteConfig.phone)}</span>
+      <strong>${escapeHtml(signOffName)}</strong>
     </p>
-    <p style="margin:22px 0 0 0;font-size:12px;color:#888888;">
-      If this isn&apos;t relevant right now, just reply &ldquo;no thanks&rdquo; and I won&apos;t follow up.
-    </p>
+    ${signatureFooterHtml}
   </div>
 </body>
 </html>`;
 
-  const text = `${plainBody}\n\nBest,\n${signOffName}\nKatella Digital | Anaheim, CA | ${siteConfig.phone}\n\nIf this isn't relevant right now, just reply "no thanks" and I won't follow up.`;
+  const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.region} ${siteConfig.address.postalCode}, ${siteConfig.address.country}`;
+  const text = `${plainBody}\n\nBest,\n${signOffName}\nKatella Digital\n${fullAddress}\n${siteConfig.phone}\n\nIf this isn't relevant right now, simply reply "not interested" or "stop" and we won't follow up again.`;
 
   return { subject, html, text };
 }

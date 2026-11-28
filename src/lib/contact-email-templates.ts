@@ -75,6 +75,43 @@ function buildSocialIconsHtml(siteBaseUrl: string): string {
 }
 
 /**
+ * Shared Katella Digital crimson branded signature footer (Logo + Address + Phone + 5 Social Icons)
+ * used across both Contact Form Thank-You emails and Outreach/Marketing emails.
+ */
+export function buildBrandedSignatureFooterHtml(
+  siteBaseUrl: string,
+  bottomNoteHtml: string
+): string {
+  const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.region} ${siteConfig.address.postalCode}, ${siteConfig.address.country}`;
+  const safeAddress = escapeHtml(fullAddress);
+  const safePhoneDisplay = escapeHtml(siteConfig.phone);
+  const footerLogoRow = buildBrandLogoRow(siteBaseUrl, "footer");
+  const socialIconsHtml = buildSocialIconsHtml(siteBaseUrl);
+
+  return `
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-radius:14px;overflow:hidden;border-top:3px solid #C71F42;background:#140206;background:linear-gradient(135deg,#080002 0%,#26020B 52%,#6A0A20 100%);">
+      <tr>
+        <td style="padding:24px 28px 22px 28px;color:rgba(255,255,255,0.85);font-size:13px;line-height:1.65;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+          ${footerLogoRow}
+
+          <p style="margin:14px 0 4px 0;color:#f7e6ea;font-size:13.5px;line-height:1.6;">
+            <a href="https://maps.google.com/?q=1660+W+Palm+Ln,+Anaheim,+CA+92802" target="_blank" rel="noopener noreferrer" style="color:#f7e6ea;text-decoration:none;">${safeAddress}</a>
+          </p>
+          <p style="margin:0 0 18px 0;font-size:13.5px;line-height:1.6;">
+            <a href="${escapeHtml(siteConfig.phoneHref)}" style="color:#ff9ab0;text-decoration:none;font-weight:700;">${safePhoneDisplay}</a>
+          </p>
+
+          ${socialIconsHtml}
+
+          <p style="margin:18px 0 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:11.5px;line-height:1.55;color:rgba(255,220,228,0.62);">
+            ${bottomNoteHtml}
+          </p>
+        </td>
+      </tr>
+    </table>`;
+}
+
+/**
  * Branded Thank-You confirmation email sent from info@katella.digital
  * whenever a visitor submits any contact/inquiry form on katella.digital.
  */
