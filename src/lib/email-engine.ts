@@ -1,5 +1,4 @@
 import { siteConfig } from "@/lib/site-config";
-import { buildBrandedSignatureFooterHtml } from "@/lib/contact-email-templates";
 import type {
   DailyProviderUsage,
   EmailTemplateStep,
@@ -42,7 +41,9 @@ function interpolateTokens(
   const businessName = prospect.businessName?.trim() || "your business";
   const firstName =
     prospect.firstName?.trim() ||
-    (prospect.businessName?.trim() ? `${prospect.businessName.trim()} team` : "there");
+    (prospect.businessName?.trim()
+      ? `${prospect.businessName.trim()} team`
+      : "there");
   const businessType = prospect.businessType?.trim() || "local service";
   const problem =
     prospect.problem?.trim() ||
@@ -66,17 +67,16 @@ export function resolveSenderSignOff(
   const key = (fromEmail || "").trim().toLowerCase();
   if (key === "fazz@katella.digital") return "Fazz";
   if (key === "sabib@katella.digital") return "Sabib";
-  if (key === "team@katella.digital") return "Katella Digital Team";
-  if (key === "connect@katella.digital") return "Katella Digital Team";
+  if (key === "team@katella.digital") return "Katella Team";
+  if (key === "connect@katella.digital") return "Katella Digital";
   if (key === "info@katella.digital") return "Katella Digital";
   return fallbackName?.trim() || "Katella Digital";
 }
 
 /**
- * Renders outreach emails in a clean, lightweight 1-to-1 personal body paired
- * with the branded Katella Digital crimson signature footer — with ZERO
- * unsubscribe links/headers (uses a natural human reply-to-stop note instead)
- * to maximize Primary Inbox deliverability.
+ * Renders outreach emails in 100% pure plain-text format (zero HTML footer,
+ * zero images, zero buttons, zero links, zero tracking pixels) to maximize
+ * Gmail Primary Inbox placement. `html` is returned only for the dashboard preview modal.
  */
 export function renderPersonalizedEmail(
   template: EmailTemplateStep,
@@ -87,16 +87,16 @@ export function renderPersonalizedEmail(
   settings: OutreachSettings,
   fromEmail?: string
 ): { subject: string; html: string; text: string } {
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url
-  ).replace(/\/$/, "");
   const subject = interpolateTokens(template.subject, prospect);
-  const plainBody = interpolateTokens(template.body, prospect);
+  const plainBody = interpolateTokens(template.body, prospect).trim();
   const signOffName = resolveSenderSignOff(
     fromEmail || settings.senderEmail,
     settings.senderName
   );
 
+  const text = `${plainBody}\n\nThanks,\n${signOffName}\nKatella Digital · Anaheim, CA\n${siteConfig.phone}`;
+
+  // Clean plain-text preview HTML (used only in dashboard preview modal; outreach sends pure text/plain)
   const paragraphsHtml = plainBody
     .split(/\n{2,}/)
     .map((block) => {
@@ -107,11 +107,6 @@ export function renderPersonalizedEmail(
     })
     .join("");
 
-  const signatureFooterHtml = buildBrandedSignatureFooterHtml(
-    baseUrl,
-    `If this isn&apos;t relevant right now, simply reply &ldquo;not interested&rdquo; or &ldquo;stop&rdquo; and we won&apos;t follow up again.`
-  );
-
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -119,20 +114,18 @@ export function renderPersonalizedEmail(
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>${escapeHtml(subject)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#1a1a1a;">
-  <div style="max-width:600px;padding:10px 4px;">
+<body style="margin:0;padding:24px;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#1a1a1a;">
+  <div style="max-width:600px;">
     ${paragraphsHtml}
-    <p style="margin:18px 0 22px 0;">
-      Best,<br />
-      <strong>${escapeHtml(signOffName)}</strong>
+    <p style="margin:18px 0 0 0;">
+      Thanks,<br />
+      ${escapeHtml(signOffName)}<br />
+      <span style="color:#555555;font-size:14px;">Katella Digital &middot; Anaheim, CA</span><br />
+      <span style="color:#555555;font-size:14px;">${escapeHtml(siteConfig.phone)}</span>
     </p>
-    ${signatureFooterHtml}
   </div>
 </body>
 </html>`;
-
-  const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.region} ${siteConfig.address.postalCode}, ${siteConfig.address.country}`;
-  const text = `${plainBody}\n\nBest,\n${signOffName}\nKatella Digital\n${fullAddress}\n${siteConfig.phone}\n\nIf this isn't relevant right now, simply reply "not interested" or "stop" and we won't follow up again.`;
 
   return { subject, html, text };
 }
@@ -144,28 +137,37 @@ export async function sendViaBrevoApi(params: {
   fromEmail: string;
   replyToEmail: string;
   subject: string;
-  html: string;
+  html?: string;
   text?: string;
+  plainTextOnly?: boolean;
 }): Promise<{ ok: boolean; error?: string }> {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) {
     return { ok: false, error: "BREVO_API_KEY not configured." };
   }
   try {
+    const payload: Record<string, unknown> = {
+      sender: { name: params.fromName, email: params.fromEmail },
+      to: [{ email: params.to, name: params.toName || undefined }],
+      replyTo: { email: params.replyToEmail, name: params.fromName },
+      subject: params.subject,
+    };
+
+    if (params.plainTextOnly && params.text) {
+      // Pure text/plain mode: omits htmlContent so Brevo cannot inject HTML open-tracking pixels
+      payload.textContent = params.text;
+    } else {
+      if (params.html) payload.htmlContent = params.html;
+      if (params.text) payload.textContent = params.text;
+    }
+
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "api-key": apiKey,
       },
-      body: JSON.stringify({
-        sender: { name: params.fromName, email: params.fromEmail },
-        to: [{ email: params.to, name: params.toName || undefined }],
-        replyTo: { email: params.replyToEmail, name: params.fromName },
-        subject: params.subject,
-        htmlContent: params.html,
-        ...(params.text ? { textContent: params.text } : {}),
-      }),
+      body: JSON.stringify(payload),
     });
     if (!res.ok) {
       const errText = await res.text();
@@ -190,28 +192,36 @@ export async function sendViaResendApi(params: {
   fromEmail: string;
   replyToEmail: string;
   subject: string;
-  html: string;
+  html?: string;
   text?: string;
+  plainTextOnly?: boolean;
 }): Promise<{ ok: boolean; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     return { ok: false, error: "RESEND_API_KEY not configured." };
   }
   try {
+    const payload: Record<string, unknown> = {
+      from: `${params.fromName} <${params.fromEmail}>`,
+      to: [params.to],
+      reply_to: params.replyToEmail,
+      subject: params.subject,
+    };
+
+    if (params.plainTextOnly && params.text) {
+      payload.text = params.text;
+    } else {
+      if (params.html) payload.html = params.html;
+      if (params.text) payload.text = params.text;
+    }
+
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({
-        from: `${params.fromName} <${params.fromEmail}>`,
-        to: [params.to],
-        reply_to: params.replyToEmail,
-        subject: params.subject,
-        html: params.html,
-        ...(params.text ? { text: params.text } : {}),
-      }),
+      body: JSON.stringify(payload),
     });
     if (!res.ok) {
       const errText = await res.text();
@@ -256,17 +266,17 @@ export function resolveCampaignSenderEmail(
 }
 
 /**
- * Resolves the verified display name for a given sender email so Brevo/Resend
- * send with the matching human/team sender name (e.g. "Fazz | Katella Digital").
+ * Resolves a clean human sender name (no corporate pipes/branding clutter)
+ * so outreach emails look natural in Gmail Primary Inbox.
  */
 export function resolveSenderDisplayName(
   fromEmail: string,
   fallbackName: string
 ): string {
   const key = fromEmail.trim().toLowerCase();
-  if (key === "fazz@katella.digital") return "Fazz | Katella Digital";
-  if (key === "sabib@katella.digital") return "Sabib | Katella Digital";
-  if (key === "team@katella.digital") return "Team | Katella Digital";
+  if (key === "fazz@katella.digital") return "Fazz";
+  if (key === "sabib@katella.digital") return "Sabib";
+  if (key === "team@katella.digital") return "Katella Team";
   if (key === "connect@katella.digital") return "Katella Digital";
   if (key === "info@katella.digital") return "Katella Digital";
   return fallbackName;
@@ -384,6 +394,7 @@ export async function sendOutreachEmail(params: {
             subject,
             html,
             text,
+            plainTextOnly: Boolean(text),
           })
         : await sendViaResendApi({
             to,
@@ -394,6 +405,7 @@ export async function sendOutreachEmail(params: {
             subject,
             html,
             text,
+            plainTextOnly: Boolean(text),
           });
 
     if (res.ok) {

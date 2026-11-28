@@ -270,6 +270,7 @@ export default function AdminDashboard() {
   const stopSelectedRef = useRef(false);
   const [sendingProspectId, setSendingProspectId] = useState<string | null>(null);
   const [showManualComposer, setShowManualComposer] = useState(false);
+  const [showTemplateEditorModal, setShowTemplateEditorModal] = useState(false);
   const [sendingManual, setSendingManual] = useState(false);
   const [manualResult, setManualResult] = useState<{
     ok: boolean;
@@ -2278,6 +2279,14 @@ export default function AdminDashboard() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setShowTemplateEditorModal(true)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-[#FF8CA4]" /> Edit
+                    4-Step Copy
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setShowAddProspect((v) => !v)}
                     className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
                   >
@@ -3972,8 +3981,140 @@ export default function AdminDashboard() {
               title="Prospect Email Preview"
               srcDoc={modalPreview.html}
               sandbox=""
-              className="w-full h-[520px] border-0 bg-[#f6eef0]"
+              className="w-full h-[520px] border-0 bg-white"
             />
+          </div>
+        </div>
+      )}
+
+      {/* Edit 4-Step Plain-Text Email Copy Modal */}
+      {showTemplateEditorModal && activeTemplate && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setShowTemplateEditorModal(false)}
+        >
+          <div
+            className="kd-obsidian-card kd-keep-dark w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-7 space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF8CA4]">
+                  Pure Plain-Text Sequence · Primary Inbox Mode
+                </p>
+                <h3 className="font-display font-bold text-lg sm:text-xl text-white mt-0.5">
+                  Edit 4-Step Outreach Emails
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowTemplateEditorModal(false)}
+                className="text-white/60 hover:text-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {(
+                [
+                  { step: 1, title: "Email 1", sub: "Day 0 · Manual" },
+                  { step: 2, title: "FU #1", sub: "Day 3 · Auto" },
+                  { step: 3, title: "FU #2", sub: "Day 7 · Auto" },
+                  { step: 4, title: "FU #3", sub: "Day 15 · Auto" },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.step}
+                  type="button"
+                  onClick={() => setActiveStep(item.step)}
+                  className={`rounded-2xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
+                    activeStep === item.step
+                      ? "border-[#FF6B8A] bg-[#E81C49]/25 text-white"
+                      : "border-white/12 bg-white/[0.04] text-white/65 hover:text-white"
+                  }`}
+                >
+                  <p className="text-xs font-bold">{item.title}</p>
+                  <p className="font-mono text-[10px] opacity-75">{item.sub}</p>
+                </button>
+              ))}
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                  Subject Line
+                </label>
+                <input
+                  type="text"
+                  value={activeTemplate.subject}
+                  onChange={(e) =>
+                    updateTemplateField("subject", e.target.value)
+                  }
+                  className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-sm text-white focus:border-[#E81C49] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
+                    Plain-Text Message Body
+                  </label>
+                  <div className="flex flex-wrap gap-1">
+                    {MERGE_TOKENS.slice(0, 4).map((t) => (
+                      <button
+                        key={t.token}
+                        type="button"
+                        onClick={() =>
+                          updateTemplateField(
+                            "body",
+                            `${activeTemplate.body}${activeTemplate.body.endsWith(" ") ? "" : " "}${t.token}`
+                          )
+                        }
+                        className="rounded-md border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-2 py-0.5 font-mono text-[10px] text-[#FF8CA4] cursor-pointer"
+                      >
+                        {t.token}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <textarea
+                  rows={9}
+                  value={activeTemplate.body}
+                  onChange={(e) =>
+                    updateTemplateField("body", e.target.value)
+                  }
+                  className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-3 text-sm text-white leading-relaxed focus:border-[#E81C49] focus:outline-none"
+                />
+                <p className="text-[11px] text-white/45 mt-1.5">
+                  Sent as pure plain-text (no HTML footer, images, or tracking
+                  pixels) for highest Primary Inbox placement.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => setShowTemplateEditorModal(false)}
+                className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white/75 hover:text-white cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                disabled={savingTemplates}
+                onClick={() => void handleSaveTemplates()}
+                className="kd-cta-glow inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+              >
+                {savingTemplates ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Save className="h-3.5 w-3.5" />
+                )}
+                Save All 4 Emails
+              </button>
+            </div>
           </div>
         </div>
       )}

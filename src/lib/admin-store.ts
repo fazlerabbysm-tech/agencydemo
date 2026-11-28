@@ -148,73 +148,65 @@ export function getDefaultTemplates(): EmailTemplateStep[] {
   return [
     {
       step: 1,
-      label: "Email 1 — Local Google, Maps & AI Search (Day 0 · Manual)",
+      label: "Email 1 — Local Visibility Note (Day 0 · Manual)",
       delayDays: 0,
-      subject: "Quick question about {{business_name}}",
+      subject: "{{business_name}}",
       headline: "",
       body: `Hi {{first_name}},
 
-I was looking up {{business_type}} companies in {{city}} earlier and came across {{business_name}}.
+I came across {{business_name}} while looking up {{business_type}} companies in {{city}}.
 
-More local customers are now searching not only on Google Search and Google Maps, but also asking ChatGPT and Gemini who to hire nearby. When a business shows up clearly across all of those places, the right local inquiries come straight to you instead of going to competitors down the street.
+We noticed a few quick things around how {{business_name}} shows up on Google Maps, Google Search, and AI tools like ChatGPT and Gemini when people nearby look for a {{business_type}}.
 
-We work with local {{business_type}} teams to build that visibility so local homeowners and clients find you first.
-
-If it would be helpful, I'd be glad to hop on a short complimentary consultation and walk you through real local search data for {{business_name}} — where you currently appear, what local people are searching for, and where the clearest room to improve is.
-
-Would a brief 15-minute chat sometime this week make sense?`,
+Would you mind if I share what we found on a quick 10-minute call this week?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 2,
-      label: "Follow-up #1 — Local Data Consultation (Day 3 · Auto)",
+      label: "Follow-up #1 — Local Search Numbers (Day 3 · Auto)",
       delayDays: 3,
-      subject: "Re: Quick question about {{business_name}}",
+      subject: "Re: {{business_name}}",
       headline: "",
       body: `Hi {{first_name}},
 
-Just following up on my note from a few days ago in case it got buried during a busy week.
+Just checking back on my note from a few days ago.
 
-Most {{business_type}} owners I speak with don't get to see the actual numbers behind how many people in {{city}} are searching on Google Maps, Google Search, ChatGPT, and Gemini every month — or which local gaps are quietly costing them calls.
+I pulled the local search numbers for {{city}} on Google Maps and AI search so you can see where {{business_name}} currently shows up and where local calls are going.
 
-I'm happy to pull that data together for {{business_name}} and go through it with you on a brief complimentary consultation so you have a clear picture of where things stand today. No pressure at all.
-
-Would you be open to a quick 10-minute walkthrough?`,
+Open to a quick 10-minute walkthrough sometime this week?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 3,
-      label: "Follow-up #2 — Google Ads Alternative (Day 7 · Auto)",
+      label: "Follow-up #2 — Paid Search Option (Day 7 · Auto)",
       delayDays: 4,
-      subject: "Another angle for {{business_name}}",
+      subject: "Different idea for {{business_name}}",
       headline: "",
       body: `Hi {{first_name}},
 
-I know organic search and AI visibility aren't always the immediate priority — especially when you want steady local calls coming in sooner rather than waiting months for rankings to build.
+If organic search isn't a focus for {{business_name}} right now and you'd rather bring in calls sooner, we also handle targeted Google search ads for {{business_type}} teams.
 
-If SEO isn't what you're focused on right now, we also set up and manage focused Google Ads campaigns specifically for {{business_type}} businesses so you show up right when local customers are actively looking to hire.
+Happy to walk through the local search volume and rough cost per call in {{city}} on a short call so you have the numbers in front of you.
 
-On a quick complimentary consultation, I can share actual search volume and estimated cost-per-inquiry data for {{city}}, so you can see clearly where {{business_name}} stands and whether local search, Google Ads, or a mix makes more sense right now.
-
-Worth a short conversation next week? If it's easier, you can pick a 30-minute time directly here: ${siteConfig.calendlyUrl}`,
+Worth a quick chat next week?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 4,
-      label: "Follow-up #3 — Final Note & Visibility Audit (Day 15 · Auto)",
+      label: "Follow-up #3 — Final Note (Day 15 · Auto)",
       delayDays: 8,
-      subject: "Closing the loop on {{business_name}}",
+      subject: "One last note for {{business_name}}",
       headline: "",
       body: `Hi {{first_name}},
 
-I haven't heard back, so I'll assume now isn't the right time to look at online visibility or paid search for {{business_name}} — and I don't want to keep filling up your inbox.
+I'll leave you alone after this one — looks like timing isn't right at the moment.
 
-If bringing in more consistent local leads through Google Search, Google Maps, AI tools like ChatGPT and Gemini, Google Ads, or a stronger website ever moves up your list, you're welcome to reply anytime or book a complimentary data-backed audit and consultation here: ${siteConfig.calendlyUrl}
+If you ever want a fresh set of eyes on your Google Maps, AI search, Google Ads, or website setup for {{business_name}}, just reply here anytime and I'll put a quick review together for you.
 
-Wishing you and the team at {{business_name}} a great rest of the month.`,
+Hope the rest of the month goes well for you and the team.`,
       ctaText: "",
       ctaUrl: "",
     },
