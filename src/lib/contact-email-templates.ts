@@ -172,6 +172,11 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
                 </tr>
               </table>
 
+              <p style="margin:0 0 12px 0;font-size:14px;line-height:1.65;color:#5c3c45;">
+                Prefer to pick a time right away? You can book a 30-minute slot directly on our calendar:
+                <a href="${escapeHtml(siteConfig.calendlyUrl)}" target="_blank" rel="noopener noreferrer" style="color:#b81739;font-weight:700;text-decoration:underline;">Schedule a 30-Minute Call</a>.
+              </p>
+
               <p style="margin:0;font-size:14px;line-height:1.65;color:#5c3c45;">
                 If you&apos;d like to add any extra details in the meantime, simply reply directly to this email.
               </p>
@@ -217,6 +222,8 @@ YOUR SUBMISSION SUMMARY
 - Email: ${data.email.trim()}
 - Phone: ${data.phone.trim()}
 - Response Time: Within 24 hours
+
+Prefer to pick a time right away? Schedule a 30-minute consultation here: ${siteConfig.calendlyUrl}
 
 If you'd like to add any extra details in the meantime, simply reply directly to this email.
 

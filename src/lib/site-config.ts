@@ -21,6 +21,7 @@ export const siteConfig = {
   phoneHref: "tel:+16576591056",
   whatsappUrl:
     "https://wa.me/16576591056?text=Hi%20Katella%20Digital%2C%20I%27d%20like%20to%20discuss%20a%20digital%20marketing%20project.",
+  calendlyUrl: "https://calendly.com/katella-info/30min",
   hours: "Mon–Fri · 9 AM – 6 PM PST",
   address: {
     street: "1660 W Palm Ln",

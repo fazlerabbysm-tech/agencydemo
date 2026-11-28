@@ -198,7 +198,7 @@ If SEO isn't what you're focused on right now, we also set up and manage focused
 
 On a quick complimentary consultation, I can share actual search volume and estimated cost-per-inquiry data for {{city}}, so you can see clearly where {{business_name}} stands and whether local search, Google Ads, or a mix makes more sense right now.
 
-Worth a short conversation next week?`,
+Worth a short conversation next week? If it's easier, you can pick a 30-minute time directly here: ${siteConfig.calendlyUrl}`,
       ctaText: "",
       ctaUrl: "",
     },
@@ -212,7 +212,7 @@ Worth a short conversation next week?`,
 
 I haven't heard back, so I'll assume now isn't the right time to look at online visibility or paid search for {{business_name}} — and I don't want to keep filling up your inbox.
 
-If bringing in more consistent local leads through Google Search, Google Maps, AI tools like ChatGPT and Gemini, Google Ads, or a stronger website ever moves up your list, you're welcome to reply to this note anytime. I'd be glad to put together a complimentary data-backed audit and consultation for {{business_name}} whenever it's useful.
+If bringing in more consistent local leads through Google Search, Google Maps, AI tools like ChatGPT and Gemini, Google Ads, or a stronger website ever moves up your list, you're welcome to reply anytime or book a complimentary data-backed audit and consultation here: ${siteConfig.calendlyUrl}
 
 Wishing you and the team at {{business_name}} a great rest of the month.`,
       ctaText: "",

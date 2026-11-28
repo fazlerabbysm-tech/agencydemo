@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ChevronRight,
+  Calendar,
   Phone,
   Mail,
   MapPin,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import InlineContactForm from "@/components/site/inline-contact-form";
+import CalendlyBooking from "@/components/site/calendly-booking";
 import ContactFaq from "@/components/site/contact-faq";
 import { siteConfig } from "@/lib/site-config";
 import {
@@ -94,7 +96,7 @@ export default function ContactPage() {
         </section>
 
         {/* 02 — Form + Direct Contact Channels */}
-        <section id="form" className="pb-16 sm:pb-20">
+        <section id="form" className="pb-14 sm:pb-16">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7">
@@ -113,6 +115,26 @@ export default function ContactPage() {
                   </p>
 
                   <div className="space-y-3.5">
+                    <a
+                      href="#schedule"
+                      className="kd-glass-tile kd-obsidian-card-hover rounded-2xl p-4 flex items-center justify-between gap-4 border-[#E81C49]/45"
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <span className="h-10 w-10 rounded-xl bg-[#E81C49]/20 border border-[#E81C49]/50 flex items-center justify-center text-[#FF4D73]">
+                          <Calendar className="h-4 w-4" />
+                        </span>
+                        <div>
+                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FF8CA4]">
+                            Calendly · 30-Min Call
+                          </p>
+                          <p className="text-sm font-semibold text-white">
+                            Schedule a Consultation
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-[#FF4D73]" />
+                    </a>
+
                     <a
                       href={siteConfig.whatsappUrl}
                       target="_blank"
@@ -199,7 +221,7 @@ export default function ContactPage() {
                   <ul className="space-y-3 text-sm text-white/75">
                     {[
                       "We review your website & market within 24 hours",
-                      "20-minute strategy call with a senior growth lead",
+                      "30-minute strategy call with a senior growth lead",
                       "Clear scope, timeline & ROI roadmap — no hard sell",
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
@@ -213,6 +235,13 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* 02B — Direct Calendly Scheduling (Contact Page Only) */}
+        <section id="schedule" className="pb-14 sm:pb-16 scroll-mt-28">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
+            <CalendlyBooking />
           </div>
         </section>
 
