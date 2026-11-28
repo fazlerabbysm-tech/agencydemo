@@ -4,6 +4,8 @@ import { readAdminDb, writeAdminDb } from "@/lib/admin-store";
 import { fetchBrevoLists } from "@/lib/email-engine";
 import { countOutreachStats, syncBrevoListIntoDb } from "@/lib/outreach-runner";
 
+export const maxDuration = 60;
+
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

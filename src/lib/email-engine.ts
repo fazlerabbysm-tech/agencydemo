@@ -520,7 +520,7 @@ function pickAttr(
 
 export async function fetchBrevoListContacts(
   listId: number,
-  maxContacts = 5000
+  maxContacts = 25000
 ): Promise<{ ok: boolean; contacts: BrevoMappedContact[]; error?: string }> {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) {
@@ -565,30 +565,39 @@ export async function fetchBrevoListContacts(
       for (const row of rows) {
         if (!row.email || row.emailBlacklisted) continue;
         const attrs = row.attributes;
+        const explicitBusiness = pickAttr(attrs, [
+          "BUSINESS_NAME",
+          "BUSINESSNAME",
+          "COMPANY",
+          "COMPANY_NAME",
+          "COMPANYNAME",
+          "BUSINESS",
+          "ORG",
+          "ORGANIZATION",
+          "BRAND",
+          "SHOP_NAME",
+          "STORE_NAME",
+        ]);
+        const explicitFirst = pickAttr(attrs, [
+          "FIRSTNAME",
+          "FNAME",
+          "FIRST_NAME",
+          "CONTACT_NAME",
+          "OWNER",
+          "OWNER_NAME",
+        ]);
+        const genericName = pickAttr(attrs, ["NAME"]);
+
+        // Many Brevo B2B lists store the business name in `NAME` (e.g. "One Call Services").
+        // Prefer explicit company fields first; if absent, map `NAME` to businessName cleanly.
+        const businessName = explicitBusiness || genericName;
+        const firstName =
+          explicitFirst || (explicitBusiness ? genericName : "");
+
         collected.push({
           email: row.email.trim().toLowerCase(),
-          firstName: pickAttr(attrs, [
-            "FIRSTNAME",
-            "FNAME",
-            "FIRST_NAME",
-            "NAME",
-            "CONTACT_NAME",
-            "OWNER",
-            "OWNER_NAME",
-          ]),
-          businessName: pickAttr(attrs, [
-            "BUSINESS_NAME",
-            "BUSINESSNAME",
-            "COMPANY",
-            "COMPANY_NAME",
-            "COMPANYNAME",
-            "BUSINESS",
-            "ORG",
-            "ORGANIZATION",
-            "BRAND",
-            "SHOP_NAME",
-            "STORE_NAME",
-          ]),
+          firstName,
+          businessName,
           businessType: pickAttr(attrs, [
             "BUSINESS_TYPE",
             "INDUSTRY",

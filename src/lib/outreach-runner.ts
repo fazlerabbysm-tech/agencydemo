@@ -67,8 +67,13 @@ export async function syncBrevoListIntoDb(
   const now = new Date().toISOString();
   const resolvedListName =
     listName || db.settings.activeBrevoListName || `Brevo List #${listId}`;
+  const defaultBusinessType =
+    listName && !/^brevo list #/i.test(listName) && !/newsletter/i.test(listName)
+      ? listName.trim()
+      : "";
 
   for (const c of synced.contacts) {
+    const inferredType = c.businessType || defaultBusinessType;
     const existing = existingByEmail.get(c.email);
     if (existing) {
       let changed = false;
@@ -80,8 +85,8 @@ export async function syncBrevoListIntoDb(
         existing.businessName = c.businessName;
         changed = true;
       }
-      if (!existing.businessType && c.businessType) {
-        existing.businessType = c.businessType;
+      if (!existing.businessType && inferredType) {
+        existing.businessType = inferredType;
         changed = true;
       }
       if (!existing.problem && c.problem) {
@@ -103,7 +108,7 @@ export async function syncBrevoListIntoDb(
         email: c.email,
         firstName: c.firstName,
         businessName: c.businessName,
-        businessType: c.businessType,
+        businessType: inferredType,
         problem: c.problem,
         city: c.city,
         website: c.website,
