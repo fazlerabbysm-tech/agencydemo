@@ -1,6 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
+import zlib from "zlib";
 import { siteConfig } from "@/lib/site-config";
 
 export type LeadStatus = "new" | "contacted" | "qualified" | "won" | "archived";
@@ -272,6 +273,19 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
   };
 }
 
+function encodeRedisPayload(json: string): string {
+  return "gz:" + zlib.gzipSync(Buffer.from(json, "utf8")).toString("base64");
+}
+
+function decodeRedisPayload(raw: string): string {
+  if (raw.startsWith("gz:")) {
+    return zlib
+      .gunzipSync(Buffer.from(raw.slice(3), "base64"))
+      .toString("utf8");
+  }
+  return raw;
+}
+
 export async function readAdminDb(): Promise<AdminDatabase> {
   const redis = getRedisCredentials();
   if (redis) {
@@ -286,7 +300,8 @@ export async function readAdminDb(): Promise<AdminDatabase> {
       if (res.ok) {
         const json = (await res.json()) as { result?: string | null };
         if (json.result) {
-          return hydrateDb(JSON.parse(json.result) as Partial<AdminDatabase>);
+          const decoded = decodeRedisPayload(json.result);
+          return hydrateDb(JSON.parse(decoded) as Partial<AdminDatabase>);
         }
       }
       return createEmptyDb();
@@ -314,6 +329,7 @@ export async function writeAdminDb(db: AdminDatabase): Promise<void> {
 
   const redis = getRedisCredentials();
   if (redis) {
+    const compressed = encodeRedisPayload(serialized);
     const res = await fetch(
       `${redis.url}/set/${encodeURIComponent(REDIS_DB_KEY)}`,
       {
@@ -322,7 +338,7 @@ export async function writeAdminDb(db: AdminDatabase): Promise<void> {
           Authorization: `Bearer ${redis.token}`,
           "Content-Type": "text/plain",
         },
-        body: serialized,
+        body: compressed,
       }
     );
     if (!res.ok) {
