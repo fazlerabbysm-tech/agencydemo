@@ -466,6 +466,7 @@ export async function sendTransactionalEmail(params: {
   toName?: string;
   subject: string;
   html: string;
+  text?: string;
   replyToEmail?: string;
 }): Promise<{
   ok: boolean;
@@ -497,6 +498,7 @@ export async function sendTransactionalEmail(params: {
       replyToEmail,
       subject: params.subject,
       html: params.html,
+      text: params.text,
     });
     if (b.ok) return { ok: true, provider: "brevo" };
     if (!hasResend) return { ok: false, provider: "brevo", error: b.error };
@@ -510,6 +512,7 @@ export async function sendTransactionalEmail(params: {
     replyToEmail,
     subject: params.subject,
     html: params.html,
+    text: params.text,
   });
   return { ok: r.ok, provider: "resend", error: r.error };
 }
