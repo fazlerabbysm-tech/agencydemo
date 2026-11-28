@@ -8,6 +8,7 @@ import {
   Facebook,
   Instagram,
   Linkedin,
+  Loader2,
   Youtube,
 } from "lucide-react";
 import {
@@ -50,7 +51,11 @@ function renderSocialIcon(label: string) {
 export default function Footer({ className = "" }: { className?: string }) {
   const [time, setTime] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribedMessage, setSubscribedMessage] = useState<string | null>(
+    null
+  );
+  const [subscribeError, setSubscribeError] = useState<string | null>(null);
 
   useEffect(() => {
     const update = () => {
@@ -68,11 +73,41 @@ export default function Footer({ className = "" }: { className?: string }) {
     return () => clearInterval(t);
   }, []);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setSubscribed(true);
-    setNewsletterEmail("");
+    const clean = newsletterEmail.trim();
+    if (!clean || subscribing) return;
+    setSubscribing(true);
+    setSubscribeError(null);
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: clean,
+          source: "footer-newsletter",
+        }),
+      });
+      const data = (await res.json()) as {
+        success?: boolean;
+        alreadySubscribed?: boolean;
+        error?: string;
+      };
+      if (res.ok && data.success) {
+        setSubscribedMessage(
+          data.alreadySubscribed
+            ? "You're already subscribed. Thanks for staying with us!"
+            : "You're subscribed! Thanks for joining."
+        );
+        setNewsletterEmail("");
+      } else {
+        setSubscribeError(data.error || "Please enter a valid email address.");
+      }
+    } catch {
+      setSubscribeError("Unable to subscribe right now. Please try again.");
+    } finally {
+      setSubscribing(false);
+    }
   };
 
   return (
@@ -169,31 +204,45 @@ export default function Footer({ className = "" }: { className?: string }) {
               Ideas, SEO insights, and growth playbooks from the agency. No spam
               — promise.
             </p>
-            {subscribed ? (
+            {subscribedMessage ? (
               <div className="rounded-xl border border-[#C71F42]/40 bg-[#C71F42]/12 px-4 py-3 text-sm text-white flex items-center gap-2">
                 <Check className="h-4 w-4 text-[#FF4D73] shrink-0" />
-                <span>You&apos;re subscribed. Thanks for joining!</span>
+                <span>{subscribedMessage}</span>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="space-y-2.5">
+              <form onSubmit={handleSubscribe} className="space-y-2">
                 <div className="flex items-center rounded-full border border-white/15 bg-white/[0.04] p-1 focus-within:border-[#C71F42] transition-colors">
                   <input
                     type="email"
                     required
+                    disabled={subscribing}
                     value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    onChange={(e) => {
+                      setNewsletterEmail(e.target.value);
+                      if (subscribeError) setSubscribeError(null);
+                    }}
                     placeholder="you@company.com"
                     aria-label="Email address for newsletter"
-                    className="w-full bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none"
+                    className="w-full bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none disabled:opacity-60"
                   />
                   <button
                     type="submit"
+                    disabled={subscribing}
                     aria-label="Subscribe to newsletter"
-                    className="h-9 w-9 shrink-0 rounded-full bg-[#C71F42] hover:bg-[#DF254C] text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="h-9 w-9 shrink-0 rounded-full bg-[#C71F42] hover:bg-[#DF254C] disabled:opacity-60 text-white flex items-center justify-center transition-colors cursor-pointer"
                   >
-                    <ArrowRight className="h-4 w-4" />
+                    {subscribing ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <ArrowRight className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
+                {subscribeError && (
+                  <p className="text-xs text-[#FF8CA4] pl-2">
+                    {subscribeError}
+                  </p>
+                )}
               </form>
             )}
 

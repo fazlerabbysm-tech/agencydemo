@@ -98,7 +98,6 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
   const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.region} ${siteConfig.address.postalCode}, ${siteConfig.address.country}`;
   const safeAddress = escapeHtml(fullAddress);
   const safePhoneDisplay = escapeHtml(siteConfig.phone);
-  const currentYear = new Date().getFullYear();
 
   const headerLogoRow = buildBrandLogoRow(siteBaseUrl, "header");
   const footerLogoRow = buildBrandLogoRow(siteBaseUrl, "footer");
@@ -194,9 +193,9 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
               <!-- Crisp Social Media Icons -->
               ${socialIconsHtml}
 
-              <!-- Quiet Copyright Hairline -->
-              <p style="margin:18px 0 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:11px;color:rgba(255,220,228,0.52);">
-                &copy; ${currentYear} Katella Digital. All rights reserved.
+              <!-- Clean Form-Context Footer Note (avoids '2026 Katella' Gmail Maps auto-link) -->
+              <p style="margin:18px 0 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:11.5px;line-height:1.55;color:rgba(255,220,228,0.62);">
+                You received this confirmation because you submitted an inquiry on <a href="${escapeHtml(siteBaseUrl)}" target="_blank" rel="noopener noreferrer" style="color:#ff9ab0;text-decoration:none;font-weight:600;">katella.digital</a>. Reply directly anytime to reach our team.
               </p>
             </td>
           </tr>

@@ -19,6 +19,7 @@ import {
   Loader2,
   LogOut,
   Mail,
+  Menu,
   MessageCircle,
   Pause,
   Play,
@@ -36,11 +37,13 @@ import {
   Users,
   X,
 } from "lucide-react";
+import BrandLogo from "@/components/site/brand-logo";
 import type {
   ContactLead,
   EmailTemplateStep,
   IntegrationStatus,
   LeadStatus,
+  NewsletterSubscriber,
   OutreachProspect,
   OutreachSendLog,
   OutreachSettings,
@@ -70,7 +73,7 @@ interface BrevoListItem {
   totalSubscribers: number;
 }
 
-type AdminTab = "leads" | "outreach" | "templates" | "logs" | "settings";
+type AdminTab = "leads" | "newsletter" | "outreach" | "logs" | "settings";
 
 const LEAD_STATUS_OPTIONS: { value: LeadStatus; label: string; badge: string }[] = [
   { value: "new", label: "New", badge: "bg-[#E81C49]/25 text-[#FF8CA4] border-[#E81C49]/50" },
@@ -209,12 +212,23 @@ export default function AdminDashboard() {
   const [loggingIn, setLoggingIn] = useState(false);
 
   const [activeTab, setActiveTab] = useState<AdminTab>("outreach");
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(
     null
   );
 
   // Data state
   const [leads, setLeads] = useState<ContactLead[]>([]);
+  const [newsletterSubscribers, setNewsletterSubscribers] = useState<
+    NewsletterSubscriber[]
+  >([]);
+  const [newsletterListInfo, setNewsletterListInfo] = useState<{
+    id: number;
+    name: string;
+  }>({ id: 5, name: "Katella Website Newsletter" });
+  const [newsletterQuery, setNewsletterQuery] = useState("");
+  const [syncingNewsletter, setSyncingNewsletter] = useState(false);
+  const [movingNewsletter, setMovingNewsletter] = useState(false);
   const [prospects, setProspects] = useState<OutreachProspect[]>([]);
   const [templates, setTemplates] = useState<EmailTemplateStep[]>([]);
   const [settings, setSettings] = useState<OutreachSettings | null>(null);
@@ -325,11 +339,13 @@ export default function AdminDashboard() {
   const loadAllData = useCallback(async () => {
     setRefreshing(true);
     try {
-      const [leadsRes, outreachRes, brevoRes] = await Promise.all([
-        fetch("/api/admin/leads", { cache: "no-store" }),
-        fetch("/api/admin/outreach", { cache: "no-store" }),
-        fetch("/api/admin/brevo", { cache: "no-store" }),
-      ]);
+      const [leadsRes, newsletterRes, outreachRes, brevoRes] =
+        await Promise.all([
+          fetch("/api/admin/leads", { cache: "no-store" }),
+          fetch("/api/admin/newsletter", { cache: "no-store" }),
+          fetch("/api/admin/outreach", { cache: "no-store" }),
+          fetch("/api/admin/brevo", { cache: "no-store" }),
+        ]);
 
       if (leadsRes.status === 401 || outreachRes.status === 401) {
         setAuthenticated(false);
@@ -339,6 +355,18 @@ export default function AdminDashboard() {
       if (leadsRes.ok) {
         const d = (await leadsRes.json()) as { leads: ContactLead[] };
         setLeads(d.leads || []);
+      }
+
+      if (newsletterRes.ok) {
+        const n = (await newsletterRes.json()) as {
+          subscribers: NewsletterSubscriber[];
+          listId?: number;
+          listName?: string;
+        };
+        setNewsletterSubscribers(n.subscribers || []);
+        if (n.listId && n.listName) {
+          setNewsletterListInfo({ id: n.listId, name: n.listName });
+        }
       }
 
       if (outreachRes.ok) {
@@ -437,26 +465,6 @@ export default function AdminDashboard() {
     },
     []
   );
-
-  useEffect(() => {
-    if (authenticated && activeTab === "templates" && activeTemplate) {
-      const t = setTimeout(() => {
-        void refreshTemplatePreview(
-          activeStep,
-          activeTemplate,
-          previewProspectId
-        );
-      }, 250);
-      return () => clearTimeout(t);
-    }
-  }, [
-    authenticated,
-    activeTab,
-    activeStep,
-    activeTemplate,
-    previewProspectId,
-    refreshTemplatePreview,
-  ]);
 
   // Auth actions
   const handleLogin = async (e: React.FormEvent) => {
@@ -967,6 +975,112 @@ export default function AdminDashboard() {
     }
   };
 
+  const filteredNewsletterSubscribers = useMemo(() => {
+    const q = newsletterQuery.trim().toLowerCase();
+    if (!q) return newsletterSubscribers;
+    return newsletterSubscribers.filter(
+      (s) =>
+        s.email.toLowerCase().includes(q) ||
+        s.source.toLowerCase().includes(q)
+    );
+  }, [newsletterSubscribers, newsletterQuery]);
+
+  const handleSyncNewsletterFromBrevo = async () => {
+    setSyncingNewsletter(true);
+    try {
+      const res = await fetch("/api/admin/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sync_brevo" }),
+      });
+      const d = (await res.json()) as {
+        success?: boolean;
+        fetched?: number;
+        added?: number;
+        subscribers?: NewsletterSubscriber[];
+        error?: string;
+      };
+      if (res.ok && d.success) {
+        if (d.subscribers) setNewsletterSubscribers(d.subscribers);
+        showToast(
+          "ok",
+          `Synced Brevo List #${newsletterListInfo.id} (${newsletterListInfo.name}): ${d.fetched ?? 0} total, ${d.added ?? 0} new.`
+        );
+      } else {
+        showToast("err", d.error || "Failed to sync newsletter list.");
+      }
+    } finally {
+      setSyncingNewsletter(false);
+    }
+  };
+
+  const handleMoveNewsletterToOutreach = async (subscriberId?: string) => {
+    setMovingNewsletter(true);
+    try {
+      const res = await fetch("/api/admin/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "move_to_outreach", subscriberId }),
+      });
+      const d = (await res.json()) as {
+        success?: boolean;
+        added?: number;
+        skipped?: number;
+        error?: string;
+      };
+      if (res.ok && d.success) {
+        showToast(
+          "ok",
+          `Added ${d.added ?? 0} subscriber(s) to Outreach Queue (${d.skipped ?? 0} already in queue).`
+        );
+        await loadAllData();
+      } else {
+        showToast("err", d.error || "Failed to add to outreach queue.");
+      }
+    } finally {
+      setMovingNewsletter(false);
+    }
+  };
+
+  const handleDeleteNewsletterSubscriber = async (id: string) => {
+    const res = await fetch(
+      `/api/admin/newsletter?id=${encodeURIComponent(id)}`,
+      { method: "DELETE" }
+    );
+    if (res.ok) {
+      setNewsletterSubscribers((prev) => prev.filter((s) => s.id !== id));
+      showToast("ok", "Subscriber removed from dashboard.");
+    }
+  };
+
+  const handleExportNewsletterCsv = () => {
+    const header = "email,source,brevo_list_id,brevo_synced,subscribed_at\n";
+    const rows = newsletterSubscribers
+      .map(
+        (s) =>
+          `"${s.email}","${s.source}",${s.brevoListId},${s.brevoSynced},"${s.subscribedAt}"`
+      )
+      .join("\n");
+    const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `katella-newsletter-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleQuickEmailSubscriber = (sub: NewsletterSubscriber) => {
+    setManualEmail((prev) => ({
+      ...prev,
+      toEmail: sub.email,
+      toName: sub.email.split("@")[0] || "",
+      businessName: "",
+    }));
+    setShowManualComposer(true);
+    setActiveTab("outreach");
+  };
+
   const stageCounts = useMemo(() => {
     const nowMs = Date.now();
     let stage0 = 0;
@@ -1104,19 +1218,19 @@ export default function AdminDashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center px-5 py-16">
         <div className="kd-obsidian-card kd-keep-dark w-full max-w-md rounded-3xl p-8 sm:p-10 space-y-6">
-          <div className="space-y-2 text-center">
-            <div className="h-12 w-12 mx-auto rounded-2xl bg-gradient-to-br from-[#FF3363] to-[#9A0E28] flex items-center justify-center shadow-[0_12px_32px_rgba(232,28,73,0.45)]">
-              <KeyRound className="h-6 w-6 text-white" />
+          <div className="space-y-3 text-center">
+            <div className="flex justify-center">
+              <BrandLogo size="lg" forceDarkSurface />
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF8CA4] pt-2">
-              Katella Digital · Command Center
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF8CA4] pt-1">
+              Command Center
             </p>
             <h1 className="font-display font-extrabold text-2xl text-white tracking-tight">
               Leads &amp; Email Outreach Admin
             </h1>
             <p className="text-xs text-white/65 leading-relaxed">
-              Sign in to manage inbound website leads, sync Brevo lists, and run
-              personalized 400/day outreach campaigns.
+              Sign in to manage inbound website leads, newsletter subscribers,
+              Brevo lists, and domain outreach campaigns.
             </p>
           </div>
 
@@ -1197,63 +1311,246 @@ export default function AdminDashboard() {
     ? Math.min(100, Math.round((stats.sentToday / stats.dailyLimit) * 100))
     : 0;
 
+  const sidebarItems: Array<{
+    id: AdminTab;
+    label: string;
+    subtitle: string;
+    badge?: number;
+    icon: typeof Inbox;
+  }> = [
+    {
+      id: "leads",
+      label: "Leads Inbox",
+      subtitle: "Contact & service forms",
+      badge: leads.length,
+      icon: Inbox,
+    },
+    {
+      id: "newsletter",
+      label: "Newsletter",
+      subtitle: `Brevo #${newsletterListInfo.id} list`,
+      badge: newsletterSubscribers.length,
+      icon: Mail,
+    },
+    {
+      id: "outreach",
+      label: "Email Outreach",
+      subtitle: "Brevo sync & pipeline",
+      badge: prospects.length,
+      icon: Send,
+    },
+    {
+      id: "logs",
+      label: "Send Logs",
+      subtitle: "Delivery history",
+      badge: logs.length,
+      icon: Activity,
+    },
+    {
+      id: "settings",
+      label: "API & Domain Mail",
+      subtitle: "Senders & automation",
+      icon: Settings,
+    },
+  ];
+
+  const activeNavMeta =
+    sidebarItems.find((item) => item.id === activeTab) || sidebarItems[0];
+
   return (
-    <div className="kd-keep-dark min-h-screen pb-16">
-      {/* Top Admin Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/12 bg-[#080103]/90 backdrop-blur-2xl">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <Link
-              href="/"
-              className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#FF3363] to-[#9A0E28] flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0"
-              title="Back to website"
-            >
-              K
-            </Link>
-            <div className="truncate">
-              <p className="font-display font-bold text-sm sm:text-base text-white tracking-tight truncate">
-                Katella Digital{" "}
-                <span className="text-[#FF4D73]">Command Center</span>
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 hidden sm:block">
-                Leads CRM · Brevo Sync · 400/Day Domain Outreach &amp; 3-Step
-                Auto Follow-up
-              </p>
+    <div className="kd-keep-dark min-h-screen flex flex-col lg:flex-row">
+      {/* Mobile Header Bar */}
+      <header className="lg:hidden sticky top-0 z-40 border-b border-white/12 bg-[#080103]/92 backdrop-blur-2xl px-4 h-16 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMobileSidebarOpen(true)}
+            aria-label="Open menu"
+            className="h-9 w-9 rounded-xl border border-white/15 bg-white/[0.06] flex items-center justify-center text-white cursor-pointer shrink-0"
+          >
+            <Menu className="h-4 w-4" />
+          </button>
+          <Link href="/" className="shrink-0">
+            <BrandLogo size="sm" forceDarkSurface />
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => void loadAllData()}
+          disabled={refreshing}
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white cursor-pointer"
+        >
+          <RefreshCw
+            className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+          />
+          Refresh
+        </button>
+      </header>
+
+      {/* Mobile Sidebar Backdrop */}
+      {mobileSidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm lg:hidden"
+          onClick={() => setMobileSidebarOpen(false)}
+        />
+      )}
+
+      {/* Left Navigation Sidebar */}
+      <aside
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-[272px] shrink-0 border-r border-white/12 bg-[#080103]/95 backdrop-blur-2xl flex flex-col transition-transform duration-200 ${
+          mobileSidebarOpen
+            ? "translate-x-0"
+            : "-translate-x-full lg:translate-x-0"
+        }`}
+      >
+        {/* Sidebar Brand Logo Header */}
+        <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between gap-2">
+          <Link href="/" className="block" title="Back to katella.digital">
+            <BrandLogo size="md" forceDarkSurface />
+            <p className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#FF8CA4] mt-2">
+              Command Center
+            </p>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMobileSidebarOpen(false)}
+            aria-label="Close menu"
+            className="lg:hidden h-8 w-8 rounded-lg border border-white/12 bg-white/[0.05] flex items-center justify-center text-white/70 hover:text-white cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Vertical Menu List */}
+        <nav
+          aria-label="Dashboard sections"
+          className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5"
+        >
+          <p className="px-3 pb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+            Workspace
+          </p>
+          {sidebarItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileSidebarOpen(false);
+                }}
+                className={`w-full flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 text-left transition-all cursor-pointer border ${
+                  active
+                    ? "bg-gradient-to-r from-[#E81C49]/95 to-[#B81337]/90 border-[#FF6B8A]/60 text-white shadow-[0_10px_26px_rgba(232,28,73,0.35)]"
+                    : "bg-transparent border-transparent text-white/72 hover:text-white hover:bg-white/[0.06] hover:border-white/10"
+                }`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${
+                      active
+                        ? "bg-white/15 text-white"
+                        : "bg-white/[0.06] text-[#FF8CA4]"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold leading-tight truncate">
+                      {item.label}
+                    </p>
+                    <p
+                      className={`text-[11px] truncate mt-0.5 ${
+                        active ? "text-white/80" : "text-white/45"
+                      }`}
+                    >
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                {typeof item.badge === "number" && (
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-white/[0.08] text-white/70"
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Sidebar Bottom Status & Actions */}
+        <div className="p-4 border-t border-white/10 space-y-3 bg-[#050001]/60">
+          {integrations && (
+            <div className="space-y-1.5 text-[11px]">
+              <div className="flex items-center justify-between text-white/65">
+                <span>Brevo API</span>
+                <span
+                  className={
+                    brevoConnected
+                      ? "text-emerald-300 font-semibold"
+                      : "text-amber-300 font-semibold"
+                  }
+                >
+                  {brevoConnected ? `Connected (${brevoLists.length})` : "Missing"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-white/65">
+                <span>Upstash Redis</span>
+                <span
+                  className={
+                    integrations.storageMode === "upstash-redis"
+                      ? "text-emerald-300 font-semibold"
+                      : "text-amber-300 font-semibold"
+                  }
+                >
+                  {integrations.storageMode === "upstash-redis"
+                    ? "Persistent"
+                    : "Local"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-white/65">
+                <span>Auto-Send Cron</span>
+                <span
+                  className={
+                    settings?.autoFollowUpEnabled
+                      ? "text-emerald-300 font-semibold"
+                      : "text-amber-300 font-semibold"
+                  }
+                >
+                  {settings?.autoFollowUpEnabled ? "Active" : "Paused"}
+                </span>
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => void loadAllData()}
-              disabled={refreshing}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] px-3.5 py-1.5 text-xs font-medium text-white transition-colors cursor-pointer"
-            >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
-              />
-              <span className="hidden sm:inline">Refresh</span>
-            </button>
-
+          <div className="grid grid-cols-2 gap-2 pt-1">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] px-3.5 py-1.5 text-xs font-medium text-white transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-white/[0.1] px-3 py-2 text-xs font-medium text-white/85 hover:text-white transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Site</span>
+              Site
             </Link>
-
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#FF4D73]/35 bg-[#C71F42]/18 hover:bg-[#C71F42]/35 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FF4D73]/35 bg-[#C71F42]/18 hover:bg-[#C71F42]/35 px-3 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Sign Out</span>
+              Sign Out
             </button>
           </div>
         </div>
-      </header>
+      </aside>
 
       {/* Toast Notification */}
       {toast && (
@@ -1275,31 +1572,78 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-7 space-y-6">
+      {/* Right Main Content Area */}
+      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-6">
+        {/* Desktop Active View Header */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF8CA4]">
+              Katella Digital · {activeNavMeta.subtitle}
+            </p>
+            <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight mt-0.5">
+              {activeNavMeta.label}
+            </h1>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => void loadAllData()}
+              disabled={refreshing}
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+              />
+              Refresh Data
+            </button>
+          </div>
+        </div>
+
         {/* Top KPI Metrics Row */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="kd-obsidian-card rounded-2xl p-5">
+        <div className="grid grid-cols-2 xl:grid-cols-5 gap-4">
+          <button
+            type="button"
+            onClick={() => setActiveTab("leads")}
+            className="kd-obsidian-card rounded-2xl p-4 text-left hover:border-[#E81C49]/50 transition-colors cursor-pointer"
+          >
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
               Website Leads
             </p>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="font-display font-extrabold text-3xl text-white tabular-nums">
+              <span className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
                 {leads.length}
               </span>
               {newLeadsCount > 0 && (
-                <span className="rounded-full bg-[#E81C49]/25 border border-[#E81C49]/50 px-2.5 py-0.5 text-[10px] font-bold text-[#FF8CA4]">
+                <span className="rounded-full bg-[#E81C49]/25 border border-[#E81C49]/50 px-2 py-0.5 text-[10px] font-bold text-[#FF8CA4]">
                   {newLeadsCount} new
                 </span>
               )}
             </div>
-          </div>
+          </button>
 
-          <div className="kd-obsidian-card rounded-2xl p-5">
+          <button
+            type="button"
+            onClick={() => setActiveTab("newsletter")}
+            className="kd-obsidian-card rounded-2xl p-4 text-left hover:border-[#E81C49]/50 transition-colors cursor-pointer"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
+              Newsletter List
+            </p>
+            <p className="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
+              {newsletterSubscribers.length}
+            </p>
+            <p className="mt-1 text-[11px] text-white/50 truncate">
+              Brevo #{newsletterListInfo.id}
+            </p>
+          </button>
+
+          <div className="kd-obsidian-card rounded-2xl p-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
               Sent Today
             </p>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="font-display font-extrabold text-3xl text-white tabular-nums">
+              <span className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
                 {stats?.sentToday ?? 0}
               </span>
               <span className="text-xs text-white/50">
@@ -1312,145 +1656,35 @@ export default function AdminDashboard() {
                 style={{ width: `${dailyPct}%` }}
               />
             </div>
-            <p className="mt-1.5 font-mono text-[10px] text-white/50">
-              Brevo {stats?.brevoSentToday ?? 0}/{stats?.brevoDailyLimit ?? 300}{" "}
-              · Resend {stats?.resendSentToday ?? 0}/
-              {stats?.resendDailyLimit ?? 100}
-            </p>
           </div>
 
-          <div className="kd-obsidian-card rounded-2xl p-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
-              Due Follow-ups
-            </p>
-            <p className="mt-2 font-display font-extrabold text-3xl text-[#FF4D73] tabular-nums">
-              {stats?.dueFollowUps ?? 0}
-            </p>
-            <p className="mt-1 text-[11px] text-white/50">
-              Auto 3-step queue
-            </p>
-          </div>
-
-          <div className="kd-obsidian-card rounded-2xl p-5">
+          <button
+            type="button"
+            onClick={() => setActiveTab("outreach")}
+            className="kd-obsidian-card rounded-2xl p-4 text-left hover:border-[#E81C49]/50 transition-colors cursor-pointer"
+          >
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
               Outreach List
             </p>
-            <p className="mt-2 font-display font-extrabold text-3xl text-white tabular-nums">
+            <p className="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
               {stats?.totalProspects ?? 0}
             </p>
             <p className="mt-1 text-[11px] text-white/50">
               {stats?.queuedNew ?? 0} queued new
             </p>
-          </div>
+          </button>
 
-          <div className="kd-obsidian-card rounded-2xl p-5 col-span-2 lg:col-span-1">
+          <div className="kd-obsidian-card rounded-2xl p-4 col-span-2 xl:col-span-1">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
               Replied / Done
             </p>
-            <p className="mt-2 font-display font-extrabold text-3xl text-emerald-400 tabular-nums">
+            <p className="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-emerald-400 tabular-nums">
               {stats?.replied ?? 0}
               <span className="text-sm font-medium text-white/45 ml-2">
                 / {stats?.completed ?? 0} done
               </span>
             </p>
           </div>
-        </div>
-
-        {/* Live Integration & Storage Status Strip */}
-        {integrations && (
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px]">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium ${
-                brevoConnected
-                  ? "border-emerald-400/35 bg-emerald-500/12 text-emerald-300"
-                  : "border-amber-400/35 bg-amber-500/12 text-amber-200"
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  brevoConnected ? "bg-emerald-400" : "bg-amber-400"
-                }`}
-              />
-              {brevoConnected
-                ? `Brevo Connected (${brevoLists.length} lists)`
-                : "Brevo API Key Missing in Vercel"}
-            </span>
-
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium ${
-                integrations.resendConfigured
-                  ? "border-emerald-400/35 bg-emerald-500/12 text-emerald-300"
-                  : "border-amber-400/35 bg-amber-500/12 text-amber-200"
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  integrations.resendConfigured ? "bg-emerald-400" : "bg-amber-400"
-                }`}
-              />
-              {integrations.resendConfigured
-                ? "Resend Connected"
-                : "Resend API Key Missing in Vercel"}
-            </span>
-
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium ${
-                integrations.storageMode === "upstash-redis"
-                  ? "border-emerald-400/35 bg-emerald-500/12 text-emerald-300"
-                  : "border-amber-400/35 bg-amber-500/12 text-amber-200"
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  integrations.storageMode === "upstash-redis"
-                    ? "bg-emerald-400"
-                    : "bg-amber-400"
-                }`}
-              />
-              {integrations.storageMode === "upstash-redis"
-                ? "Cloud Storage: Upstash Redis (Persistent)"
-                : "Temporary Storage — Connect Upstash Redis in Vercel to Persist Synced Lists"}
-            </span>
-          </div>
-        )}
-
-        {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-white/12 pb-3">
-          {(
-            [
-              { id: "leads", label: `Leads Inbox (${leads.length})`, icon: Inbox },
-              {
-                id: "outreach",
-                label: `Email Outreach (${prospects.length})`,
-                icon: Send,
-              },
-              {
-                id: "templates",
-                label: "Templates & 3-Step Follow-up",
-                icon: Sparkles,
-              },
-              { id: "logs", label: `Send Logs (${logs.length})`, icon: Activity },
-              { id: "settings", label: "API & Domain Mail", icon: Settings },
-            ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
-                  active
-                    ? "bg-[#E81C49] border-[#FF6B8A] text-white shadow-[0_8px_26px_rgba(232,28,73,0.45)]"
-                    : "bg-white/[0.05] border-white/12 text-white/70 hover:text-white hover:bg-white/[0.1]"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {tab.label}
-              </button>
-            );
-          })}
         </div>
 
         {/* ==================== TAB 1: LEADS INBOX ==================== */}
@@ -1636,6 +1870,175 @@ export default function AdminDashboard() {
                     </div>
                   );
                 })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ==================== TAB 1.5: NEWSLETTER SUBSCRIBERS ==================== */}
+        {activeTab === "newsletter" && (
+          <div className="space-y-5">
+            <div className="kd-obsidian-card rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF8CA4]">
+                  Dedicated Brevo List #{newsletterListInfo.id}
+                </p>
+                <h2 className="font-display font-bold text-xl text-white mt-0.5">
+                  {newsletterListInfo.name} ({newsletterSubscribers.length})
+                </h2>
+                <p className="text-xs text-white/60 mt-1">
+                  Every footer newsletter signup and website contact/service
+                  form submission automatically saves here and syncs directly
+                  into Brevo List #{newsletterListInfo.id} (
+                  {newsletterListInfo.name}) for future marketing campaigns.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleSyncNewsletterFromBrevo}
+                  disabled={syncingNewsletter}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] px-4 py-2 text-xs font-semibold text-white cursor-pointer disabled:opacity-60"
+                >
+                  {syncingNewsletter ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <CloudDownload className="h-3.5 w-3.5 text-[#FF8CA4]" />
+                  )}
+                  Sync Brevo #{newsletterListInfo.id}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleMoveNewsletterToOutreach()}
+                  disabled={
+                    movingNewsletter || newsletterSubscribers.length === 0
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E81C49] hover:bg-[#ff2b59] px-4 py-2 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+                >
+                  {movingNewsletter ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Send className="h-3.5 w-3.5" />
+                  )}
+                  Add All to Outreach Queue
+                </button>
+                <button
+                  type="button"
+                  onClick={handleExportNewsletterCsv}
+                  disabled={newsletterSubscribers.length === 0}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] px-4 py-2 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Export CSV
+                </button>
+              </div>
+            </div>
+
+            <div className="relative max-w-md">
+              <Search className="h-4 w-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={newsletterQuery}
+                onChange={(e) => setNewsletterQuery(e.target.value)}
+                placeholder="Search newsletter subscribers by email..."
+                className="w-full rounded-full border border-white/15 bg-white/[0.05] pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+              />
+            </div>
+
+            {filteredNewsletterSubscribers.length === 0 ? (
+              <div className="kd-obsidian-card rounded-3xl p-10 text-center space-y-2">
+                <Mail className="h-9 w-9 text-[#FF8CA4]/70 mx-auto" />
+                <p className="text-base font-semibold text-white">
+                  No newsletter subscribers yet
+                </p>
+                <p className="text-xs text-white/55 max-w-md mx-auto">
+                  When visitors subscribe from your website footer, they will
+                  appear here instantly and be added to Brevo List #
+                  {newsletterListInfo.id} ({newsletterListInfo.name}).
+                </p>
+              </div>
+            ) : (
+              <div className="kd-obsidian-card rounded-3xl overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-white/10 bg-white/[0.03] text-[10px] font-mono uppercase tracking-[0.16em] text-white/50">
+                        <th className="py-3.5 px-4">#</th>
+                        <th className="py-3.5 px-4">Subscriber Email</th>
+                        <th className="py-3.5 px-4">Source</th>
+                        <th className="py-3.5 px-4">Brevo Sync</th>
+                        <th className="py-3.5 px-4">Subscribed</th>
+                        <th className="py-3.5 px-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/[0.07]">
+                      {filteredNewsletterSubscribers.map((sub, idx) => (
+                        <tr
+                          key={sub.id}
+                          className="hover:bg-white/[0.03] transition-colors"
+                        >
+                          <td className="py-3.5 px-4 font-mono text-white/45">
+                            #{idx + 1}
+                          </td>
+                          <td className="py-3.5 px-4 font-semibold text-white">
+                            {sub.email}
+                          </td>
+                          <td className="py-3.5 px-4 text-white/65">
+                            {sub.source}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            {sub.brevoSynced ? (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                                <CheckCircle2 className="h-3 w-3" />
+                                Brevo #{sub.brevoListId}
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
+                                Local Only
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-3.5 px-4 text-white/60 whitespace-nowrap">
+                            {formatDateShort(sub.subscribedAt)}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleQuickEmailSubscriber(sub)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] hover:bg-white/[0.14] px-2.5 py-1.5 text-[11px] font-semibold text-white cursor-pointer"
+                              >
+                                <Mail className="h-3 w-3 text-[#FF8CA4]" />
+                                Email
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleMoveNewsletterToOutreach(sub.id)
+                                }
+                                disabled={movingNewsletter}
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#E81C49]/40 bg-[#E81C49]/15 hover:bg-[#E81C49]/30 px-2.5 py-1.5 text-[11px] font-semibold text-[#FF8CA4] cursor-pointer disabled:opacity-50"
+                              >
+                                <Plus className="h-3 w-3" />
+                                Outreach
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleDeleteNewsletterSubscriber(sub.id)
+                                }
+                                aria-label="Remove subscriber"
+                                className="inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] hover:bg-red-500/20 hover:border-red-400/40 p-1.5 text-white/55 hover:text-red-300 cursor-pointer"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
           </div>
@@ -2631,242 +3034,6 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        {/* ==================== TAB 3: TEMPLATES & 3-STEP FOLLOW-UP ==================== */}
-        {activeTab === "templates" && activeTemplate && (
-          <div className="space-y-5">
-            {/* Step Selector Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-2">
-                {templates.map((t) => (
-                  <button
-                    key={t.step}
-                    type="button"
-                    onClick={() => setActiveStep(t.step)}
-                    className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${
-                      activeStep === t.step
-                        ? "bg-white text-[#060000] border-white"
-                        : "bg-white/[0.05] border-white/15 text-white/75 hover:text-white"
-                    }`}
-                  >
-                    {t.step === 1
-                      ? "1. Initial Outreach"
-                      : `${t.step}. Follow-up #${t.step - 1} (+${t.delayDays}d)`}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => void handleResetTemplates()}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-3.5 py-2 text-xs font-semibold text-white/80 cursor-pointer"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" /> Reset Defaults
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleSaveTemplates()}
-                  disabled={savingTemplates}
-                  className="kd-cta-glow inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-bold text-white cursor-pointer"
-                >
-                  {savingTemplates ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Save className="h-3.5 w-3.5" />
-                  )}
-                  Save All 4 Templates
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Left Editor */}
-              <div className="lg:col-span-6 kd-obsidian-card rounded-3xl p-6 space-y-4">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-display font-bold text-base text-white">
-                    {activeTemplate.label}
-                  </h3>
-                  {activeStep > 1 && (
-                    <div className="flex items-center gap-2 text-xs text-white/75">
-                      <span>Send after</span>
-                      <input
-                        type="number"
-                        min={1}
-                        max={30}
-                        value={activeTemplate.delayDays}
-                        onChange={(e) =>
-                          updateTemplateField(
-                            "delayDays",
-                            Math.max(1, Number(e.target.value) || 1)
-                          )
-                        }
-                        className="w-14 rounded-lg border border-white/20 bg-[#060000]/70 px-2 py-1 text-center font-bold text-white"
-                      />
-                      <span>days</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Clickable Personalization Tokens */}
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1.5">
-                    Click to insert personalized token
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {MERGE_TOKENS.map((m) => (
-                      <button
-                        key={m.token}
-                        type="button"
-                        onClick={() => insertTokenInBody(m.token)}
-                        className="rounded-lg border border-[#FF4D73]/35 bg-[#C71F42]/18 hover:bg-[#C71F42]/35 px-2.5 py-1 text-[11px] font-mono text-[#FFB0C1] cursor-pointer"
-                      >
-                        {m.token}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                    Subject Line
-                  </label>
-                  <input
-                    type="text"
-                    value={activeTemplate.subject}
-                    onChange={(e) =>
-                      updateTemplateField("subject", e.target.value)
-                    }
-                    className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-sm text-white focus:border-[#E81C49] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                    Branded Banner Headline
-                  </label>
-                  <input
-                    type="text"
-                    value={activeTemplate.headline}
-                    onChange={(e) =>
-                      updateTemplateField("headline", e.target.value)
-                    }
-                    className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-sm text-white focus:border-[#E81C49] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                    Personalized Email Body (lines starting with → become
-                    crimson highlight callouts)
-                  </label>
-                  <textarea
-                    rows={10}
-                    value={activeTemplate.body}
-                    onChange={(e) => updateTemplateField("body", e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-3 text-sm text-white leading-relaxed focus:border-[#E81C49] focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                      CTA Button Label
-                    </label>
-                    <input
-                      type="text"
-                      value={activeTemplate.ctaText}
-                      onChange={(e) =>
-                        updateTemplateField("ctaText", e.target.value)
-                      }
-                      className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2 text-xs text-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                      CTA Destination URL
-                    </label>
-                    <input
-                      type="url"
-                      value={activeTemplate.ctaUrl}
-                      onChange={(e) =>
-                        updateTemplateField("ctaUrl", e.target.value)
-                      }
-                      className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2 text-xs text-white"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Live Branded HTML Preview + Test Send */}
-              <div className="lg:col-span-6 kd-obsidian-card rounded-3xl p-6 flex flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8CA4]">
-                      Live Branded Email Preview
-                    </p>
-                    <p className="text-xs text-white/80 font-semibold mt-0.5 truncate max-w-md">
-                      Subject: {previewSubject || activeTemplate.subject}
-                    </p>
-                  </div>
-
-                  {prospects.length > 0 && (
-                    <select
-                      value={previewProspectId}
-                      onChange={(e) => setPreviewProspectId(e.target.value)}
-                      className="rounded-lg border border-white/15 bg-[#0e0205] px-2.5 py-1.5 text-xs text-white max-w-[200px]"
-                    >
-                      <option value="">Sample Business</option>
-                      {prospects.slice(0, 30).map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.businessName || p.email}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                </div>
-
-                <div className="relative flex-1 min-h-[460px] rounded-2xl overflow-hidden border border-white/15 bg-[#f6eef0]">
-                  {loadingPreview && (
-                    <div className="absolute top-3 right-3 z-10 rounded-full bg-[#060000]/80 px-2.5 py-1 text-[10px] text-white flex items-center gap-1">
-                      <Loader2 className="h-3 w-3 animate-spin" /> Rendering
-                    </div>
-                  )}
-                  <iframe
-                    title="Branded Email Preview"
-                    srcDoc={previewHtml}
-                    sandbox=""
-                    className="w-full h-[500px] border-0"
-                  />
-                </div>
-
-                {/* Send Test Email */}
-                <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                  <input
-                    type="email"
-                    value={testEmailTo}
-                    onChange={(e) => setTestEmailTo(e.target.value)}
-                    placeholder="Send test preview to your email..."
-                    className="flex-1 rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => void handleSendTest()}
-                    disabled={sendingTest || !testEmailTo.trim()}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white hover:bg-white/90 text-[#060000] px-4 py-2.5 text-xs font-bold cursor-pointer disabled:opacity-40"
-                  >
-                    {sendingTest ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <Send className="h-3.5 w-3.5" />
-                    )}
-                    Send Test Email
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* ==================== TAB 4: ACTIVITY & SEND LOGS ==================== */}
         {activeTab === "logs" && (
           <div className="kd-obsidian-card rounded-3xl p-6 space-y-4">
@@ -3190,7 +3357,7 @@ export default function AdminDashboard() {
             </div>
           </div>
         )}
-      </div>
+      </main>
 
       {/* Bulk CSV Import Modal */}
       {showCsvModal && (

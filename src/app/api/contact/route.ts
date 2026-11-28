@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { recordContactLead } from "@/lib/admin-store";
+import {
+  BREVO_NEWSLETTER_LIST_ID,
+  BREVO_NEWSLETTER_LIST_NAME,
+  recordContactLead,
+  recordNewsletterSubscriber,
+} from "@/lib/admin-store";
 import { sendTransactionalEmail } from "@/lib/email-engine";
 import {
   buildContactLeadAlertEmail,
@@ -83,6 +88,44 @@ export async function POST(req: NextRequest) {
       });
     } catch (storageErr) {
       console.error("Lead storage warning:", storageErr);
+    }
+
+    // 4b. Also add submitter to Brevo List #5 (Katella Website Newsletter) & Dashboard Newsletter list for remarketing
+    try {
+      let brevoSynced = false;
+      const brevoApiKey = process.env.BREVO_API_KEY;
+      if (brevoApiKey) {
+        const firstName = cleanName.split(/\s+/)[0] || cleanName;
+        const brevoRes = await fetch("https://api.brevo.com/v3/contacts", {
+          method: "POST",
+          headers: {
+            "api-key": brevoApiKey,
+            "content-type": "application/json",
+            accept: "application/json",
+          },
+          body: JSON.stringify({
+            email: cleanEmail.toLowerCase(),
+            attributes: {
+              FIRSTNAME: firstName,
+              NAME: cleanName,
+            },
+            listIds: [BREVO_NEWSLETTER_LIST_ID],
+            updateEnabled: true,
+          }),
+        });
+        brevoSynced =
+          brevoRes.ok || brevoRes.status === 201 || brevoRes.status === 204;
+      }
+
+      await recordNewsletterSubscriber({
+        email: cleanEmail,
+        source: `contact-form (${cleanService})`,
+        brevoListId: BREVO_NEWSLETTER_LIST_ID,
+        brevoListName: BREVO_NEWSLETTER_LIST_NAME,
+        brevoSynced,
+      });
+    } catch (newsletterErr) {
+      console.error("Contact-to-newsletter sync warning:", newsletterErr);
     }
 
     const companyEmail =

@@ -109,9 +109,24 @@ export interface OutreachSendLog {
   sentAt: string;
 }
 
+export const BREVO_NEWSLETTER_LIST_ID =
+  Number(process.env.BREVO_NEWSLETTER_LIST_ID) || 5;
+export const BREVO_NEWSLETTER_LIST_NAME = "Katella Website Newsletter";
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  source: string;
+  brevoListId: number;
+  brevoListName: string;
+  brevoSynced: boolean;
+  subscribedAt: string;
+}
+
 export interface AdminDatabase {
   leads: ContactLead[];
   prospects: OutreachProspect[];
+  newsletterSubscribers: NewsletterSubscriber[];
   templates: EmailTemplateStep[];
   settings: OutreachSettings;
   dailyCounts: Record<string, number>;
@@ -220,6 +235,7 @@ export function createEmptyDb(): AdminDatabase {
   return {
     leads: [],
     prospects: [],
+    newsletterSubscribers: [],
     templates: getDefaultTemplates(),
     settings: getDefaultSettings(),
     dailyCounts: {},
@@ -287,6 +303,9 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
   return {
     leads: Array.isArray(raw.leads) ? raw.leads : base.leads,
     prospects: Array.isArray(raw.prospects) ? raw.prospects : base.prospects,
+    newsletterSubscribers: Array.isArray(raw.newsletterSubscribers)
+      ? raw.newsletterSubscribers
+      : base.newsletterSubscribers,
     templates:
       Array.isArray(raw.templates) && raw.templates.length === 4
         ? raw.templates
@@ -426,4 +445,47 @@ export async function recordContactLead(input: {
   db.leads.unshift(lead);
   await writeAdminDb(db);
   return lead;
+}
+
+export async function recordNewsletterSubscriber(input: {
+  email: string;
+  source?: string;
+  brevoListId?: number;
+  brevoListName?: string;
+  brevoSynced?: boolean;
+}): Promise<{
+  subscriber: NewsletterSubscriber;
+  alreadySubscribed: boolean;
+}> {
+  const db = await readAdminDb();
+  const cleanEmail = input.email.trim().toLowerCase();
+  const listId = input.brevoListId || BREVO_NEWSLETTER_LIST_ID;
+  const listName = input.brevoListName || BREVO_NEWSLETTER_LIST_NAME;
+  const existing = db.newsletterSubscribers.find(
+    (s) => s.email.toLowerCase() === cleanEmail
+  );
+
+  if (existing) {
+    if (input.brevoSynced && !existing.brevoSynced) {
+      existing.brevoSynced = true;
+      existing.brevoListId = listId;
+      existing.brevoListName = listName;
+      await writeAdminDb(db);
+    }
+    return { subscriber: existing, alreadySubscribed: true };
+  }
+
+  const subscriber: NewsletterSubscriber = {
+    id: generateId("sub"),
+    email: cleanEmail,
+    source: input.source || "footer-newsletter",
+    brevoListId: listId,
+    brevoListName: listName,
+    brevoSynced: Boolean(input.brevoSynced),
+    subscribedAt: new Date().toISOString(),
+  };
+
+  db.newsletterSubscribers.unshift(subscriber);
+  await writeAdminDb(db);
+  return { subscriber, alreadySubscribed: false };
 }
