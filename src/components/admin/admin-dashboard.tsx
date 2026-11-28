@@ -3104,11 +3104,12 @@ export default function AdminDashboard() {
                 />
                 <div>
                   <p className="text-sm font-semibold text-white">
-                    Enable 3-Step Automated Follow-ups
+                    Enable Automated Daily Outreach &amp; Follow-ups (Cron)
                   </p>
                   <p className="text-xs text-white/55">
-                    Prioritizes due Follow-ups #1, #2, and #3 before sending new
-                    initial emails.
+                    When unchecked (Paused), zero emails are sent automatically.
+                    Turn ON only when your templates &amp; senders are ready for
+                    daily automated runs.
                   </p>
                 </div>
               </label>
