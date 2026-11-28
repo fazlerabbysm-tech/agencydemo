@@ -56,7 +56,13 @@ export function getOrganizationSchema() {
       contactType: "sales",
       availableLanguage: ["English"],
     },
-    sameAs: siteConfig.socials.map((s) => s.href),
+    ...(siteConfig.socials.some((s) => s.href.startsWith("http"))
+      ? {
+          sameAs: siteConfig.socials
+            .map((s) => s.href)
+            .filter((href) => href.startsWith("http")),
+        }
+      : {}),
   };
 }
 

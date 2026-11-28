@@ -13,6 +13,7 @@ import {
   Mail,
   MapPin,
   Clock,
+  Facebook,
   Instagram,
   Linkedin,
   Youtube,
@@ -174,42 +175,36 @@ export default function Navbar() {
             <span className="text-white/40 font-mono uppercase tracking-[0.16em] text-[10px]">
               Follow:
             </span>
-            <a
-              href={siteConfig.socials[0].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="text-white/60 hover:text-[#C71F42] transition-colors"
-            >
-              <Instagram className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={siteConfig.socials[1].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-white/60 hover:text-[#C71F42] transition-colors"
-            >
-              <Linkedin className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={siteConfig.socials[2].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X"
-              className="text-white/60 hover:text-[#C71F42] transition-colors"
-            >
-              <XIcon className="h-3 w-3" />
-            </a>
-            <a
-              href={siteConfig.socials[3].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="text-white/60 hover:text-[#C71F42] transition-colors"
-            >
-              <Youtube className="h-3.5 w-3.5" />
-            </a>
+            {siteConfig.socials.map((social) => {
+              const isPlaceholder = social.href === "#";
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={isPlaceholder ? undefined : "_blank"}
+                  rel={isPlaceholder ? undefined : "noopener noreferrer"}
+                  onClick={(e) => {
+                    if (isPlaceholder) e.preventDefault();
+                  }}
+                  aria-label={social.label}
+                  className="text-white/60 hover:text-[#C71F42] transition-colors"
+                >
+                  {social.label === "Facebook" && (
+                    <Facebook className="h-3.5 w-3.5" />
+                  )}
+                  {social.label === "Instagram" && (
+                    <Instagram className="h-3.5 w-3.5" />
+                  )}
+                  {social.label === "LinkedIn" && (
+                    <Linkedin className="h-3.5 w-3.5" />
+                  )}
+                  {social.label === "X" && <XIcon className="h-3 w-3" />}
+                  {social.label === "YouTube" && (
+                    <Youtube className="h-3.5 w-3.5" />
+                  )}
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

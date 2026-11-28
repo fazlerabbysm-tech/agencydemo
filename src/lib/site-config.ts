@@ -44,11 +44,12 @@ export const siteConfig = {
     "San Diego",
   ],
   socials: [
-    { label: "Instagram", href: "https://instagram.com/katelladigital" },
-    { label: "LinkedIn", href: "https://linkedin.com/company/katelladigital" },
-    { label: "X", href: "https://x.com/katelladigital" },
-    { label: "YouTube", href: "https://youtube.com/@katelladigital" },
-  ],
+    { label: "Facebook", href: "#" },
+    { label: "Instagram", href: "#" },
+    { label: "LinkedIn", href: "#" },
+    { label: "X", href: "#" },
+    { label: "YouTube", href: "#" },
+  ] as readonly { label: string; href: string }[],
 } as const;
 
 export const serviceMegaMenu: NavServiceGroup[] = [

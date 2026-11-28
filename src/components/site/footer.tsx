@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Instagram, Linkedin, Youtube } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
+} from "lucide-react";
 import {
   siteConfig,
   footerAgencyLinks,
@@ -21,6 +28,23 @@ function XIcon({ className = "h-4 w-4" }: { className?: string }) {
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   );
+}
+
+function renderSocialIcon(label: string) {
+  switch (label) {
+    case "Facebook":
+      return <Facebook className="h-4 w-4" />;
+    case "Instagram":
+      return <Instagram className="h-4 w-4" />;
+    case "LinkedIn":
+      return <Linkedin className="h-4 w-4" />;
+    case "X":
+      return <XIcon className="h-3.5 w-3.5" />;
+    case "YouTube":
+      return <Youtube className="h-4 w-4" />;
+    default:
+      return null;
+  }
 }
 
 export default function Footer({ className = "" }: { className?: string }) {
@@ -72,42 +96,24 @@ export default function Footer({ className = "" }: { className?: string }) {
 
             {/* Social icon row */}
             <div className="flex items-center gap-2.5 pt-1">
-              <a
-                href={siteConfig.socials[0].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/70 hover:text-white hover:border-[#C71F42] hover:bg-[#C71F42]/20 transition-colors"
-              >
-                <Instagram className="h-4 w-4" />
-              </a>
-              <a
-                href={siteConfig.socials[1].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/70 hover:text-white hover:border-[#C71F42] hover:bg-[#C71F42]/20 transition-colors"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a
-                href={siteConfig.socials[2].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X"
-                className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/70 hover:text-white hover:border-[#C71F42] hover:bg-[#C71F42]/20 transition-colors"
-              >
-                <XIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={siteConfig.socials[3].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/70 hover:text-white hover:border-[#C71F42] hover:bg-[#C71F42]/20 transition-colors"
-              >
-                <Youtube className="h-4 w-4" />
-              </a>
+              {siteConfig.socials.map((social) => {
+                const isPlaceholder = social.href === "#";
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target={isPlaceholder ? undefined : "_blank"}
+                    rel={isPlaceholder ? undefined : "noopener noreferrer"}
+                    onClick={(e) => {
+                      if (isPlaceholder) e.preventDefault();
+                    }}
+                    aria-label={social.label}
+                    className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/70 hover:text-white hover:border-[#C71F42] hover:bg-[#C71F42]/20 transition-colors"
+                  >
+                    {renderSocialIcon(social.label)}
+                  </a>
+                );
+              })}
             </div>
 
             <div className="pt-2 flex items-center gap-2.5 text-white/60 font-mono text-[11px] tracking-[0.16em] uppercase">
