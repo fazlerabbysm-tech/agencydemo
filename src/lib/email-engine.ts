@@ -104,16 +104,26 @@ export function renderPersonalizedEmail(
     <tr>
       <td align="center">
         <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #ead8dd;box-shadow:0 16px 42px rgba(47,0,10,0.08);">
-          <!-- Katella Digital Crimson Satin Header -->
+          <!-- Katella Digital Crimson Satin Header with Brand Logo Lockup -->
           <tr>
             <td style="background:linear-gradient(120deg,#060000 0%,#2F000A 38%,#9A0E28 74%,#C71F42 100%);padding:26px 32px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:#FF8CA4;">
-                      KATELLA DIGITAL
-                    </span>
-                    <h1 style="margin:8px 0 0 0;font-size:21px;line-height:1.3;font-weight:800;color:#ffffff;letter-spacing:-0.3px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" style="margin-bottom:14px;">
+                      <tr>
+                        <td style="vertical-align:middle;">
+                          <img src="${escapeHtml(baseUrl)}/email-logo.png" alt="Katella Digital" width="32" height="32" style="display:block;width:32px;height:32px;border-radius:8px;border:0;" />
+                        </td>
+                        <td style="vertical-align:middle;padding:0 11px;">
+                          <div style="width:1px;height:22px;background:rgba(255,255,255,0.35);"></div>
+                        </td>
+                        <td style="vertical-align:middle;font-size:18px;line-height:1;color:#ffffff;letter-spacing:-0.3px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                          <strong style="font-weight:800;color:#ffffff;">Katella</strong> <span style="font-weight:400;color:rgba(255,255,255,0.92);">Digital</span>
+                        </td>
+                      </tr>
+                    </table>
+                    <h1 style="margin:0;font-size:21px;line-height:1.3;font-weight:800;color:#ffffff;letter-spacing:-0.3px;">
                       ${escapeHtml(headline)}
                     </h1>
                   </td>
