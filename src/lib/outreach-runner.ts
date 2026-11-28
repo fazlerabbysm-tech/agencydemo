@@ -11,6 +11,7 @@ import {
 import {
   fetchBrevoListContacts,
   renderPersonalizedEmail,
+  resolveCampaignSenderEmail,
   sendOutreachEmail,
 } from "@/lib/email-engine";
 
@@ -297,7 +298,13 @@ export async function runOutreachBatch(options?: {
       db.templates.find((t) => t.step === nextStep) || db.templates[0];
     if (!template) continue;
 
-    const rendered = renderPersonalizedEmail(template, prospect, db.settings);
+    const chosenFromEmail = resolveCampaignSenderEmail(db.settings, todayUsage);
+    const rendered = renderPersonalizedEmail(
+      template,
+      prospect,
+      db.settings,
+      chosenFromEmail
+    );
     const result = await sendOutreachEmail({
       to: prospect.email,
       toName: prospect.firstName || prospect.businessName,
@@ -306,6 +313,7 @@ export async function runOutreachBatch(options?: {
       text: rendered.text,
       settings: db.settings,
       todayUsage,
+      explicitFromEmail: chosenFromEmail,
     });
 
     const sentAt = new Date().toISOString();

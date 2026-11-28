@@ -15,7 +15,11 @@ import {
   type ProspectStatus,
   type SendProviderMode,
 } from "@/lib/admin-store";
-import { renderPersonalizedEmail, sendOutreachEmail } from "@/lib/email-engine";
+import {
+  renderPersonalizedEmail,
+  resolveCampaignSenderEmail,
+  sendOutreachEmail,
+} from "@/lib/email-engine";
 import {
   countOutreachStats,
   runOutreachBatch,
@@ -573,10 +577,15 @@ export async function POST(req: NextRequest) {
       ] || { brevo: 0, resend: 0 };
       db.dailyProviderCounts[todayKey] = todayUsage;
 
+      const chosenFromEmail = resolveCampaignSenderEmail(
+        effectiveSettings,
+        todayUsage
+      );
       const rendered = renderPersonalizedEmail(
         template,
         prospect,
-        effectiveSettings
+        effectiveSettings,
+        chosenFromEmail
       );
       const sendRes = await sendOutreachEmail({
         to: prospect.email,
@@ -586,6 +595,7 @@ export async function POST(req: NextRequest) {
         text: rendered.text,
         settings: effectiveSettings,
         todayUsage,
+        explicitFromEmail: chosenFromEmail,
       });
 
       const sentAt = new Date().toISOString();

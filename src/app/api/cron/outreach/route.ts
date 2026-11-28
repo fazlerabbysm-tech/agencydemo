@@ -23,10 +23,12 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  // Run safe automated follow-up + outreach batch within Vercel timeout window
+  // Strictly send ONLY automated Follow-ups #1 (Day 3), #2 (Day 7), and #3 (Day 15).
+  // Email 1 (Initial Outreach) is always sent manually by the Admin from the dashboard.
   const result = await runOutreachBatch({
-    mode: "auto",
+    mode: "followups",
     batchSize: 25,
+    autoSyncBrevo: false,
   });
 
   return NextResponse.json({

@@ -1,5 +1,4 @@
 import { siteConfig } from "@/lib/site-config";
-import { createUnsubscribeToken } from "@/lib/admin-auth";
 import type {
   DailyProviderUsage,
   EmailTemplateStep,
@@ -39,13 +38,15 @@ function interpolateTokens(
     "firstName" | "businessName" | "businessType" | "problem" | "city" | "website"
   >
 ): string {
-  const firstName = prospect.firstName?.trim() || "there";
   const businessName = prospect.businessName?.trim() || "your business";
+  const firstName =
+    prospect.firstName?.trim() ||
+    (prospect.businessName?.trim() ? `${prospect.businessName.trim()} team` : "there");
   const businessType = prospect.businessType?.trim() || "local service";
   const problem =
     prospect.problem?.trim() ||
-    "turning search and website traffic into predictable qualified leads";
-  const city = prospect.city?.trim() || "your local market";
+    "getting steady local inquiries from search and maps";
+  const city = prospect.city?.trim() || "your area";
   const website = prospect.website?.trim() || "your website";
 
   return input
@@ -57,27 +58,39 @@ function interpolateTokens(
     .replace(/\{\{\s*website\s*\}\}/gi, website);
 }
 
+export function resolveSenderSignOff(
+  fromEmail?: string,
+  fallbackName?: string
+): string {
+  const key = (fromEmail || "").trim().toLowerCase();
+  if (key === "fazz@katella.digital") return "Fazz";
+  if (key === "sabib@katella.digital") return "Sabib";
+  if (key === "team@katella.digital") return "Katella Digital Team";
+  if (key === "connect@katella.digital") return "Katella Digital Team";
+  if (key === "info@katella.digital") return "Katella Digital";
+  return fallbackName?.trim() || "Katella Digital";
+}
+
+/**
+ * Renders outreach emails in a clean, lightweight 1-to-1 personal format
+ * engineered specifically to land in Primary Inbox (no heavy marketing banners,
+ * no CTA buttons, no tracking-heavy HTML tables, no List-Unsubscribe triggers).
+ */
 export function renderPersonalizedEmail(
   template: EmailTemplateStep,
   prospect: Pick<
     OutreachProspect,
     "email" | "firstName" | "businessName" | "businessType" | "problem" | "city" | "website"
   >,
-  settings: OutreachSettings
+  settings: OutreachSettings,
+  fromEmail?: string
 ): { subject: string; html: string; text: string } {
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url
-  ).replace(/\/$/, "");
-  const unsubToken = createUnsubscribeToken(prospect.email);
-  const unsubscribeUrl = `${baseUrl}/api/unsubscribe?email=${encodeURIComponent(
-    prospect.email
-  )}&token=${encodeURIComponent(unsubToken)}`;
-
   const subject = interpolateTokens(template.subject, prospect);
-  const headline = interpolateTokens(template.headline, prospect);
   const plainBody = interpolateTokens(template.body, prospect);
-  const ctaText = interpolateTokens(template.ctaText, prospect);
-  const ctaUrl = template.ctaUrl || `${baseUrl}/contact`;
+  const signOffName = resolveSenderSignOff(
+    fromEmail || settings.senderEmail,
+    settings.senderName
+  );
 
   const paragraphsHtml = plainBody
     .split(/\n{2,}/)
@@ -85,10 +98,7 @@ export function renderPersonalizedEmail(
       const trimmed = block.trim();
       if (!trimmed) return "";
       const escaped = escapeHtml(trimmed).replace(/\n/g, "<br />");
-      if (trimmed.startsWith("→") || trimmed.startsWith("- ")) {
-        return `<div style="margin:18px 0;padding:16px 18px;border-left:3px solid #E81C49;background:#fdf4f6;border-radius:0 10px 10px 0;color:#2b0d14;font-size:15px;line-height:1.65;font-weight:600;">${escaped}</div>`;
-      }
-      return `<p style="margin:0 0 16px 0;color:#241116;font-size:15px;line-height:1.72;">${escaped}</p>`;
+      return `<p style="margin:0 0 14px 0;">${escaped}</p>`;
     })
     .join("");
 
@@ -99,91 +109,22 @@ export function renderPersonalizedEmail(
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>${escapeHtml(subject)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f6eef0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f6eef0;padding:28px 14px;">
-    <tr>
-      <td align="center">
-        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #ead8dd;box-shadow:0 16px 42px rgba(47,0,10,0.08);">
-          <!-- Katella Digital Crimson Satin Header with Brand Logo Lockup -->
-          <tr>
-            <td style="background:linear-gradient(120deg,#060000 0%,#2F000A 38%,#9A0E28 74%,#C71F42 100%);padding:26px 32px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-                <tr>
-                  <td>
-                    <table role="presentation" cellspacing="0" cellpadding="0" style="margin-bottom:14px;">
-                      <tr>
-                        <td style="vertical-align:middle;">
-                          <img src="${escapeHtml(baseUrl)}/email-logo.png" alt="Katella Digital" width="32" height="32" style="display:block;width:32px;height:32px;border-radius:8px;border:0;" />
-                        </td>
-                        <td style="vertical-align:middle;padding:0 11px;">
-                          <div style="width:1px;height:22px;background:rgba(255,255,255,0.35);"></div>
-                        </td>
-                        <td style="vertical-align:middle;font-size:18px;line-height:1;color:#ffffff;letter-spacing:-0.3px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-                          <strong style="font-weight:800;color:#ffffff;">Katella</strong> <span style="font-weight:400;color:rgba(255,255,255,0.92);">Digital</span>
-                        </td>
-                      </tr>
-                    </table>
-                    <h1 style="margin:0;font-size:21px;line-height:1.3;font-weight:800;color:#ffffff;letter-spacing:-0.3px;">
-                      ${escapeHtml(headline)}
-                    </h1>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Main Personalized Content -->
-          <tr>
-            <td style="padding:30px 32px 24px 32px;">
-              ${paragraphsHtml}
-
-              <!-- Branded CTA Button -->
-              <table role="presentation" cellspacing="0" cellpadding="0" style="margin:26px 0 22px 0;">
-                <tr>
-                  <td style="border-radius:999px;background:linear-gradient(135deg,#FF3363 0%,#E81C49 50%,#9A0E28 100%);">
-                    <a href="${escapeHtml(ctaUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:13px 26px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;letter-spacing:0.2px;">
-                      ${escapeHtml(ctaText)} &rarr;
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Personal Strategist Signature -->
-              <div style="margin-top:26px;padding-top:18px;border-top:1px solid #f0e2e6;">
-                <p style="margin:0;font-size:14px;font-weight:700;color:#16070b;">
-                  ${escapeHtml(settings.senderName)}
-                </p>
-                <p style="margin:3px 0 0 0;font-size:12px;color:#6f4d56;">
-                  Growth Strategy · SEO &amp; AI Search (GEO) · Paid Media · Web Engineering
-                </p>
-                <p style="margin:4px 0 0 0;font-size:12px;color:#9A0E28;">
-                  <a href="${escapeHtml(baseUrl)}" style="color:#9A0E28;text-decoration:none;font-weight:600;">katella.digital</a>
-                  &nbsp;&middot;&nbsp; Anaheim, Orange County, CA
-                </p>
-              </div>
-            </td>
-          </tr>
-
-          <!-- Compliance Footer -->
-          <tr>
-            <td style="background:#faf4f5;padding:16px 32px;border-top:1px solid #f0e2e6;">
-              <p style="margin:0;font-size:11px;line-height:1.6;color:#7e5d66;">
-                You received this personalized note regarding ${escapeHtml(
-                  prospect.businessName || "your business"
-                )}. Not interested?
-                <a href="${escapeHtml(unsubscribeUrl)}" style="color:#9A0E28;text-decoration:underline;">Unsubscribe in one click</a>
-                and we won&apos;t follow up again.
-              </p>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
+<body style="margin:0;padding:0;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#1a1a1a;">
+  <div style="max-width:620px;padding:8px 0;">
+    ${paragraphsHtml}
+    <p style="margin:18px 0 0 0;">
+      Best,<br />
+      <strong>${escapeHtml(signOffName)}</strong><br />
+      <span style="color:#555555;font-size:13.5px;">Katella Digital &middot; Anaheim, CA &middot; ${escapeHtml(siteConfig.phone)}</span>
+    </p>
+    <p style="margin:22px 0 0 0;font-size:12px;color:#888888;">
+      If this isn&apos;t relevant right now, just reply &ldquo;no thanks&rdquo; and I won&apos;t follow up.
+    </p>
+  </div>
 </body>
 </html>`;
 
-  const text = `${headline}\n\n${plainBody}\n\n${ctaText}: ${ctaUrl}\n\n— ${settings.senderName}\nKatella Digital | ${baseUrl}\nUnsubscribe: ${unsubscribeUrl}`;
+  const text = `${plainBody}\n\nBest,\n${signOffName}\nKatella Digital | Anaheim, CA | ${siteConfig.phone}\n\nIf this isn't relevant right now, just reply "no thanks" and I won't follow up.`;
 
   return { subject, html, text };
 }

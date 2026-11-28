@@ -301,7 +301,7 @@ export default function AdminDashboard() {
   });
 
   // Campaign runner state
-  const [batchMode, setBatchMode] = useState<"auto" | "followups" | "new">("auto");
+  const [batchMode, setBatchMode] = useState<"auto" | "followups" | "new">("new");
   const [batchTargetCount, setBatchTargetCount] = useState<number>(50);
   const [sendingCampaign, setSendingCampaign] = useState(false);
   const [campaignProgress, setCampaignProgress] = useState({
@@ -2186,14 +2186,14 @@ export default function AdminDashboard() {
                       }
                       className="w-full rounded-xl border border-white/15 bg-[#0e0205] px-3 py-2.5 text-xs font-semibold text-white"
                     >
-                      <option value="auto">
-                        Auto (Follow-ups + New Queue)
+                      <option value="new">
+                        Email 1 — New Prospects ({stats?.queuedNew ?? 0})
                       </option>
                       <option value="followups">
-                        Due Follow-ups Only ({stats?.dueFollowUps ?? 0})
+                        Due Follow-ups — Day 3/7/15 ({stats?.dueFollowUps ?? 0})
                       </option>
-                      <option value="new">
-                        New Prospects Only ({stats?.queuedNew ?? 0})
+                      <option value="auto">
+                        Combined (Due Follow-ups + Email 1)
                       </option>
                     </select>
                   </div>
@@ -2762,10 +2762,10 @@ export default function AdminDashboard() {
                             p.stage === 0
                               ? "Send Email 1"
                               : p.stage === 1
-                                ? "Send FU #1"
+                                ? "Send FU #1 (D3)"
                                 : p.stage === 2
-                                  ? "Send FU #2"
-                                  : "Send FU #3";
+                                  ? "Send FU #2 (D7)"
+                                  : "Send FU #3 (D15)";
 
                           return (
                             <tr
@@ -2796,7 +2796,7 @@ export default function AdminDashboard() {
                                   </span>
                                 )}
                                 <p className="text-white/75 line-clamp-2 leading-relaxed">
-                                  {p.problem || "General digital growth audit"}
+                                  {p.problem || "Local Google, Maps & AI visibility"}
                                 </p>
                               </td>
                               <td className="py-3.5 pr-4 align-top">
@@ -2805,14 +2805,14 @@ export default function AdminDashboard() {
                                 >
                                   {st.text}
                                 </span>
-                                {/* 4-Step Visual Progress Tracker */}
+                                {/* 4-Step Visual Progress Tracker (Manual E1 → Auto D3 / D7 / D15) */}
                                 <div className="mt-2 flex items-center gap-1">
                                   {(
                                     [
                                       { step: 1, tag: "E1" },
-                                      { step: 2, tag: "FU1" },
-                                      { step: 3, tag: "FU2" },
-                                      { step: 4, tag: "FU3" },
+                                      { step: 2, tag: "D3" },
+                                      { step: 3, tag: "D7" },
+                                      { step: 4, tag: "D15" },
                                     ] as const
                                   ).map((node) => {
                                     const done = p.stage >= node.step;
@@ -2899,10 +2899,11 @@ export default function AdminDashboard() {
                                           status: "replied",
                                         })
                                       }
-                                      title="Mark as Replied (stops follow-ups)"
-                                      className="h-7 w-7 rounded-lg border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/30 flex items-center justify-center text-emerald-300 cursor-pointer"
+                                      title="Mark as Replied (stops all automatic follow-ups)"
+                                      className="inline-flex items-center gap-1 h-7 rounded-lg border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/30 px-2 text-[10px] font-bold text-emerald-300 whitespace-nowrap cursor-pointer"
                                     >
-                                      <Check className="h-3.5 w-3.5" />
+                                      <Check className="h-3 w-3" />
+                                      Replied
                                     </button>
                                   )}
                                   {p.stage > 0 && (
@@ -3271,12 +3272,13 @@ export default function AdminDashboard() {
                 />
                 <div>
                   <p className="text-sm font-semibold text-white">
-                    Enable Automated Daily Outreach &amp; Follow-ups (Cron)
+                    Enable Automated Follow-ups (Day 3, Day 7 &amp; Day 15)
                   </p>
                   <p className="text-xs text-white/55">
-                    When unchecked (Paused), zero emails are sent automatically.
-                    Turn ON only when your templates &amp; senders are ready for
-                    daily automated runs.
+                    Email 1 is always sent manually by Admin. When checked, due
+                    Follow-ups #1 (Day 3), #2 (Day 7), and #3 (Day 15) send
+                    automatically via daily cron and stop immediately once a
+                    lead is marked Replied.
                   </p>
                 </div>
               </label>

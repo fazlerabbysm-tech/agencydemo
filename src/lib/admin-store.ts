@@ -148,71 +148,75 @@ export function getDefaultTemplates(): EmailTemplateStep[] {
   return [
     {
       step: 1,
-      label: "Email 1 — Personalized Initial Outreach",
+      label: "Email 1 — Local Google, Maps & AI Search (Day 0 · Manual)",
       delayDays: 0,
-      subject: "Quick idea for {{business_name}} ({{business_type}})",
-      headline: "Spotted a quick growth opportunity for {{business_name}}",
+      subject: "Quick question about {{business_name}}",
+      headline: "",
       body: `Hi {{first_name}},
 
-I was looking at {{business_name}} today and noticed a specific gap that often holds back {{business_type}} companies in {{city}}:
+I was looking up {{business_type}} companies in {{city}} earlier and came across {{business_name}}.
 
-→ {{problem}}
+More local customers are now searching not only on Google Search and Google Maps, but also asking ChatGPT and Gemini who to hire nearby. When a business shows up clearly across all of those places, the right local inquiries come straight to you instead of going to competitors down the street.
 
-At Katella Digital, we help {{business_type}} brands fix this directly by pairing conversion-focused web design, Local SEO, AI Search (GEO), and high-intent paid campaigns — without bloated agency retainers.
+We work with local {{business_type}} teams to build that visibility so local homeowners and clients find you first.
 
-I put together 3 quick, tailored ideas specifically for {{business_name}} that you can implement right away (even with your current team).
+If it would be helpful, I'd be glad to hop on a short complimentary consultation and walk you through real local search data for {{business_name}} — where you currently appear, what local people are searching for, and where the clearest room to improve is.
 
-Would you be open to me sending over a short 2-minute breakdown?`,
-      ctaText: "Book a 15-Min Growth Audit",
-      ctaUrl: `${siteConfig.url}/contact`,
+Would a brief 15-minute chat sometime this week make sense?`,
+      ctaText: "",
+      ctaUrl: "",
     },
     {
       step: 2,
-      label: "Follow-up #1 — Value Reminder",
+      label: "Follow-up #1 — Local Data Consultation (Day 3 · Auto)",
       delayDays: 3,
-      subject: "Re: Quick idea for {{business_name}}",
-      headline: "Following up on {{business_name}}",
+      subject: "Re: Quick question about {{business_name}}",
+      headline: "",
       body: `Hi {{first_name}},
 
-Just bumping this to the top of your inbox in case it got buried this week.
+Just following up on my note from a few days ago in case it got buried during a busy week.
 
-For {{business_type}} businesses dealing with {{problem}}, even fixing the top 2 conversion bottlenecks usually lifts qualified leads within the first 30 days.
+Most {{business_type}} owners I speak with don't get to see the actual numbers behind how many people in {{city}} are searching on Google Maps, Google Search, ChatGPT, and Gemini every month — or which local gaps are quietly costing them calls.
 
-If it's helpful, reply "send it" and I'll share the quick audit notes we drafted for {{business_name}} — zero obligation.`,
-      ctaText: "View Our Results",
-      ctaUrl: `${siteConfig.url}/portfolio`,
+I'm happy to pull that data together for {{business_name}} and go through it with you on a brief complimentary consultation so you have a clear picture of where things stand today. No pressure at all.
+
+Would you be open to a quick 10-minute walkthrough?`,
+      ctaText: "",
+      ctaUrl: "",
     },
     {
       step: 3,
-      label: "Follow-up #2 — Proof & Case Insight",
+      label: "Follow-up #2 — Google Ads Alternative (Day 7 · Auto)",
       delayDays: 4,
-      subject: "How similar {{business_type}} brands solved this",
-      headline: "Real numbers from brands in your space",
+      subject: "Another angle for {{business_name}}",
+      headline: "",
       body: `Hi {{first_name}},
 
-Wanted to share one quick insight before I step back.
+I know organic search and AI visibility aren't always the immediate priority — especially when you want steady local calls coming in sooner rather than waiting months for rankings to build.
 
-We recently helped growth-focused service and consumer brands facing the exact same challenge — {{problem}} — increase qualified inbound pipeline by 3x+ by aligning their search visibility, landing experience, and paid media under one roof.
+If SEO isn't what you're focused on right now, we also set up and manage focused Google Ads campaigns specifically for {{business_type}} businesses so you show up right when local customers are actively looking to hire.
 
-If growing {{business_name}} is on your radar this quarter, I'd love to show you the exact roadmap we'd recommend.`,
-      ctaText: "Explore Katella Digital",
-      ctaUrl: `${siteConfig.url}/services`,
+On a quick complimentary consultation, I can share actual search volume and estimated cost-per-inquiry data for {{city}}, so you can see clearly where {{business_name}} stands and whether local search, Google Ads, or a mix makes more sense right now.
+
+Worth a short conversation next week?`,
+      ctaText: "",
+      ctaUrl: "",
     },
     {
       step: 4,
-      label: "Follow-up #3 — Polite Breakup (Final)",
-      delayDays: 5,
-      subject: "Should I close the file for {{business_name}}?",
-      headline: "Last note from Katella Digital",
+      label: "Follow-up #3 — Final Note & Visibility Audit (Day 15 · Auto)",
+      delayDays: 8,
+      subject: "Closing the loop on {{business_name}}",
+      headline: "",
       body: `Hi {{first_name}},
 
-I haven't heard back, so I'll assume improving {{problem}} isn't a top priority for {{business_name}} right now — and I don't want to crowd your inbox.
+I haven't heard back, so I'll assume now isn't the right time to look at online visibility or paid search for {{business_name}} — and I don't want to keep filling up your inbox.
 
-I'll close out your file on our end for now. Whenever you're ready to scale {{business_name}} with a dedicated digital growth partner, just reply to this email anytime and we'll pick right up.
+If bringing in more consistent local leads through Google Search, Google Maps, AI tools like ChatGPT and Gemini, Google Ads, or a stronger website ever moves up your list, you're welcome to reply to this note anytime. I'd be glad to put together a complimentary data-backed audit and consultation for {{business_name}} whenever it's useful.
 
-Wishing you and the {{business_name}} team a strong quarter ahead!`,
-      ctaText: "Start a Conversation Anytime",
-      ctaUrl: `${siteConfig.url}/contact`,
+Wishing you and the team at {{business_name}} a great rest of the month.`,
+      ctaText: "",
+      ctaUrl: "",
     },
   ];
 }
@@ -300,6 +304,16 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
     ? [...DEFAULT_CAMPAIGN_SENDERS]
     : rawPool;
 
+  const hasLegacyTemplates =
+    Array.isArray(raw.templates) &&
+    raw.templates.some(
+      (t) =>
+        typeof t?.subject === "string" &&
+        (t.subject.includes("Quick idea for {{business_name}}") ||
+          (typeof t?.headline === "string" &&
+            t.headline.includes("Spotted a quick growth opportunity")))
+    );
+
   return {
     leads: Array.isArray(raw.leads) ? raw.leads : base.leads,
     prospects: Array.isArray(raw.prospects) ? raw.prospects : base.prospects,
@@ -307,7 +321,9 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
       ? raw.newsletterSubscribers
       : base.newsletterSubscribers,
     templates:
-      Array.isArray(raw.templates) && raw.templates.length === 4
+      Array.isArray(raw.templates) &&
+      raw.templates.length === 4 &&
+      !hasLegacyTemplates
         ? raw.templates
         : base.templates,
     settings: {
