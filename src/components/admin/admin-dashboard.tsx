@@ -7,6 +7,8 @@ import {
   ArrowLeft,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   CloudDownload,
   Download,
@@ -240,6 +242,8 @@ export default function AdminDashboard() {
   const [prospectStageFilter, setProspectStageFilter] = useState<
     "all" | "stage0" | "stage1" | "stage2" | "stage3" | "stage4" | "due" | "replied"
   >("all");
+  const [prospectPage, setProspectPage] = useState<number>(1);
+  const [pageJumpInput, setPageJumpInput] = useState<string>("");
   const [sendingProspectId, setSendingProspectId] = useState<string | null>(null);
   const [showManualComposer, setShowManualComposer] = useState(false);
   const [sendingManual, setSendingManual] = useState(false);
@@ -1039,6 +1043,47 @@ export default function AdminDashboard() {
       );
     });
   }, [prospects, prospectQuery, prospectStageFilter]);
+
+  const PROSPECTS_PER_PAGE = 20;
+  const totalProspectPages = Math.max(
+    1,
+    Math.ceil(filteredProspects.length / PROSPECTS_PER_PAGE)
+  );
+  const safeProspectPage = Math.min(
+    Math.max(1, prospectPage),
+    totalProspectPages
+  );
+  const pageStartIdx = (safeProspectPage - 1) * PROSPECTS_PER_PAGE;
+  const paginatedProspects = useMemo(
+    () =>
+      filteredProspects.slice(pageStartIdx, pageStartIdx + PROSPECTS_PER_PAGE),
+    [filteredProspects, pageStartIdx]
+  );
+
+  const prospectPageNumbers = useMemo(() => {
+    const pages: Array<number | "ellipsis"> = [];
+    if (totalProspectPages <= 7) {
+      for (let i = 1; i <= totalProspectPages; i++) pages.push(i);
+      return pages;
+    }
+    pages.push(1);
+    const start = Math.max(2, safeProspectPage - 1);
+    const end = Math.min(totalProspectPages - 1, safeProspectPage + 1);
+    if (start > 2) pages.push("ellipsis");
+    for (let i = start; i <= end; i++) pages.push(i);
+    if (end < totalProspectPages - 1) pages.push("ellipsis");
+    pages.push(totalProspectPages);
+    return pages;
+  }, [safeProspectPage, totalProspectPages]);
+
+  const handleJumpToPage = (e: React.FormEvent) => {
+    e.preventDefault();
+    const n = Number(pageJumpInput);
+    if (Number.isFinite(n) && n >= 1) {
+      setProspectPage(Math.min(Math.max(1, Math.round(n)), totalProspectPages));
+      setPageJumpInput("");
+    }
+  };
 
   const newLeadsCount = useMemo(
     () => leads.filter((l) => l.status === "new").length,
@@ -2179,7 +2224,10 @@ export default function AdminDashboard() {
                   <input
                     type="text"
                     value={prospectQuery}
-                    onChange={(e) => setProspectQuery(e.target.value)}
+                    onChange={(e) => {
+                      setProspectQuery(e.target.value);
+                      setProspectPage(1);
+                    }}
                     placeholder="Search business, niche, email..."
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/60 pl-9 pr-3 py-2 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
                   />
@@ -2223,7 +2271,10 @@ export default function AdminDashboard() {
                     <button
                       key={pill.id}
                       type="button"
-                      onClick={() => setProspectStageFilter(pill.id)}
+                      onClick={() => {
+                        setProspectStageFilter(pill.id);
+                        setProspectPage(1);
+                      }}
                       className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
                         active
                           ? "border-[#FF6B8A] bg-[#E81C49] text-white"
@@ -2236,205 +2287,328 @@ export default function AdminDashboard() {
                 })}
               </div>
 
+              {filteredProspects.length > 0 && (
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/55 font-mono">
+                  <span>
+                    Showing{" "}
+                    <strong className="text-white">
+                      {pageStartIdx + 1}–
+                      {Math.min(
+                        pageStartIdx + PROSPECTS_PER_PAGE,
+                        filteredProspects.length
+                      )}
+                    </strong>{" "}
+                    of{" "}
+                    <strong className="text-white">
+                      {filteredProspects.length.toLocaleString()}
+                    </strong>{" "}
+                    prospects · Page{" "}
+                    <strong className="text-[#FF8CA4]">
+                      {safeProspectPage}
+                    </strong>{" "}
+                    of {totalProspectPages} (20 / page)
+                  </span>
+                </div>
+              )}
+
               {filteredProspects.length === 0 ? (
                 <div className="py-12 text-center text-sm text-white/55">
                   No contacts match this stage filter or search query.
                 </div>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
-                    <thead>
-                      <tr className="border-b border-white/12 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
-                        <th className="py-3 pr-4">Business &amp; Contact</th>
-                        <th className="py-3 pr-4">Business Type &amp; Problem</th>
-                        <th className="py-3 pr-4">Follow-up Stage Progress</th>
-                        <th className="py-3 pr-4">Last / Next Follow-up</th>
-                        <th className="py-3 text-right">Instant Follow-up &amp; Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/8 text-xs">
-                      {filteredProspects.slice(0, 100).map((p) => {
-                        const st = stageLabel(p);
-                        const isSendingThis = sendingProspectId === p.id;
-                        const canInstantSend =
-                          p.status !== "unsubscribed" &&
-                          p.status !== "replied" &&
-                          p.stage < 4;
-                        const nextStepLabel =
-                          p.stage === 0
-                            ? "Send Email 1"
-                            : p.stage === 1
-                              ? "Send FU #1"
-                              : p.stage === 2
-                                ? "Send FU #2"
-                                : "Send FU #3";
+                <>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-white/12 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                          <th className="py-3 pr-3 w-12">#</th>
+                          <th className="py-3 pr-4">Business &amp; Contact</th>
+                          <th className="py-3 pr-4">Business Type &amp; Problem</th>
+                          <th className="py-3 pr-4">Follow-up Stage Progress</th>
+                          <th className="py-3 pr-4">Last / Next Follow-up</th>
+                          <th className="py-3 text-right">Instant Follow-up &amp; Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/8 text-xs">
+                        {paginatedProspects.map((p, idx) => {
+                          const rowNumber = pageStartIdx + idx + 1;
+                          const st = stageLabel(p);
+                          const isSendingThis = sendingProspectId === p.id;
+                          const canInstantSend =
+                            p.status !== "unsubscribed" &&
+                            p.status !== "replied" &&
+                            p.stage < 4;
+                          const nextStepLabel =
+                            p.stage === 0
+                              ? "Send Email 1"
+                              : p.stage === 1
+                                ? "Send FU #1"
+                                : p.stage === 2
+                                  ? "Send FU #2"
+                                  : "Send FU #3";
 
-                        return (
-                          <tr
-                            key={p.id}
-                            className="hover:bg-white/[0.03] transition-colors"
-                          >
-                            <td className="py-3.5 pr-4 align-top">
-                              <p className="font-semibold text-white">
-                                {p.businessName || "Unnamed Business"}
-                              </p>
-                              <p className="text-white/60">
-                                {p.firstName ? `${p.firstName} · ` : ""}
-                                {p.email}
-                              </p>
-                              {p.city && (
-                                <p className="text-[11px] text-white/40">
-                                  {p.city}
+                          return (
+                            <tr
+                              key={p.id}
+                              className="hover:bg-white/[0.03] transition-colors"
+                            >
+                              <td className="py-3.5 pr-3 align-top font-mono text-[11px] text-white/45 tabular-nums">
+                                #{rowNumber}
+                              </td>
+                              <td className="py-3.5 pr-4 align-top">
+                                <p className="font-semibold text-white">
+                                  {p.businessName || "Unnamed Business"}
                                 </p>
-                              )}
-                            </td>
-                            <td className="py-3.5 pr-4 align-top max-w-sm">
-                              {p.businessType && (
-                                <span className="inline-block rounded-md bg-white/[0.07] border border-white/12 px-2 py-0.5 text-[10px] font-semibold text-[#FF8CA4] mb-1">
-                                  {p.businessType}
+                                <p className="text-white/60">
+                                  {p.firstName ? `${p.firstName} · ` : ""}
+                                  {p.email}
+                                </p>
+                                {p.city && (
+                                  <p className="text-[11px] text-white/40">
+                                    {p.city}
+                                  </p>
+                                )}
+                              </td>
+                              <td className="py-3.5 pr-4 align-top max-w-sm">
+                                {p.businessType && (
+                                  <span className="inline-block rounded-md bg-white/[0.07] border border-white/12 px-2 py-0.5 text-[10px] font-semibold text-[#FF8CA4] mb-1">
+                                    {p.businessType}
+                                  </span>
+                                )}
+                                <p className="text-white/75 line-clamp-2 leading-relaxed">
+                                  {p.problem || "General digital growth audit"}
+                                </p>
+                              </td>
+                              <td className="py-3.5 pr-4 align-top">
+                                <span
+                                  className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold whitespace-nowrap ${st.cls}`}
+                                >
+                                  {st.text}
                                 </span>
-                              )}
-                              <p className="text-white/75 line-clamp-2 leading-relaxed">
-                                {p.problem || "General digital growth audit"}
-                              </p>
-                            </td>
-                            <td className="py-3.5 pr-4 align-top">
-                              <span
-                                className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold whitespace-nowrap ${st.cls}`}
-                              >
-                                {st.text}
-                              </span>
-                              {/* 4-Step Visual Progress Tracker */}
-                              <div className="mt-2 flex items-center gap-1">
-                                {(
-                                  [
-                                    { step: 1, tag: "E1" },
-                                    { step: 2, tag: "FU1" },
-                                    { step: 3, tag: "FU2" },
-                                    { step: 4, tag: "FU3" },
-                                  ] as const
-                                ).map((node) => {
-                                  const done = p.stage >= node.step;
-                                  const isNext =
-                                    p.status === "active" &&
-                                    p.stage + 1 === node.step;
-                                  return (
-                                    <span
-                                      key={node.step}
-                                      className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold border ${
-                                        done
-                                          ? "border-emerald-400/45 bg-emerald-500/20 text-emerald-200"
-                                          : isNext
-                                            ? "border-[#FF6B8A]/60 bg-[#E81C49]/20 text-[#FF9AB0]"
-                                            : "border-white/10 bg-white/[0.03] text-white/35"
-                                      }`}
+                                {/* 4-Step Visual Progress Tracker */}
+                                <div className="mt-2 flex items-center gap-1">
+                                  {(
+                                    [
+                                      { step: 1, tag: "E1" },
+                                      { step: 2, tag: "FU1" },
+                                      { step: 3, tag: "FU2" },
+                                      { step: 4, tag: "FU3" },
+                                    ] as const
+                                  ).map((node) => {
+                                    const done = p.stage >= node.step;
+                                    const isNext =
+                                      p.status === "active" &&
+                                      p.stage + 1 === node.step;
+                                    return (
+                                      <span
+                                        key={node.step}
+                                        className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold border ${
+                                          done
+                                            ? "border-emerald-400/45 bg-emerald-500/20 text-emerald-200"
+                                            : isNext
+                                              ? "border-[#FF6B8A]/60 bg-[#E81C49]/20 text-[#FF9AB0]"
+                                              : "border-white/10 bg-white/[0.03] text-white/35"
+                                        }`}
+                                      >
+                                        {node.tag}
+                                      </span>
+                                    );
+                                  })}
+                                </div>
+                                {p.lastError && (
+                                  <p className="text-[10px] text-[#FF8CA4] mt-1 max-w-[200px] truncate">
+                                    {p.lastError}
+                                  </p>
+                                )}
+                              </td>
+                              <td className="py-3.5 pr-4 align-top text-white/60 whitespace-nowrap space-y-1">
+                                {p.lastSentAt && (
+                                  <p className="text-[10px] text-white/45">
+                                    Last: {formatDateShort(p.lastSentAt)}
+                                  </p>
+                                )}
+                                {p.nextFollowUpAt ? (
+                                  <span className="inline-flex items-center gap-1 text-white/80">
+                                    <Clock className="h-3 w-3 text-[#FF4D73]" />
+                                    Next: {formatDateShort(p.nextFollowUpAt)}
+                                  </span>
+                                ) : (
+                                  <span className="text-white/40">—</span>
+                                )}
+                              </td>
+                              <td className="py-3.5 text-right align-top">
+                                <div className="inline-flex items-center gap-1.5 flex-wrap justify-end">
+                                  {canInstantSend && (
+                                    <button
+                                      type="button"
+                                      disabled={isSendingThis}
+                                      onClick={() =>
+                                        void handleSendSingleFollowUp(p)
+                                      }
+                                      title={`Send ${nextStepLabel} right now`}
+                                      className="inline-flex items-center gap-1 rounded-lg border border-[#FF6B8A]/50 bg-[#E81C49]/90 hover:bg-[#ff2b59] px-2.5 py-1 text-[10px] font-bold text-white whitespace-nowrap cursor-pointer disabled:opacity-50 transition-colors"
                                     >
-                                      {node.tag}
-                                    </span>
-                                  );
-                                })}
-                              </div>
-                              {p.lastError && (
-                                <p className="text-[10px] text-[#FF8CA4] mt-1 max-w-[200px] truncate">
-                                  {p.lastError}
-                                </p>
-                              )}
-                            </td>
-                            <td className="py-3.5 pr-4 align-top text-white/60 whitespace-nowrap space-y-1">
-                              {p.lastSentAt && (
-                                <p className="text-[10px] text-white/45">
-                                  Last: {formatDateShort(p.lastSentAt)}
-                                </p>
-                              )}
-                              {p.nextFollowUpAt ? (
-                                <span className="inline-flex items-center gap-1 text-white/80">
-                                  <Clock className="h-3 w-3 text-[#FF4D73]" />
-                                  Next: {formatDateShort(p.nextFollowUpAt)}
-                                </span>
-                              ) : (
-                                <span className="text-white/40">—</span>
-                              )}
-                            </td>
-                            <td className="py-3.5 text-right align-top">
-                              <div className="inline-flex items-center gap-1.5 flex-wrap justify-end">
-                                {canInstantSend && (
-                                  <button
-                                    type="button"
-                                    disabled={isSendingThis}
-                                    onClick={() =>
-                                      void handleSendSingleFollowUp(p)
-                                    }
-                                    title={`Send ${nextStepLabel} right now`}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-[#FF6B8A]/50 bg-[#E81C49]/90 hover:bg-[#ff2b59] px-2.5 py-1 text-[10px] font-bold text-white whitespace-nowrap cursor-pointer disabled:opacity-50 transition-colors"
-                                  >
-                                    {isSendingThis ? (
-                                      <>
-                                        <Loader2 className="h-3 w-3 animate-spin" />
-                                        Sending...
-                                      </>
-                                    ) : (
-                                      <>
-                                        <Send className="h-3 w-3" />
-                                        {nextStepLabel}
-                                      </>
-                                    )}
-                                  </button>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    void openProspectEmailPreview(p)
-                                  }
-                                  title="Preview personalized email"
-                                  className="h-7 w-7 rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.15] flex items-center justify-center text-white/75 cursor-pointer"
-                                >
-                                  <Eye className="h-3.5 w-3.5" />
-                                </button>
-                                {p.status !== "replied" && (
+                                      {isSendingThis ? (
+                                        <>
+                                          <Loader2 className="h-3 w-3 animate-spin" />
+                                          Sending...
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Send className="h-3 w-3" />
+                                          {nextStepLabel}
+                                        </>
+                                      )}
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
                                     onClick={() =>
-                                      void updateProspect(p.id, {
-                                        status: "replied",
-                                      })
+                                      void openProspectEmailPreview(p)
                                     }
-                                    title="Mark as Replied (stops follow-ups)"
-                                    className="h-7 w-7 rounded-lg border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/30 flex items-center justify-center text-emerald-300 cursor-pointer"
+                                    title="Preview personalized email"
+                                    className="h-7 w-7 rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.15] flex items-center justify-center text-white/75 cursor-pointer"
                                   >
-                                    <Check className="h-3.5 w-3.5" />
+                                    <Eye className="h-3.5 w-3.5" />
                                   </button>
-                                )}
-                                {p.stage > 0 && (
+                                  {p.status !== "replied" && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        void updateProspect(p.id, {
+                                          status: "replied",
+                                        })
+                                      }
+                                      title="Mark as Replied (stops follow-ups)"
+                                      className="h-7 w-7 rounded-lg border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/30 flex items-center justify-center text-emerald-300 cursor-pointer"
+                                    >
+                                      <Check className="h-3.5 w-3.5" />
+                                    </button>
+                                  )}
+                                  {p.stage > 0 && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        void updateProspect(p.id, {
+                                          stage: 0,
+                                          status: "active",
+                                        })
+                                      }
+                                      title="Reset to Queued"
+                                      className="h-7 w-7 rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.15] flex items-center justify-center text-white/65 cursor-pointer"
+                                    >
+                                      <RotateCcw className="h-3.5 w-3.5" />
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
-                                    onClick={() =>
-                                      void updateProspect(p.id, {
-                                        stage: 0,
-                                        status: "active",
-                                      })
-                                    }
-                                    title="Reset to Queued"
-                                    className="h-7 w-7 rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.15] flex items-center justify-center text-white/65 cursor-pointer"
+                                    onClick={() => void deleteProspect(p.id)}
+                                    title="Delete prospect"
+                                    className="h-7 w-7 rounded-lg border border-white/12 bg-white/[0.04] hover:border-[#FF4D73]/50 hover:bg-[#C71F42]/20 flex items-center justify-center text-white/60 hover:text-white cursor-pointer"
                                   >
-                                    <RotateCcw className="h-3.5 w-3.5" />
+                                    <Trash2 className="h-3.5 w-3.5" />
                                   </button>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={() => void deleteProspect(p.id)}
-                                  title="Delete prospect"
-                                  className="h-7 w-7 rounded-lg border border-white/12 bg-white/[0.04] hover:border-[#FF4D73]/50 hover:bg-[#C71F42]/20 flex items-center justify-center text-white/60 hover:text-white cursor-pointer"
-                                >
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Pagination Navigation Bar (20 per page) */}
+                  {totalProspectPages > 1 && (
+                    <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+                      <p className="font-mono text-[11px] text-white/55">
+                        Showing{" "}
+                        <span className="text-white font-semibold">
+                          {pageStartIdx + 1}–
+                          {Math.min(
+                            pageStartIdx + PROSPECTS_PER_PAGE,
+                            filteredProspects.length
+                          )}
+                        </span>{" "}
+                        of{" "}
+                        <span className="text-white font-semibold">
+                          {filteredProspects.length.toLocaleString()}
+                        </span>{" "}
+                        (Page {safeProspectPage} / {totalProspectPages})
+                      </p>
+
+                      <div className="flex flex-wrap items-center justify-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={safeProspectPage <= 1}
+                          onClick={() =>
+                            setProspectPage((prev) => Math.max(1, prev - 1))
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-2.5 py-1.5 text-xs font-semibold text-white disabled:opacity-35 cursor-pointer"
+                        >
+                          <ChevronLeft className="h-3.5 w-3.5" /> Prev
+                        </button>
+
+                        {prospectPageNumbers.map((item, idx) =>
+                          item === "ellipsis" ? (
+                            <span
+                              key={`el-${idx}`}
+                              className="px-1.5 text-xs text-white/40 select-none"
+                            >
+                              …
+                            </span>
+                          ) : (
+                            <button
+                              key={item}
+                              type="button"
+                              onClick={() => setProspectPage(item)}
+                              className={`min-w-[32px] h-8 rounded-lg border px-2 font-mono text-xs font-bold transition-colors cursor-pointer ${
+                                item === safeProspectPage
+                                  ? "border-[#FF6B8A] bg-[#E81C49] text-white shadow-[0_4px_14px_rgba(232,28,73,0.45)]"
+                                  : "border-white/12 bg-white/[0.04] text-white/75 hover:text-white hover:bg-white/[0.12]"
+                              }`}
+                            >
+                              {item}
+                            </button>
+                          )
+                        )}
+
+                        <button
+                          type="button"
+                          disabled={safeProspectPage >= totalProspectPages}
+                          onClick={() =>
+                            setProspectPage((prev) =>
+                              Math.min(totalProspectPages, prev + 1)
+                            )
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-2.5 py-1.5 text-xs font-semibold text-white disabled:opacity-35 cursor-pointer"
+                        >
+                          Next <ChevronRight className="h-3.5 w-3.5" />
+                        </button>
+
+                        <form
+                          onSubmit={handleJumpToPage}
+                          className="inline-flex items-center gap-1 ml-1"
+                        >
+                          <input
+                            type="number"
+                            min={1}
+                            max={totalProspectPages}
+                            value={pageJumpInput}
+                            onChange={(e) => setPageJumpInput(e.target.value)}
+                            placeholder="Page #"
+                            className="w-16 rounded-lg border border-white/15 bg-[#060000]/65 px-2 py-1 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                          />
+                          <button
+                            type="submit"
+                            className="rounded-lg border border-white/15 bg-white/[0.08] hover:bg-white/[0.16] px-2.5 py-1 text-xs font-semibold text-white cursor-pointer"
+                          >
+                            Go
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>
