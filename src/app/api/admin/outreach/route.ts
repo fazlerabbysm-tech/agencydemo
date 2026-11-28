@@ -584,7 +584,8 @@ export async function POST(req: NextRequest) {
 
       const chosenFromEmail = resolveCampaignSenderEmail(
         effectiveSettings,
-        todayUsage
+        todayUsage,
+        prospect.assignedSenderEmail
       );
       const rendered = renderPersonalizedEmail(
         template,
@@ -628,6 +629,9 @@ export async function POST(req: NextRequest) {
         if (sendRes.provider === "resend") todayUsage.resend++;
         db.dailyCounts[todayKey] = (db.dailyCounts[todayKey] || 0) + 1;
 
+        if (!prospect.assignedSenderEmail) {
+          prospect.assignedSenderEmail = sendRes.fromEmail;
+        }
         prospect.stage = nextStep;
         prospect.lastSentAt = sentAt;
         prospect.lastError = undefined;
@@ -716,7 +720,8 @@ export async function POST(req: NextRequest) {
 
         const chosenFromEmail = resolveCampaignSenderEmail(
           effectiveSettings,
-          todayUsage
+          todayUsage,
+          prospect.assignedSenderEmail
         );
         const rendered = renderPersonalizedEmail(
           template,
@@ -762,6 +767,9 @@ export async function POST(req: NextRequest) {
           if (sendRes.provider === "resend") todayUsage.resend++;
           db.dailyCounts[todayKey] = (db.dailyCounts[todayKey] || 0) + 1;
 
+          if (!prospect.assignedSenderEmail) {
+            prospect.assignedSenderEmail = sendRes.fromEmail;
+          }
           prospect.stage = nextStep;
           prospect.lastSentAt = sentAt;
           prospect.lastError = undefined;

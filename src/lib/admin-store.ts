@@ -41,6 +41,8 @@ export interface OutreachProspect {
   /** 0 = queued, 1 = initial sent, 2 = FU #1 sent, 3 = FU #2 sent, 4 = FU #3 (final) sent */
   stage: 0 | 1 | 2 | 3 | 4;
   status: ProspectStatus;
+  /** Locks Day 3/7/15 follow-ups to the exact same sender who sent Email 1 for natural 1-to-1 threading */
+  assignedSenderEmail?: string;
   lastSentAt?: string;
   nextFollowUpAt?: string;
   lastError?: string;

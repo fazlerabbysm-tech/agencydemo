@@ -298,7 +298,11 @@ export async function runOutreachBatch(options?: {
       db.templates.find((t) => t.step === nextStep) || db.templates[0];
     if (!template) continue;
 
-    const chosenFromEmail = resolveCampaignSenderEmail(db.settings, todayUsage);
+    const chosenFromEmail = resolveCampaignSenderEmail(
+      db.settings,
+      todayUsage,
+      prospect.assignedSenderEmail
+    );
     const rendered = renderPersonalizedEmail(
       template,
       prospect,
@@ -350,6 +354,9 @@ export async function runOutreachBatch(options?: {
       sentToday++;
       db.dailyCounts[todayKey] = sentToday;
 
+      if (!prospect.assignedSenderEmail) {
+        prospect.assignedSenderEmail = result.fromEmail;
+      }
       prospect.stage = nextStep;
       prospect.lastSentAt = sentAt;
       prospect.lastError = undefined;
