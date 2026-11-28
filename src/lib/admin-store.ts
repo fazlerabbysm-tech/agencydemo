@@ -61,10 +61,19 @@ export interface EmailTemplateStep {
 export type SendProviderMode = "auto" | "brevo" | "resend";
 
 export const DEFAULT_CAMPAIGN_SENDERS = [
-  "promotion@katella.digital",
-  "hello@katella.digital",
-  "welcome@katella.digital",
+  "fazz@katella.digital",
+  "sabib@katella.digital",
+  "connect@katella.digital",
+  "team@katella.digital",
 ] as const;
+
+export const SENDER_DISPLAY_NAMES: Record<string, string> = {
+  "fazz@katella.digital": "Fazz | Katella Digital",
+  "sabib@katella.digital": "Sabib | Katella Digital",
+  "team@katella.digital": "Team | Katella Digital",
+  "connect@katella.digital": "Katella Digital",
+  "info@katella.digital": "Katella Digital",
+};
 
 export interface OutreachSettings {
   dailyLimit: number;
@@ -256,7 +265,7 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
       ? rawSettings.sendProvider
       : "auto";
 
-  const hydratedPool =
+  const rawPool =
     Array.isArray(rawSettings?.campaignSenderEmails) &&
     rawSettings.campaignSenderEmails.some(
       (e) => typeof e === "string" && e.includes("@")
@@ -265,6 +274,15 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
           .map((e) => String(e).trim().toLowerCase())
           .filter((e) => e.includes("@"))
       : [...DEFAULT_CAMPAIGN_SENDERS];
+
+  const isDeprecatedPool =
+    rawPool.includes("promotion@katella.digital") ||
+    rawPool.includes("welcome@katella.digital") ||
+    rawPool.includes("hello@katella.digital");
+
+  const hydratedPool = isDeprecatedPool
+    ? [...DEFAULT_CAMPAIGN_SENDERS]
+    : rawPool;
 
   return {
     leads: Array.isArray(raw.leads) ? raw.leads : base.leads,
@@ -276,6 +294,9 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
     settings: {
       ...base.settings,
       ...(rawSettings || {}),
+      senderEmail: isDeprecatedPool
+        ? hydratedPool[0]
+        : rawSettings?.senderEmail || hydratedPool[0],
       campaignSenderEmails: hydratedPool,
       sendProvider: validProvider,
     },

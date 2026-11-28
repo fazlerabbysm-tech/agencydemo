@@ -282,7 +282,7 @@ export async function sendViaResendApi(params: {
 
 /**
  * Picks the next campaign sender email in round-robin rotation across
- * promotion@katella.digital, hello@katella.digital, and welcome@katella.digital.
+ * fazz@katella.digital, sabib@katella.digital, connect@katella.digital, and team@katella.digital.
  */
 export function resolveCampaignSenderEmail(
   settings: OutreachSettings,
@@ -302,8 +302,25 @@ export function resolveCampaignSenderEmail(
   return (
     settings.senderEmail ||
     process.env.SENDER_EMAIL ||
-    "promotion@katella.digital"
+    "fazz@katella.digital"
   );
+}
+
+/**
+ * Resolves the verified display name for a given sender email so Brevo/Resend
+ * send with the matching human/team sender name (e.g. "Fazz | Katella Digital").
+ */
+export function resolveSenderDisplayName(
+  fromEmail: string,
+  fallbackName: string
+): string {
+  const key = fromEmail.trim().toLowerCase();
+  if (key === "fazz@katella.digital") return "Fazz | Katella Digital";
+  if (key === "sabib@katella.digital") return "Sabib | Katella Digital";
+  if (key === "team@katella.digital") return "Team | Katella Digital";
+  if (key === "connect@katella.digital") return "Katella Digital";
+  if (key === "info@katella.digital") return "Katella Digital";
+  return fallbackName;
 }
 
 /**
@@ -340,12 +357,14 @@ export async function sendOutreachEmail(params: {
   const hasBrevo = Boolean(process.env.BREVO_API_KEY);
   const hasResend = Boolean(process.env.RESEND_API_KEY);
 
-  const fromName =
-    settings.senderName || process.env.SENDER_NAME || "Katella Digital";
   const fromEmail = resolveCampaignSenderEmail(
     settings,
     todayUsage,
     explicitFromEmail
+  );
+  const fromName = resolveSenderDisplayName(
+    fromEmail,
+    settings.senderName || process.env.SENDER_NAME || "Katella Digital"
   );
   const replyToEmail =
     settings.replyToEmail || process.env.CONTACT_EMAIL || "info@katella.digital";

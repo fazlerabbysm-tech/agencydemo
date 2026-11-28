@@ -2030,14 +2030,15 @@ export default function AdminDashboard() {
                       className="w-full rounded-xl border border-white/15 bg-[#0e0205] px-3.5 py-2.5 text-xs text-white focus:border-[#E81C49] focus:outline-none"
                     >
                       <option value="">
-                        Auto Rotate (promotion / hello / welcome)
+                        Auto Rotate (fazz / sabib / connect / team)
                       </option>
                       {(settings?.campaignSenderEmails?.length
                         ? settings.campaignSenderEmails
                         : [
-                            "promotion@katella.digital",
-                            "hello@katella.digital",
-                            "welcome@katella.digital",
+                            "fazz@katella.digital",
+                            "sabib@katella.digital",
+                            "connect@katella.digital",
+                            "team@katella.digital",
                           ]
                       ).map((addr) => (
                         <option key={addr} value={addr}>
@@ -3079,7 +3080,7 @@ export default function AdminDashboard() {
                         senderEmail: list[0] || settings.senderEmail,
                       });
                     }}
-                    placeholder={"promotion@katella.digital\nhello@katella.digital\nwelcome@katella.digital"}
+                    placeholder={"fazz@katella.digital\nsabib@katella.digital\nconnect@katella.digital\nteam@katella.digital"}
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 font-mono text-xs text-white leading-relaxed"
                   />
                   <p className="text-[11px] text-white/50 mt-1.5">
