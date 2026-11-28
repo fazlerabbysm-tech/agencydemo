@@ -237,6 +237,39 @@ export default function AdminDashboard() {
   const [syncingBrevo, setSyncingBrevo] = useState(false);
 
   const [prospectQuery, setProspectQuery] = useState("");
+  const [prospectStageFilter, setProspectStageFilter] = useState<
+    "all" | "stage0" | "stage1" | "stage2" | "stage3" | "stage4" | "due" | "replied"
+  >("all");
+  const [sendingProspectId, setSendingProspectId] = useState<string | null>(null);
+  const [showManualComposer, setShowManualComposer] = useState(false);
+  const [sendingManual, setSendingManual] = useState(false);
+  const [manualResult, setManualResult] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
+  const [manualEmail, setManualEmail] = useState<{
+    toEmail: string;
+    toName: string;
+    businessName: string;
+    mode: "template" | "custom";
+    step: 1 | 2 | 3 | 4;
+    provider: "auto" | "brevo" | "resend";
+    fromEmail: string;
+    subject: string;
+    headline: string;
+    body: string;
+  }>({
+    toEmail: "",
+    toName: "",
+    businessName: "",
+    mode: "template",
+    step: 1,
+    provider: "auto",
+    fromEmail: "",
+    subject: "Quick growth idea from Katella Digital",
+    headline: "Testing direct delivery from Katella Digital",
+    body: "Hi {{first_name}},\n\nThis is a live test email sent manually from the Katella Digital Outreach Command Center to verify domain authentication and inbox placement.\n\nReply directly to this email to test Reply-To routing.",
+  });
   const [showAddProspect, setShowAddProspect] = useState(false);
   const [showCsvModal, setShowCsvModal] = useState(false);
   const [csvText, setCsvText] = useState("");
@@ -833,18 +866,179 @@ export default function AdminDashboard() {
     });
   }, [leads, leadQuery, leadStatusFilter]);
 
+  const handleSendManualEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!manualEmail.toEmail.trim()) return;
+    setSendingManual(true);
+    setManualResult(null);
+    try {
+      const res = await fetch("/api/admin/outreach", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "send_manual",
+          toEmail: manualEmail.toEmail.trim(),
+          toName: manualEmail.toName.trim(),
+          businessName: manualEmail.businessName.trim(),
+          mode: manualEmail.mode,
+          step: manualEmail.step,
+          provider: manualEmail.provider,
+          fromEmail: manualEmail.fromEmail.trim() || undefined,
+          subject: manualEmail.subject,
+          headline: manualEmail.headline,
+          body: manualEmail.body,
+        }),
+      });
+      const d = (await res.json()) as {
+        success?: boolean;
+        provider?: string;
+        fromEmail?: string;
+        error?: string;
+        stats?: OutreachStats;
+        log?: OutreachSendLog;
+      };
+      if (res.ok && d.success) {
+        if (d.stats) setStats(d.stats);
+        if (d.log) setLogs((prev) => [d.log!, ...prev].slice(0, 120));
+        const msg =
+          d.provider === "dry-run"
+            ? "Simulated (Dry-Run — no live API key active)."
+            : `Email sent to ${manualEmail.toEmail.trim()} via ${String(d.provider || "").toUpperCase()} (${d.fromEmail || settings?.senderEmail || ""}).`;
+        setManualResult({ ok: true, message: msg });
+        showToast("ok", msg);
+      } else {
+        const errMsg = d.error || "Failed to send manual email.";
+        setManualResult({ ok: false, message: errMsg });
+        showToast("err", errMsg);
+      }
+    } finally {
+      setSendingManual(false);
+    }
+  };
+
+  const handleSendSingleFollowUp = async (
+    prospect: OutreachProspect,
+    stepOverride?: 1 | 2 | 3 | 4
+  ) => {
+    setSendingProspectId(prospect.id);
+    try {
+      const res = await fetch("/api/admin/outreach", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "send_single_prospect",
+          prospectId: prospect.id,
+          stepOverride,
+        }),
+      });
+      const d = (await res.json()) as {
+        success?: boolean;
+        provider?: string;
+        step?: number;
+        error?: string;
+        prospect?: OutreachProspect;
+        stats?: OutreachStats;
+        log?: OutreachSendLog;
+      };
+      if (d.prospect) {
+        setProspects((prev) =>
+          prev.map((p) => (p.id === d.prospect!.id ? d.prospect! : p))
+        );
+      }
+      if (d.stats) setStats(d.stats);
+      if (d.log) setLogs((prev) => [d.log!, ...prev].slice(0, 120));
+
+      if (res.ok && d.success) {
+        const label =
+          d.step === 1 ? "Email 1" : `Follow-up #${(d.step || 2) - 1}`;
+        showToast(
+          "ok",
+          `Sent ${label} to ${prospect.businessName || prospect.email} via ${String(d.provider || "").toUpperCase()}.`
+        );
+      } else {
+        showToast("err", d.error || "Instant follow-up send failed.");
+      }
+    } finally {
+      setSendingProspectId(null);
+    }
+  };
+
+  const stageCounts = useMemo(() => {
+    const nowMs = Date.now();
+    let stage0 = 0;
+    let stage1 = 0;
+    let stage2 = 0;
+    let stage3 = 0;
+    let stage4 = 0;
+    let due = 0;
+    let replied = 0;
+
+    for (const p of prospects) {
+      if (p.status === "replied") {
+        replied++;
+        continue;
+      }
+      if (p.status === "completed" || p.stage >= 4) {
+        stage4++;
+        continue;
+      }
+      if (p.stage === 0) stage0++;
+      else if (p.stage === 1) stage1++;
+      else if (p.stage === 2) stage2++;
+      else if (p.stage === 3) stage3++;
+
+      if (
+        p.status === "active" &&
+        p.stage >= 1 &&
+        p.stage < 4 &&
+        p.nextFollowUpAt &&
+        new Date(p.nextFollowUpAt).getTime() <= nowMs
+      ) {
+        due++;
+      }
+    }
+
+    return { stage0, stage1, stage2, stage3, stage4, due, replied };
+  }, [prospects]);
+
   const filteredProspects = useMemo(() => {
     const q = prospectQuery.trim().toLowerCase();
-    if (!q) return prospects;
-    return prospects.filter(
-      (p) =>
+    const nowMs = Date.now();
+    return prospects.filter((p) => {
+      if (prospectStageFilter === "stage0") {
+        if (p.status !== "active" || p.stage !== 0) return false;
+      } else if (prospectStageFilter === "stage1") {
+        if (p.status !== "active" || p.stage !== 1) return false;
+      } else if (prospectStageFilter === "stage2") {
+        if (p.status !== "active" || p.stage !== 2) return false;
+      } else if (prospectStageFilter === "stage3") {
+        if (p.status !== "active" || p.stage !== 3) return false;
+      } else if (prospectStageFilter === "stage4") {
+        if (p.status !== "completed" && p.stage < 4) return false;
+      } else if (prospectStageFilter === "due") {
+        if (
+          p.status !== "active" ||
+          p.stage < 1 ||
+          p.stage >= 4 ||
+          !p.nextFollowUpAt ||
+          new Date(p.nextFollowUpAt).getTime() > nowMs
+        ) {
+          return false;
+        }
+      } else if (prospectStageFilter === "replied") {
+        if (p.status !== "replied") return false;
+      }
+
+      if (!q) return true;
+      return (
         p.email.toLowerCase().includes(q) ||
         p.businessName.toLowerCase().includes(q) ||
         p.businessType.toLowerCase().includes(q) ||
         p.problem.toLowerCase().includes(q) ||
         p.firstName.toLowerCase().includes(q)
-    );
-  }, [prospects, prospectQuery]);
+      );
+    });
+  }, [prospects, prospectQuery, prospectStageFilter]);
 
   const newLeadsCount = useMemo(
     () => leads.filter((l) => l.status === "new").length,
@@ -1481,6 +1675,18 @@ export default function AdminDashboard() {
                 <div className="flex flex-wrap gap-2 pt-1">
                   <button
                     type="button"
+                    onClick={() => setShowManualComposer((v) => !v)}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                      showManualComposer
+                        ? "border-[#FF6B8A] bg-[#E81C49] text-white shadow-[0_6px_20px_rgba(232,28,73,0.4)]"
+                        : "border-[#E81C49]/45 bg-[#C71F42]/20 hover:bg-[#C71F42]/35 text-white"
+                    }`}
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#FF8CA4]" /> Manual / Test
+                    Email
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setShowAddProspect((v) => !v)}
                     className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
                   >
@@ -1721,13 +1927,253 @@ export default function AdminDashboard() {
               </form>
             )}
 
-            {/* Prospects Table */}
+            {/* Quick Manual Email & Domain Verification Test Composer */}
+            {showManualComposer && (
+              <form
+                onSubmit={(e) => void handleSendManualEmail(e)}
+                className="kd-obsidian-card rounded-3xl p-6 space-y-5 border-[#E81C49]/45"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF8CA4]">
+                      Direct Manual Email · Brevo / Resend Live Test
+                    </p>
+                    <h3 className="font-display font-bold text-lg text-white mt-0.5">
+                      Send a Manual Email or Test Your Verified Domain
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowManualComposer(false)}
+                    className="h-8 w-8 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.14] flex items-center justify-center text-white/70 hover:text-white cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block font-mono text-[10px] uppercase tracking-[0.15em] text-white/55 mb-1">
+                      Recipient Email *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={manualEmail.toEmail}
+                      onChange={(e) =>
+                        setManualEmail({
+                          ...manualEmail,
+                          toEmail: e.target.value,
+                        })
+                      }
+                      placeholder="you@gmail.com"
+                      className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-mono text-[10px] uppercase tracking-[0.15em] text-white/55 mb-1">
+                      From Sender Email (Optional)
+                    </label>
+                    <input
+                      type="email"
+                      value={manualEmail.fromEmail}
+                      onChange={(e) =>
+                        setManualEmail({
+                          ...manualEmail,
+                          fromEmail: e.target.value,
+                        })
+                      }
+                      placeholder={settings?.senderEmail || "info@katella.digital"}
+                      className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-mono text-[10px] uppercase tracking-[0.15em] text-white/55 mb-1">
+                      Recipient / Business Name
+                    </label>
+                    <input
+                      type="text"
+                      value={manualEmail.businessName}
+                      onChange={(e) =>
+                        setManualEmail({
+                          ...manualEmail,
+                          businessName: e.target.value,
+                          toName: e.target.value,
+                        })
+                      }
+                      placeholder="e.g. One Call Services"
+                      className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-mono text-[10px] uppercase tracking-[0.15em] text-white/55 mb-1">
+                      Email Provider
+                    </label>
+                    <select
+                      value={manualEmail.provider}
+                      onChange={(e) =>
+                        setManualEmail({
+                          ...manualEmail,
+                          provider: e.target.value as "auto" | "brevo" | "resend",
+                        })
+                      }
+                      className="w-full rounded-xl border border-white/15 bg-[#0e0205] px-3.5 py-2.5 text-xs text-white focus:border-[#E81C49] focus:outline-none"
+                    >
+                      <option value="auto">Auto (Brevo + Resend)</option>
+                      <option value="brevo">Brevo API Only</option>
+                      <option value="resend">Resend API Only</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Mode Switcher: Sequence Template vs Custom Message */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setManualEmail({ ...manualEmail, mode: "template" })
+                    }
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
+                      manualEmail.mode === "template"
+                        ? "border-[#FF6B8A] bg-[#E81C49] text-white"
+                        : "border-white/15 bg-white/[0.05] text-white/70 hover:text-white"
+                    }`}
+                  >
+                    Use Sequence Template
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setManualEmail({ ...manualEmail, mode: "custom" })
+                    }
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
+                      manualEmail.mode === "custom"
+                        ? "border-[#FF6B8A] bg-[#E81C49] text-white"
+                        : "border-white/15 bg-white/[0.05] text-white/70 hover:text-white"
+                    }`}
+                  >
+                    Write Custom Subject &amp; Message
+                  </button>
+
+                  {manualEmail.mode === "template" && (
+                    <select
+                      value={manualEmail.step}
+                      onChange={(e) =>
+                        setManualEmail({
+                          ...manualEmail,
+                          step: Number(e.target.value) as 1 | 2 | 3 | 4,
+                        })
+                      }
+                      className="rounded-full border border-white/15 bg-[#0e0205] px-3.5 py-1.5 text-xs text-white focus:border-[#E81C49] focus:outline-none"
+                    >
+                      <option value={1}>Step 1 · Initial Outreach</option>
+                      <option value={2}>Step 2 · Follow-up #1</option>
+                      <option value={3}>Step 3 · Follow-up #2</option>
+                      <option value={4}>Step 4 · Follow-up #3 (Final)</option>
+                    </select>
+                  )}
+                </div>
+
+                {manualEmail.mode === "custom" && (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <input
+                        type="text"
+                        required
+                        value={manualEmail.subject}
+                        onChange={(e) =>
+                          setManualEmail({
+                            ...manualEmail,
+                            subject: e.target.value,
+                          })
+                        }
+                        placeholder="Email Subject *"
+                        className="rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                      />
+                      <input
+                        type="text"
+                        value={manualEmail.headline}
+                        onChange={(e) =>
+                          setManualEmail({
+                            ...manualEmail,
+                            headline: e.target.value,
+                          })
+                        }
+                        placeholder="Branded Header Headline"
+                        className="rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                      />
+                    </div>
+                    <textarea
+                      rows={4}
+                      required
+                      value={manualEmail.body}
+                      onChange={(e) =>
+                        setManualEmail({
+                          ...manualEmail,
+                          body: e.target.value,
+                        })
+                      }
+                      placeholder="Write your message (supports {{first_name}}, {{business_name}})"
+                      className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none leading-relaxed"
+                    />
+                  </div>
+                )}
+
+                {manualResult && (
+                  <div
+                    className={`rounded-xl border px-4 py-2.5 text-xs font-medium ${
+                      manualResult.ok
+                        ? "border-emerald-400/35 bg-emerald-500/12 text-emerald-200"
+                        : "border-[#FF4D73]/45 bg-[#C71F42]/20 text-[#FF9AB0]"
+                    }`}
+                  >
+                    {manualResult.message}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-[11px] text-white/55">
+                    Sending as{" "}
+                    <code className="text-[#FF8CA4]">
+                      {manualEmail.fromEmail.trim() ||
+                        settings?.senderEmail ||
+                        "info@katella.digital"}
+                    </code>{" "}
+                    · Logged automatically in Send Logs
+                  </p>
+                  <button
+                    type="submit"
+                    disabled={sendingManual || !manualEmail.toEmail.trim()}
+                    className="kd-cta-glow inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+                  >
+                    {sendingManual ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />{" "}
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-3.5 w-3.5" /> Send Manual Email Now
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Prospects Table & Live Follow-up Stage Pipeline */}
             <div className="kd-obsidian-card rounded-3xl p-5 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h3 className="font-display font-bold text-base text-white flex items-center gap-2">
-                  <Users className="h-4 w-4 text-[#FF4D73]" /> Outreach Queue (
-                  {filteredProspects.length})
-                </h3>
+                <div>
+                  <h3 className="font-display font-bold text-base text-white flex items-center gap-2">
+                    <Users className="h-4 w-4 text-[#FF4D73]" /> Outreach &amp;
+                    Follow-up Pipeline ({filteredProspects.length})
+                  </h3>
+                  <p className="text-[11px] text-white/50 mt-0.5">
+                    Track every lead&apos;s exact follow-up stage (E1 → FU1 → FU2
+                    → FU3) or send an instant follow-up in 1 click.
+                  </p>
+                </div>
                 <div className="relative w-full sm:w-72">
                   <Search className="h-3.5 w-3.5 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
@@ -1740,10 +2186,59 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
+              {/* Follow-up Stage Filter Pills */}
+              <div className="flex flex-wrap items-center gap-2 pb-1">
+                {(
+                  [
+                    { id: "all", label: `All (${prospects.length})` },
+                    {
+                      id: "stage0",
+                      label: `Queued · Not Sent (${stageCounts.stage0})`,
+                    },
+                    {
+                      id: "stage1",
+                      label: `Email 1 Sent (${stageCounts.stage1})`,
+                    },
+                    {
+                      id: "stage2",
+                      label: `FU #1 Sent (${stageCounts.stage2})`,
+                    },
+                    {
+                      id: "stage3",
+                      label: `FU #2 Sent (${stageCounts.stage3})`,
+                    },
+                    {
+                      id: "stage4",
+                      label: `FU #3 Done (${stageCounts.stage4})`,
+                    },
+                    { id: "due", label: `Due Now (${stageCounts.due})` },
+                    {
+                      id: "replied",
+                      label: `Replied (${stageCounts.replied})`,
+                    },
+                  ] as const
+                ).map((pill) => {
+                  const active = prospectStageFilter === pill.id;
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => setProspectStageFilter(pill.id)}
+                      className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                        active
+                          ? "border-[#FF6B8A] bg-[#E81C49] text-white"
+                          : "border-white/12 bg-white/[0.04] text-white/70 hover:text-white hover:bg-white/[0.1]"
+                      }`}
+                    >
+                      {pill.label}
+                    </button>
+                  );
+                })}
+              </div>
+
               {filteredProspects.length === 0 ? (
                 <div className="py-12 text-center text-sm text-white/55">
-                  No prospects yet. Sync a list from Brevo, import a CSV, or add
-                  your first business prospect above.
+                  No contacts match this stage filter or search query.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
@@ -1752,14 +2247,28 @@ export default function AdminDashboard() {
                       <tr className="border-b border-white/12 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
                         <th className="py-3 pr-4">Business &amp; Contact</th>
                         <th className="py-3 pr-4">Business Type &amp; Problem</th>
-                        <th className="py-3 pr-4">Sequence Stage</th>
-                        <th className="py-3 pr-4">Next Follow-up</th>
-                        <th className="py-3 text-right">Actions</th>
+                        <th className="py-3 pr-4">Follow-up Stage Progress</th>
+                        <th className="py-3 pr-4">Last / Next Follow-up</th>
+                        <th className="py-3 text-right">Instant Follow-up &amp; Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-white/8 text-xs">
                       {filteredProspects.slice(0, 100).map((p) => {
                         const st = stageLabel(p);
+                        const isSendingThis = sendingProspectId === p.id;
+                        const canInstantSend =
+                          p.status !== "unsubscribed" &&
+                          p.status !== "replied" &&
+                          p.stage < 4;
+                        const nextStepLabel =
+                          p.stage === 0
+                            ? "Send Email 1"
+                            : p.stage === 1
+                              ? "Send FU #1"
+                              : p.stage === 2
+                                ? "Send FU #2"
+                                : "Send FU #3";
+
                         return (
                           <tr
                             key={p.id}
@@ -1795,24 +2304,82 @@ export default function AdminDashboard() {
                               >
                                 {st.text}
                               </span>
+                              {/* 4-Step Visual Progress Tracker */}
+                              <div className="mt-2 flex items-center gap-1">
+                                {(
+                                  [
+                                    { step: 1, tag: "E1" },
+                                    { step: 2, tag: "FU1" },
+                                    { step: 3, tag: "FU2" },
+                                    { step: 4, tag: "FU3" },
+                                  ] as const
+                                ).map((node) => {
+                                  const done = p.stage >= node.step;
+                                  const isNext =
+                                    p.status === "active" &&
+                                    p.stage + 1 === node.step;
+                                  return (
+                                    <span
+                                      key={node.step}
+                                      className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold border ${
+                                        done
+                                          ? "border-emerald-400/45 bg-emerald-500/20 text-emerald-200"
+                                          : isNext
+                                            ? "border-[#FF6B8A]/60 bg-[#E81C49]/20 text-[#FF9AB0]"
+                                            : "border-white/10 bg-white/[0.03] text-white/35"
+                                      }`}
+                                    >
+                                      {node.tag}
+                                    </span>
+                                  );
+                                })}
+                              </div>
                               {p.lastError && (
-                                <p className="text-[10px] text-[#FF8CA4] mt-1 max-w-[180px] truncate">
+                                <p className="text-[10px] text-[#FF8CA4] mt-1 max-w-[200px] truncate">
                                   {p.lastError}
                                 </p>
                               )}
                             </td>
-                            <td className="py-3.5 pr-4 align-top text-white/60 whitespace-nowrap">
+                            <td className="py-3.5 pr-4 align-top text-white/60 whitespace-nowrap space-y-1">
+                              {p.lastSentAt && (
+                                <p className="text-[10px] text-white/45">
+                                  Last: {formatDateShort(p.lastSentAt)}
+                                </p>
+                              )}
                               {p.nextFollowUpAt ? (
-                                <span className="inline-flex items-center gap-1">
+                                <span className="inline-flex items-center gap-1 text-white/80">
                                   <Clock className="h-3 w-3 text-[#FF4D73]" />
-                                  {formatDateShort(p.nextFollowUpAt)}
+                                  Next: {formatDateShort(p.nextFollowUpAt)}
                                 </span>
                               ) : (
-                                "—"
+                                <span className="text-white/40">—</span>
                               )}
                             </td>
                             <td className="py-3.5 text-right align-top">
-                              <div className="inline-flex items-center gap-1.5">
+                              <div className="inline-flex items-center gap-1.5 flex-wrap justify-end">
+                                {canInstantSend && (
+                                  <button
+                                    type="button"
+                                    disabled={isSendingThis}
+                                    onClick={() =>
+                                      void handleSendSingleFollowUp(p)
+                                    }
+                                    title={`Send ${nextStepLabel} right now`}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-[#FF6B8A]/50 bg-[#E81C49]/90 hover:bg-[#ff2b59] px-2.5 py-1 text-[10px] font-bold text-white whitespace-nowrap cursor-pointer disabled:opacity-50 transition-colors"
+                                  >
+                                    {isSendingThis ? (
+                                      <>
+                                        <Loader2 className="h-3 w-3 animate-spin" />
+                                        Sending...
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Send className="h-3 w-3" />
+                                        {nextStepLabel}
+                                      </>
+                                    )}
+                                  </button>
+                                )}
                                 <button
                                   type="button"
                                   onClick={() =>

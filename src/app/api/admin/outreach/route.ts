@@ -4,12 +4,16 @@ import {
   generateId,
   getDefaultTemplates,
   getIntegrationStatus,
+  getTodayKey,
   readAdminDb,
   writeAdminDb,
+  type DailyProviderUsage,
   type EmailTemplateStep,
   type OutreachProspect,
+  type OutreachSendLog,
   type OutreachSettings,
   type ProspectStatus,
+  type SendProviderMode,
 } from "@/lib/admin-store";
 import { renderPersonalizedEmail, sendOutreachEmail } from "@/lib/email-engine";
 import {
@@ -106,6 +110,27 @@ type OutreachActionPayload =
       action: "send_batch";
       mode?: BatchMode;
       batchSize?: number;
+    }
+  | {
+      action: "send_manual";
+      toEmail: string;
+      toName?: string;
+      businessName?: string;
+      mode?: "template" | "custom";
+      step?: 1 | 2 | 3 | 4;
+      subject?: string;
+      headline?: string;
+      body?: string;
+      ctaText?: string;
+      ctaUrl?: string;
+      provider?: SendProviderMode;
+      fromEmail?: string;
+    }
+  | {
+      action: "send_single_prospect";
+      prospectId: string;
+      stepOverride?: 1 | 2 | 3 | 4;
+      provider?: SendProviderMode;
     };
 
 export async function POST(req: NextRequest) {
@@ -367,6 +392,248 @@ export async function POST(req: NextRequest) {
         success: sendRes.ok,
         provider: sendRes.provider,
         error: sendRes.error,
+      });
+    }
+
+    if (payload.action === "send_manual") {
+      const toEmail = String(payload.toEmail || "").trim().toLowerCase();
+      if (!toEmail || !toEmail.includes("@")) {
+        return NextResponse.json(
+          { error: "Please enter a valid recipient email address." },
+          { status: 400 }
+        );
+      }
+
+      const mode = payload.mode === "custom" ? "custom" : "template";
+      const step = (
+        payload.step && [1, 2, 3, 4].includes(payload.step) ? payload.step : 1
+      ) as 1 | 2 | 3 | 4;
+
+      const template: EmailTemplateStep =
+        mode === "custom"
+          ? {
+              step: 1,
+              label: "Manual Custom Email",
+              delayDays: 0,
+              subject:
+                String(payload.subject || "").trim() ||
+                "Quick note from Katella Digital",
+              headline:
+                String(payload.headline || "").trim() ||
+                String(payload.subject || "").trim() ||
+                "A quick note from Katella Digital",
+              body:
+                String(payload.body || "").trim() ||
+                "Hi {{first_name}},\n\nTesting direct email delivery from Katella Digital.",
+              ctaText:
+                String(payload.ctaText || "").trim() || "Visit Katella Digital",
+              ctaUrl:
+                String(payload.ctaUrl || "").trim() ||
+                "https://katelladigital.com/contact",
+            }
+          : db.templates.find((t) => t.step === step) || db.templates[0];
+
+      const manualProspect = {
+        email: toEmail,
+        firstName: String(payload.toName || "").trim(),
+        businessName:
+          String(payload.businessName || "").trim() ||
+          String(payload.toName || "").trim() ||
+          "your business",
+        businessType: db.settings.activeBrevoListName || "local service",
+        problem:
+          "capturing more high-intent local search and website leads consistently",
+        city: "California",
+        website: "",
+      };
+
+      const effectiveSettings: OutreachSettings = {
+        ...db.settings,
+        ...(payload.provider &&
+        ["auto", "brevo", "resend"].includes(payload.provider)
+          ? { sendProvider: payload.provider }
+          : {}),
+        ...(payload.fromEmail?.trim()
+          ? { senderEmail: payload.fromEmail.trim() }
+          : {}),
+      };
+
+      const todayKey = getTodayKey();
+      const todayUsage: DailyProviderUsage = db.dailyProviderCounts[
+        todayKey
+      ] || { brevo: 0, resend: 0 };
+      db.dailyProviderCounts[todayKey] = todayUsage;
+
+      const rendered = renderPersonalizedEmail(
+        template,
+        manualProspect,
+        effectiveSettings
+      );
+
+      const sendRes = await sendOutreachEmail({
+        to: toEmail,
+        toName: manualProspect.firstName || manualProspect.businessName,
+        subject: rendered.subject,
+        html: rendered.html,
+        text: rendered.text,
+        settings: effectiveSettings,
+        todayUsage,
+      });
+
+      const sentAt = new Date().toISOString();
+      const logEntry: OutreachSendLog = {
+        id: generateId("log"),
+        prospectId: "manual",
+        prospectEmail: toEmail,
+        businessName:
+          String(payload.businessName || "").trim() || "Manual Email",
+        step,
+        subject: rendered.subject,
+        provider: sendRes.provider,
+        status: sendRes.ok
+          ? sendRes.provider === "dry-run"
+            ? "dry-run"
+            : "sent"
+          : "failed",
+        error: sendRes.error,
+        sentAt,
+      };
+      db.logs.unshift(logEntry);
+
+      if (sendRes.ok && sendRes.provider !== "dry-run") {
+        if (sendRes.provider === "brevo") todayUsage.brevo++;
+        if (sendRes.provider === "resend") todayUsage.resend++;
+        db.dailyCounts[todayKey] = (db.dailyCounts[todayKey] || 0) + 1;
+      }
+
+      await writeAdminDb(db);
+
+      return NextResponse.json({
+        success: sendRes.ok,
+        provider: sendRes.provider,
+        subject: rendered.subject,
+        fromEmail: effectiveSettings.senderEmail,
+        error: sendRes.error,
+        log: logEntry,
+        stats: countOutreachStats(db),
+      });
+    }
+
+    if (payload.action === "send_single_prospect") {
+      const prospect = db.prospects.find((p) => p.id === payload.prospectId);
+      if (!prospect) {
+        return NextResponse.json(
+          { error: "Prospect not found." },
+          { status: 404 }
+        );
+      }
+
+      if (prospect.status === "unsubscribed") {
+        return NextResponse.json(
+          { error: "This contact has unsubscribed and cannot be emailed." },
+          { status: 400 }
+        );
+      }
+
+      const nextStep = (
+        payload.stepOverride && [1, 2, 3, 4].includes(payload.stepOverride)
+          ? payload.stepOverride
+          : Math.min(4, prospect.stage + 1)
+      ) as 1 | 2 | 3 | 4;
+
+      const template =
+        db.templates.find((t) => t.step === nextStep) || db.templates[0];
+      if (!template) {
+        return NextResponse.json(
+          { error: "Email template not found." },
+          { status: 500 }
+        );
+      }
+
+      const effectiveSettings: OutreachSettings = {
+        ...db.settings,
+        ...(payload.provider &&
+        ["auto", "brevo", "resend"].includes(payload.provider)
+          ? { sendProvider: payload.provider }
+          : {}),
+      };
+
+      const todayKey = getTodayKey();
+      const todayUsage: DailyProviderUsage = db.dailyProviderCounts[
+        todayKey
+      ] || { brevo: 0, resend: 0 };
+      db.dailyProviderCounts[todayKey] = todayUsage;
+
+      const rendered = renderPersonalizedEmail(
+        template,
+        prospect,
+        effectiveSettings
+      );
+      const sendRes = await sendOutreachEmail({
+        to: prospect.email,
+        toName: prospect.firstName || prospect.businessName,
+        subject: rendered.subject,
+        html: rendered.html,
+        text: rendered.text,
+        settings: effectiveSettings,
+        todayUsage,
+      });
+
+      const sentAt = new Date().toISOString();
+      const logEntry: OutreachSendLog = {
+        id: generateId("log"),
+        prospectId: prospect.id,
+        prospectEmail: prospect.email,
+        businessName: prospect.businessName,
+        step: nextStep,
+        subject: rendered.subject,
+        provider: sendRes.provider,
+        status: sendRes.ok
+          ? sendRes.provider === "dry-run"
+            ? "dry-run"
+            : "sent"
+          : "failed",
+        error: sendRes.error,
+        sentAt,
+      };
+      db.logs.unshift(logEntry);
+
+      if (sendRes.ok) {
+        if (sendRes.provider === "brevo") todayUsage.brevo++;
+        if (sendRes.provider === "resend") todayUsage.resend++;
+        db.dailyCounts[todayKey] = (db.dailyCounts[todayKey] || 0) + 1;
+
+        prospect.stage = nextStep;
+        prospect.lastSentAt = sentAt;
+        prospect.lastError = undefined;
+
+        if (nextStep >= 4) {
+          prospect.status = "completed";
+          prospect.nextFollowUpAt = undefined;
+        } else {
+          prospect.status = "active";
+          const followingTemplate = db.templates.find(
+            (t) => t.step === ((nextStep + 1) as 2 | 3 | 4)
+          );
+          const delayDays = Math.max(1, followingTemplate?.delayDays ?? 3);
+          prospect.nextFollowUpAt = new Date(
+            Date.now() + delayDays * 24 * 60 * 60 * 1000
+          ).toISOString();
+        }
+      } else {
+        prospect.lastError = sendRes.error;
+      }
+
+      await writeAdminDb(db);
+
+      return NextResponse.json({
+        success: sendRes.ok,
+        provider: sendRes.provider,
+        step: nextStep,
+        error: sendRes.error,
+        prospect,
+        log: logEntry,
+        stats: countOutreachStats(db),
       });
     }
 
