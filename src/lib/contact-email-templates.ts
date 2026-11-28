@@ -44,22 +44,32 @@ function buildBrandLogoRow(
     </table>`;
 }
 
-function buildSocialPillsHtml(): string {
-  const pills = siteConfig.socials.map((social) => {
+function buildSocialIconsHtml(siteBaseUrl: string): string {
+  const safeBase = escapeHtml(siteBaseUrl.replace(/\/$/, ""));
+  const iconSlugMap: Record<string, string> = {
+    Facebook: "facebook",
+    Instagram: "instagram",
+    LinkedIn: "linkedin",
+    X: "x",
+    YouTube: "youtube",
+  };
+
+  const cells = siteConfig.socials.map((social) => {
+    const slug = iconSlugMap[social.label] || social.label.toLowerCase();
     const label = escapeHtml(social.label);
     const hasUrl = social.href.startsWith("http");
-    const pillStyle =
-      "display:inline-block;padding:6px 12px;border-radius:999px;background-color:rgba(255,255,255,0.07);border:1px solid rgba(255,154,176,0.28);color:#ffe4ea;font-size:11.5px;font-weight:600;letter-spacing:0.2px;text-decoration:none;line-height:1.2;";
+    const imgTag = `<img src="${safeBase}/email-icons/${slug}.png" alt="${label}" width="34" height="34" style="display:block;width:34px;height:34px;border-radius:999px;border:0;" />`;
+
     if (hasUrl) {
-      return `<td style="padding:0 6px 6px 0;"><a href="${escapeHtml(social.href)}" target="_blank" rel="noopener noreferrer" style="${pillStyle}">${label}</a></td>`;
+      return `<td style="padding:0 9px 0 0;"><a href="${escapeHtml(social.href)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" style="display:inline-block;text-decoration:none;">${imgTag}</a></td>`;
     }
-    return `<td style="padding:0 6px 6px 0;"><span style="${pillStyle}">${label}</span></td>`;
+    return `<td style="padding:0 9px 0 0;">${imgTag}</td>`;
   });
 
   return `
     <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0;">
       <tr>
-        ${pills.join("")}
+        ${cells.join("")}
       </tr>
     </table>`;
 }
@@ -85,17 +95,14 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
   const safeEmail = escapeHtml(data.email.trim());
   const safePhone = escapeHtml(data.phone.trim());
   const safeService = escapeHtml(data.service.trim());
-  const safeCompanyEmail = escapeHtml(companyEmail);
   const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.region} ${siteConfig.address.postalCode}, ${siteConfig.address.country}`;
   const safeAddress = escapeHtml(fullAddress);
   const safePhoneDisplay = escapeHtml(siteConfig.phone);
-  const safeHours = escapeHtml(siteConfig.hours);
-  const safeSiteBaseUrl = escapeHtml(siteBaseUrl);
   const currentYear = new Date().getFullYear();
 
   const headerLogoRow = buildBrandLogoRow(siteBaseUrl, "header");
   const footerLogoRow = buildBrandLogoRow(siteBaseUrl, "footer");
-  const socialPillsHtml = buildSocialPillsHtml();
+  const socialIconsHtml = buildSocialIconsHtml(siteBaseUrl);
 
   const subject = `Thank you for contacting Katella Digital, ${data.name.trim().split(/\s+/)[0] || data.name.trim()}`;
 
@@ -172,62 +179,24 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
             </td>
           </tr>
 
-          <!-- Luxury Crimson Branded Signature Footer -->
+          <!-- Minimal Luxury Crimson Signature Footer: Branding + Address + Phone + Social Icons -->
           <tr>
-            <td style="background:#140206;background:linear-gradient(135deg,#080002 0%,#26020B 52%,#6A0A20 100%);border-top:3px solid #C71F42;padding:28px 34px 26px 34px;color:rgba(255,255,255,0.82);font-size:12.5px;line-height:1.65;">
-              <!-- Footer Brand Row -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0;">
-                <tr>
-                  <td style="vertical-align:middle;">
-                    ${footerLogoRow}
-                    <p style="margin:6px 0 0 0;font-size:11.5px;color:rgba(255,220,228,0.68);letter-spacing:0.3px;">
-                      Full-Service Digital Marketing, Branding &amp; Web Engineering
-                    </p>
-                  </td>
-                </tr>
-              </table>
+            <td style="background:#140206;background:linear-gradient(135deg,#080002 0%,#26020B 52%,#6A0A20 100%);border-top:3px solid #C71F42;padding:28px 34px 26px 34px;color:rgba(255,255,255,0.85);font-size:13px;line-height:1.65;">
+              ${footerLogoRow}
 
-              <!-- Contact Info Grid Card -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0;background-color:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:12px;">
-                <tr>
-                  <td style="padding:14px 18px;">
-                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size:12.5px;line-height:1.6;">
-                      <tr>
-                        <td style="padding:3px 0;width:72px;color:#ff9ab0;font-weight:700;vertical-align:top;">Address</td>
-                        <td style="padding:3px 0;color:#f7e6ea;">
-                          <a href="https://maps.google.com/?q=1660+W+Palm+Ln,+Anaheim,+CA+92802" target="_blank" rel="noopener noreferrer" style="color:#f7e6ea;text-decoration:none;">${safeAddress}</a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding:3px 0;color:#ff9ab0;font-weight:700;vertical-align:top;">Phone</td>
-                        <td style="padding:3px 0;color:#f7e6ea;">
-                          <a href="${escapeHtml(siteConfig.phoneHref)}" style="color:#ffffff;text-decoration:none;font-weight:600;">${safePhoneDisplay}</a>
-                          <span style="color:rgba(255,255,255,0.35);padding:0 8px;">|</span>
-                          <span style="color:rgba(255,220,228,0.75);">${safeHours}</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding:3px 0;color:#ff9ab0;font-weight:700;vertical-align:top;">Email</td>
-                        <td style="padding:3px 0;color:#f7e6ea;">
-                          <a href="mailto:${safeCompanyEmail}" style="color:#ffffff;text-decoration:none;font-weight:600;">${safeCompanyEmail}</a>
-                          <span style="color:rgba(255,255,255,0.35);padding:0 8px;">|</span>
-                          <a href="${safeSiteBaseUrl}" target="_blank" rel="noopener noreferrer" style="color:#ff9ab0;text-decoration:none;font-weight:600;">katella.digital</a>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Social Links Row -->
-              <p style="margin:0 0 9px 0;font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,190,205,0.72);">
-                CONNECT WITH US
+              <p style="margin:14px 0 4px 0;color:#f7e6ea;font-size:13.5px;line-height:1.6;">
+                <a href="https://maps.google.com/?q=1660+W+Palm+Ln,+Anaheim,+CA+92802" target="_blank" rel="noopener noreferrer" style="color:#f7e6ea;text-decoration:none;">${safeAddress}</a>
               </p>
-              ${socialPillsHtml}
+              <p style="margin:0 0 18px 0;font-size:13.5px;line-height:1.6;">
+                <a href="${escapeHtml(siteConfig.phoneHref)}" style="color:#ff9ab0;text-decoration:none;font-weight:700;">${safePhoneDisplay}</a>
+              </p>
 
-              <!-- Bottom Hairline Copyright -->
-              <p style="margin:14px 0 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:11px;color:rgba(255,220,228,0.52);">
-                &copy; ${currentYear} Katella Digital &middot; You received this confirmation because you submitted an inquiry on katella.digital.
+              <!-- Crisp Social Media Icons -->
+              ${socialIconsHtml}
+
+              <!-- Quiet Copyright Hairline -->
+              <p style="margin:18px 0 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:11px;color:rgba(255,220,228,0.52);">
+                &copy; ${currentYear} Katella Digital. All rights reserved.
               </p>
             </td>
           </tr>
@@ -253,11 +222,10 @@ YOUR SUBMISSION SUMMARY
 If you'd like to add any extra details in the meantime, simply reply directly to this email.
 
 ---
-Katella Digital — Full-Service Digital Marketing, Branding & Web Engineering
-Address: ${fullAddress}
-Phone: ${siteConfig.phone} (${siteConfig.hours})
-Email: ${companyEmail}
-Website: ${siteBaseUrl}
+Katella Digital
+${fullAddress}
+${siteConfig.phone}
+${companyEmail}
 `;
 
   return { subject, html, text };
