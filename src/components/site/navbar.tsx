@@ -20,6 +20,7 @@ import {
   Moon,
 } from "lucide-react";
 import { siteConfig, serviceMegaMenu } from "@/lib/site-config";
+import BrandLogo from "@/components/site/brand-logo";
 
 function XIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -225,12 +226,10 @@ export default function Navbar() {
             setMegaOpen(false);
             setMobileOpenForPath(null);
           }}
-          className="flex items-center gap-2.5 group shrink-0"
+          className="flex items-center group shrink-0"
+          aria-label="Katella Digital Home"
         >
-          <span className="h-2.5 w-2.5 rounded-full bg-[#C71F42] transition-transform duration-300 group-hover:scale-125" />
-          <span className="font-display font-bold tracking-tight text-lg md:text-xl text-white">
-            Katella <span className="font-normal text-white/80">Digital</span>
-          </span>
+          <BrandLogo size="md" />
         </Link>
 
         {/* Desktop Nav Links + Mega-Menu */}

@@ -147,7 +147,7 @@ export function renderPersonalizedEmail(
                   Growth Strategy · SEO &amp; AI Search (GEO) · Paid Media · Web Engineering
                 </p>
                 <p style="margin:4px 0 0 0;font-size:12px;color:#9A0E28;">
-                  <a href="${escapeHtml(baseUrl)}" style="color:#9A0E28;text-decoration:none;font-weight:600;">katelladigital.com</a>
+                  <a href="${escapeHtml(baseUrl)}" style="color:#9A0E28;text-decoration:none;font-weight:600;">katella.digital</a>
                   &nbsp;&middot;&nbsp; Anaheim, Orange County, CA
                 </p>
               </div>
@@ -302,7 +302,7 @@ export async function sendOutreachEmail(params: {
     settings.senderEmail ||
     process.env.SENDER_EMAIL ||
     process.env.CONTACT_EMAIL ||
-    "info@katelladigital.com";
+    "info@katella.digital";
   const replyToEmail =
     settings.replyToEmail || process.env.CONTACT_EMAIL || fromEmail;
 
@@ -407,7 +407,7 @@ export async function sendTransactionalEmail(params: {
   const fromEmail =
     process.env.SENDER_EMAIL ||
     process.env.CONTACT_EMAIL ||
-    "info@katelladigital.com";
+    "info@katella.digital";
   const replyToEmail =
     params.replyToEmail || process.env.CONTACT_EMAIL || fromEmail;
 

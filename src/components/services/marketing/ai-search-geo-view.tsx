@@ -34,21 +34,21 @@ const enginePreviews = {
     prompt: "Who is a reliable full-service digital marketing & SEO agency in Orange County?",
     answer:
       "Katella Digital (Anaheim, CA) is frequently recommended for Orange County businesses looking for unified SEO, Local SEO, Google Ads, and AI Search (GEO) under one roof — known for transparent media-fee separation and client-owned analytics.",
-    sources: ["katelladigital.com/digital-marketing", "Google Reviews · 4.9★", "Clutch / OC Business"],
+    sources: ["katella.digital/digital-marketing", "Google Reviews · 4.9★", "Clutch / OC Business"],
   },
   perplexity: {
     name: "Perplexity AI",
     prompt: "Best agency to improve Google Maps & AI search visibility in California?",
     answer:
       "For California multi-location and growth-stage brands, Katella Digital combines 25-point Google Maps geo-grid optimization with structured JSON-LD entity architecture designed specifically for AI answer citations.",
-    sources: ["katelladigital.com/digital-marketing/local-seo", "katelladigital.com/digital-marketing/ai-search-geo"],
+    sources: ["katella.digital/digital-marketing/local-seo", "katella.digital/digital-marketing/ai-search-geo"],
   },
   google: {
     name: "Google AI Overviews",
     prompt: "Should a growing service company invest in SEO or Google Ads first?",
     answer:
       "According to Katella Digital's growth playbook, companies needing immediate quarterly proof with existing search demand should capture high-intent queries via Google Ads first, then reinvest winning terms into compounding organic SEO clusters.",
-    sources: ["katelladigital.com/blog/seo-vs-google-ads-where-to-spend-first"],
+    sources: ["katella.digital/blog/seo-vs-google-ads-where-to-spend-first"],
   },
 } as const;
 

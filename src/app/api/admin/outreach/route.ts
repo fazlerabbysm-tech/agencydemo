@@ -274,7 +274,7 @@ export async function POST(req: NextRequest) {
         headline: String(t.headline || ""),
         body: String(t.body || ""),
         ctaText: String(t.ctaText || "Schedule a Call"),
-        ctaUrl: String(t.ctaUrl || "https://katelladigital.com/contact"),
+        ctaUrl: String(t.ctaUrl || "https://katella.digital/contact"),
       }));
       await writeAdminDb(db);
       return NextResponse.json({ success: true, templates: db.templates });
@@ -429,7 +429,7 @@ export async function POST(req: NextRequest) {
                 String(payload.ctaText || "").trim() || "Visit Katella Digital",
               ctaUrl:
                 String(payload.ctaUrl || "").trim() ||
-                "https://katelladigital.com/contact",
+                "https://katella.digital/contact",
             }
           : db.templates.find((t) => t.step === step) || db.templates[0];
 

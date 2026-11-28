@@ -8,6 +8,7 @@ import {
   footerAgencyLinks,
   footerServiceLinks,
 } from "@/lib/site-config";
+import BrandLogo from "@/components/site/brand-logo";
 
 function XIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -59,11 +60,8 @@ export default function Footer({ className = "" }: { className?: string }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/10">
           {/* Column 1: Brand + summary + socials */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#C71F42] transition-transform duration-300 group-hover:scale-125" />
-              <span className="font-display font-bold tracking-tight text-xl text-white">
-                Katella <span className="font-normal text-white/80">Digital</span>
-              </span>
+            <Link href="/" className="inline-flex items-center group">
+              <BrandLogo size="lg" forceDarkSurface />
             </Link>
 
             <p className="text-sm text-white/65 leading-relaxed max-w-sm">
@@ -156,7 +154,7 @@ export default function Footer({ className = "" }: { className?: string }) {
             </ul>
           </div>
 
-          {/* Column 4: Newsletter */}
+          {/* Column 4: Newsletter & Office Details */}
           <div className="lg:col-span-3">
             <h3 className="font-mono text-[11px] tracking-[0.22em] uppercase text-white/45 mb-5">
               Newsletter
@@ -193,11 +191,26 @@ export default function Footer({ className = "" }: { className?: string }) {
               </form>
             )}
 
-            <div className="mt-5 text-xs text-white/50 space-y-1">
-              <p>{siteConfig.address.street}</p>
+            <div className="mt-5 text-xs text-white/60 space-y-1.5">
+              <p className="text-white/80 font-medium">
+                {siteConfig.address.street}, {siteConfig.address.city},{" "}
+                {siteConfig.address.region} {siteConfig.address.postalCode},{" "}
+                {siteConfig.address.country}
+              </p>
               <p>
-                {siteConfig.address.city}, {siteConfig.address.region}{" "}
-                {siteConfig.address.postalCode}
+                <a
+                  href={siteConfig.phoneHref}
+                  className="hover:text-white transition-colors"
+                >
+                  {siteConfig.phone}
+                </a>
+                {" · "}
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {siteConfig.email}
+                </a>
               </p>
             </div>
           </div>

@@ -289,7 +289,7 @@ export default function ContactModal({
                         onChange={(e) =>
                           setForm({ ...form, phone: e.target.value })
                         }
-                        placeholder="+1 (714) 555-0194"
+                        placeholder="+1 657-659-1056"
                         className="w-full bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none"
                       />
                     </div>

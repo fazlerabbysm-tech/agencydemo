@@ -1140,7 +1140,7 @@ export default function AdminDashboard() {
               href="/"
               className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white transition-colors"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to katelladigital.com
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to katella.digital
             </Link>
           </div>
         </div>
@@ -1455,7 +1455,7 @@ export default function AdminDashboard() {
                 </h2>
                 <p className="text-sm text-white/60 max-w-md mx-auto">
                   Whenever a visitor submits the Contact Form or Service Inquiry
-                  form on katelladigital.com, their full lead details will
+                  form on katella.digital, their full lead details will
                   appear right here automatically.
                 </p>
               </div>
@@ -2859,7 +2859,7 @@ export default function AdminDashboard() {
                     onChange={(e) =>
                       setSettings({ ...settings, senderEmail: e.target.value })
                     }
-                    placeholder="info@katelladigital.com"
+                    placeholder="info@katella.digital"
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 text-sm text-white"
                   />
                 </div>
@@ -2874,7 +2874,7 @@ export default function AdminDashboard() {
                     onChange={(e) =>
                       setSettings({ ...settings, replyToEmail: e.target.value })
                     }
-                    placeholder="info@katelladigital.com"
+                    placeholder="info@katella.digital"
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 text-sm text-white"
                   />
                 </div>

@@ -188,7 +188,7 @@ export default function SeoView() {
                 <div className="rounded-2xl border border-[#FF4D73]/55 bg-gradient-to-br from-[#C71F42]/20 via-[#1a050a]/80 to-[#060000]/80 p-5 space-y-2 shadow-[0_0_32px_rgba(232,28,73,0.22)]">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] text-white/75 truncate">
-                      katelladigital.com › digital-marketing › seo
+                      katella.digital › digital-marketing › seo
                     </span>
                     <span className="rounded-full bg-emerald-500/20 border border-emerald-400/45 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300 shrink-0">
                       Earned #1

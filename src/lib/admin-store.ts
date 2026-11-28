@@ -194,8 +194,8 @@ export function getDefaultSettings(): OutreachSettings {
     senderEmail:
       process.env.SENDER_EMAIL ||
       process.env.CONTACT_EMAIL ||
-      "info@katelladigital.com",
-    replyToEmail: process.env.CONTACT_EMAIL || "info@katelladigital.com",
+      "info@katella.digital",
+    replyToEmail: process.env.CONTACT_EMAIL || "info@katella.digital",
     autoFollowUpEnabled: true,
   };
 }

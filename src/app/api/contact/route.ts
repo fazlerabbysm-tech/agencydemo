@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
         phone: cleanPhone,
         service: cleanService,
         details: cleanDetails,
-        source: "katelladigital.com",
+        source: "katella.digital",
       });
     } catch (storageErr) {
       console.error("Lead storage warning:", storageErr);
@@ -99,9 +99,9 @@ export async function POST(req: NextRequest) {
     const companyEmail =
       process.env.CONTACT_EMAIL ||
       process.env.SENDER_EMAIL ||
-      "info@katelladigital.com";
+      "info@katella.digital";
 
-    // --- EMAIL 1: Company Lead Notification (to info@katelladigital.com) ---
+    // --- EMAIL 1: Company Lead Notification (to info@katella.digital) ---
     const leadHtml = `<!DOCTYPE html>
 <html lang="en">
 <body style="margin:0;padding:24px 12px;background:#f6eef0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
       <p style="margin:0 0 18px 0;">Need to add anything? Just reply directly to this email.</p>
       <div style="margin-top:22px;padding-top:16px;border-top:1px solid #f0e2e6;font-size:12px;color:#6f4d56;">
         <strong style="color:#16070b;">Katella Digital</strong> · Anaheim, Orange County, CA<br />
-        Email: ${escapeHtml(companyEmail)} &middot; Web: katelladigital.com
+        Email: ${escapeHtml(companyEmail)} &middot; Web: katella.digital
       </div>
     </div>
   </div>

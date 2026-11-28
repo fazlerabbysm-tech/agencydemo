@@ -389,6 +389,9 @@ html[data-theme="light"] main .text-white\/35 {
 html[data-theme="light"] header .text-white {
   color: #1a060b;
 }
+html[data-theme="light"] header .kd-logo-divider {
+  background-color: rgba(154, 14, 40, 0.28);
+}
 html[data-theme="light"] header .text-white\/80,
 html[data-theme="light"] header .text-white\/75,
 html[data-theme="light"] header .text-white\/70 {

@@ -262,7 +262,7 @@ export default function LocalSeoView() {
                         Verified Address
                       </span>
                       <span className="text-white font-medium">
-                        1800 E Katella Ave, Suite 300, Anaheim, CA 92805
+                        1660 W Palm Ln, Anaheim, CA 92802, United States
                       </span>
                     </div>
                   </div>
@@ -273,7 +273,7 @@ export default function LocalSeoView() {
                         Local Phone
                       </span>
                       <span className="text-white font-medium">
-                        +1 (714) 555-0194 · Tracked via DNI
+                        +1 657-659-1056 · Tracked via DNI
                       </span>
                     </div>
                   </div>

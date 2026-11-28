@@ -231,7 +231,8 @@ export default function ContactPage() {
                   </h2>
                   <p className="text-sm sm:text-base text-white/70 leading-relaxed">
                     {siteConfig.address.street}, {siteConfig.address.city},{" "}
-                    {siteConfig.address.region} {siteConfig.address.postalCode}
+                    {siteConfig.address.region} {siteConfig.address.postalCode},{" "}
+                    {siteConfig.address.country}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-2">
                     {siteConfig.serviceAreas.map((city) => (
