@@ -11,6 +11,7 @@ import {
   CloudDownload,
   Download,
   Eye,
+  EyeOff,
   Inbox,
   KeyRound,
   Loader2,
@@ -201,6 +202,7 @@ export default function AdminDashboard() {
   const [authenticated, setAuthenticated] = useState(false);
   const [defaultPasswordActive, setDefaultPasswordActive] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
@@ -879,14 +881,28 @@ export default function AdminDashboard() {
               <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/55 mb-1.5">
                 Admin Password
               </label>
-              <input
-                type="password"
-                required
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="Enter dashboard password"
-                className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="Enter dashboard password"
+                  className="w-full rounded-xl border border-white/15 bg-[#060000]/65 pl-4 pr-11 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/55 hover:text-white transition-colors cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
             </div>
 
             {loginError && (

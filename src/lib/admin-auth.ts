@@ -4,9 +4,9 @@ import { cookies } from "next/headers";
 export const ADMIN_COOKIE_NAME = "kd_admin_session";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
-// SHA-256 digest of the strong temporary password (never stored in plaintext in source)
+// SHA-256 digest of the .env-safe strong temporary password (never stored in plaintext in source)
 const TEMP_ADMIN_PASSWORD_HASH =
-  "e95fbdd8769dd4a44789c92011b69bd0dd6bd2b52e9fa41cc3a41072f4aee22f";
+  "da83d1f0c326fae1235e71d0b4264bc4f155c844240e4afa8fd5c9ea8134cd11";
 
 function getExpectedPasswordHash(): Buffer {
   const customPassword = process.env.ADMIN_PASSWORD?.trim();
@@ -31,7 +31,9 @@ export function isDefaultPasswordActive(): boolean {
 }
 
 export function verifyAdminPassword(candidate: string): boolean {
-  const a = crypto.createHash("sha256").update(candidate).digest();
+  const normalized = candidate.trim();
+  if (!normalized) return false;
+  const a = crypto.createHash("sha256").update(normalized).digest();
   const b = getExpectedPasswordHash();
   if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
