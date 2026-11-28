@@ -1502,7 +1502,7 @@ export default function AdminDashboard() {
     sidebarItems.find((item) => item.id === activeTab) || sidebarItems[0];
 
   return (
-    <div className="kd-keep-dark min-h-screen flex flex-col lg:flex-row">
+    <div className="kd-keep-dark min-h-screen w-full overflow-x-hidden flex flex-col lg:flex-row">
       {/* Mobile Header Bar */}
       <header className="lg:hidden sticky top-0 z-40 border-b border-white/12 bg-[#080103]/92 backdrop-blur-2xl px-4 h-16 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -2103,7 +2103,70 @@ export default function AdminDashboard() {
               </div>
             ) : (
               <div className="kd-obsidian-card rounded-3xl overflow-hidden">
-                <div className="overflow-x-auto">
+                {/* Mobile Card View */}
+                <div className="md:hidden divide-y divide-white/[0.08]">
+                  {filteredNewsletterSubscribers.map((sub, idx) => (
+                    <div key={sub.id} className="p-4 space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-xs font-mono text-white/45">
+                            #{idx + 1} · {formatDateShort(sub.subscribedAt)}
+                          </p>
+                          <p className="text-sm font-semibold text-white break-all mt-0.5">
+                            {sub.email}
+                          </p>
+                          <p className="text-[11px] text-white/55 mt-0.5">
+                            {sub.source}
+                          </p>
+                        </div>
+                        {sub.brevoSynced ? (
+                          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                            <CheckCircle2 className="h-3 w-3" />
+                            Brevo #{sub.brevoListId}
+                          </span>
+                        ) : (
+                          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                            Local
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleQuickEmailSubscriber(sub)}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] py-2 text-xs font-semibold text-white cursor-pointer"
+                        >
+                          <Mail className="h-3.5 w-3.5 text-[#FF8CA4]" />
+                          Email
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleMoveNewsletterToOutreach(sub.id)
+                          }
+                          disabled={movingNewsletter}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E81C49]/40 bg-[#E81C49]/15 py-2 text-xs font-semibold text-[#FF8CA4] cursor-pointer disabled:opacity-50"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          Outreach
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleDeleteNewsletterSubscriber(sub.id)
+                          }
+                          aria-label="Remove subscriber"
+                          className="h-9 w-9 rounded-xl border border-white/12 bg-white/[0.04] flex items-center justify-center text-white/60 hover:text-red-300 cursor-pointer"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table View */}
+                <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-white/10 bg-white/[0.03] text-[10px] font-mono uppercase tracking-[0.16em] text-white/50">
@@ -3530,73 +3593,122 @@ export default function AdminDashboard() {
                 No outreach emails dispatched yet.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="border-b border-white/12 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
-                      <th className="py-2.5 pr-4">Time</th>
-                      <th className="py-2.5 pr-4">Recipient</th>
-                      <th className="py-2.5 pr-4">Step</th>
-                      <th className="py-2.5 pr-4">Subject</th>
-                      <th className="py-2.5 pr-4">Provider</th>
-                      <th className="py-2.5">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/8">
-                    {logs.map((log) => (
-                      <tr key={log.id} className="hover:bg-white/[0.03]">
-                        <td className="py-3 pr-4 text-white/55 whitespace-nowrap">
-                          {formatDateShort(log.sentAt)}
-                        </td>
-                        <td className="py-3 pr-4">
-                          <p className="font-semibold text-white">
+              <>
+                {/* Mobile Card View */}
+                <div className="md:hidden space-y-2.5">
+                  {logs.map((log) => (
+                    <div
+                      key={log.id}
+                      className="rounded-2xl border border-white/12 bg-white/[0.03] p-3.5 space-y-2 text-xs"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="font-semibold text-white truncate">
                             {log.businessName || log.prospectEmail}
                           </p>
-                          <p className="text-white/50">{log.prospectEmail}</p>
-                        </td>
-                        <td className="py-3 pr-4 whitespace-nowrap">
-                          <span className="rounded-md bg-white/[0.07] px-2 py-0.5 text-[10px] font-bold text-white/80">
-                            {log.step === 1
-                              ? "Initial"
-                              : `Follow-up #${log.step - 1}`}
-                          </span>
-                        </td>
-                        <td className="py-3 pr-4 text-white/80 max-w-xs truncate">
-                          {log.subject}
-                        </td>
-                        <td className="py-3 pr-4 font-mono text-[10px] text-white/70">
-                          <span className="uppercase font-bold text-white/85">
-                            {log.provider}
-                          </span>
-                          {log.senderEmail && (
-                            <p className="text-white/45 lowercase mt-0.5">
-                              {log.senderEmail}
-                            </p>
-                          )}
-                        </td>
-                        <td className="py-3">
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
-                              log.status === "sent"
-                                ? "bg-emerald-500/20 text-emerald-300"
-                                : log.status === "dry-run"
-                                  ? "bg-amber-500/20 text-amber-200"
-                                  : "bg-[#E81C49]/25 text-[#FF8CA4]"
-                            }`}
-                          >
-                            {log.status}
-                          </span>
-                          {log.error && (
-                            <p className="text-[10px] text-[#FF8CA4] mt-0.5">
-                              {log.error}
-                            </p>
-                          )}
-                        </td>
+                          <p className="text-[11px] text-white/55 break-all">
+                            {log.prospectEmail}
+                          </p>
+                        </div>
+                        <span
+                          className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                            log.status === "sent"
+                              ? "bg-emerald-500/20 text-emerald-300"
+                              : log.status === "dry-run"
+                                ? "bg-amber-500/20 text-amber-200"
+                                : "bg-[#E81C49]/25 text-[#FF8CA4]"
+                          }`}
+                        >
+                          {log.status}
+                        </span>
+                      </div>
+                      <p className="text-white/80 text-xs">{log.subject}</p>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-white/55">
+                        <span>
+                          {log.step === 1
+                            ? "Email 1"
+                            : `FU #${log.step - 1}`}{" "}
+                          · <strong className="uppercase">{log.provider}</strong>
+                          {log.senderEmail ? ` (${log.senderEmail})` : ""}
+                        </span>
+                        <span>{formatDateShort(log.sentAt)}</span>
+                      </div>
+                      {log.error && (
+                        <p className="text-[10px] text-[#FF8CA4]">{log.error}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table View */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-white/12 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                        <th className="py-2.5 pr-4">Time</th>
+                        <th className="py-2.5 pr-4">Recipient</th>
+                        <th className="py-2.5 pr-4">Step</th>
+                        <th className="py-2.5 pr-4">Subject</th>
+                        <th className="py-2.5 pr-4">Provider</th>
+                        <th className="py-2.5">Status</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-white/8">
+                      {logs.map((log) => (
+                        <tr key={log.id} className="hover:bg-white/[0.03]">
+                          <td className="py-3 pr-4 text-white/55 whitespace-nowrap">
+                            {formatDateShort(log.sentAt)}
+                          </td>
+                          <td className="py-3 pr-4">
+                            <p className="font-semibold text-white">
+                              {log.businessName || log.prospectEmail}
+                            </p>
+                            <p className="text-white/50">{log.prospectEmail}</p>
+                          </td>
+                          <td className="py-3 pr-4 whitespace-nowrap">
+                            <span className="rounded-md bg-white/[0.07] px-2 py-0.5 text-[10px] font-bold text-white/80">
+                              {log.step === 1
+                                ? "Initial"
+                                : `Follow-up #${log.step - 1}`}
+                            </span>
+                          </td>
+                          <td className="py-3 pr-4 text-white/80 max-w-xs truncate">
+                            {log.subject}
+                          </td>
+                          <td className="py-3 pr-4 font-mono text-[10px] text-white/70">
+                            <span className="uppercase font-bold text-white/85">
+                              {log.provider}
+                            </span>
+                            {log.senderEmail && (
+                              <p className="text-white/45 lowercase mt-0.5">
+                                {log.senderEmail}
+                              </p>
+                            )}
+                          </td>
+                          <td className="py-3">
+                            <span
+                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                                log.status === "sent"
+                                  ? "bg-emerald-500/20 text-emerald-300"
+                                  : log.status === "dry-run"
+                                    ? "bg-amber-500/20 text-amber-200"
+                                    : "bg-[#E81C49]/25 text-[#FF8CA4]"
+                              }`}
+                            >
+                              {log.status}
+                            </span>
+                            {log.error && (
+                              <p className="text-[10px] text-[#FF8CA4] mt-0.5">
+                                {log.error}
+                              </p>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         )}
