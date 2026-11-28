@@ -2017,10 +2017,9 @@ export default function AdminDashboard() {
                   </div>
                   <div>
                     <label className="block font-mono text-[10px] uppercase tracking-[0.15em] text-white/55 mb-1">
-                      From Sender Email (Optional)
+                      From Sender Email
                     </label>
-                    <input
-                      type="email"
+                    <select
                       value={manualEmail.fromEmail}
                       onChange={(e) =>
                         setManualEmail({
@@ -2028,9 +2027,27 @@ export default function AdminDashboard() {
                           fromEmail: e.target.value,
                         })
                       }
-                      placeholder={settings?.senderEmail || "info@katella.digital"}
-                      className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
-                    />
+                      className="w-full rounded-xl border border-white/15 bg-[#0e0205] px-3.5 py-2.5 text-xs text-white focus:border-[#E81C49] focus:outline-none"
+                    >
+                      <option value="">
+                        Auto Rotate (promotion / hello / welcome)
+                      </option>
+                      {(settings?.campaignSenderEmails?.length
+                        ? settings.campaignSenderEmails
+                        : [
+                            "promotion@katella.digital",
+                            "hello@katella.digital",
+                            "welcome@katella.digital",
+                          ]
+                      ).map((addr) => (
+                        <option key={addr} value={addr}>
+                          {addr}
+                        </option>
+                      ))}
+                      <option value="info@katella.digital">
+                        info@katella.digital (Thank-You / Support)
+                      </option>
+                    </select>
                   </div>
                   <div>
                     <label className="block font-mono text-[10px] uppercase tracking-[0.15em] text-white/55 mb-1">
@@ -2181,8 +2198,7 @@ export default function AdminDashboard() {
                     Sending as{" "}
                     <code className="text-[#FF8CA4]">
                       {manualEmail.fromEmail.trim() ||
-                        settings?.senderEmail ||
-                        "info@katella.digital"}
+                        "Auto Rotate (promotion / hello / welcome @katella.digital)"}
                     </code>{" "}
                     · Logged automatically in Send Logs
                   </p>
@@ -2895,8 +2911,15 @@ export default function AdminDashboard() {
                         <td className="py-3 pr-4 text-white/80 max-w-xs truncate">
                           {log.subject}
                         </td>
-                        <td className="py-3 pr-4 font-mono uppercase text-[10px] text-white/60">
-                          {log.provider}
+                        <td className="py-3 pr-4 font-mono text-[10px] text-white/70">
+                          <span className="uppercase font-bold text-white/85">
+                            {log.provider}
+                          </span>
+                          {log.senderEmail && (
+                            <p className="text-white/45 lowercase mt-0.5">
+                              {log.senderEmail}
+                            </p>
+                          )}
                         </td>
                         <td className="py-3">
                           <span
@@ -3025,21 +3048,6 @@ export default function AdminDashboard() {
 
                 <div>
                   <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                    Verified Domain Sender Email
-                  </label>
-                  <input
-                    type="email"
-                    value={settings.senderEmail}
-                    onChange={(e) =>
-                      setSettings({ ...settings, senderEmail: e.target.value })
-                    }
-                    placeholder="info@katella.digital"
-                    className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 text-sm text-white"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                     Company Reply-To Email
                   </label>
                   <input
@@ -3051,6 +3059,33 @@ export default function AdminDashboard() {
                     placeholder="info@katella.digital"
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 text-sm text-white"
                   />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                    Email Marketing Campaign Sender Pool (Rotates Evenly · One Per Line)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={(settings.campaignSenderEmails || []).join("\n")}
+                    onChange={(e) => {
+                      const list = e.target.value
+                        .split(/[\n,]+/)
+                        .map((s) => s.trim().toLowerCase())
+                        .filter(Boolean);
+                      setSettings({
+                        ...settings,
+                        campaignSenderEmails: list,
+                        senderEmail: list[0] || settings.senderEmail,
+                      });
+                    }}
+                    placeholder={"promotion@katella.digital\nhello@katella.digital\nwelcome@katella.digital"}
+                    className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 font-mono text-xs text-white leading-relaxed"
+                  />
+                  <p className="text-[11px] text-white/50 mt-1.5">
+                    Website Contact Form Thank-You auto-replies &amp; lead alerts always send separately from{" "}
+                    <code className="text-[#FF8CA4]">info@katella.digital</code>.
+                  </p>
                 </div>
               </div>
 

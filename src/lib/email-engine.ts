@@ -271,8 +271,35 @@ export async function sendViaResendApi(params: {
 }
 
 /**
- * Sends an email via Brevo API and/or Resend API with automatic daily quota split
- * (default: Brevo 300/day + Resend 100/day = 400/day) and automatic failover.
+ * Picks the next campaign sender email in round-robin rotation across
+ * promotion@katella.digital, hello@katella.digital, and welcome@katella.digital.
+ */
+export function resolveCampaignSenderEmail(
+  settings: OutreachSettings,
+  todayUsage?: DailyProviderUsage,
+  explicitFromEmail?: string
+): string {
+  if (explicitFromEmail?.trim()) {
+    return explicitFromEmail.trim().toLowerCase();
+  }
+  const pool = (settings.campaignSenderEmails || [])
+    .map((e) => e.trim().toLowerCase())
+    .filter((e) => e.includes("@"));
+  if (pool.length > 0) {
+    const totalToday = (todayUsage?.brevo ?? 0) + (todayUsage?.resend ?? 0);
+    return pool[totalToday % pool.length];
+  }
+  return (
+    settings.senderEmail ||
+    process.env.SENDER_EMAIL ||
+    "promotion@katella.digital"
+  );
+}
+
+/**
+ * Sends an outreach email via Brevo API and/or Resend API with automatic daily quota split
+ * (default: Brevo 300/day + Resend 100/day = 400/day), round-robin campaign sender rotation,
+ * and automatic provider failover.
  */
 export async function sendOutreachEmail(params: {
   to: string;
@@ -282,29 +309,43 @@ export async function sendOutreachEmail(params: {
   text?: string;
   settings: OutreachSettings;
   todayUsage?: DailyProviderUsage;
+  explicitFromEmail?: string;
 }): Promise<{
   ok: boolean;
   provider: "brevo" | "resend" | "dry-run";
+  fromEmail: string;
   error?: string;
 }> {
-  const { to, toName, subject, html, text, settings, todayUsage } = params;
+  const {
+    to,
+    toName,
+    subject,
+    html,
+    text,
+    settings,
+    todayUsage,
+    explicitFromEmail,
+  } = params;
 
   const hasBrevo = Boolean(process.env.BREVO_API_KEY);
   const hasResend = Boolean(process.env.RESEND_API_KEY);
 
-  if (!hasBrevo && !hasResend) {
-    console.log(`[DRY-RUN OUTREACH] To: ${to} | Subject: ${subject}`);
-    return { ok: true, provider: "dry-run" };
-  }
-
-  const fromName = settings.senderName || process.env.SENDER_NAME || "Katella Digital";
-  const fromEmail =
-    settings.senderEmail ||
-    process.env.SENDER_EMAIL ||
-    process.env.CONTACT_EMAIL ||
-    "info@katella.digital";
+  const fromName =
+    settings.senderName || process.env.SENDER_NAME || "Katella Digital";
+  const fromEmail = resolveCampaignSenderEmail(
+    settings,
+    todayUsage,
+    explicitFromEmail
+  );
   const replyToEmail =
-    settings.replyToEmail || process.env.CONTACT_EMAIL || fromEmail;
+    settings.replyToEmail || process.env.CONTACT_EMAIL || "info@katella.digital";
+
+  if (!hasBrevo && !hasResend) {
+    console.log(
+      `[DRY-RUN OUTREACH] From: ${fromEmail} | To: ${to} | Subject: ${subject}`
+    );
+    return { ok: true, provider: "dry-run", fromEmail };
+  }
 
   const brevoUsed = todayUsage?.brevo ?? 0;
   const resendUsed = todayUsage?.resend ?? 0;
@@ -343,6 +384,7 @@ export async function sendOutreachEmail(params: {
       return {
         ok: false,
         provider: hasBrevo ? "brevo" : "resend",
+        fromEmail,
         error: "Both Brevo and Resend daily quotas are reached for today.",
       };
     }
@@ -377,17 +419,18 @@ export async function sendOutreachEmail(params: {
           });
 
     if (res.ok) {
-      return { ok: true, provider };
+      return { ok: true, provider, fromEmail };
     }
     lastError = res.error || lastError;
   }
 
-  return { ok: false, provider: lastProvider, error: lastError };
+  return { ok: false, provider: lastProvider, fromEmail, error: lastError };
 }
 
 /**
- * Shared transactional helper for website Contact Form notifications & visitor auto-replies.
- * Prefers Resend API (fast transactional delivery) and falls back automatically to Brevo API.
+ * Shared transactional helper for website Contact Form notifications & visitor Thank-You emails.
+ * Strictly sends from info@katella.digital (never marketing campaign addresses),
+ * preferring Brevo/Resend with automatic failover.
  */
 export async function sendTransactionalEmail(params: {
   to: string;
@@ -405,19 +448,19 @@ export async function sendTransactionalEmail(params: {
 
   const fromName = process.env.SENDER_NAME || "Katella Digital";
   const fromEmail =
-    process.env.SENDER_EMAIL ||
+    process.env.TRANSACTIONAL_SENDER_EMAIL ||
     process.env.CONTACT_EMAIL ||
     "info@katella.digital";
   const replyToEmail =
-    params.replyToEmail || process.env.CONTACT_EMAIL || fromEmail;
+    params.replyToEmail || process.env.CONTACT_EMAIL || "info@katella.digital";
 
   if (!hasResend && !hasBrevo) {
     return { ok: true, provider: "dry-run" };
   }
 
-  // Try Resend first, fail over to Brevo if needed
-  if (hasResend) {
-    const r = await sendViaResendApi({
+  // Try Brevo first (katella.digital is verified & authenticated), fail over to Resend if needed
+  if (hasBrevo) {
+    const b = await sendViaBrevoApi({
       to: params.to,
       toName: params.toName,
       fromName,
@@ -426,11 +469,11 @@ export async function sendTransactionalEmail(params: {
       subject: params.subject,
       html: params.html,
     });
-    if (r.ok) return { ok: true, provider: "resend" };
-    if (!hasBrevo) return { ok: false, provider: "resend", error: r.error };
+    if (b.ok) return { ok: true, provider: "brevo" };
+    if (!hasResend) return { ok: false, provider: "brevo", error: b.error };
   }
 
-  const b = await sendViaBrevoApi({
+  const r = await sendViaResendApi({
     to: params.to,
     toName: params.toName,
     fromName,
@@ -439,7 +482,7 @@ export async function sendTransactionalEmail(params: {
     subject: params.subject,
     html: params.html,
   });
-  return { ok: b.ok, provider: "brevo", error: b.error };
+  return { ok: r.ok, provider: "resend", error: r.error };
 }
 
 export async function fetchBrevoLists(): Promise<{

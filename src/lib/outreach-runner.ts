@@ -317,6 +317,7 @@ export async function runOutreachBatch(options?: {
       step: nextStep,
       subject: rendered.subject,
       provider: result.provider,
+      senderEmail: result.fromEmail,
       status: result.ok
         ? result.provider === "dry-run"
           ? "dry-run"

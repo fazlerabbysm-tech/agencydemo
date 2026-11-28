@@ -60,6 +60,12 @@ export interface EmailTemplateStep {
 
 export type SendProviderMode = "auto" | "brevo" | "resend";
 
+export const DEFAULT_CAMPAIGN_SENDERS = [
+  "promotion@katella.digital",
+  "hello@katella.digital",
+  "welcome@katella.digital",
+] as const;
+
 export interface OutreachSettings {
   dailyLimit: number;
   brevoDailyLimit: number;
@@ -67,6 +73,8 @@ export interface OutreachSettings {
   sendProvider: SendProviderMode;
   senderName: string;
   senderEmail: string;
+  /** Pool of verified campaign sender emails rotated evenly across outreach & follow-ups */
+  campaignSenderEmails: string[];
   replyToEmail: string;
   autoFollowUpEnabled: boolean;
   activeBrevoListId?: number;
@@ -86,6 +94,7 @@ export interface OutreachSendLog {
   step: 1 | 2 | 3 | 4;
   subject: string;
   provider: "brevo" | "resend" | "dry-run";
+  senderEmail?: string;
   status: "sent" | "failed" | "dry-run";
   error?: string;
   sentAt: string;
@@ -191,10 +200,8 @@ export function getDefaultSettings(): OutreachSettings {
     resendDailyLimit: 100,
     sendProvider: "auto",
     senderName: process.env.SENDER_NAME || "Katella Digital",
-    senderEmail:
-      process.env.SENDER_EMAIL ||
-      process.env.CONTACT_EMAIL ||
-      "info@katella.digital",
+    senderEmail: DEFAULT_CAMPAIGN_SENDERS[0],
+    campaignSenderEmails: [...DEFAULT_CAMPAIGN_SENDERS],
     replyToEmail: process.env.CONTACT_EMAIL || "info@katella.digital",
     autoFollowUpEnabled: true,
   };
@@ -249,6 +256,16 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
       ? rawSettings.sendProvider
       : "auto";
 
+  const hydratedPool =
+    Array.isArray(rawSettings?.campaignSenderEmails) &&
+    rawSettings.campaignSenderEmails.some(
+      (e) => typeof e === "string" && e.includes("@")
+    )
+      ? rawSettings.campaignSenderEmails
+          .map((e) => String(e).trim().toLowerCase())
+          .filter((e) => e.includes("@"))
+      : [...DEFAULT_CAMPAIGN_SENDERS];
+
   return {
     leads: Array.isArray(raw.leads) ? raw.leads : base.leads,
     prospects: Array.isArray(raw.prospects) ? raw.prospects : base.prospects,
@@ -259,6 +276,7 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
     settings: {
       ...base.settings,
       ...(rawSettings || {}),
+      campaignSenderEmails: hydratedPool,
       sendProvider: validProvider,
     },
     dailyCounts:

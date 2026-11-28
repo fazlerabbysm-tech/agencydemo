@@ -303,6 +303,12 @@ export async function POST(req: NextRequest) {
           ? s.sendProvider
           : db.settings.sendProvider;
 
+      const nextPool = Array.isArray(s.campaignSenderEmails)
+        ? s.campaignSenderEmails
+            .map((e) => String(e).trim().toLowerCase())
+            .filter((e) => e.includes("@"))
+        : db.settings.campaignSenderEmails;
+
       db.settings = {
         ...db.settings,
         brevoDailyLimit: brevoLimit,
@@ -319,9 +325,12 @@ export async function POST(req: NextRequest) {
             ? s.senderName.trim()
             : db.settings.senderName,
         senderEmail:
-          typeof s.senderEmail === "string" && s.senderEmail.trim()
+          nextPool[0] ||
+          (typeof s.senderEmail === "string" && s.senderEmail.trim()
             ? s.senderEmail.trim()
-            : db.settings.senderEmail,
+            : db.settings.senderEmail),
+        campaignSenderEmails:
+          nextPool.length > 0 ? nextPool : db.settings.campaignSenderEmails,
         replyToEmail:
           typeof s.replyToEmail === "string" && s.replyToEmail.trim()
             ? s.replyToEmail.trim()
@@ -391,6 +400,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         success: sendRes.ok,
         provider: sendRes.provider,
+        fromEmail: sendRes.fromEmail,
         error: sendRes.error,
       });
     }
@@ -453,9 +463,6 @@ export async function POST(req: NextRequest) {
         ["auto", "brevo", "resend"].includes(payload.provider)
           ? { sendProvider: payload.provider }
           : {}),
-        ...(payload.fromEmail?.trim()
-          ? { senderEmail: payload.fromEmail.trim() }
-          : {}),
       };
 
       const todayKey = getTodayKey();
@@ -478,6 +485,7 @@ export async function POST(req: NextRequest) {
         text: rendered.text,
         settings: effectiveSettings,
         todayUsage,
+        explicitFromEmail: payload.fromEmail?.trim() || undefined,
       });
 
       const sentAt = new Date().toISOString();
@@ -490,6 +498,7 @@ export async function POST(req: NextRequest) {
         step,
         subject: rendered.subject,
         provider: sendRes.provider,
+        senderEmail: sendRes.fromEmail,
         status: sendRes.ok
           ? sendRes.provider === "dry-run"
             ? "dry-run"
@@ -512,7 +521,7 @@ export async function POST(req: NextRequest) {
         success: sendRes.ok,
         provider: sendRes.provider,
         subject: rendered.subject,
-        fromEmail: effectiveSettings.senderEmail,
+        fromEmail: sendRes.fromEmail,
         error: sendRes.error,
         log: logEntry,
         stats: countOutreachStats(db),
@@ -588,6 +597,7 @@ export async function POST(req: NextRequest) {
         step: nextStep,
         subject: rendered.subject,
         provider: sendRes.provider,
+        senderEmail: sendRes.fromEmail,
         status: sendRes.ok
           ? sendRes.provider === "dry-run"
             ? "dry-run"
@@ -629,6 +639,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         success: sendRes.ok,
         provider: sendRes.provider,
+        fromEmail: sendRes.fromEmail,
         step: nextStep,
         error: sendRes.error,
         prospect,
