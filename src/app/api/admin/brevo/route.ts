@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { readAdminDb, writeAdminDb } from "@/lib/admin-store";
 import { fetchBrevoLists } from "@/lib/email-engine";
-import { syncBrevoListIntoDb } from "@/lib/outreach-runner";
+import { countOutreachStats, syncBrevoListIntoDb } from "@/lib/outreach-runner";
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -48,6 +48,9 @@ export async function POST(req: NextRequest) {
       added: syncRes.added,
       updated: syncRes.updated,
       totalProspects: db.prospects.length,
+      prospects: db.prospects,
+      stats: countOutreachStats(db),
+      settings: db.settings,
     });
   } catch (err) {
     return NextResponse.json(

@@ -206,7 +206,7 @@ export default function AdminDashboard() {
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<AdminTab>("leads");
+  const [activeTab, setActiveTab] = useState<AdminTab>("outreach");
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(
     null
   );
@@ -520,14 +520,19 @@ export default function AdminDashboard() {
         fetched?: number;
         added?: number;
         updated?: number;
+        prospects?: OutreachProspect[];
+        stats?: OutreachStats;
+        settings?: OutreachSettings;
         error?: string;
       };
       if (res.ok && d.success) {
+        if (Array.isArray(d.prospects)) setProspects(d.prospects);
+        if (d.stats) setStats(d.stats);
+        if (d.settings) setSettings(d.settings);
         showToast(
           "ok",
           `Synced ${d.fetched} contacts from Brevo (${d.added} new, ${d.updated} updated).`
         );
-        await loadAllData();
       } else {
         showToast("err", d.error || "Brevo sync failed.");
       }
@@ -1111,6 +1116,64 @@ export default function AdminDashboard() {
             </p>
           </div>
         </div>
+
+        {/* Live Integration & Storage Status Strip */}
+        {integrations && (
+          <div className="flex flex-wrap items-center gap-2.5 text-[11px]">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium ${
+                brevoConnected
+                  ? "border-emerald-400/35 bg-emerald-500/12 text-emerald-300"
+                  : "border-amber-400/35 bg-amber-500/12 text-amber-200"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  brevoConnected ? "bg-emerald-400" : "bg-amber-400"
+                }`}
+              />
+              {brevoConnected
+                ? `Brevo Connected (${brevoLists.length} lists)`
+                : "Brevo API Key Missing in Vercel"}
+            </span>
+
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium ${
+                integrations.resendConfigured
+                  ? "border-emerald-400/35 bg-emerald-500/12 text-emerald-300"
+                  : "border-amber-400/35 bg-amber-500/12 text-amber-200"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  integrations.resendConfigured ? "bg-emerald-400" : "bg-amber-400"
+                }`}
+              />
+              {integrations.resendConfigured
+                ? "Resend Connected"
+                : "Resend API Key Missing in Vercel"}
+            </span>
+
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium ${
+                integrations.storageMode === "upstash-redis"
+                  ? "border-emerald-400/35 bg-emerald-500/12 text-emerald-300"
+                  : "border-amber-400/35 bg-amber-500/12 text-amber-200"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  integrations.storageMode === "upstash-redis"
+                    ? "bg-emerald-400"
+                    : "bg-amber-400"
+                }`}
+              />
+              {integrations.storageMode === "upstash-redis"
+                ? "Cloud Storage: Upstash Redis (Persistent)"
+                : "Temporary Storage — Connect Upstash Redis in Vercel to Persist Synced Lists"}
+            </span>
+          </div>
+        )}
 
         {/* Navigation Tabs */}
         <div className="flex flex-wrap items-center gap-2 border-b border-white/12 pb-3">
