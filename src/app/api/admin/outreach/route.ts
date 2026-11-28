@@ -135,6 +135,11 @@ type OutreachActionPayload =
       prospectId: string;
       stepOverride?: 1 | 2 | 3 | 4;
       provider?: SendProviderMode;
+    }
+  | {
+      action: "send_selected_chunk";
+      prospectIds: string[];
+      provider?: SendProviderMode;
     };
 
 export async function POST(req: NextRequest) {
@@ -654,6 +659,143 @@ export async function POST(req: NextRequest) {
         error: sendRes.error,
         prospect,
         log: logEntry,
+        stats: countOutreachStats(db),
+      });
+    }
+
+    if (payload.action === "send_selected_chunk") {
+      const ids = Array.isArray(payload.prospectIds)
+        ? payload.prospectIds.slice(0, 10)
+        : [];
+      if (ids.length === 0) {
+        return NextResponse.json(
+          { error: "No prospects selected." },
+          { status: 400 }
+        );
+      }
+
+      const effectiveSettings: OutreachSettings = {
+        ...db.settings,
+        ...(payload.provider &&
+        ["auto", "brevo", "resend"].includes(payload.provider)
+          ? { sendProvider: payload.provider }
+          : {}),
+      };
+
+      const todayKey = getTodayKey();
+      const todayUsage: DailyProviderUsage = db.dailyProviderCounts[
+        todayKey
+      ] || { brevo: 0, resend: 0 };
+      db.dailyProviderCounts[todayKey] = todayUsage;
+
+      const updatedProspects: OutreachProspect[] = [];
+      const chunkLogs: OutreachSendLog[] = [];
+      let sent = 0;
+      let failed = 0;
+      let skipped = 0;
+
+      for (const pid of ids) {
+        const prospect = db.prospects.find((p) => p.id === pid);
+        if (
+          !prospect ||
+          prospect.status === "unsubscribed" ||
+          prospect.status === "replied" ||
+          prospect.stage >= 4
+        ) {
+          skipped++;
+          continue;
+        }
+
+        const nextStep = Math.min(4, prospect.stage + 1) as 1 | 2 | 3 | 4;
+        const template =
+          db.templates.find((t) => t.step === nextStep) || db.templates[0];
+        if (!template) {
+          skipped++;
+          continue;
+        }
+
+        const chosenFromEmail = resolveCampaignSenderEmail(
+          effectiveSettings,
+          todayUsage
+        );
+        const rendered = renderPersonalizedEmail(
+          template,
+          prospect,
+          effectiveSettings,
+          chosenFromEmail
+        );
+        const sendRes = await sendOutreachEmail({
+          to: prospect.email,
+          toName: prospect.firstName || prospect.businessName,
+          subject: rendered.subject,
+          html: rendered.html,
+          text: rendered.text,
+          settings: effectiveSettings,
+          todayUsage,
+          explicitFromEmail: chosenFromEmail,
+        });
+
+        const sentAt = new Date().toISOString();
+        const logEntry: OutreachSendLog = {
+          id: generateId("log"),
+          prospectId: prospect.id,
+          prospectEmail: prospect.email,
+          businessName: prospect.businessName,
+          step: nextStep,
+          subject: rendered.subject,
+          provider: sendRes.provider,
+          senderEmail: sendRes.fromEmail,
+          status: sendRes.ok
+            ? sendRes.provider === "dry-run"
+              ? "dry-run"
+              : "sent"
+            : "failed",
+          error: sendRes.error,
+          sentAt,
+        };
+        chunkLogs.push(logEntry);
+        db.logs.unshift(logEntry);
+
+        if (sendRes.ok) {
+          sent++;
+          if (sendRes.provider === "brevo") todayUsage.brevo++;
+          if (sendRes.provider === "resend") todayUsage.resend++;
+          db.dailyCounts[todayKey] = (db.dailyCounts[todayKey] || 0) + 1;
+
+          prospect.stage = nextStep;
+          prospect.lastSentAt = sentAt;
+          prospect.lastError = undefined;
+
+          if (nextStep >= 4) {
+            prospect.status = "completed";
+            prospect.nextFollowUpAt = undefined;
+          } else {
+            prospect.status = "active";
+            const followingTemplate = db.templates.find(
+              (t) => t.step === ((nextStep + 1) as 2 | 3 | 4)
+            );
+            const delayDays = Math.max(1, followingTemplate?.delayDays ?? 3);
+            prospect.nextFollowUpAt = new Date(
+              Date.now() + delayDays * 24 * 60 * 60 * 1000
+            ).toISOString();
+          }
+        } else {
+          failed++;
+          prospect.lastError = sendRes.error;
+        }
+
+        updatedProspects.push(prospect);
+      }
+
+      await writeAdminDb(db);
+
+      return NextResponse.json({
+        success: true,
+        sent,
+        failed,
+        skipped,
+        updatedProspects,
+        logs: chunkLogs,
         stats: countOutreachStats(db),
       });
     }

@@ -1,0 +1,24 @@
+{
+  "name": "Katella Digital Command Center",
+  "short_name": "Katella CRM",
+  "description": "Katella Digital private leads, newsletter, and email outreach dashboard.",
+  "start_url": "/kd-ops-e89e7671d09edd4b",
+  "scope": "/kd-ops-e89e7671d09edd4b",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060000",
+  "theme_color": "#9A0E28",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/email-logo.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}

@@ -257,7 +257,17 @@ export default function AdminDashboard() {
     "all" | "stage0" | "stage1" | "stage2" | "stage3" | "stage4" | "due" | "replied"
   >("all");
   const [prospectPage, setProspectPage] = useState<number>(1);
+  const [prospectsPerPage, setProspectsPerPage] = useState<number>(50);
   const [pageJumpInput, setPageJumpInput] = useState<string>("");
+  const [selectedProspectIds, setSelectedProspectIds] = useState<string[]>([]);
+  const [sendingSelected, setSendingSelected] = useState(false);
+  const [selectedProgress, setSelectedProgress] = useState({
+    done: 0,
+    total: 0,
+    sent: 0,
+    failed: 0,
+  });
+  const stopSelectedRef = useRef(false);
   const [sendingProspectId, setSendingProspectId] = useState<string | null>(null);
   const [showManualComposer, setShowManualComposer] = useState(false);
   const [sendingManual, setSendingManual] = useState(false);
@@ -1158,21 +1168,154 @@ export default function AdminDashboard() {
     });
   }, [prospects, prospectQuery, prospectStageFilter]);
 
-  const PROSPECTS_PER_PAGE = 20;
+  const PAGE_SIZE_OPTIONS = [20, 50, 100, 200] as const;
   const totalProspectPages = Math.max(
     1,
-    Math.ceil(filteredProspects.length / PROSPECTS_PER_PAGE)
+    Math.ceil(filteredProspects.length / prospectsPerPage)
   );
   const safeProspectPage = Math.min(
     Math.max(1, prospectPage),
     totalProspectPages
   );
-  const pageStartIdx = (safeProspectPage - 1) * PROSPECTS_PER_PAGE;
+  const pageStartIdx = (safeProspectPage - 1) * prospectsPerPage;
   const paginatedProspects = useMemo(
     () =>
-      filteredProspects.slice(pageStartIdx, pageStartIdx + PROSPECTS_PER_PAGE),
-    [filteredProspects, pageStartIdx]
+      filteredProspects.slice(pageStartIdx, pageStartIdx + prospectsPerPage),
+    [filteredProspects, pageStartIdx, prospectsPerPage]
   );
+
+  const selectedIdSet = useMemo(
+    () => new Set(selectedProspectIds),
+    [selectedProspectIds]
+  );
+
+  const isProspectEligible = (p: OutreachProspect) =>
+    p.status !== "unsubscribed" && p.status !== "replied" && p.stage < 4;
+
+  const eligibleOnPage = useMemo(
+    () => paginatedProspects.filter(isProspectEligible),
+    [paginatedProspects]
+  );
+
+  const allEligibleOnPageSelected =
+    eligibleOnPage.length > 0 &&
+    eligibleOnPage.every((p) => selectedIdSet.has(p.id));
+
+  const toggleProspectSelection = (id: string) => {
+    setSelectedProspectIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const toggleSelectPage = () => {
+    if (allEligibleOnPageSelected) {
+      const pageIds = new Set(eligibleOnPage.map((p) => p.id));
+      setSelectedProspectIds((prev) => prev.filter((id) => !pageIds.has(id)));
+    } else {
+      setSelectedProspectIds((prev) => {
+        const merged = new Set(prev);
+        for (const p of eligibleOnPage) merged.add(p.id);
+        return Array.from(merged);
+      });
+    }
+  };
+
+  const selectQuickCount = (count: number) => {
+    setProspectsPerPage(count);
+    setProspectPage(1);
+    const eligible = filteredProspects
+      .filter(isProspectEligible)
+      .slice(0, count)
+      .map((p) => p.id);
+    setSelectedProspectIds(eligible);
+    if (eligible.length > 0) {
+      showToast("ok", `Selected ${eligible.length} eligible prospects.`);
+    } else {
+      showToast("err", "No eligible prospects available in this view.");
+    }
+  };
+
+  const handleSendSelectedStepByStep = async () => {
+    const queue = [...selectedProspectIds];
+    if (queue.length === 0 || sendingSelected) return;
+
+    stopSelectedRef.current = false;
+    setSendingSelected(true);
+    setSelectedProgress({ done: 0, total: queue.length, sent: 0, failed: 0 });
+
+    let done = 0;
+    let totalSent = 0;
+    let totalFailed = 0;
+    const CHUNK_SIZE = 5;
+
+    try {
+      for (let i = 0; i < queue.length; i += CHUNK_SIZE) {
+        if (stopSelectedRef.current) {
+          showToast(
+            "ok",
+            `Paused after sending ${totalSent} of ${queue.length} selected emails.`
+          );
+          break;
+        }
+        const chunk = queue.slice(i, i + CHUNK_SIZE);
+        const res = await fetch("/api/admin/outreach", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "send_selected_chunk",
+            prospectIds: chunk,
+          }),
+        });
+        const d = (await res.json()) as {
+          success?: boolean;
+          sent?: number;
+          failed?: number;
+          updatedProspects?: OutreachProspect[];
+          logs?: OutreachSendLog[];
+          stats?: OutreachStats;
+          error?: string;
+        };
+
+        if (!res.ok) {
+          showToast("err", d.error || "Chunk send failed.");
+          break;
+        }
+
+        totalSent += d.sent ?? 0;
+        totalFailed += d.failed ?? 0;
+        done += chunk.length;
+        setSelectedProgress({
+          done,
+          total: queue.length,
+          sent: totalSent,
+          failed: totalFailed,
+        });
+
+        if (d.updatedProspects?.length) {
+          const map = new Map(d.updatedProspects.map((p) => [p.id, p]));
+          setProspects((prev) => prev.map((p) => map.get(p.id) || p));
+        }
+        if (d.logs?.length) {
+          setLogs((prev) => [...d.logs!, ...prev].slice(0, 120));
+        }
+        if (d.stats) setStats(d.stats);
+
+        const chunkSet = new Set(chunk);
+        setSelectedProspectIds((prev) => prev.filter((id) => !chunkSet.has(id)));
+      }
+
+      if (!stopSelectedRef.current) {
+        showToast(
+          "ok",
+          `Finished step-by-step send: ${totalSent} sent${totalFailed > 0 ? `, ${totalFailed} failed` : ""}.`
+        );
+      }
+    } catch {
+      showToast("err", "Network error during step-by-step sending.");
+    } finally {
+      setSendingSelected(false);
+    }
+  };
 
   const prospectPageNumbers = useMemo(() => {
     const pages: Array<number | "ellipsis"> = [];
@@ -1554,7 +1697,7 @@ export default function AdminDashboard() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-md">
+        <div className="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 sm:max-w-md">
           <div
             className={`rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-2xl flex items-center gap-2.5 ${
               toast.type === "ok"
@@ -1573,7 +1716,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Right Main Content Area */}
-      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-6">
+      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-5 lg:py-6 pb-28 lg:pb-16 space-y-5 lg:space-y-6">
         {/* Desktop Active View Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
@@ -2214,6 +2357,22 @@ export default function AdminDashboard() {
                       }
                       className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3 py-2.5 text-xs font-semibold text-white"
                     />
+                    <div className="mt-1.5 flex items-center gap-1">
+                      {PAGE_SIZE_OPTIONS.map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => setBatchTargetCount(n)}
+                          className={`flex-1 rounded-md border py-1 font-mono text-[10px] font-bold transition-colors cursor-pointer ${
+                            batchTargetCount === n
+                              ? "border-[#FF6B8A] bg-[#E81C49]/85 text-white"
+                              : "border-white/12 bg-white/[0.04] text-white/65 hover:text-white hover:bg-white/[0.1]"
+                          }`}
+                        >
+                          {n}
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="flex items-end">
@@ -2708,26 +2867,139 @@ export default function AdminDashboard() {
               </div>
 
               {filteredProspects.length > 0 && (
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/55 font-mono">
-                  <span>
-                    Showing{" "}
-                    <strong className="text-white">
-                      {pageStartIdx + 1}–
-                      {Math.min(
-                        pageStartIdx + PROSPECTS_PER_PAGE,
-                        filteredProspects.length
+                <div className="space-y-3">
+                  {/* Bulk Selection + Quick 20 / 50 / 100 / 200 Controls */}
+                  <div className="rounded-2xl border border-white/12 bg-white/[0.03] p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={toggleSelectPage}
+                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          allEligibleOnPageSelected
+                            ? "border-[#FF6B8A] bg-[#E81C49]/25 text-white"
+                            : "border-white/15 bg-white/[0.05] hover:bg-white/[0.12] text-white/85"
+                        }`}
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        {allEligibleOnPageSelected
+                          ? `Unselect Page (${eligibleOnPage.length})`
+                          : `Select Page (${eligibleOnPage.length})`}
+                      </button>
+
+                      <div className="flex items-center gap-1">
+                        <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/45 mr-1">
+                          Quick Select:
+                        </span>
+                        {PAGE_SIZE_OPTIONS.map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            onClick={() => selectQuickCount(n)}
+                            className="rounded-lg border border-white/15 bg-white/[0.05] hover:border-[#FF6B8A]/60 hover:bg-[#E81C49]/20 px-2.5 py-1 font-mono text-[11px] font-bold text-white/85 hover:text-white transition-colors cursor-pointer"
+                          >
+                            {n}
+                          </button>
+                        ))}
+                      </div>
+
+                      {selectedProspectIds.length > 0 && !sendingSelected && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProspectIds([])}
+                          className="text-xs text-white/55 hover:text-white underline underline-offset-2 cursor-pointer"
+                        >
+                          Clear ({selectedProspectIds.length})
+                        </button>
                       )}
-                    </strong>{" "}
-                    of{" "}
-                    <strong className="text-white">
-                      {filteredProspects.length.toLocaleString()}
-                    </strong>{" "}
-                    prospects · Page{" "}
-                    <strong className="text-[#FF8CA4]">
-                      {safeProspectPage}
-                    </strong>{" "}
-                    of {totalProspectPages} (20 / page)
-                  </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {sendingSelected ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            stopSelectedRef.current = true;
+                          }}
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-amber-400/50 bg-amber-500/20 px-4 py-2 text-xs font-bold text-amber-200 cursor-pointer"
+                        >
+                          <Pause className="h-3.5 w-3.5" />
+                          Stop Sending ({selectedProgress.done}/
+                          {selectedProgress.total})
+                        </button>
+                      ) : (
+                        selectedProspectIds.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => void handleSendSelectedStepByStep()}
+                            className="kd-cta-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-bold text-white cursor-pointer"
+                          >
+                            <Send className="h-3.5 w-3.5" />
+                            Send Selected ({selectedProspectIds.length}) Step by
+                            Step
+                          </button>
+                        )
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Live Step-by-Step Bulk Sending Progress Bar */}
+                  {sendingSelected && selectedProgress.total > 0 && (
+                    <div className="rounded-2xl border border-[#FF6B8A]/45 bg-[#C71F42]/18 p-4 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-white">
+                        <span className="inline-flex items-center gap-2 font-semibold">
+                          <Loader2 className="h-4 w-4 animate-spin text-[#FF8CA4]" />
+                          Step-by-step sending: {selectedProgress.done} /{" "}
+                          {selectedProgress.total}
+                        </span>
+                        <span className="font-mono text-[11px] text-white/80">
+                          Sent: {selectedProgress.sent} · Failed:{" "}
+                          {selectedProgress.failed}
+                        </span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#FF3363] to-[#C71F42] transition-all duration-300"
+                          style={{
+                            width: `${Math.min(
+                              100,
+                              Math.round(
+                                (selectedProgress.done /
+                                  selectedProgress.total) *
+                                  100
+                              )
+                            )}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/55 font-mono">
+                    <span>
+                      Showing{" "}
+                      <strong className="text-white">
+                        {pageStartIdx + 1}–
+                        {Math.min(
+                          pageStartIdx + prospectsPerPage,
+                          filteredProspects.length
+                        )}
+                      </strong>{" "}
+                      of{" "}
+                      <strong className="text-white">
+                        {filteredProspects.length.toLocaleString()}
+                      </strong>{" "}
+                      prospects · Page{" "}
+                      <strong className="text-[#FF8CA4]">
+                        {safeProspectPage}
+                      </strong>{" "}
+                      of {totalProspectPages} ({prospectsPerPage} / page)
+                    </span>
+                    {selectedProspectIds.length > 0 && (
+                      <span className="text-[#FF8CA4] font-semibold">
+                        {selectedProspectIds.length} selected for sending
+                      </span>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -2737,10 +3009,173 @@ export default function AdminDashboard() {
                 </div>
               ) : (
                 <>
-                  <div className="overflow-x-auto">
+                  {/* MOBILE APP CARD VIEW (< 768px) */}
+                  <div className="md:hidden space-y-3">
+                    {paginatedProspects.map((p, idx) => {
+                      const rowNumber = pageStartIdx + idx + 1;
+                      const st = stageLabel(p);
+                      const isSendingThis = sendingProspectId === p.id;
+                      const canInstantSend = isProspectEligible(p);
+                      const isChecked = selectedIdSet.has(p.id);
+                      const nextStepLabel =
+                        p.stage === 0
+                          ? "Send Email 1"
+                          : p.stage === 1
+                            ? "Send FU #1 (D3)"
+                            : p.stage === 2
+                              ? "Send FU #2 (D7)"
+                              : "Send FU #3 (D15)";
+
+                      return (
+                        <div
+                          key={p.id}
+                          className={`rounded-2xl border p-4 space-y-3 transition-colors ${
+                            isChecked
+                              ? "border-[#FF6B8A]/70 bg-[#E81C49]/12"
+                              : "border-white/12 bg-white/[0.03]"
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <label className="flex items-start gap-3 min-w-0 cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                disabled={!canInstantSend || sendingSelected}
+                                onChange={() => toggleProspectSelection(p.id)}
+                                className="mt-1 h-4 w-4 rounded accent-[#E81C49] shrink-0 cursor-pointer disabled:opacity-30"
+                              />
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="font-mono text-[10px] text-white/45">
+                                    #{rowNumber}
+                                  </span>
+                                  <p className="font-semibold text-sm text-white truncate">
+                                    {p.businessName || "Unnamed Business"}
+                                  </p>
+                                </div>
+                                <p className="text-xs text-white/65 break-all mt-0.5">
+                                  {p.firstName ? `${p.firstName} · ` : ""}
+                                  {p.email}
+                                </p>
+                              </div>
+                            </label>
+                            <span
+                              className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${st.cls}`}
+                            >
+                              {st.text}
+                            </span>
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-1">
+                              {(
+                                [
+                                  { step: 1, tag: "E1" },
+                                  { step: 2, tag: "D3" },
+                                  { step: 3, tag: "D7" },
+                                  { step: 4, tag: "D15" },
+                                ] as const
+                              ).map((node) => {
+                                const done = p.stage >= node.step;
+                                const isNext =
+                                  p.status === "active" &&
+                                  p.stage + 1 === node.step;
+                                return (
+                                  <span
+                                    key={node.step}
+                                    className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold border ${
+                                      done
+                                        ? "border-emerald-400/45 bg-emerald-500/20 text-emerald-200"
+                                        : isNext
+                                          ? "border-[#FF6B8A]/60 bg-[#E81C49]/20 text-[#FF9AB0]"
+                                          : "border-white/10 bg-white/[0.03] text-white/35"
+                                    }`}
+                                  >
+                                    {node.tag}
+                                  </span>
+                                );
+                              })}
+                            </div>
+
+                            {p.nextFollowUpAt && (
+                              <span className="inline-flex items-center gap-1 text-[11px] text-white/70">
+                                <Clock className="h-3 w-3 text-[#FF4D73]" />
+                                {formatDateShort(p.nextFollowUpAt)}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2 pt-1">
+                            {canInstantSend && (
+                              <button
+                                type="button"
+                                disabled={isSendingThis || sendingSelected}
+                                onClick={() =>
+                                  void handleSendSingleFollowUp(p)
+                                }
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FF6B8A]/50 bg-[#E81C49]/90 hover:bg-[#ff2b59] px-3 py-2 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+                              >
+                                {isSendingThis ? (
+                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                ) : (
+                                  <Send className="h-3.5 w-3.5" />
+                                )}
+                                {nextStepLabel}
+                              </button>
+                            )}
+                            {p.status !== "replied" && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  void updateProspect(p.id, {
+                                    status: "replied",
+                                  })
+                                }
+                                className="inline-flex items-center justify-center gap-1 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 cursor-pointer"
+                              >
+                                <Check className="h-3.5 w-3.5" />
+                                Replied
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => void openProspectEmailPreview(p)}
+                              aria-label="Preview email"
+                              className="h-9 w-9 rounded-xl border border-white/15 bg-white/[0.05] flex items-center justify-center text-white/80 cursor-pointer"
+                            >
+                              <Eye className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void deleteProspect(p.id)}
+                              aria-label="Delete prospect"
+                              className="h-9 w-9 rounded-xl border border-white/12 bg-white/[0.04] flex items-center justify-center text-white/60 hover:text-white cursor-pointer"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* DESKTOP TABLE VIEW (>= 768px) */}
+                  <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-white/12 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                          <th className="py-3 pr-2 w-9">
+                            <input
+                              type="checkbox"
+                              checked={allEligibleOnPageSelected}
+                              disabled={
+                                eligibleOnPage.length === 0 || sendingSelected
+                              }
+                              onChange={toggleSelectPage}
+                              aria-label="Select all eligible on page"
+                              className="h-4 w-4 rounded accent-[#E81C49] cursor-pointer disabled:opacity-30"
+                            />
+                          </th>
                           <th className="py-3 pr-3 w-12">#</th>
                           <th className="py-3 pr-4">Business &amp; Contact</th>
                           <th className="py-3 pr-4">Business Type &amp; Problem</th>
@@ -2754,10 +3189,8 @@ export default function AdminDashboard() {
                           const rowNumber = pageStartIdx + idx + 1;
                           const st = stageLabel(p);
                           const isSendingThis = sendingProspectId === p.id;
-                          const canInstantSend =
-                            p.status !== "unsubscribed" &&
-                            p.status !== "replied" &&
-                            p.stage < 4;
+                          const canInstantSend = isProspectEligible(p);
+                          const isChecked = selectedIdSet.has(p.id);
                           const nextStepLabel =
                             p.stage === 0
                               ? "Send Email 1"
@@ -2770,8 +3203,22 @@ export default function AdminDashboard() {
                           return (
                             <tr
                               key={p.id}
-                              className="hover:bg-white/[0.03] transition-colors"
+                              className={`transition-colors ${
+                                isChecked
+                                  ? "bg-[#E81C49]/10"
+                                  : "hover:bg-white/[0.03]"
+                              }`}
                             >
+                              <td className="py-3.5 pr-2 align-top">
+                                <input
+                                  type="checkbox"
+                                  checked={isChecked}
+                                  disabled={!canInstantSend || sendingSelected}
+                                  onChange={() => toggleProspectSelection(p.id)}
+                                  aria-label={`Select ${p.businessName || p.email}`}
+                                  className="mt-0.5 h-4 w-4 rounded accent-[#E81C49] cursor-pointer disabled:opacity-30"
+                                />
+                              </td>
                               <td className="py-3.5 pr-3 align-top font-mono text-[11px] text-white/45 tabular-nums">
                                 #{rowNumber}
                               </td>
@@ -2861,7 +3308,9 @@ export default function AdminDashboard() {
                                   {canInstantSend && (
                                     <button
                                       type="button"
-                                      disabled={isSendingThis}
+                                      disabled={
+                                        isSendingThis || sendingSelected
+                                      }
                                       onClick={() =>
                                         void handleSendSingleFollowUp(p)
                                       }
@@ -2938,15 +3387,15 @@ export default function AdminDashboard() {
                     </table>
                   </div>
 
-                  {/* Pagination Navigation Bar (20 per page) */}
-                  {totalProspectPages > 1 && (
-                    <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  {/* Bottom Pagination + Per-Page Selector (20 / 50 / 100 / 200) */}
+                  <div className="pt-4 border-t border-white/10 flex flex-col lg:flex-row items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
                       <p className="font-mono text-[11px] text-white/55">
                         Showing{" "}
                         <span className="text-white font-semibold">
                           {pageStartIdx + 1}–
                           {Math.min(
-                            pageStartIdx + PROSPECTS_PER_PAGE,
+                            pageStartIdx + prospectsPerPage,
                             filteredProspects.length
                           )}
                         </span>{" "}
@@ -2957,6 +3406,32 @@ export default function AdminDashboard() {
                         (Page {safeProspectPage} / {totalProspectPages})
                       </p>
 
+                      {/* Per-page selector: 20 / 50 / 100 / 200 */}
+                      <div className="inline-flex items-center gap-1 rounded-xl border border-white/12 bg-white/[0.03] p-1">
+                        <span className="px-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">
+                          Per page:
+                        </span>
+                        {PAGE_SIZE_OPTIONS.map((size) => (
+                          <button
+                            key={size}
+                            type="button"
+                            onClick={() => {
+                              setProspectsPerPage(size);
+                              setProspectPage(1);
+                            }}
+                            className={`rounded-lg px-2 py-1 font-mono text-[11px] font-bold transition-colors cursor-pointer ${
+                              prospectsPerPage === size
+                                ? "bg-[#E81C49] text-white"
+                                : "text-white/65 hover:text-white hover:bg-white/[0.08]"
+                            }`}
+                          >
+                            {size}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {totalProspectPages > 1 && (
                       <div className="flex flex-wrap items-center justify-center gap-1.5">
                         <button
                           type="button"
@@ -3027,8 +3502,8 @@ export default function AdminDashboard() {
                           </button>
                         </form>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </>
               )}
             </div>
@@ -3360,6 +3835,56 @@ export default function AdminDashboard() {
           </div>
         )}
       </main>
+
+      {/* Mobile App Bottom Navigation Bar (< 1024px) */}
+      <nav
+        aria-label="Mobile dashboard navigation"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/12 bg-[#080103]/95 backdrop-blur-2xl px-2 py-1.5"
+      >
+        <div className="grid grid-cols-5 gap-1 max-w-lg mx-auto">
+          {sidebarItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            const shortLabel =
+              item.id === "leads"
+                ? "Leads"
+                : item.id === "newsletter"
+                  ? "News"
+                  : item.id === "outreach"
+                    ? "Outreach"
+                    : item.id === "logs"
+                      ? "Logs"
+                      : "Settings";
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileSidebarOpen(false);
+                }}
+                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 px-1 transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[#E81C49]/22 text-[#FF8CA4]"
+                    : "text-white/60 hover:text-white"
+                }`}
+              >
+                <Icon
+                  className={`h-4 w-4 ${active ? "text-[#FF4D73]" : ""}`}
+                />
+                <span className="text-[10px] font-semibold leading-none">
+                  {shortLabel}
+                </span>
+                {typeof item.badge === "number" && item.badge > 0 && (
+                  <span className="absolute top-1 right-1.5 min-w-[16px] h-4 rounded-full bg-[#E81C49] px-1 text-[9px] font-mono font-bold text-white flex items-center justify-center">
+                    {item.badge > 999 ? "999+" : item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       {/* Bulk CSV Import Modal */}
       {showCsvModal && (
