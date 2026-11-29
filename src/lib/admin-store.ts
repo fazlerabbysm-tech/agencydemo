@@ -150,65 +150,65 @@ export function getDefaultTemplates(): EmailTemplateStep[] {
   return [
     {
       step: 1,
-      label: "Email 1 — Local Visibility Note (Day 0 · Manual)",
+      label: "Email 1 — Business Growth & Visibility (Day 0 · Manual)",
       delayDays: 0,
-      subject: "{{business_name}}",
+      subject: "Quick question for {{business_name}}",
       headline: "",
       body: `Hi {{first_name}},
 
-I came across {{business_name}} while looking up {{business_type}} companies in {{city}}.
+I came across {{business_name}} and wanted to reach out directly.
 
-We noticed a few quick things around how {{business_name}} shows up on Google Maps, Google Search, and AI tools like ChatGPT and Gemini when people nearby look for a {{business_type}}.
+We help businesses like {{business_name}} bring in more consistent customer inquiries by strengthening how they show up on Google Search, Google Maps, and AI tools like ChatGPT and Gemini.
 
-Would you mind if I share what we found on a quick 10-minute call this week?`,
+I put together a few straightforward observations on where {{business_name}} has room to grow — would you be open to a brief 10-minute conversation this week so I can share the numbers with you?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 2,
-      label: "Follow-up #1 — Local Search Numbers (Day 3 · Auto)",
+      label: "Follow-up #1 — Data-Backed Consultation (Day 3 · Auto)",
       delayDays: 3,
-      subject: "Re: {{business_name}}",
+      subject: "Re: Quick question for {{business_name}}",
       headline: "",
       body: `Hi {{first_name}},
 
-Just checking back on my note from a few days ago.
+Just following up on my note from a few days ago in case it got buried during a busy week.
 
-I pulled the local search numbers for {{city}} on Google Maps and AI search so you can see where {{business_name}} currently shows up and where local calls are going.
+Most business owners we speak with are surprised once they see the actual search data behind how customers are finding companies like {{business_name}} on Google and AI search — and how a few focused adjustments can turn that into steady inquiries.
 
-Open to a quick 10-minute walkthrough sometime this week?`,
+Happy to walk you through the data for {{business_name}} on a quick, no-pressure consultation so you can see exactly where things stand today. Would a short chat this week work?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 3,
-      label: "Follow-up #2 — Paid Search Option (Day 7 · Auto)",
+      label: "Follow-up #2 — Google Ads & Faster Growth (Day 7 · Auto)",
       delayDays: 4,
-      subject: "Different idea for {{business_name}}",
+      subject: "Another growth angle for {{business_name}}",
       headline: "",
       body: `Hi {{first_name}},
 
-If organic search isn't a focus for {{business_name}} right now and you'd rather bring in calls sooner, we also handle targeted Google search ads for {{business_type}} teams.
+If long-term SEO isn't a priority for {{business_name}} right now and you'd rather bring in qualified customer inquiries sooner, we also manage targeted Google Ads and conversion-focused pages (we recently helped a service company generate 3.8x more booked jobs this way).
 
-Happy to walk through the local search volume and rough cost per call in {{city}} on a short call so you have the numbers in front of you.
+On a brief consultation, I can walk through real search demand and rough cost-per-inquiry numbers so you can see whether search visibility, Google Ads, or a mix makes the most sense for {{business_name}}.
 
-Worth a quick chat next week?`,
+Open to a quick conversation next week?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 4,
-      label: "Follow-up #3 — Final Note (Day 15 · Auto)",
+      label: "Follow-up #3 — Final Note & Visibility Audit (Day 15 · Auto)",
       delayDays: 8,
-      subject: "One last note for {{business_name}}",
+      subject: "Closing the loop for {{business_name}}",
       headline: "",
       body: `Hi {{first_name}},
 
-I'll leave you alone after this one — looks like timing isn't right at the moment.
+I haven't heard back, so I won't keep filling up your inbox — I'll assume now isn't the right time.
 
-If you ever want a fresh set of eyes on your Google Maps, AI search, Google Ads, or website setup for {{business_name}}, just reply here anytime and I'll put a quick review together for you.
+Whenever growing {{business_name}} through Google Search, Google Maps, AI tools like ChatGPT and Gemini, Google Ads, or a stronger website moves up your list, feel free to reply here anytime. I'd be glad to put together a complimentary data-backed audit and consultation for {{business_name}}.
 
-Hope the rest of the month goes well for you and the team.`,
+Wishing you and the team at {{business_name}} a great rest of the month.`,
       ctaText: "",
       ctaUrl: "",
     },
