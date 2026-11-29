@@ -1717,7 +1717,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Right Main Content Area */}
-      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-5 lg:py-6 pb-28 lg:pb-16 space-y-5 lg:space-y-6">
+      <main className="flex-1 min-w-0 px-3 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 pb-32 lg:pb-16 space-y-4 sm:space-y-5 lg:space-y-6">
         {/* Desktop Active View Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
@@ -2327,41 +2327,42 @@ export default function AdminDashboard() {
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setShowManualComposer((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                    className={`h-10 sm:h-9 inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-full border px-3 sm:px-3.5 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                       showManualComposer
                         ? "border-[#FF6B8A] bg-[#E81C49] text-white shadow-[0_6px_20px_rgba(232,28,73,0.4)]"
                         : "border-[#E81C49]/45 bg-[#C71F42]/20 hover:bg-[#C71F42]/35 text-white"
                     }`}
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#FF8CA4]" /> Manual / Test
-                    Email
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#FF8CA4]" />
+                    <span>Manual Email</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowTemplateEditorModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                    className="h-10 sm:h-9 inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3 sm:px-3.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#FF8CA4]" /> Edit
-                    4-Step Copy
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FF8CA4]" />
+                    <span>Edit 4-Step Copy</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowAddProspect((v) => !v)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                    className="h-10 sm:h-9 inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3 sm:px-3.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
                   >
-                    <Plus className="h-3.5 w-3.5 text-[#FF4D73]" /> Add Prospect
+                    <Plus className="h-3.5 w-3.5 shrink-0 text-[#FF4D73]" />
+                    <span>Add Prospect</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowCsvModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                    className="h-10 sm:h-9 inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-full border border-white/18 bg-white/[0.06] hover:bg-white/[0.14] px-3 sm:px-3.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
                   >
-                    <Upload className="h-3.5 w-3.5 text-[#FF4D73]" /> Bulk CSV
-                    Import
+                    <Upload className="h-3.5 w-3.5 shrink-0 text-[#FF4D73]" />
+                    <span>Bulk CSV</span>
                   </button>
                 </div>
               </div>
@@ -2858,7 +2859,7 @@ export default function AdminDashboard() {
             )}
 
             {/* Prospects Table & Live Follow-up Stage Pipeline */}
-            <div className="kd-obsidian-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div className="kd-obsidian-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="font-display font-bold text-base text-white flex items-center gap-2">
@@ -2885,32 +2886,32 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              {/* Follow-up Stage Filter Pills */}
-              <div className="flex flex-wrap items-center gap-2 pb-1">
+              {/* Follow-up Stage Filter Pills (horizontal swipe on mobile) */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {(
                   [
                     { id: "all", label: `All (${prospects.length})` },
                     {
                       id: "stage0",
-                      label: `Queued · Not Sent (${stageCounts.stage0})`,
+                      label: `Queued (${stageCounts.stage0})`,
                     },
                     {
                       id: "stage1",
-                      label: `Email 1 Sent (${stageCounts.stage1})`,
+                      label: `Email 1 (${stageCounts.stage1})`,
                     },
                     {
                       id: "stage2",
-                      label: `FU #1 Sent (${stageCounts.stage2})`,
+                      label: `Day 3 (${stageCounts.stage2})`,
                     },
                     {
                       id: "stage3",
-                      label: `FU #2 Sent (${stageCounts.stage3})`,
+                      label: `Day 7 (${stageCounts.stage3})`,
                     },
                     {
                       id: "stage4",
-                      label: `FU #3 Done (${stageCounts.stage4})`,
+                      label: `Done (${stageCounts.stage4})`,
                     },
-                    { id: "due", label: `Due Now (${stageCounts.due})` },
+                    { id: "due", label: `Due (${stageCounts.due})` },
                     {
                       id: "replied",
                       label: `Replied (${stageCounts.replied})`,
@@ -2926,9 +2927,9 @@ export default function AdminDashboard() {
                         setProspectStageFilter(pill.id);
                         setProspectPage(1);
                       }}
-                      className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`shrink-0 whitespace-nowrap h-8 rounded-full border px-3 text-[11px] font-semibold transition-all cursor-pointer ${
                         active
-                          ? "border-[#FF6B8A] bg-[#E81C49] text-white"
+                          ? "border-[#FF6B8A] bg-[#E81C49] text-white shadow-[0_4px_14px_rgba(232,28,73,0.38)]"
                           : "border-white/12 bg-white/[0.04] text-white/70 hover:text-white hover:bg-white/[0.1]"
                       }`}
                     >
@@ -2941,60 +2942,64 @@ export default function AdminDashboard() {
               {filteredProspects.length > 0 && (
                 <div className="space-y-3">
                   {/* Bulk Selection + Quick 20 / 50 / 100 / 200 Controls */}
-                  <div className="rounded-2xl border border-white/12 bg-white/[0.03] p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={toggleSelectPage}
-                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                          allEligibleOnPageSelected
-                            ? "border-[#FF6B8A] bg-[#E81C49]/25 text-white"
-                            : "border-white/15 bg-white/[0.05] hover:bg-white/[0.12] text-white/85"
-                        }`}
-                      >
-                        <Check className="h-3.5 w-3.5" />
-                        {allEligibleOnPageSelected
-                          ? `Unselect Page (${eligibleOnPage.length})`
-                          : `Select Page (${eligibleOnPage.length})`}
-                      </button>
-
-                      <div className="flex items-center gap-1">
-                        <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/45 mr-1">
-                          Quick Select:
-                        </span>
-                        {PAGE_SIZE_OPTIONS.map((n) => (
-                          <button
-                            key={n}
-                            type="button"
-                            onClick={() => selectQuickCount(n)}
-                            className="rounded-lg border border-white/15 bg-white/[0.05] hover:border-[#FF6B8A]/60 hover:bg-[#E81C49]/20 px-2.5 py-1 font-mono text-[11px] font-bold text-white/85 hover:text-white transition-colors cursor-pointer"
-                          >
-                            {n}
-                          </button>
-                        ))}
-                      </div>
-
-                      {selectedProspectIds.length > 0 && !sendingSelected && (
+                  <div className="rounded-2xl border border-white/12 bg-white/[0.03] p-3 sm:p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => setSelectedProspectIds([])}
-                          className="text-xs text-white/55 hover:text-white underline underline-offset-2 cursor-pointer"
+                          onClick={toggleSelectPage}
+                          className={`flex-1 sm:flex-none h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                            allEligibleOnPageSelected
+                              ? "border-[#FF6B8A] bg-[#E81C49]/25 text-white"
+                              : "border-white/15 bg-white/[0.05] hover:bg-white/[0.12] text-white/85"
+                          }`}
                         >
-                          Clear ({selectedProspectIds.length})
+                          <Check className="h-3.5 w-3.5 shrink-0" />
+                          {allEligibleOnPageSelected
+                            ? `Unselect Page (${eligibleOnPage.length})`
+                            : `Select Page (${eligibleOnPage.length})`}
                         </button>
-                      )}
+
+                        {selectedProspectIds.length > 0 && !sendingSelected && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProspectIds([])}
+                            className="h-9 shrink-0 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.1] px-3 text-xs font-semibold text-white/70 hover:text-white whitespace-nowrap cursor-pointer"
+                          >
+                            Clear ({selectedProspectIds.length})
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-white/45 shrink-0">
+                          Quick:
+                        </span>
+                        <div className="grid grid-cols-4 sm:flex items-center gap-1 flex-1 sm:flex-none">
+                          {PAGE_SIZE_OPTIONS.map((n) => (
+                            <button
+                              key={n}
+                              type="button"
+                              onClick={() => selectQuickCount(n)}
+                              className="h-8 rounded-lg border border-white/14 bg-white/[0.05] hover:border-[#FF6B8A]/60 hover:bg-[#E81C49]/20 px-2.5 font-mono text-[11px] font-bold text-white/85 hover:text-white transition-colors cursor-pointer"
+                            >
+                              {n}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex items-center gap-2">
                       {sendingSelected ? (
                         <button
                           type="button"
                           onClick={() => {
                             stopSelectedRef.current = true;
                           }}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-amber-400/50 bg-amber-500/20 px-4 py-2 text-xs font-bold text-amber-200 cursor-pointer"
+                          className="w-full sm:w-auto h-10 sm:h-9 inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-full border border-amber-400/50 bg-amber-500/20 px-4 text-xs font-bold text-amber-200 whitespace-nowrap cursor-pointer"
                         >
-                          <Pause className="h-3.5 w-3.5" />
+                          <Pause className="h-3.5 w-3.5 shrink-0" />
                           Stop Sending ({selectedProgress.done}/
                           {selectedProgress.total})
                         </button>
@@ -3003,10 +3008,10 @@ export default function AdminDashboard() {
                           <button
                             type="button"
                             onClick={() => void handleSendSelectedStepByStep()}
-                            className="kd-cta-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-bold text-white cursor-pointer"
+                            className="kd-cta-glow w-full sm:w-auto h-10 sm:h-9 inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-full px-4 sm:px-5 text-xs font-bold text-white whitespace-nowrap cursor-pointer"
                           >
-                            <Send className="h-3.5 w-3.5" />
-                            Send Selected ({selectedProspectIds.length}) Step by
+                            <Send className="h-3.5 w-3.5 shrink-0" />
+                            Send {selectedProspectIds.length} Selected Step by
                             Step
                           </button>
                         )
@@ -3016,11 +3021,11 @@ export default function AdminDashboard() {
 
                   {/* Live Step-by-Step Bulk Sending Progress Bar */}
                   {sendingSelected && selectedProgress.total > 0 && (
-                    <div className="rounded-2xl border border-[#FF6B8A]/45 bg-[#C71F42]/18 p-4 space-y-2.5">
+                    <div className="rounded-2xl border border-[#FF6B8A]/45 bg-[#C71F42]/18 p-3.5 sm:p-4 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-white">
                         <span className="inline-flex items-center gap-2 font-semibold">
                           <Loader2 className="h-4 w-4 animate-spin text-[#FF8CA4]" />
-                          Step-by-step sending: {selectedProgress.done} /{" "}
+                          Sending: {selectedProgress.done} /{" "}
                           {selectedProgress.total}
                         </span>
                         <span className="font-mono text-[11px] text-white/80">
@@ -3046,7 +3051,7 @@ export default function AdminDashboard() {
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/55 font-mono">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-white/55 font-mono">
                     <span>
                       Showing{" "}
                       <strong className="text-white">
@@ -3060,15 +3065,15 @@ export default function AdminDashboard() {
                       <strong className="text-white">
                         {filteredProspects.length.toLocaleString()}
                       </strong>{" "}
-                      prospects · Page{" "}
+                      · Pg{" "}
                       <strong className="text-[#FF8CA4]">
                         {safeProspectPage}
-                      </strong>{" "}
-                      of {totalProspectPages} ({prospectsPerPage} / page)
+                      </strong>
+                      /{totalProspectPages} ({prospectsPerPage}/pg)
                     </span>
                     {selectedProspectIds.length > 0 && (
                       <span className="text-[#FF8CA4] font-semibold">
-                        {selectedProspectIds.length} selected for sending
+                        {selectedProspectIds.length} selected
                       </span>
                     )}
                   </div>
@@ -3082,63 +3087,76 @@ export default function AdminDashboard() {
               ) : (
                 <>
                   {/* MOBILE APP CARD VIEW (< 768px) */}
-                  <div className="md:hidden space-y-3">
+                  <div className="md:hidden space-y-2.5">
                     {paginatedProspects.map((p, idx) => {
                       const rowNumber = pageStartIdx + idx + 1;
                       const st = stageLabel(p);
                       const isSendingThis = sendingProspectId === p.id;
                       const canInstantSend = isProspectEligible(p);
                       const isChecked = selectedIdSet.has(p.id);
-                      const nextStepLabel =
+                      const mobileSendLabel =
                         p.stage === 0
                           ? "Send Email 1"
                           : p.stage === 1
-                            ? "Send FU #1 (D3)"
+                            ? "Send Day 3"
                             : p.stage === 2
-                              ? "Send FU #2 (D7)"
-                              : "Send FU #3 (D15)";
+                              ? "Send Day 7"
+                              : "Send Day 15";
 
                       return (
                         <div
                           key={p.id}
-                          className={`rounded-2xl border p-4 space-y-3 transition-colors ${
+                          className={`rounded-2xl border p-3.5 space-y-3 transition-all ${
                             isChecked
-                              ? "border-[#FF6B8A]/70 bg-[#E81C49]/12"
-                              : "border-white/12 bg-white/[0.03]"
+                              ? "border-[#FF6B8A]/70 bg-[#E81C49]/14 shadow-[0_6px_22px_rgba(232,28,73,0.16)]"
+                              : "border-white/10 bg-white/[0.03]"
                           }`}
                         >
-                          <div className="flex items-start justify-between gap-3">
-                            <label className="flex items-start gap-3 min-w-0 cursor-pointer">
-                              <input
-                                type="checkbox"
-                                checked={isChecked}
-                                disabled={!canInstantSend || sendingSelected}
-                                onChange={() => toggleProspectSelection(p.id)}
-                                className="mt-1 h-4 w-4 rounded accent-[#E81C49] shrink-0 cursor-pointer disabled:opacity-30"
-                              />
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="font-mono text-[10px] text-white/45">
+                          {/* Top Header Row: Custom Checkbox + Business/Email + Status Pill */}
+                          <div className="flex items-start gap-2.5">
+                            <button
+                              type="button"
+                              role="checkbox"
+                              aria-checked={isChecked}
+                              aria-label={`Select ${p.businessName || p.email}`}
+                              disabled={!canInstantSend || sendingSelected}
+                              onClick={() => toggleProspectSelection(p.id)}
+                              className={`mt-0.5 h-5 w-5 shrink-0 rounded-md border flex items-center justify-center transition-all cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed ${
+                                isChecked
+                                  ? "border-[#FF6B8A] bg-[#E81C49] text-white shadow-[0_0_10px_rgba(232,28,73,0.5)]"
+                                  : "border-white/25 bg-white/[0.06] hover:border-[#FF6B8A]/60"
+                              }`}
+                            >
+                              {isChecked && (
+                                <Check className="h-3 w-3 stroke-[3]" />
+                              )}
+                            </button>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                  <span className="font-mono text-[10px] text-white/40 shrink-0">
                                     #{rowNumber}
                                   </span>
-                                  <p className="font-semibold text-sm text-white truncate">
+                                  <p className="font-semibold text-[13.5px] leading-snug text-white truncate">
                                     {p.businessName || "Unnamed Business"}
                                   </p>
                                 </div>
-                                <p className="text-xs text-white/65 break-all mt-0.5">
-                                  {p.firstName ? `${p.firstName} · ` : ""}
-                                  {p.email}
-                                </p>
+                                <span
+                                  className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-none whitespace-nowrap ${st.cls}`}
+                                >
+                                  {st.text}
+                                </span>
                               </div>
-                            </label>
-                            <span
-                              className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${st.cls}`}
-                            >
-                              {st.text}
-                            </span>
+                              <p className="text-[11.5px] text-white/55 truncate mt-0.5">
+                                {p.firstName ? `${p.firstName} · ` : ""}
+                                {p.email}
+                              </p>
+                            </div>
                           </div>
 
-                          <div className="flex flex-wrap items-center justify-between gap-2">
+                          {/* Sequence Stage Pills + Next Schedule */}
+                          <div className="flex items-center justify-between gap-2 pl-7">
                             <div className="flex items-center gap-1">
                               {(
                                 [
@@ -3155,12 +3173,12 @@ export default function AdminDashboard() {
                                 return (
                                   <span
                                     key={node.step}
-                                    className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold border ${
+                                    className={`inline-flex items-center justify-center h-5 rounded-md px-1.5 font-mono text-[9.5px] font-bold border ${
                                       done
-                                        ? "border-emerald-400/45 bg-emerald-500/20 text-emerald-200"
+                                        ? "border-emerald-400/40 bg-emerald-500/18 text-emerald-200"
                                         : isNext
-                                          ? "border-[#FF6B8A]/60 bg-[#E81C49]/20 text-[#FF9AB0]"
-                                          : "border-white/10 bg-white/[0.03] text-white/35"
+                                          ? "border-[#FF6B8A]/55 bg-[#E81C49]/18 text-[#FF9AB0]"
+                                          : "border-white/10 bg-white/[0.02] text-white/30"
                                     }`}
                                   >
                                     {node.tag}
@@ -3170,14 +3188,15 @@ export default function AdminDashboard() {
                             </div>
 
                             {p.nextFollowUpAt && (
-                              <span className="inline-flex items-center gap-1 text-[11px] text-white/70">
-                                <Clock className="h-3 w-3 text-[#FF4D73]" />
+                              <span className="inline-flex items-center gap-1 text-[10.5px] text-white/60 whitespace-nowrap">
+                                <Clock className="h-3 w-3 text-[#FF4D73] shrink-0" />
                                 {formatDateShort(p.nextFollowUpAt)}
                               </span>
                             )}
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-2 pt-1">
+                          {/* Uniform Single-Line Native App Action Bar (all h-9) */}
+                          <div className="flex items-center gap-1.5 pt-2.5 border-t border-white/[0.07]">
                             {canInstantSend && (
                               <button
                                 type="button"
@@ -3185,14 +3204,18 @@ export default function AdminDashboard() {
                                 onClick={() =>
                                   void handleSendSingleFollowUp(p)
                                 }
-                                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#FF6B8A]/50 bg-[#E81C49]/90 hover:bg-[#ff2b59] px-3 py-2 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+                                className="flex-1 min-w-0 h-9 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#E81C49] to-[#C71F42] hover:from-[#ff2b59] hover:to-[#d9234a] border border-[#FF6B8A]/40 px-3 text-[12px] font-semibold text-white whitespace-nowrap shadow-[0_4px_14px_rgba(232,28,73,0.32)] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
                               >
                                 {isSendingThis ? (
-                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                  <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
                                 ) : (
-                                  <Send className="h-3.5 w-3.5" />
+                                  <Send className="h-3.5 w-3.5 shrink-0" />
                                 )}
-                                {nextStepLabel}
+                                <span className="truncate">
+                                  {isSendingThis
+                                    ? "Sending..."
+                                    : mobileSendLabel}
+                                </span>
                               </button>
                             )}
                             {p.status !== "replied" && (
@@ -3203,17 +3226,17 @@ export default function AdminDashboard() {
                                     status: "replied",
                                   })
                                 }
-                                className="inline-flex items-center justify-center gap-1 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 cursor-pointer"
+                                className="shrink-0 h-9 inline-flex items-center justify-center gap-1 rounded-xl border border-emerald-400/30 bg-emerald-500/12 hover:bg-emerald-500/22 px-2.5 text-[11.5px] font-semibold text-emerald-300 whitespace-nowrap active:scale-[0.98] transition-all cursor-pointer"
                               >
-                                <Check className="h-3.5 w-3.5" />
-                                Replied
+                                <Check className="h-3.5 w-3.5 shrink-0" />
+                                <span>Replied</span>
                               </button>
                             )}
                             <button
                               type="button"
                               onClick={() => void openProspectEmailPreview(p)}
                               aria-label="Preview email"
-                              className="h-9 w-9 rounded-xl border border-white/15 bg-white/[0.05] flex items-center justify-center text-white/80 cursor-pointer"
+                              className="shrink-0 h-9 w-9 rounded-xl border border-white/14 bg-white/[0.05] hover:bg-white/[0.12] flex items-center justify-center text-white/80 active:scale-[0.96] transition-all cursor-pointer"
                             >
                               <Eye className="h-4 w-4" />
                             </button>
@@ -3221,7 +3244,7 @@ export default function AdminDashboard() {
                               type="button"
                               onClick={() => void deleteProspect(p.id)}
                               aria-label="Delete prospect"
-                              className="h-9 w-9 rounded-xl border border-white/12 bg-white/[0.04] flex items-center justify-center text-white/60 hover:text-white cursor-pointer"
+                              className="shrink-0 h-9 w-9 rounded-xl border border-white/10 bg-white/[0.03] hover:border-[#FF4D73]/40 hover:bg-[#C71F42]/20 flex items-center justify-center text-white/55 hover:text-[#FF8CA4] active:scale-[0.96] transition-all cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -3956,6 +3979,78 @@ export default function AdminDashboard() {
           </div>
         )}
       </main>
+
+      {/* Floating Mobile Bulk-Send Action Bar (thumb-friendly, above bottom nav) */}
+      {activeTab === "outreach" &&
+        (selectedProspectIds.length > 0 || sendingSelected) && (
+          <div className="md:hidden fixed bottom-[66px] left-3 right-3 z-30">
+            <div className="rounded-2xl border border-[#FF6B8A]/45 bg-[#120206]/95 backdrop-blur-2xl p-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.65)] flex items-center gap-2">
+              {sendingSelected ? (
+                <>
+                  <div className="min-w-0 flex-1 px-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-white mb-1">
+                      <span className="inline-flex items-center gap-1.5 truncate">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#FF8CA4] shrink-0" />
+                        Sending {selectedProgress.done}/{selectedProgress.total}
+                      </span>
+                      <span className="font-mono text-[10px] text-white/70 shrink-0">
+                        {selectedProgress.sent} ok
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#FF3363] to-[#C71F42] transition-all duration-300"
+                        style={{
+                          width: `${
+                            selectedProgress.total > 0
+                              ? Math.min(
+                                  100,
+                                  Math.round(
+                                    (selectedProgress.done /
+                                      selectedProgress.total) *
+                                      100
+                                  )
+                                )
+                              : 0
+                          }%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopSelectedRef.current = true;
+                    }}
+                    className="shrink-0 h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-500/20 px-3 text-xs font-bold text-amber-200 whitespace-nowrap cursor-pointer"
+                  >
+                    <Pause className="h-3.5 w-3.5" />
+                    Stop
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProspectIds([])}
+                    aria-label="Clear selection"
+                    className="shrink-0 h-10 w-10 rounded-xl border border-white/14 bg-white/[0.06] flex items-center justify-center text-white/75 cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleSendSelectedStepByStep()}
+                    className="kd-cta-glow flex-1 h-10 inline-flex items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold text-white whitespace-nowrap cursor-pointer"
+                  >
+                    <Send className="h-3.5 w-3.5 shrink-0" />
+                    Send {selectedProspectIds.length} Selected Step by Step
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
 
       {/* Mobile App Bottom Navigation Bar (< 1024px) */}
       <nav
