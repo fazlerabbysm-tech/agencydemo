@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
+import { buildBrandedOutreachEmailHtml } from "@/lib/contact-email-templates";
 import type {
   DailyProviderUsage,
   EmailTemplateStep,
@@ -20,15 +21,6 @@ export interface BrevoMappedContact {
   problem: string;
   city: string;
   website: string;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }
 
 function interpolateTokens(
@@ -74,9 +66,9 @@ export function resolveSenderSignOff(
 }
 
 /**
- * Renders outreach emails in 100% pure plain-text format (zero HTML footer,
- * zero images, zero buttons, zero links, zero tracking pixels) to maximize
- * Gmail Primary Inbox placement. `html` is returned only for the dashboard preview modal.
+ * Renders outreach emails with the unified Katella Digital luxury crimson header
+ * and signature footer (matching Contact Form Thank-You emails) plus a clean
+ * plain-text fallback.
  */
 export function renderPersonalizedEmail(
   template: EmailTemplateStep,
@@ -89,43 +81,40 @@ export function renderPersonalizedEmail(
 ): { subject: string; html: string; text: string } {
   const subject = interpolateTokens(template.subject, prospect);
   const plainBody = interpolateTokens(template.body, prospect).trim();
+  const resolvedBusinessName = prospect.businessName?.trim() || "your business";
+  const rawHeadline =
+    template.headline?.trim() ||
+    subject.replace(/^Re:\s*/i, "").trim() ||
+    `A quick note for ${resolvedBusinessName}`;
+  const headline = interpolateTokens(rawHeadline, prospect);
   const signOffName = resolveSenderSignOff(
     fromEmail || settings.senderEmail,
     settings.senderName
   );
+  const siteBaseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url
+  ).replace(/\/$/, "");
+  const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.region} ${siteConfig.address.postalCode}, ${siteConfig.address.country}`;
 
-  const text = `${plainBody}\n\nThanks,\n${signOffName}\nKatella Digital · Anaheim, CA\n${siteConfig.phone}`;
+  const text = `${plainBody}\n\nBest regards,\n${signOffName}\nKatella Digital\n${fullAddress}\n${siteConfig.phone}\n\nReply anytime to chat — or reply "Not interested" if you'd prefer not to hear from us again.`;
 
-  // Clean plain-text preview HTML (used only in dashboard preview modal; outreach sends pure text/plain)
-  const paragraphsHtml = plainBody
+  const bodyParagraphs = plainBody
     .split(/\n{2,}/)
-    .map((block) => {
-      const trimmed = block.trim();
-      if (!trimmed) return "";
-      const escaped = escapeHtml(trimmed).replace(/\n/g, "<br />");
-      return `<p style="margin:0 0 14px 0;">${escaped}</p>`;
-    })
-    .join("");
+    .map((block) => block.trim())
+    .filter(Boolean);
 
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>${escapeHtml(subject)}</title>
-</head>
-<body style="margin:0;padding:24px;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#1a1a1a;">
-  <div style="max-width:600px;">
-    ${paragraphsHtml}
-    <p style="margin:18px 0 0 0;">
-      Thanks,<br />
-      ${escapeHtml(signOffName)}<br />
-      <span style="color:#555555;font-size:14px;">Katella Digital &middot; Anaheim, CA</span><br />
-      <span style="color:#555555;font-size:14px;">${escapeHtml(siteConfig.phone)}</span>
-    </p>
-  </div>
-</body>
-</html>`;
+  const html = buildBrandedOutreachEmailHtml({
+    siteBaseUrl,
+    subject,
+    headline,
+    subtitle:
+      resolvedBusinessName !== "your business"
+        ? `Prepared for ${resolvedBusinessName}`
+        : "Katella Digital",
+    bodyParagraphs,
+    highlightBusinessName: resolvedBusinessName,
+    signOffName,
+  });
 
   return { subject, html, text };
 }
@@ -394,7 +383,7 @@ export async function sendOutreachEmail(params: {
             subject,
             html,
             text,
-            plainTextOnly: Boolean(text),
+            plainTextOnly: false,
           })
         : await sendViaResendApi({
             to,
@@ -405,7 +394,7 @@ export async function sendOutreachEmail(params: {
             subject,
             html,
             text,
-            plainTextOnly: Boolean(text),
+            plainTextOnly: false,
           });
 
     if (res.ok) {

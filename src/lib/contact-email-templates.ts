@@ -112,6 +112,130 @@ export function buildBrandedSignatureFooterHtml(
 }
 
 /**
+ * Branded Katella Digital HTML shell for 4-step outreach emails,
+ * matching the Contact Form Thank-You luxury crimson header & signature footer
+ * while keeping copy personal, concise, and free of heavy promotional links/buttons.
+ */
+export function buildBrandedOutreachEmailHtml(params: {
+  siteBaseUrl: string;
+  subject: string;
+  headline: string;
+  subtitle?: string;
+  bodyParagraphs: string[];
+  highlightBusinessName?: string;
+  signOffName: string;
+}): string {
+  const safeBase = params.siteBaseUrl.replace(/\/$/, "");
+  const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.region} ${siteConfig.address.postalCode}, ${siteConfig.address.country}`;
+  const safeAddress = escapeHtml(fullAddress);
+  const safePhoneDisplay = escapeHtml(siteConfig.phone);
+  const headerLogoRow = buildBrandLogoRow(safeBase, "header");
+  const footerLogoRow = buildBrandLogoRow(safeBase, "footer");
+  const socialIconsHtml = buildSocialIconsHtml(safeBase);
+  const safeHeadline = escapeHtml(params.headline);
+  const safeSubtitle = params.subtitle ? escapeHtml(params.subtitle) : "";
+  const safeSignOff = escapeHtml(params.signOffName);
+
+  const bizTarget = params.highlightBusinessName?.trim();
+  const formatParagraph = (raw: string): string => {
+    let escaped = escapeHtml(raw).replace(/\n/g, "<br />");
+    if (bizTarget && bizTarget.length >= 2 && bizTarget.toLowerCase() !== "your business") {
+      const escapedBiz = escapeHtml(bizTarget);
+      const regex = new RegExp(
+        escapedBiz.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+        "g"
+      );
+      escaped = escaped.replace(
+        regex,
+        `<strong style="color:#16070b;font-weight:700;">${escapedBiz}</strong>`
+      );
+    }
+    return escaped;
+  };
+
+  const paragraphsHtml = params.bodyParagraphs
+    .map((block, idx) => {
+      const trimmed = block.trim();
+      if (!trimmed) return "";
+      const isGreeting = idx === 0 && /^hi\s+/i.test(trimmed);
+      const marginBottom = isGreeting ? "16px" : "18px";
+      return `<p style="margin:0 0 ${marginBottom} 0;color:${isGreeting ? "#16070b" : "#351a21"};">${formatParagraph(trimmed)}</p>`;
+    })
+    .join("\n              ");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>${escapeHtml(params.subject)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f6eef0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f6eef0;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #ead8dd;box-shadow:0 14px 36px rgba(47,0,10,0.08);">
+          <!-- Top Branded Crimson Satin Header -->
+          <tr>
+            <td style="background:#1c0207;background:linear-gradient(125deg,#060000 0%,#2F000A 36%,#9A0E28 74%,#C71F42 100%);padding:28px 34px 26px 34px;text-align:left;">
+              ${headerLogoRow}
+              ${
+                safeSubtitle
+                  ? `<p style="margin:0 0 7px 0;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ff9ab0;">${safeSubtitle}</p>`
+                  : ""
+              }
+              <h1 style="margin:0;font-size:21px;line-height:1.3;font-weight:800;color:#ffffff;letter-spacing:-0.35px;">
+                ${safeHeadline}
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Clean Editorial Body -->
+          <tr>
+            <td style="padding:32px 34px 28px 34px;color:#231015;font-size:15px;line-height:1.72;">
+              ${paragraphsHtml}
+
+              <!-- Personal Sign-Off -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:24px 0 0 0;border-top:1px solid #f0dfe4;">
+                <tr>
+                  <td style="padding-top:18px;font-size:14.5px;line-height:1.65;color:#231015;">
+                    <p style="margin:0 0 2px 0;color:#5c3c45;">Best regards,</p>
+                    <p style="margin:0;font-size:15.5px;font-weight:800;color:#16070b;">${safeSignOff}</p>
+                    <p style="margin:2px 0 0 0;font-size:13px;color:#8a122c;font-weight:600;">Katella Digital</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Matching Luxury Crimson Signature Footer -->
+          <tr>
+            <td style="background:#140206;background:linear-gradient(135deg,#080002 0%,#26020B 52%,#6A0A20 100%);border-top:3px solid #C71F42;padding:26px 34px 24px 34px;color:rgba(255,255,255,0.85);font-size:13px;line-height:1.65;">
+              ${footerLogoRow}
+
+              <p style="margin:14px 0 4px 0;color:#f7e6ea;font-size:13.5px;line-height:1.6;">
+                <a href="https://maps.google.com/?q=1660+W+Palm+Ln,+Anaheim,+CA+92802" target="_blank" rel="noopener noreferrer" style="color:#f7e6ea;text-decoration:none;">${safeAddress}</a>
+              </p>
+              <p style="margin:0 0 18px 0;font-size:13.5px;line-height:1.6;">
+                <a href="${escapeHtml(siteConfig.phoneHref)}" style="color:#ff9ab0;text-decoration:none;font-weight:700;">${safePhoneDisplay}</a>
+              </p>
+
+              ${socialIconsHtml}
+
+              <p style="margin:18px 0 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:11.5px;line-height:1.55;color:rgba(255,220,228,0.62);">
+                Sent directly by ${safeSignOff} at Katella Digital. Reply anytime to chat — or reply &ldquo;Not interested&rdquo; if you&apos;d prefer not to hear from us again.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+/**
  * Branded Thank-You confirmation email sent from info@katella.digital
  * whenever a visitor submits any contact/inquiry form on katella.digital.
  */

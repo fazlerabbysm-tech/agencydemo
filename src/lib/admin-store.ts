@@ -153,7 +153,7 @@ export function getDefaultTemplates(): EmailTemplateStep[] {
       label: "Email 1 — Business Growth & Visibility (Day 0 · Manual)",
       delayDays: 0,
       subject: "Quick question for {{business_name}}",
-      headline: "",
+      headline: "A quick growth idea for {{business_name}}",
       body: `Hi {{first_name}},
 
 I came across {{business_name}} and wanted to reach out directly.
@@ -169,7 +169,7 @@ I put together a few straightforward observations on where {{business_name}} has
       label: "Follow-up #1 — Data-Backed Consultation (Day 3 · Auto)",
       delayDays: 3,
       subject: "Re: Quick question for {{business_name}}",
-      headline: "",
+      headline: "Following up on {{business_name}}",
       body: `Hi {{first_name}},
 
 Just following up on my note from a few days ago in case it got buried during a busy week.
@@ -185,7 +185,7 @@ Happy to walk you through the data for {{business_name}} on a quick, no-pressure
       label: "Follow-up #2 — Google Ads & Faster Growth (Day 7 · Auto)",
       delayDays: 4,
       subject: "Another growth angle for {{business_name}}",
-      headline: "",
+      headline: "Another growth angle for {{business_name}}",
       body: `Hi {{first_name}},
 
 If long-term SEO isn't a priority for {{business_name}} right now and you'd rather bring in qualified customer inquiries sooner, we also manage targeted Google Ads and conversion-focused pages (we recently helped a service company generate 3.8x more booked jobs this way).
@@ -201,7 +201,7 @@ Open to a quick conversation next week?`,
       label: "Follow-up #3 — Final Note & Visibility Audit (Day 15 · Auto)",
       delayDays: 8,
       subject: "Closing the loop for {{business_name}}",
-      headline: "",
+      headline: "Leaving the door open for {{business_name}}",
       body: `Hi {{first_name}},
 
 I haven't heard back, so I won't keep filling up your inbox — I'll assume now isn't the right time.

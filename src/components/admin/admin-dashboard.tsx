@@ -4168,9 +4168,24 @@ export default function AdminDashboard() {
               </div>
 
               <div>
+                <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                  Header Headline
+                </label>
+                <input
+                  type="text"
+                  value={activeTemplate.headline}
+                  onChange={(e) =>
+                    updateTemplateField("headline", e.target.value)
+                  }
+                  placeholder="e.g. A quick growth idea for {{business_name}}"
+                  className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-2.5 text-sm text-white focus:border-[#E81C49] focus:outline-none"
+                />
+              </div>
+
+              <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
-                    Plain-Text Message Body
+                    Message Body
                   </label>
                   <div className="flex flex-wrap gap-1">
                     {MERGE_TOKENS.slice(0, 4).map((t) => (
@@ -4191,7 +4206,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
                 <textarea
-                  rows={9}
+                  rows={8}
                   value={activeTemplate.body}
                   onChange={(e) =>
                     updateTemplateField("body", e.target.value)
@@ -4199,8 +4214,8 @@ export default function AdminDashboard() {
                   className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-3.5 py-3 text-sm text-white leading-relaxed focus:border-[#E81C49] focus:outline-none"
                 />
                 <p className="text-[11px] text-white/45 mt-1.5">
-                  Sent as pure plain-text (no HTML footer, images, or tracking
-                  pixels) for highest Primary Inbox placement.
+                  Wrapped automatically in the branded Katella Digital crimson
+                  header &amp; signature footer (matching Contact Form emails).
                 </p>
               </div>
             </div>
