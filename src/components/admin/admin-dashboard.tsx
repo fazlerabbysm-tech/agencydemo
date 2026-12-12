@@ -254,8 +254,16 @@ export default function AdminDashboard() {
 
   const [prospectQuery, setProspectQuery] = useState("");
   const [prospectStageFilter, setProspectStageFilter] = useState<
-    "all" | "stage0" | "stage1" | "stage2" | "stage3" | "stage4" | "due" | "replied"
-  >("all");
+    | "stage0"
+    | "followup_queue"
+    | "due"
+    | "stage1"
+    | "stage2"
+    | "stage3"
+    | "stage4"
+    | "replied"
+    | "all"
+  >("stage0");
   const [prospectPage, setProspectPage] = useState<number>(1);
   const [prospectsPerPage, setProspectsPerPage] = useState<number>(50);
   const [pageJumpInput, setPageJumpInput] = useState<string>("");
@@ -873,6 +881,37 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleToggleAutoFollowUp = async () => {
+    if (!settings) return;
+    const nextEnabled = !settings.autoFollowUpEnabled;
+    const updatedSettings = { ...settings, autoFollowUpEnabled: nextEnabled };
+    setSettings(updatedSettings);
+    setSavingSettings(true);
+    try {
+      const res = await fetch("/api/admin/outreach", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "save_settings",
+          settings: updatedSettings,
+        }),
+      });
+      if (res.ok) {
+        showToast(
+          "ok",
+          nextEnabled
+            ? "Auto Follow-up Engine ACTIVATED (Day 3 → Day 7 → Day 15)."
+            : "Auto Follow-up Engine paused."
+        );
+      } else {
+        setSettings(settings);
+        showToast("err", "Could not update Auto Follow-up toggle.");
+      }
+    } finally {
+      setSavingSettings(false);
+    }
+  };
+
   const filteredLeads = useMemo(() => {
     const q = leadQuery.trim().toLowerCase();
     return leads.filter((l) => {
@@ -952,6 +991,7 @@ export default function AdminDashboard() {
           action: "send_single_prospect",
           prospectId: prospect.id,
           stepOverride,
+          expectedStage: stepOverride ? undefined : prospect.stage,
         }),
       });
       const d = (await res.json()) as {
@@ -967,19 +1007,29 @@ export default function AdminDashboard() {
         setProspects((prev) =>
           prev.map((p) => (p.id === d.prospect!.id ? d.prospect! : p))
         );
+        setSelectedProspectIds((prev) =>
+          prev.filter((id) => id !== d.prospect!.id)
+        );
       }
       if (d.stats) setStats(d.stats);
       if (d.log) setLogs((prev) => [d.log!, ...prev].slice(0, 120));
 
       if (res.ok && d.success) {
-        const label =
-          d.step === 1 ? "Email 1" : `Follow-up #${(d.step || 2) - 1}`;
-        showToast(
-          "ok",
-          `Sent ${label} to ${prospect.businessName || prospect.email} via ${String(d.provider || "").toUpperCase()}.`
-        );
+        const targetName = prospect.businessName || prospect.email;
+        if (d.step === 1) {
+          showToast(
+            "ok",
+            `Sent Email 1 to ${targetName} — moved to Auto Follow-up List (Day 3 / 7 / 15).`
+          );
+        } else {
+          const label = `Follow-up #${(d.step || 2) - 1}`;
+          showToast(
+            "ok",
+            `Sent ${label} to ${targetName} via ${String(d.provider || "").toUpperCase()}.`
+          );
+        }
       } else {
-        showToast("err", d.error || "Instant follow-up send failed.");
+        showToast("err", d.error || "Instant send failed.");
       }
     } finally {
       setSendingProspectId(null);
@@ -1107,6 +1157,9 @@ export default function AdminDashboard() {
         replied++;
         continue;
       }
+      if (p.status === "unsubscribed") {
+        continue;
+      }
       if (p.status === "completed" || p.stage >= 4) {
         stage4++;
         continue;
@@ -1127,15 +1180,18 @@ export default function AdminDashboard() {
       }
     }
 
-    return { stage0, stage1, stage2, stage3, stage4, due, replied };
+    const inFollowUp = stage1 + stage2 + stage3;
+    return { stage0, stage1, stage2, stage3, stage4, inFollowUp, due, replied };
   }, [prospects]);
 
   const filteredProspects = useMemo(() => {
     const q = prospectQuery.trim().toLowerCase();
     const nowMs = Date.now();
-    return prospects.filter((p) => {
+    const matches = prospects.filter((p) => {
       if (prospectStageFilter === "stage0") {
         if (p.status !== "active" || p.stage !== 0) return false;
+      } else if (prospectStageFilter === "followup_queue") {
+        if (p.status !== "active" || p.stage < 1 || p.stage >= 4) return false;
       } else if (prospectStageFilter === "stage1") {
         if (p.status !== "active" || p.stage !== 1) return false;
       } else if (prospectStageFilter === "stage2") {
@@ -1167,6 +1223,23 @@ export default function AdminDashboard() {
         p.firstName.toLowerCase().includes(q)
       );
     });
+
+    if (
+      prospectStageFilter === "followup_queue" ||
+      prospectStageFilter === "due"
+    ) {
+      return [...matches].sort((a, b) => {
+        const ta = a.nextFollowUpAt
+          ? new Date(a.nextFollowUpAt).getTime()
+          : Number.MAX_SAFE_INTEGER;
+        const tb = b.nextFollowUpAt
+          ? new Date(b.nextFollowUpAt).getTime()
+          : Number.MAX_SAFE_INTEGER;
+        return ta - tb;
+      });
+    }
+
+    return matches;
   }, [prospects, prospectQuery, prospectStageFilter]);
 
   const PAGE_SIZE_OPTIONS = [20, 50, 100, 200] as const;
@@ -1190,17 +1263,53 @@ export default function AdminDashboard() {
     [selectedProspectIds]
   );
 
-  const isProspectEligible = (p: OutreachProspect) =>
-    p.status !== "unsubscribed" && p.status !== "replied" && p.stage < 4;
+  const isProspectEligible = (p: OutreachProspect) => {
+    if (p.status === "unsubscribed" || p.status === "replied" || p.stage >= 4) {
+      return false;
+    }
+    if (prospectStageFilter === "stage0") {
+      return p.status === "active" && p.stage === 0;
+    }
+    if (
+      prospectStageFilter === "followup_queue" ||
+      prospectStageFilter === "due"
+    ) {
+      return (
+        p.status === "active" &&
+        p.stage >= 1 &&
+        p.stage < 4 &&
+        Boolean(p.nextFollowUpAt) &&
+        new Date(p.nextFollowUpAt!).getTime() <= Date.now()
+      );
+    }
+    return true;
+  };
 
   const eligibleOnPage = useMemo(
     () => paginatedProspects.filter(isProspectEligible),
-    [paginatedProspects]
+    [paginatedProspects, prospectStageFilter]
   );
 
   const allEligibleOnPageSelected =
     eligibleOnPage.length > 0 &&
     eligibleOnPage.every((p) => selectedIdSet.has(p.id));
+
+  const switchProspectQueue = (
+    nextFilter:
+      | "stage0"
+      | "followup_queue"
+      | "due"
+      | "stage1"
+      | "stage2"
+      | "stage3"
+      | "stage4"
+      | "replied"
+      | "all"
+  ) => {
+    setProspectStageFilter(nextFilter);
+    setProspectPage(1);
+    setSelectedProspectIds([]);
+  };
 
   const toggleProspectSelection = (id: string) => {
     setSelectedProspectIds((prev) =>
@@ -1230,15 +1339,37 @@ export default function AdminDashboard() {
       .map((p) => p.id);
     setSelectedProspectIds(eligible);
     if (eligible.length > 0) {
-      showToast("ok", `Selected ${eligible.length} eligible prospects.`);
+      showToast(
+        "ok",
+        prospectStageFilter === "stage0"
+          ? `Selected ${eligible.length} fresh contacts for Email 1.`
+          : `Selected ${eligible.length} due follow-ups.`
+      );
     } else {
-      showToast("err", "No eligible prospects available in this view.");
+      showToast(
+        "err",
+        prospectStageFilter === "followup_queue"
+          ? "No follow-ups are due right now — scheduled contacts send automatically on Day 3 / 7 / 15."
+          : "No eligible prospects available in this view."
+      );
     }
   };
 
-  const handleSendSelectedStepByStep = async () => {
-    const queue = [...selectedProspectIds];
+  const handleSendSelectedStepByStep = async (
+    overrideIds?: string[],
+    overrideMode?: "initial_only" | "due_followups" | "any"
+  ) => {
+    const queue = overrideIds ? [...overrideIds] : [...selectedProspectIds];
     if (queue.length === 0 || sendingSelected) return;
+
+    const sendMode: "initial_only" | "due_followups" | "any" =
+      overrideMode ||
+      (prospectStageFilter === "stage0"
+        ? "initial_only"
+        : prospectStageFilter === "followup_queue" ||
+            prospectStageFilter === "due"
+          ? "due_followups"
+          : "any");
 
     stopSelectedRef.current = false;
     setSendingSelected(true);
@@ -1265,6 +1396,7 @@ export default function AdminDashboard() {
           body: JSON.stringify({
             action: "send_selected_chunk",
             prospectIds: chunk,
+            mode: sendMode,
           }),
         });
         const d = (await res.json()) as {
@@ -1306,10 +1438,17 @@ export default function AdminDashboard() {
       }
 
       if (!stopSelectedRef.current) {
-        showToast(
-          "ok",
-          `Finished step-by-step send: ${totalSent} sent${totalFailed > 0 ? `, ${totalFailed} failed` : ""}.`
-        );
+        if (sendMode === "initial_only") {
+          showToast(
+            "ok",
+            `Sent Email 1 to ${totalSent} contacts — moved automatically to Auto Follow-up List (Day 3 / 7 / 15)!${totalFailed > 0 ? ` (${totalFailed} failed)` : ""}`
+          );
+        } else {
+          showToast(
+            "ok",
+            `Sent ${totalSent} follow-up emails${totalFailed > 0 ? `, ${totalFailed} failed` : ""}.`
+          );
+        }
       }
     } catch {
       showToast("err", "Network error during step-by-step sending.");
@@ -2858,17 +2997,22 @@ export default function AdminDashboard() {
               </form>
             )}
 
-            {/* Prospects Table & Live Follow-up Stage Pipeline */}
+            {/* Prospects Table & Live 2-Queue Pipeline (New Outreach vs Auto Follow-up) */}
             <div className="kd-obsidian-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="font-display font-bold text-base text-white flex items-center gap-2">
-                    <Users className="h-4 w-4 text-[#FF4D73]" /> Outreach &amp;
-                    Follow-up Pipeline ({filteredProspects.length})
+                    <Users className="h-4 w-4 text-[#FF4D73]" />
+                    {prospectStageFilter === "stage0"
+                      ? `New Outreach Queue (${stageCounts.stage0.toLocaleString()})`
+                      : prospectStageFilter === "followup_queue"
+                        ? `Auto Follow-up List (${stageCounts.inFollowUp.toLocaleString()})`
+                        : `Outreach Pipeline (${filteredProspects.length.toLocaleString()})`}
                   </h3>
-                  <p className="text-[11px] text-white/50 mt-0.5">
-                    Track every lead&apos;s exact follow-up stage (E1 → FU1 → FU2
-                    → FU3) or send an instant follow-up in 1 click.
+                  <p className="text-[11px] text-white/55 mt-0.5">
+                    {prospectStageFilter === "stage0"
+                      ? "Unsent contacts only. Once Email 1 is sent, they automatically leave this list & move to Auto Follow-up (Day 3 → 7 → 15)."
+                      : "Contacts enrolled in the 3-step automated follow-up sequence. Stops automatically when marked Replied."}
                   </p>
                 </div>
                 <div className="relative w-full sm:w-72">
@@ -2880,42 +3024,220 @@ export default function AdminDashboard() {
                       setProspectQuery(e.target.value);
                       setProspectPage(1);
                     }}
-                    placeholder="Search business, niche, email..."
+                    placeholder="Search business, email..."
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/60 pl-9 pr-3 py-2 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
                   />
                 </div>
               </div>
 
-              {/* Follow-up Stage Filter Pills (horizontal swipe on mobile) */}
+              {/* Primary 2-Queue Switcher: New Outreach (Email 1) vs Auto Follow-up (3 Steps) */}
+              <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/12 bg-[#060000]/55 p-1.5">
+                <button
+                  type="button"
+                  onClick={() => switchProspectQueue("stage0")}
+                  className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 rounded-xl px-3 py-2.5 text-left transition-all cursor-pointer ${
+                    prospectStageFilter === "stage0"
+                      ? "bg-gradient-to-r from-[#E81C49] to-[#C71F42] text-white shadow-[0_6px_18px_rgba(232,28,73,0.38)]"
+                      : "text-white/70 hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold leading-tight truncate">
+                      New Queue
+                    </p>
+                    <p
+                      className={`text-[10px] leading-tight mt-0.5 truncate ${
+                        prospectStageFilter === "stage0"
+                          ? "text-white/85"
+                          : "text-white/45"
+                      }`}
+                    >
+                      Fresh · Email 1
+                    </p>
+                  </div>
+                  <span
+                    className={`self-start sm:self-center shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold ${
+                      prospectStageFilter === "stage0"
+                        ? "bg-black/25 text-white"
+                        : "bg-white/10 text-white/80"
+                    }`}
+                  >
+                    {stageCounts.stage0.toLocaleString()}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => switchProspectQueue("followup_queue")}
+                  className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 rounded-xl px-3 py-2.5 text-left transition-all cursor-pointer ${
+                    prospectStageFilter === "followup_queue" ||
+                    prospectStageFilter === "due" ||
+                    prospectStageFilter === "stage1" ||
+                    prospectStageFilter === "stage2" ||
+                    prospectStageFilter === "stage3"
+                      ? "bg-gradient-to-r from-[#E81C49] to-[#C71F42] text-white shadow-[0_6px_18px_rgba(232,28,73,0.38)]"
+                      : "text-white/70 hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold leading-tight truncate">
+                      Auto Follow-up
+                    </p>
+                    <p
+                      className={`text-[10px] leading-tight mt-0.5 truncate ${
+                        prospectStageFilter === "followup_queue" ||
+                        prospectStageFilter === "due" ||
+                        prospectStageFilter === "stage1" ||
+                        prospectStageFilter === "stage2" ||
+                        prospectStageFilter === "stage3"
+                          ? "text-white/85"
+                          : "text-white/45"
+                      }`}
+                    >
+                      3 Auto Steps (D3·7·15)
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1 self-start sm:self-center shrink-0">
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold ${
+                        prospectStageFilter === "followup_queue" ||
+                        prospectStageFilter === "due" ||
+                        prospectStageFilter === "stage1" ||
+                        prospectStageFilter === "stage2" ||
+                        prospectStageFilter === "stage3"
+                          ? "bg-black/25 text-white"
+                          : "bg-white/10 text-white/80"
+                      }`}
+                    >
+                      {stageCounts.inFollowUp.toLocaleString()}
+                    </span>
+                    {stageCounts.due > 0 && (
+                      <span className="rounded-full bg-amber-400/90 px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold text-black">
+                        {stageCounts.due} due
+                      </span>
+                    )}
+                  </div>
+                </button>
+              </div>
+
+              {/* Auto Follow-up Engine Banner (visible whenever viewing Auto Follow-up / Due / Stages 1-3) */}
+              {(prospectStageFilter === "followup_queue" ||
+                prospectStageFilter === "due" ||
+                prospectStageFilter === "stage1" ||
+                prospectStageFilter === "stage2" ||
+                prospectStageFilter === "stage3") && (
+                <div className="rounded-2xl border border-white/12 bg-gradient-to-r from-[#E81C49]/12 via-white/[0.03] to-emerald-500/10 p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <span
+                      className={`mt-1 h-2.5 w-2.5 rounded-full shrink-0 ${
+                        settings?.autoFollowUpEnabled
+                          ? "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"
+                          : "bg-amber-400"
+                      }`}
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white">
+                        3-Step Auto Follow-up Engine:{" "}
+                        <span
+                          className={
+                            settings?.autoFollowUpEnabled
+                              ? "text-emerald-300"
+                              : "text-amber-300"
+                          }
+                        >
+                          {settings?.autoFollowUpEnabled ? "ACTIVE" : "PAUSED"}
+                        </span>
+                      </p>
+                      <p className="text-[11px] text-white/60 leading-snug mt-0.5">
+                        Automatically sends Follow-up #1 (Day 3), #2 (Day 7) &amp;
+                        #3 (Day 15) daily from the same sticky sender.
+                        {stageCounts.due > 0 && (
+                          <strong className="text-amber-300 ml-1">
+                            {stageCounts.due} due right now.
+                          </strong>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={savingSettings}
+                      onClick={() => void handleToggleAutoFollowUp()}
+                      className={`h-9 rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer disabled:opacity-50 ${
+                        settings?.autoFollowUpEnabled
+                          ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25"
+                          : "border-amber-400/45 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30"
+                      }`}
+                    >
+                      {settings?.autoFollowUpEnabled
+                        ? "Auto ON · Pause"
+                        : "Turn Auto ON"}
+                    </button>
+                    {stageCounts.due > 0 && !sendingSelected && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const nowMs = Date.now();
+                          const dueIds = prospects
+                            .filter(
+                              (p) =>
+                                p.status === "active" &&
+                                p.stage >= 1 &&
+                                p.stage < 4 &&
+                                p.nextFollowUpAt &&
+                                new Date(p.nextFollowUpAt).getTime() <= nowMs
+                            )
+                            .map((p) => p.id);
+                          void handleSendSelectedStepByStep(
+                            dueIds,
+                            "due_followups"
+                          );
+                        }}
+                        className="kd-cta-glow h-9 inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-bold text-white whitespace-nowrap cursor-pointer"
+                      >
+                        <Send className="h-3.5 w-3.5 shrink-0" />
+                        Send {stageCounts.due} Due Now
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Secondary Stage Filter Pills (horizontal swipe on mobile) */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {(
                   [
-                    { id: "all", label: `All (${prospects.length})` },
                     {
                       id: "stage0",
-                      label: `Queued (${stageCounts.stage0})`,
+                      label: `New Queue (${stageCounts.stage0})`,
                     },
                     {
+                      id: "followup_queue",
+                      label: `All Auto Follow-ups (${stageCounts.inFollowUp})`,
+                    },
+                    { id: "due", label: `Due Now (${stageCounts.due})` },
+                    {
                       id: "stage1",
-                      label: `Email 1 (${stageCounts.stage1})`,
+                      label: `Waiting Day 3 (${stageCounts.stage1})`,
                     },
                     {
                       id: "stage2",
-                      label: `Day 3 (${stageCounts.stage2})`,
+                      label: `Waiting Day 7 (${stageCounts.stage2})`,
                     },
                     {
                       id: "stage3",
-                      label: `Day 7 (${stageCounts.stage3})`,
+                      label: `Waiting Day 15 (${stageCounts.stage3})`,
                     },
                     {
                       id: "stage4",
-                      label: `Done (${stageCounts.stage4})`,
+                      label: `Completed (${stageCounts.stage4})`,
                     },
-                    { id: "due", label: `Due (${stageCounts.due})` },
                     {
                       id: "replied",
                       label: `Replied (${stageCounts.replied})`,
                     },
+                    { id: "all", label: `All (${prospects.length})` },
                   ] as const
                 ).map((pill) => {
                   const active = prospectStageFilter === pill.id;
@@ -2923,14 +3245,11 @@ export default function AdminDashboard() {
                     <button
                       key={pill.id}
                       type="button"
-                      onClick={() => {
-                        setProspectStageFilter(pill.id);
-                        setProspectPage(1);
-                      }}
+                      onClick={() => switchProspectQueue(pill.id)}
                       className={`shrink-0 whitespace-nowrap h-8 rounded-full border px-3 text-[11px] font-semibold transition-all cursor-pointer ${
                         active
-                          ? "border-[#FF6B8A] bg-[#E81C49] text-white shadow-[0_4px_14px_rgba(232,28,73,0.38)]"
-                          : "border-white/12 bg-white/[0.04] text-white/70 hover:text-white hover:bg-white/[0.1]"
+                          ? "border-[#FF6B8A] bg-[#E81C49]/85 text-white shadow-[0_4px_14px_rgba(232,28,73,0.3)]"
+                          : "border-white/12 bg-white/[0.04] text-white/65 hover:text-white hover:bg-white/[0.1]"
                       }`}
                     >
                       {pill.label}
@@ -3197,7 +3516,7 @@ export default function AdminDashboard() {
 
                           {/* Uniform Single-Line Native App Action Bar (all h-9) */}
                           <div className="flex items-center gap-1.5 pt-2.5 border-t border-white/[0.07]">
-                            {canInstantSend && (
+                            {canInstantSend ? (
                               <button
                                 type="button"
                                 disabled={isSendingThis || sendingSelected}
@@ -3217,6 +3536,25 @@ export default function AdminDashboard() {
                                     : mobileSendLabel}
                                 </span>
                               </button>
+                            ) : (
+                              p.status === "active" &&
+                              p.stage >= 1 &&
+                              p.stage < 4 && (
+                                <span className="flex-1 min-w-0 h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-2.5 text-[11px] font-semibold text-white/75 whitespace-nowrap">
+                                  <Clock className="h-3.5 w-3.5 shrink-0 text-[#FF8CA4]" />
+                                  <span className="truncate">
+                                    Auto{" "}
+                                    {p.stage === 1
+                                      ? "Day 3"
+                                      : p.stage === 2
+                                        ? "Day 7"
+                                        : "Day 15"}
+                                    {p.nextFollowUpAt
+                                      ? ` · ${formatDateShort(p.nextFollowUpAt)}`
+                                      : ""}
+                                  </span>
+                                </span>
+                              )
                             )}
                             {p.status !== "replied" && (
                               <button

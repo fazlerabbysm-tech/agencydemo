@@ -225,7 +225,7 @@ export function getDefaultSettings(): OutreachSettings {
     senderEmail: DEFAULT_CAMPAIGN_SENDERS[0],
     campaignSenderEmails: [...DEFAULT_CAMPAIGN_SENDERS],
     replyToEmail: process.env.CONTACT_EMAIL || "info@katella.digital",
-    autoFollowUpEnabled: false,
+    autoFollowUpEnabled: true,
   };
 }
 

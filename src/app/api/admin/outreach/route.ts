@@ -134,11 +134,13 @@ type OutreachActionPayload =
       action: "send_single_prospect";
       prospectId: string;
       stepOverride?: 1 | 2 | 3 | 4;
+      expectedStage?: number;
       provider?: SendProviderMode;
     }
   | {
       action: "send_selected_chunk";
       prospectIds: string[];
+      mode?: "initial_only" | "due_followups" | "any";
       provider?: SendProviderMode;
     };
 
@@ -553,6 +555,22 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      if (
+        typeof payload.expectedStage === "number" &&
+        prospect.stage !== payload.expectedStage
+      ) {
+        return NextResponse.json(
+          {
+            error:
+              prospect.stage >= 1
+                ? "Email 1 was already sent to this contact — moved to Auto Follow-up Queue."
+                : "Contact stage already changed. Please refresh.",
+            prospect,
+          },
+          { status: 409 }
+        );
+      }
+
       const nextStep = (
         payload.stepOverride && [1, 2, 3, 4].includes(payload.stepOverride)
           ? payload.stepOverride
@@ -698,13 +716,41 @@ export async function POST(req: NextRequest) {
       let failed = 0;
       let skipped = 0;
 
+      const chunkMode = payload.mode || "any";
+      const nowMs = Date.now();
+      const brevoCap = Math.max(0, effectiveSettings.brevoDailyLimit ?? 300);
+      const resendCap = Math.max(0, effectiveSettings.resendDailyLimit ?? 100);
+      const dailyLimit = Math.max(
+        1,
+        effectiveSettings.sendProvider === "auto"
+          ? brevoCap + resendCap
+          : effectiveSettings.dailyLimit || 400
+      );
+
       for (const pid of ids) {
+        if ((db.dailyCounts[todayKey] || 0) >= dailyLimit) {
+          skipped++;
+          continue;
+        }
         const prospect = db.prospects.find((p) => p.id === pid);
         if (
           !prospect ||
           prospect.status === "unsubscribed" ||
           prospect.status === "replied" ||
           prospect.stage >= 4
+        ) {
+          skipped++;
+          continue;
+        }
+        if (chunkMode === "initial_only" && prospect.stage !== 0) {
+          skipped++;
+          continue;
+        }
+        if (
+          chunkMode === "due_followups" &&
+          (prospect.stage < 1 ||
+            !prospect.nextFollowUpAt ||
+            new Date(prospect.nextFollowUpAt).getTime() > nowMs)
         ) {
           skipped++;
           continue;

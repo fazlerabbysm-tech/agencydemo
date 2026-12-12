@@ -25,15 +25,51 @@ export async function GET(req: NextRequest) {
 
   // Strictly send ONLY automated Follow-ups #1 (Day 3), #2 (Day 7), and #3 (Day 15).
   // Email 1 (Initial Outreach) is always sent manually by the Admin from the dashboard.
-  const result = await runOutreachBatch({
+  const startedAt = Date.now();
+  const MAX_RUN_MS = 45_000;
+  let totalSent = 0;
+  let totalFailed = 0;
+  let totalDryRun = 0;
+  let chunks = 0;
+  let lastResult = await runOutreachBatch({
     mode: "followups",
-    batchSize: 25,
+    batchSize: 15,
     autoSyncBrevo: false,
   });
+
+  totalSent += lastResult.sent;
+  totalFailed += lastResult.failed;
+  totalDryRun += lastResult.dryRun;
+  chunks++;
+
+  while (
+    lastResult.hasMoreDue &&
+    lastResult.sent > 0 &&
+    Date.now() - startedAt < MAX_RUN_MS
+  ) {
+    lastResult = await runOutreachBatch({
+      mode: "followups",
+      batchSize: 15,
+      autoSyncBrevo: false,
+    });
+    totalSent += lastResult.sent;
+    totalFailed += lastResult.failed;
+    totalDryRun += lastResult.dryRun;
+    chunks++;
+  }
 
   return NextResponse.json({
     ok: true,
     ranAt: new Date().toISOString(),
-    ...result,
+    chunks,
+    sent: totalSent,
+    failed: totalFailed,
+    dryRun: totalDryRun,
+    sentToday: lastResult.sentToday,
+    brevoSentToday: lastResult.brevoSentToday,
+    resendSentToday: lastResult.resendSentToday,
+    dailyLimit: lastResult.dailyLimit,
+    remainingToday: lastResult.remainingToday,
+    hasMoreDue: lastResult.hasMoreDue,
   });
 }
