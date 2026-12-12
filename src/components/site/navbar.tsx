@@ -348,8 +348,12 @@ export default function Navbar() {
           </div>
 
           <Link
-            href="/#packages"
-            className="text-[13px] font-medium tracking-wide text-white/75 hover:text-white transition-colors"
+            href="/packages"
+            className={`text-[13px] font-medium tracking-wide transition-colors ${
+              isActive("/packages")
+                ? "text-white font-semibold"
+                : "text-white/75 hover:text-white"
+            }`}
           >
             Packages
           </Link>
@@ -549,7 +553,7 @@ export default function Navbar() {
               </div>
 
               <Link
-                href="/#packages"
+                href="/packages"
                 onClick={() => setMobileOpenForPath(null)}
                 className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
               >

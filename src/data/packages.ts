@@ -6,18 +6,29 @@ export interface PackageFeatureRow {
 
 export interface GrowthPackage {
   id: "launch-plan" | "growth-plan" | "scale-plan";
+  planNo: string;
   badge: string;
   audienceTag: string;
   name: string;
   tagline: string;
   startingPrice: string;
+  priceUnit: string;
+  shortPrice: string;
   priceSublabel: string;
   commitmentNote: string;
   featured?: boolean;
+  pillTags: string[];
   includedServiceSlugs: CoreServiceSlug[];
   visualItems: PackageFeatureRow[];
   ctaLabel: string;
   contactOptionValue: string;
+}
+
+export interface PackageComparisonRow {
+  capability: string;
+  launch: string | boolean;
+  growth: string | boolean;
+  scale: string | boolean;
 }
 
 export type CoreServiceSlug =
@@ -62,14 +73,19 @@ export const FREE_CONSULTATION_HIGHLIGHT = {
 export const GROWTH_PACKAGES: GrowthPackage[] = [
   {
     id: "launch-plan",
+    planNo: "01",
     badge: "No Website Yet",
-    audienceTag: "Starting fresh from zero",
+    audienceTag: "For New Contractors",
     name: "Launch Plan",
-    tagline: "Complete website & marketing launch for new remodeling brands.",
+    tagline:
+      "No website yet? Launch fast with a conversion-ready website, SEO foundation & social presence.",
     startingPrice: "$1,250",
-    priceSublabel: "Launch Build + Foundation",
-    commitmentNote: "Launch fast, then scale into a 1-Year Brand Partnership.",
+    priceUnit: "/ month",
+    shortPrice: "$1,250 / mo",
+    priceSublabel: "Monthly · Custom Website Build + Growth Foundation",
+    commitmentNote: "Launch smoothly, then scale into a 1-Year Brand Partnership.",
     featured: false,
+    pillTags: ["Website Build", "Local SEO", "Social Setup"],
     includedServiceSlugs: [
       "website-maintenance",
       "seo",
@@ -78,38 +94,43 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     visualItems: [
       {
         icon: "globe",
-        title: "Custom Website Build",
-        meta: "Mobile-first & lead-ready",
+        title: "Custom Contractor Website",
+        meta: "Fast, mobile-first site engineered for remodeling leads",
       },
       {
         icon: "wrench",
-        title: "Website Maintenance",
-        meta: "Speed, care & updates",
+        title: "Ongoing Website Maintenance",
+        meta: "Speed optimization, security, backups & monthly updates",
       },
       {
         icon: "search",
-        title: "Local SEO & Maps Setup",
-        meta: "Google Business Profile",
+        title: "Local SEO & Google Maps Setup",
+        meta: "Google Business Profile optimization & local rankings",
       },
       {
         icon: "share",
-        title: "Social Media Setup",
-        meta: "Branded profiles & posts",
+        title: "Social Media Setup & Management",
+        meta: "Branded profiles, project showcases & consistent posting",
       },
     ],
-    ctaLabel: "Launch My Brand",
-    contactOptionValue: "Launch Plan — $1,250 (No Website Yet)",
+    ctaLabel: "Choose Launch Plan",
+    contactOptionValue: "Launch Plan — $1,250/mo (No Website Yet)",
   },
   {
     id: "growth-plan",
-    badge: "Pilot Program",
-    audienceTag: "Already have a website",
+    planNo: "02",
+    badge: "Pilot Program · Popular",
+    audienceTag: "Already Have a Website",
     name: "Growth Plan",
-    tagline: "Test our work first — then hand over your entire brand for 1 year.",
+    tagline:
+      "Start with our $1,000/mo Pilot to experience our quality — then transition into a 1-Year Full Brand Partnership.",
     startingPrice: "$1,000",
-    priceSublabel: "Pilot → 1-Year Partnership",
-    commitmentNote: "Prove our quality with the Pilot before a 1-year commitment.",
+    priceUnit: "/ month",
+    shortPrice: "$1,000 / mo",
+    priceSublabel: "Monthly Pilot → 1-Year Full Brand Marketing Partnership",
+    commitmentNote: "Test our execution risk-free before committing for the year.",
     featured: true,
+    pillTags: ["Local SEO", "Web Maintenance", "Social Media"],
     includedServiceSlugs: [
       "seo",
       "website-maintenance",
@@ -118,38 +139,43 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     visualItems: [
       {
         icon: "search",
-        title: "SEO & Google Maps",
-        meta: "Search + AI visibility",
+        title: "Full Local & Organic SEO",
+        meta: "Google Search, Map Pack & AI Search (ChatGPT/Gemini)",
       },
       {
         icon: "wrench",
-        title: "Website Maintenance",
-        meta: "Updates, speed & CRO",
+        title: "Website Maintenance & CRO",
+        meta: "Monthly updates, speed care & lead-form optimization",
       },
       {
         icon: "share",
         title: "Social Media Management",
-        meta: "Reels & project showcases",
+        meta: "Before/after reels, project showcases & brand consistency",
       },
       {
         icon: "shield",
-        title: "1-Year Brand Track",
-        meta: "Full marketing ownership",
+        title: "1-Year Brand Partnership Track",
+        meta: "Full brand marketing ownership once you love the Pilot",
       },
     ],
-    ctaLabel: "Start $1,000 Pilot",
-    contactOptionValue: "Growth Plan — $1,000 Pilot (Have Website)",
+    ctaLabel: "Choose Growth Plan",
+    contactOptionValue: "Growth Plan — $1,000/mo Pilot (Have Website)",
   },
   {
     id: "scale-plan",
+    planNo: "03",
     badge: "Full Growth + Ads",
-    audienceTag: "Ready to scale leads fast",
+    audienceTag: "Scale Leads Faster",
     name: "Scale Plan",
-    tagline: "Everything in Growth plus high-intent Google & Social Media Ads.",
+    tagline:
+      "Everything in Growth plus high-intent Google Ads & Social Media Ads to fill your remodeling calendar faster.",
     startingPrice: "$2,500",
-    priceSublabel: "All-In Growth (+ ad spend)",
-    commitmentNote: "Complete organic + paid engine for 1-Year Brand Partners.",
+    priceUnit: "/ month",
+    shortPrice: "$2,500 / mo",
+    priceSublabel: "Monthly Full-Scale Management (+ ad spend)",
+    commitmentNote: "Complete organic + paid engine under one roof all year.",
     featured: false,
+    pillTags: ["All Growth Plan", "Google Ads", "Meta Lead Ads"],
     includedServiceSlugs: [
       "seo",
       "website-maintenance",
@@ -159,27 +185,78 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     visualItems: [
       {
         icon: "shield",
-        title: "All Growth Plan Included",
-        meta: "SEO · Web Care · Social",
+        title: "Everything in Growth Plan",
+        meta: "SEO, Website Maintenance & Social Media Management",
       },
       {
         icon: "megaphone",
-        title: "Google Search Ads",
-        meta: "High-intent buyer calls",
+        title: "Google Search & Local Ads",
+        meta: "Capture homeowners actively searching for remodelers",
       },
       {
         icon: "share",
-        title: "Facebook & IG Lead Ads",
-        meta: "Before/after ad funnels",
+        title: "Facebook & Instagram Lead Ads",
+        meta: "Before/after project ads & local retargeting funnels",
       },
       {
         icon: "calendar",
-        title: "Weekly Optimization",
-        meta: "Call & ROI tracking",
+        title: "Weekly Optimization & Tracking",
+        meta: "Call tracking, cost-per-lead tuning & strategy reports",
       },
     ],
-    ctaLabel: "Start Scale Plan",
-    contactOptionValue: "Scale Plan — $2,500 (Growth + Paid Ads)",
+    ctaLabel: "Choose Scale Plan",
+    contactOptionValue: "Scale Plan — $2,500/mo (Growth + Paid Ads)",
+  },
+];
+
+export const PACKAGE_COMPARISON_ROWS: PackageComparisonRow[] = [
+  {
+    capability: "Custom Website Build / Optimization",
+    launch: "New Build",
+    growth: "CRO & Care",
+    scale: "Revamp + CRO",
+  },
+  {
+    capability: "Ongoing Website Maintenance",
+    launch: true,
+    growth: true,
+    scale: true,
+  },
+  {
+    capability: "SEO & Google Maps Visibility",
+    launch: "Foundational",
+    growth: "Full Growth SEO",
+    scale: "Advanced SEO + AI",
+  },
+  {
+    capability: "Social Media Management",
+    launch: "Setup + Posts",
+    growth: true,
+    scale: true,
+  },
+  {
+    capability: "Google Search & Local Ads",
+    launch: false,
+    growth: false,
+    scale: true,
+  },
+  {
+    capability: "Facebook & Instagram Lead Ads",
+    launch: false,
+    growth: false,
+    scale: true,
+  },
+  {
+    capability: "100% Free Strategy Consultation",
+    launch: true,
+    growth: true,
+    scale: true,
+  },
+  {
+    capability: "1-Year Full Brand Partnership Track",
+    launch: true,
+    growth: true,
+    scale: true,
   },
 ];
 

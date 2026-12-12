@@ -41,8 +41,10 @@ export default function Hero() {
             </h1>
 
             <p className="text-base sm:text-lg text-white/70 leading-relaxed max-w-lg">
-              Simple marketing packages starting with a{" "}
-              <strong className="text-white font-semibold">$1,000 Pilot</strong>{" "}
+              Simple monthly packages starting with a{" "}
+              <strong className="text-white font-semibold">
+                $1,000/mo Pilot
+              </strong>{" "}
               and a{" "}
               <strong className="text-white font-semibold">
                 100% Free Consultation
@@ -64,7 +66,7 @@ export default function Hero() {
               </button>
 
               <Link
-                href="#packages"
+                href="/packages"
                 className="inline-flex items-center gap-2 rounded-full border border-white/22 bg-[#060204]/70 hover:bg-white/[0.08] hover:border-white/40 text-white px-6 py-3.5 text-sm font-medium tracking-tight transition-all duration-200"
               >
                 View Packages
@@ -113,14 +115,14 @@ export default function Hero() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-display font-bold text-white text-base">
-                      Katella Growth Packages
+                      Monthly Growth Packages
                     </p>
                     <p className="text-xs text-white/50 mt-0.5">
                       SEO · Website · Social Media · Paid Ads
                     </p>
                   </div>
                   <Link
-                    href="#packages"
+                    href="/packages"
                     aria-label="View packages"
                     className="h-9 w-9 shrink-0 rounded-full bg-white text-[#050203] hover:bg-[#D61B44] hover:text-white flex items-center justify-center transition-colors"
                   >
@@ -130,19 +132,19 @@ export default function Hero() {
 
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { label: "Launch", val: "$1,250" },
-                    { label: "Growth Pilot", val: "$1,000" },
-                    { label: "Scale + Ads", val: "$2,500" },
+                    { label: "Launch", val: "$1,250/mo" },
+                    { label: "Growth Pilot", val: "$1,000/mo" },
+                    { label: "Scale + Ads", val: "$2,500/mo" },
                   ].map((item) => (
                     <Link
                       key={item.label}
-                      href="#packages"
+                      href="/packages"
                       className="rounded-xl border border-white/10 hover:border-white/25 bg-white/[0.03] px-3 py-2.5 transition-colors"
                     >
                       <p className="text-[10px] font-mono uppercase tracking-[0.1em] text-white/45 truncate">
                         {item.label}
                       </p>
-                      <p className="font-display font-bold text-sm text-white mt-0.5">
+                      <p className="font-display font-bold text-xs sm:text-sm text-white mt-0.5 whitespace-nowrap">
                         {item.val}
                       </p>
                     </Link>

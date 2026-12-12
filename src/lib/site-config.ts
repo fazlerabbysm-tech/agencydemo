@@ -57,32 +57,32 @@ export const siteConfig = {
 
 export const serviceMegaMenu: NavServiceGroup[] = [
   {
-    title: "Growth Packages",
+    title: "Monthly Growth Packages",
     items: [
       {
-        label: "Launch Plan — $1,250",
-        href: "/#packages",
+        label: "Launch Plan — $1,250 / mo",
+        href: "/packages",
         description: "New Contractor Website + SEO + Maintenance + Social",
         badge: "No Website",
         isPillar: true,
       },
       {
-        label: "Growth Plan — $1,000 Pilot",
-        href: "/#packages",
-        description: "SEO + Website Maintenance + Social Media (Have a website)",
+        label: "Growth Plan — $1,000 / mo",
+        href: "/packages",
+        description: "SEO + Website Maintenance + Social Media (Pilot)",
         badge: "Pilot",
         isPillar: true,
       },
       {
-        label: "Scale Plan — $2,500",
-        href: "/#packages",
+        label: "Scale Plan — $2,500 / mo",
+        href: "/packages",
         description: "Everything in Growth + Google & Social Media Ads",
         badge: "Full + Ads",
         isPillar: true,
       },
       {
         label: "Custom Plan + Free Consultation",
-        href: "/contact",
+        href: "/packages#package-quote-form",
         description: "Pick any individual service tailored to your business",
       },
     ],
@@ -115,7 +115,7 @@ export const serviceMegaMenu: NavServiceGroup[] = [
 ];
 
 export const footerAgencyLinks = [
-  { label: "Packages & Pilot", href: "/#packages" },
+  { label: "Packages & Pricing", href: "/packages" },
   { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
@@ -128,5 +128,5 @@ export const footerServiceLinks = [
   { label: "Website Design & Maintenance", href: "/services/website-maintenance" },
   { label: "Social Media Management", href: "/services/social-media-management" },
   { label: "Google & Social Media Ads", href: "/services/paid-ads" },
-  { label: "All Packages & Pricing", href: "/services" },
+  { label: "Compare All 3 Packages", href: "/packages" },
 ];
