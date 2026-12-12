@@ -6,10 +6,6 @@ import { ArrowRight, Check, Mail, Phone, Clock } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 export default function FinalCTA() {
-  const openContact = () => {
-    window.dispatchEvent(new CustomEvent("open-contact-modal"));
-  };
-
   return (
     <section
       id="contact"
@@ -38,49 +34,58 @@ export default function FinalCTA() {
           <div className="relative z-10 px-7 sm:px-12 lg:px-16 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left high-impact headline & irresistible CTA */}
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-4">
-                Let&apos;s grow together
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F] mb-4">
+                100% Free Strategy Consultation
               </p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-3xl sm:text-5xl lg:text-[54px] text-white">
-                Ready to grow your business? Let&apos;s talk
-                <span className="text-[#FF3363]">.</span>
+              <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-3xl sm:text-5xl lg:text-[52px] text-white">
+                Ready for steady remodeling leads? Start with a free consultation
+                <span className="text-[#D61B44]">.</span>
               </h2>
               <p className="mt-5 text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
-                Tell us your revenue goals — we&apos;ll bring the marketing
-                strategy, SEO &amp; AI search systems, paid campaigns, and
-                conversion engineering to make them happen.
+                Start with our <strong className="text-white">$1,000 Pilot Program</strong> to
+                experience our work before moving into a 1-Year Full Brand
+                Marketing Partnership — or request a Custom Plan for your
+                business.
               </p>
 
-              {/* High-contrast magnetic CTA row */}
+              {/* High-contrast CTA row */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
-                  onClick={openContact}
-                  className="kd-cta-glow group inline-flex items-center gap-3 rounded-full text-white px-8 py-4 text-sm sm:text-base font-bold tracking-tight cursor-pointer"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("open-contact-modal", {
+                        detail: {
+                          service: "Growth Plan — $1,000 Pilot (Have Website)",
+                        },
+                      })
+                    )
+                  }
+                  className="group inline-flex items-center gap-3 rounded-full bg-white hover:bg-white/92 text-[#050203] px-7 py-4 text-sm sm:text-base font-bold tracking-tight cursor-pointer shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-all"
                 >
-                  <span>Start Your Project Now</span>
-                  <span className="h-7 w-7 rounded-full bg-white text-[#C71F42] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1 shadow-sm">
+                  <span>Start $1,000 Pilot</span>
+                  <span className="h-7 w-7 rounded-full bg-[#050203] text-white flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
                     <ArrowRight className="h-4 w-4 stroke-[2.5]" />
                   </span>
                 </button>
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.08] hover:bg-white/[0.16] hover:border-white/45 text-white px-6 py-4 text-sm font-semibold transition-all duration-200 backdrop-blur-xl"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/[0.14] hover:border-white/45 text-white px-6 py-4 text-sm font-semibold transition-all duration-200"
                 >
-                  Book Free Strategy Call
+                  Book Free 30-Min Consultation
                 </Link>
               </div>
 
               {/* Friction-removing micro-trust guarantees */}
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-white/70">
                 {[
-                  "Free 20-min growth audit",
-                  "Reply within 24 hours",
-                  "No long-term lock-in",
+                  "100% Free Strategy Consultation",
+                  "Pilot starting at $1,000",
+                  "Custom plans available for any industry",
                 ].map((item) => (
                   <span key={item} className="inline-flex items-center gap-2">
-                    <span className="h-4 w-4 rounded-full bg-[#FF3363]/25 border border-[#FF3363]/60 flex items-center justify-center text-[#FF6B8A]">
+                    <span className="h-4 w-4 rounded-full bg-[#D61B44]/25 border border-[#FF5C7F]/55 flex items-center justify-center text-[#FF8CA4]">
                       <Check className="h-2.5 w-2.5 stroke-[3]" />
                     </span>
                     {item}

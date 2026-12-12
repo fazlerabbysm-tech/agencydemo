@@ -1,11 +1,11 @@
 import Navbar from "@/components/site/navbar";
 import Hero from "@/components/site/hero";
 import BrandMarquee from "@/components/site/marquee";
+import PackagesSection from "@/components/site/packages-section";
+import Services from "@/components/site/services";
 import WhyUs from "@/components/site/why-us";
 import StatsValues from "@/components/site/stats-values";
-import Services from "@/components/site/services";
 import HomeProcess from "@/components/site/home-process";
-import CreativityShowcase from "@/components/site/creativity-showcase";
 import WorkShowcase from "@/components/site/work-showcase";
 import InsightsSection from "@/components/site/insights-section";
 import FinalCTA from "@/components/site/final-cta";
@@ -19,34 +19,34 @@ export default function Home() {
       <CursorGlow />
       <Navbar />
       <main className="flex-1 relative z-10">
-        {/* 01 — Hero */}
+        {/* 01 — Contractor-First Hero + Free Consultation CTA */}
         <Hero />
 
         {/* 02 — Trusted Brand Logos */}
         <BrandMarquee />
 
-        {/* 03 — Why Katella Digital */}
-        <WhyUs />
+        {/* 03 — 3 Simple Packages ($1,000 Pilot → 1-Year Partner) + Custom Plan + Free Consultation */}
+        <PackagesSection />
 
-        {/* 04 — By the Numbers (Proof, not promises) */}
-        <StatsValues />
-
-        {/* 05 — What We Do (Interactive 01–07 Services Switcher) */}
+        {/* 04 — 4 Focused Core Services */}
         <Services />
 
-        {/* 06 — How We Think (6-Step Growth Path) */}
+        {/* 05 — Why Home Remodelers & Service Brands Choose Katella Digital */}
+        <WhyUs />
+
+        {/* 06 — Proof, Not Promises */}
+        <StatsValues />
+
+        {/* 07 — How the Pilot-to-1-Year Partnership Works */}
         <HomeProcess />
 
-        {/* 07 — The Sky's the Limit (Creativity Showcase) */}
-        <CreativityShowcase />
-
-        {/* 08 — Selected Work (6 Campaign & Project Cards) */}
+        {/* 08 — Selected Work */}
         <WorkShowcase />
 
-        {/* 09 — Insights (6 Latest Articles) */}
+        {/* 09 — Insights */}
         <InsightsSection />
 
-        {/* 10 — Final CTA Banner */}
+        {/* 10 — Free Consultation Final CTA */}
         <FinalCTA />
       </main>
       <Footer className="relative z-10" />

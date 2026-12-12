@@ -124,9 +124,10 @@ export default function Footer({ className = "" }: { className?: string }) {
             </Link>
 
             <p className="text-sm text-white/65 leading-relaxed max-w-sm">
-              An integrated digital marketing, creative, and web engineering
-              agency in Anaheim, California. Strategies and campaigns engineered
-              to drive measurable business growth.
+              Growth marketing partner for home remodeling contractors and
+              service businesses — SEO, Website Design &amp; Maintenance, Social
+              Media, and Paid Ads starting with a $1,000 Pilot &amp; Free
+              Consultation.
             </p>
 
             {/* Social icon row */}

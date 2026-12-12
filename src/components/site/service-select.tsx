@@ -11,41 +11,22 @@ export interface ServiceOptionGroup {
 
 export const contactServiceGroups: ServiceOptionGroup[] = [
   {
-    group: "Marketing & Growth",
+    group: "Growth Packages & Free Consultation",
     options: [
-      "Digital Marketing & SEO",
-      "Local SEO (Google Maps)",
-      "Google Ads & Paid Search",
-      "Performance Marketing",
-      "AI Search (GEO)",
-      "Content Marketing",
+      "Growth Plan — $1,000 Pilot (Have Website)",
+      "Scale Plan — $1,600 Pilot (Growth + Paid Ads)",
+      "Launch Plan — $1,250 (New Website + Growth)",
+      "Custom Plan — Pick Individual Services",
+      "Free 30-Min Strategy Consultation",
+    ],
+  },
+  {
+    group: "4 Core Individual Services",
+    options: [
+      "SEO & Local Search",
+      "Website Design & Maintenance",
       "Social Media Management",
-    ],
-  },
-  {
-    group: "Brand & Creative",
-    options: [
-      "Brand Strategy & Identity",
-      "Logo Design",
-      "Motion Graphics",
-    ],
-  },
-  {
-    group: "Web & Apps",
-    options: [
-      "Web & App Development",
-      "UI/UX Design",
-      "E-commerce Development",
-      "Web & Mobile Applications",
-    ],
-  },
-  {
-    group: "Campaigns & Systems",
-    options: [
-      "Advertising Campaigns",
-      "Video & Brand Production",
-      "CRM & Marketing Automation",
-      "Other / Not sure yet",
+      "Google & Social Media Ads",
     ],
   },
 ];

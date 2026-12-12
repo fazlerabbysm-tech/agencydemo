@@ -359,12 +359,14 @@ interface Star {
 
 export default function CursorGlow() {
   const pathname = usePathname();
-  const isAboutPage = pathname === "/about" || pathname === "/about/";
+  const isAdminRoute =
+    pathname?.startsWith("/kd-ops-") || pathname?.startsWith("/admin");
+  const showParticles = !isAdminRoute;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
 
-  // Sitewide lightweight pointer spotlight for `.kd-obsidian-card-hover` cards & subtle desktop cursor ring
+  // Sitewide lightweight pointer spotlight for `.kd-obsidian-card-hover` cards & crystal-clear desktop cursor ring
   useEffect(() => {
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
     const pointer = {
@@ -401,13 +403,19 @@ export default function CursorGlow() {
     const updateCursorRing = () => {
       if (isFinePointer && ringRef.current && dotRef.current) {
         if (pointer.active) {
-          ringPos.x += (pointer.x - ringPos.x) * 0.16;
-          ringPos.y += (pointer.y - ringPos.y) * 0.16;
-          const ringScale = pointer.hoveringInteractive ? 1.55 : 1;
+          ringPos.x += (pointer.x - ringPos.x) * 0.18;
+          ringPos.y += (pointer.y - ringPos.y) * 0.18;
+          const size = pointer.hoveringInteractive ? 54 : 36;
+          const half = size / 2;
           ringRef.current.style.opacity = "1";
-          ringRef.current.style.transform = `translate3d(${ringPos.x - 18}px, ${ringPos.y - 18}px, 0) scale(${ringScale})`;
+          ringRef.current.style.width = `${size}px`;
+          ringRef.current.style.height = `${size}px`;
+          ringRef.current.style.transform = `translate3d(${Math.round(ringPos.x - half)}px, ${Math.round(ringPos.y - half)}px, 0)`;
+          ringRef.current.style.borderColor = pointer.hoveringInteractive
+            ? "rgba(255, 255, 255, 0.72)"
+            : "rgba(255, 255, 255, 0.42)";
           dotRef.current.style.opacity = "1";
-          dotRef.current.style.transform = `translate3d(${pointer.x - 3}px, ${pointer.y - 3}px, 0)`;
+          dotRef.current.style.transform = `translate3d(${Math.round(pointer.x - 3)}px, ${Math.round(pointer.y - 3)}px, 0)`;
         } else {
           ringRef.current.style.opacity = "0";
           dotRef.current.style.opacity = "0";
@@ -429,9 +437,9 @@ export default function CursorGlow() {
     };
   }, []);
 
-  // Morphing particle canvas animation: active ONLY on /about, starting right from the Hero section and stopping before Footer
+  // Morphing particle canvas animation: active across ALL public pages with exact About-page opacity
   useEffect(() => {
-    if (!isAboutPage) return;
+    if (!showParticles) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -446,10 +454,16 @@ export default function CursorGlow() {
     const isMobile = window.innerWidth < 768;
     const particleCount = isMobile ? 480 : 1050;
 
-    // Collect every <section> inside <main> on /about starting from the Hero (sectionEls[0])
-    const sectionEls = Array.from(
+    // Collect every <section> inside <main> starting from the Hero (falls back to <main> if a page has no <section>)
+    const queriedSections = Array.from(
       document.querySelectorAll<HTMLElement>("main section")
     );
+    const mainEl = document.querySelector<HTMLElement>("main");
+    const sectionEls = queriedSections.length
+      ? queriedSections
+      : mainEl
+        ? [mainEl]
+        : [];
     if (!sectionEls.length) return;
 
     const shapeCache = new Map<ShapeName, [number, number][]>();
@@ -786,12 +800,12 @@ export default function CursorGlow() {
       document.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", resize);
     };
-  }, [isAboutPage]);
+  }, [showParticles, pathname]);
 
   return (
     <>
-      {/* Morphing particle sculpture — rendered strictly on /about only */}
-      {isAboutPage && (
+      {/* Morphing particle sculpture — active across all public pages with exact About-page opacity */}
+      {showParticles && (
         <canvas
           ref={canvasRef}
           aria-hidden="true"
@@ -799,11 +813,11 @@ export default function CursorGlow() {
         />
       )}
 
-      {/* Sleek tactile desktop cursor ring + crimson core dot */}
+      {/* Crystal-clear tactile desktop cursor ring (zero blur — keeps hovered text razor sharp) + crimson core dot */}
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="hidden lg:block fixed top-0 left-0 h-9 w-9 rounded-full border border-white/45 bg-[#E81C49]/10 backdrop-blur-[1px] pointer-events-none z-[70] opacity-0 transition-[opacity,border-color] duration-200 will-change-transform"
+        className="hidden lg:block fixed top-0 left-0 h-9 w-9 rounded-full border border-white/45 bg-transparent backdrop-brightness-[1.06] backdrop-contrast-[1.05] pointer-events-none z-[70] opacity-0 transition-[opacity,width,height,border-color] duration-200 will-change-transform"
       />
       <div
         ref={dotRef}

@@ -285,27 +285,41 @@ export default function Navbar() {
                   transition={{ duration: 0.18, ease: "easeOut" }}
                   onMouseEnter={openMega}
                   onMouseLeave={scheduleCloseMega}
-                  className="kd-mega-menu fixed left-1/2 -translate-x-1/2 top-[76px] w-[min(1120px,calc(100vw-48px))] rounded-2xl border border-white/12 bg-[#0c0205]/96 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.75)] overflow-hidden z-50"
+                  className="kd-mega-menu fixed left-1/2 -translate-x-1/2 top-[76px] w-[min(780px,calc(100vw-48px))] rounded-2xl border border-white/14 bg-[#070204]/96 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.78)] overflow-hidden z-50"
                 >
-                  <div className="grid grid-cols-4 gap-6 p-7">
+                  <div className="grid grid-cols-2 gap-6 p-6">
                     {serviceMegaMenu.map((group) => (
                       <div key={group.title}>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF4D73] mb-3.5">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF5C7F] mb-3">
                           {group.title}
                         </p>
                         <ul className="space-y-1.5">
                           {group.items.map((item) => (
-                            <li key={item.href}>
+                            <li key={`${item.href}-${item.label}`}>
                               <Link
                                 href={item.href}
                                 onClick={() => setMegaOpen(false)}
-                                className={`block rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${
+                                className={`block rounded-xl px-3 py-2.5 transition-colors ${
                                   item.isPillar
-                                    ? "font-semibold text-white bg-white/[0.04] hover:bg-[#C71F42]/20"
-                                    : "text-white/70 hover:text-white hover:bg-white/[0.05]"
+                                    ? "bg-white/[0.04] hover:bg-[#D61B44]/18"
+                                    : "hover:bg-white/[0.06]"
                                 }`}
                               >
-                                {item.label}
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[13px] font-semibold text-white">
+                                    {item.label}
+                                  </span>
+                                  {item.badge && (
+                                    <span className="rounded-full border border-[#FF5C7F]/40 bg-[#D61B44]/20 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#FFD0DA]">
+                                      {item.badge}
+                                    </span>
+                                  )}
+                                </div>
+                                {item.description && (
+                                  <p className="text-[11px] text-white/55 mt-0.5 leading-snug">
+                                    {item.description}
+                                  </p>
+                                )}
                               </Link>
                             </li>
                           ))}
@@ -315,17 +329,16 @@ export default function Navbar() {
                   </div>
 
                   {/* Mega-Menu Footer Strip */}
-                  <div className="kd-mega-footer flex items-center justify-between px-7 py-3.5 border-t border-white/10 bg-[#060000]/70">
-                    <p className="text-xs text-white/60">
-                      Strategy, creative, paid media, SEO &amp; engineering —
-                      all under one roof.
+                  <div className="kd-mega-footer flex items-center justify-between px-6 py-3.5 border-t border-white/10 bg-[#040102]/85">
+                    <p className="text-xs text-white/65">
+                      Start with a <strong className="text-white">$1,000 Pilot</strong> · 100% Free Consultation included.
                     </p>
                     <Link
                       href="/services"
                       onClick={() => setMegaOpen(false)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:text-[#C71F42] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:text-[#FF5C7F] transition-colors"
                     >
-                      All Services
+                      Packages &amp; Services
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -333,6 +346,13 @@ export default function Navbar() {
               )}
             </AnimatePresence>
           </div>
+
+          <Link
+            href="/#packages"
+            className="text-[13px] font-medium tracking-wide text-white/75 hover:text-white transition-colors"
+          >
+            Packages
+          </Link>
 
           <Link
             href="/portfolio"
@@ -364,11 +384,11 @@ export default function Navbar() {
                 : "text-white/75 hover:text-white"
             }`}
           >
-            Contact Us
+            Contact
           </Link>
         </div>
 
-        {/* Right Utility Cluster: WhatsApp + Dark/Light Mode + Get a Quote */}
+        {/* Right Utility Cluster: WhatsApp + Dark/Light Mode + Free Consultation */}
         <div className="hidden lg:flex items-center gap-2.5">
           <a
             href={siteConfig.whatsappUrl}
@@ -390,21 +410,21 @@ export default function Navbar() {
             title={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
-            className="h-10 w-10 rounded-full border border-white/15 bg-white/[0.06] hover:border-[#E81C49]/60 hover:bg-[#C71F42]/15 text-white flex items-center justify-center transition-all duration-200 cursor-pointer"
+            className="h-10 w-10 rounded-full border border-white/15 bg-white/[0.06] hover:border-[#D61B44]/60 hover:bg-[#D61B44]/15 text-white flex items-center justify-center transition-all duration-200 cursor-pointer"
           >
             {theme === "dark" ? (
               <Sun className="h-4 w-4 text-[#FF8CA4]" />
             ) : (
-              <Moon className="h-4 w-4 text-[#C71F42]" />
+              <Moon className="h-4 w-4 text-[#D61B44]" />
             )}
           </button>
 
           <button
             type="button"
             onClick={openContactModal}
-            className="kd-btn-crimson group inline-flex items-center gap-2 rounded-full bg-[#C71F42] hover:bg-[#DF254C] text-white px-5 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase transition-all duration-200 cursor-pointer shadow-[0_6px_24px_rgba(199,31,66,0.35)]"
+            className="group inline-flex items-center gap-2 rounded-full bg-white hover:bg-white/92 text-[#050203] px-5 py-2.5 text-xs font-bold tracking-[0.06em] uppercase transition-all duration-200 cursor-pointer shadow-[0_6px_22px_rgba(0,0,0,0.4)]"
           >
-            Get a Quote
+            Free Consultation
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </div>
@@ -510,7 +530,7 @@ export default function Navbar() {
                           </p>
                           <ul className="space-y-1.5">
                             {group.items.map((item) => (
-                              <li key={item.href}>
+                              <li key={`${item.href}-${item.label}`}>
                                 <Link
                                   href={item.href}
                                   onClick={() => setMobileOpenForPath(null)}
@@ -528,6 +548,13 @@ export default function Navbar() {
                 </AnimatePresence>
               </div>
 
+              <Link
+                href="/#packages"
+                onClick={() => setMobileOpenForPath(null)}
+                className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
+              >
+                Packages
+              </Link>
               <Link
                 href="/portfolio"
                 onClick={() => setMobileOpenForPath(null)}
@@ -547,16 +574,16 @@ export default function Navbar() {
                 onClick={() => setMobileOpenForPath(null)}
                 className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
               >
-                Contact Us
+                Contact
               </Link>
 
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={openContactModal}
-                  className="kd-btn-crimson w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C71F42] text-white px-5 py-3.5 text-sm font-semibold tracking-[0.08em] uppercase"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#050203] px-5 py-3.5 text-sm font-bold tracking-[0.04em] uppercase"
                 >
-                  Get a Quote
+                  Free Consultation
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <a

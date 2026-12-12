@@ -24,31 +24,31 @@ import {
 
 const contactFaqs = [
   {
-    q: "How quickly will your team respond after I submit an inquiry?",
-    a: "We review every inquiry personally and respond within one business day (usually within a few hours during Pacific business hours) with next steps or a short discovery call invite.",
+    q: "Is the initial strategy consultation really 100% free?",
+    a: "Yes — 100% free with zero obligation. We review your website (or launch plan if you don't have one yet), local Google Maps visibility, competitors, and growth goals so you leave with an honest roadmap either way.",
   },
   {
-    q: "What budget range do you typically work with?",
-    a: "Fixed-scope brand, landing page, and website engagements start around $2,500–$6,000, while ongoing full-funnel marketing, SEO/GEO, and paid media retainers typically start at $2,000–$3,500 per month depending on scope.",
+    q: "How does the $1,000 Pilot Program and 1-Year Partnership work?",
+    a: "If you already have a website, you can start with our Growth Plan Pilot starting at $1,000 (SEO, Website Maintenance & Social Media Management) or our Scale Plan starting at $1,600 (adding Google & Social Media Ads). Once you experience our execution and results, we move into a 1-Year Full Brand Marketing Partnership where we take complete responsibility for your brand's growth.",
   },
   {
-    q: "Do you work exclusively with California businesses?",
-    a: "Our headquarters are in Anaheim, Orange County, and we serve many clients across Southern California (Irvine, Newport Beach, Los Angeles, San Diego) as well as growth companies nationwide across the US.",
+    q: "What if I'm starting fresh and don't have a website yet?",
+    a: "Our Launch Plan (starting at $1,250) is built specifically for remodeling contractors and new businesses without a website — we design & build your conversion website, set up local SEO & Google Business Profile, and launch your social presence.",
   },
   {
-    q: "Can we start with a single audit or project before signing a retainer?",
-    a: "Yes. Many clients start with a focused SEO & AI Search audit, landing-page sprint, or Google Ads restructure so you can experience our quality and speed before expanding into a broader partnership.",
+    q: "Do you only work with home remodeling contractors?",
+    a: "Home remodeling contractors (kitchens, baths, ADUs, roofing, flooring, whole-home renovations) are our primary focus, and we also partner with ambitious service and commercial businesses across other industries.",
   },
   {
-    q: "Do we retain full ownership of our website code, ad accounts, and creative?",
-    a: "100% yes. Every repository, Vercel deployment, Google/Meta ad account, GA4 property, and Figma file remains completely owned by your company.",
+    q: "Can I choose a single service instead of a full package?",
+    a: "Yes! Our Custom Plan lets you pick any individual service — SEO, Website Design & Maintenance, Social Media Management, or Google & Social Media Ads — tailored strictly to your goals.",
   },
 ];
 
 export const metadata: Metadata = {
-  title: "Contact Us — Start a Project with Katella Digital",
+  title: "Free Strategy Consultation & Contact — Katella Digital",
   description:
-    "Reach out to Katella Digital in Anaheim, Orange County, CA. Tell us your digital marketing, SEO, branding, or web development goals — we reply within one business day.",
+    "Book a 100% free 30-minute marketing consultation with Katella Digital. Growth packages starting at $1,000 Pilot for home remodeling contractors and service businesses.",
   alternates: { canonical: "/contact" },
 };
 
@@ -58,14 +58,19 @@ export default function ContactPage() {
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Contact Us", path: "/contact" },
+          { name: "Free Consultation & Contact", path: "/contact" },
         ])}
       />
       <JsonLd data={getFaqSchema(contactFaqs)} />
 
       <div className="pt-28 sm:pt-32 lg:pt-40 pb-20">
         {/* 01 — Hero */}
-        <section className="pb-12 sm:pb-16">
+        <section
+          data-shape="rocket"
+          data-ax="0.78"
+          data-ay="0.46"
+          className="pb-12 sm:pb-16"
+        >
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
             <nav
               aria-label="Breadcrumb"
@@ -75,21 +80,23 @@ export default function ContactPage() {
                 Home
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-white/35" />
-              <span className="text-[#FF4D73]">Contact Us</span>
+              <span className="text-[#FF5C7F]">Free Consultation</span>
             </nav>
 
             <div className="max-w-3xl space-y-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73]">
-                Start a conversation
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F]">
+                100% Free Strategy Consultation
               </p>
-              <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-4xl sm:text-5xl lg:text-[64px] text-white">
-                Let&apos;s think together<span className="text-[#E81C49]">.</span>
+              <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-4xl sm:text-5xl lg:text-[62px] text-white">
+                Book your free consultation
+                <span className="text-[#D61B44]">.</span>
               </h1>
               <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl">
-                Tell us what you&apos;re building or scaling. Whether you need a
-                full-funnel digital marketing partner, an AI-ready website
-                rebuild, or a sharper brand identity, our team responds within
-                one business day.
+                Whether you&apos;re a home remodeling contractor ready to test
+                our <strong className="text-white">$1,000 Pilot Program</strong>
+                , launching your first website, or building a{" "}
+                <strong className="text-white">Custom Plan</strong> — schedule
+                your free 30-minute strategy call or message us below.
               </p>
             </div>
           </div>

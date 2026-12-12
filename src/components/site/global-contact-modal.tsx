@@ -5,19 +5,21 @@ import ContactModal from "@/components/site/contact-modal";
 
 /**
  * GlobalContactModal — listens for a custom DOM event `open-contact-modal`
- * fired by any "Start a project" CTA (in Navbar, FinalCTA, or elsewhere),
- * and shows the contact modal. The modal is mounted once at the app root,
- * so every page gets it without having to wire state through props.
- *
- * Pages do NOT need to render this themselves — it's added once in the
- * root layout.
+ * (optionally with `detail: { service?: string }`) fired by any CTA across the site.
  */
 export default function GlobalContactModal() {
   const [open, setOpen] = useState(false);
+  const [preselectedService, setPreselectedService] = useState("");
 
   useEffect(() => {
     const onOpen = (e: Event) => {
       e.preventDefault();
+      const custom = e as CustomEvent<{ service?: string }>;
+      if (custom.detail?.service) {
+        setPreselectedService(custom.detail.service);
+      } else {
+        setPreselectedService("");
+      }
       setOpen(true);
     };
     window.addEventListener("open-contact-modal", onOpen as EventListener);
@@ -25,5 +27,11 @@ export default function GlobalContactModal() {
       window.removeEventListener("open-contact-modal", onOpen as EventListener);
   }, []);
 
-  return <ContactModal open={open} onClose={() => setOpen(false)} />;
+  return (
+    <ContactModal
+      open={open}
+      initialService={preselectedService}
+      onClose={() => setOpen(false)}
+    />
+  );
 }

@@ -17,16 +17,18 @@ import ServiceSelect from "@/components/site/service-select";
 
 export default function ContactModal({
   open,
+  initialService = "",
   onClose,
 }: {
   open: boolean;
+  initialService?: string;
   onClose: () => void;
 }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    service: "",
+    service: initialService,
     details: "",
   });
   const [status, setStatus] = useState<
@@ -48,6 +50,9 @@ export default function ContactModal({
       setMathQ({ a, b, answer: "" });
       setMathVerified(false);
       setTurnstileToken(null);
+      if (initialService) {
+        setForm((prev) => ({ ...prev, service: initialService }));
+      }
 
       if (!document.getElementById("cf-turnstile-script")) {
         const script = document.createElement("script");
@@ -64,7 +69,7 @@ export default function ContactModal({
       setStatus("idle");
       setErrorMsg("");
     }
-  }, [open]);
+  }, [open, initialService]);
 
   useEffect(() => {
     if (!open) return;

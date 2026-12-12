@@ -5,33 +5,23 @@ import { motion } from "framer-motion";
 const steps = [
   {
     no: "01",
-    title: "Listen",
-    desc: "We study your market, audit your competitors, and map how your ideal buyers research and decide.",
+    title: "100% Free Consultation",
+    desc: "We audit your current website (or help you plan your new one), review local Google Maps rankings, and map out the fastest path to qualified remodeling leads — completely free.",
   },
   {
     no: "02",
-    title: "Think",
-    desc: "We craft a focused marketing strategy, channel plan, and messaging architecture backed by real data.",
+    title: "Start with the Pilot ($1,000+)",
+    desc: "Join our Growth Plan ($1,000 Pilot), Scale Plan ($1,600 Pilot with Ads), or Launch Plan ($1,250 if you need a new website). See our craft and real momentum firsthand with minimal risk.",
   },
   {
     no: "03",
-    title: "Design",
-    desc: "We design scroll-stopping visuals, brand systems, and campaign creative that command attention.",
+    title: "Launch & Optimize Every Channel",
+    desc: "We execute your SEO, Website Maintenance, Social Media Management, and optional Google & Meta Ads inside one coordinated monthly sprint tied to booked estimates.",
   },
   {
     no: "04",
-    title: "Build",
-    desc: "We engineer sub-second websites, landing pages, tracking pipelines, and conversion funnels built to sell.",
-  },
-  {
-    no: "05",
-    title: "Launch",
-    desc: "We deploy integrated campaigns across search, social, AI discovery, and regional media for maximum reach.",
-  },
-  {
-    no: "06",
-    title: "Grow",
-    desc: "We measure pipeline attribution, cut wasted spend, iterate creative weekly, and scale what drives revenue.",
+    title: "1-Year Full Brand Partnership",
+    desc: "Once you see how we work and love the results, we move into a 1-Year Partnership where our team owns 100% of your brand's marketing growth all year long.",
   },
 ];
 
@@ -46,27 +36,27 @@ export default function HomeProcess() {
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
         <div className="max-w-3xl mb-12 sm:mb-14">
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
-            How we think
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F] mb-3">
+            How Our Partnership Works
           </p>
           <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.06] text-3xl sm:text-4xl lg:text-[46px] text-white">
-            A clear path from strategy to business growth.
+            From Free Consultation to 1-Year Brand Partner in 4 clear steps.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {steps.map((step, idx) => (
             <motion.div
               key={step.no}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
               className="kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="font-mono text-xs tracking-[0.18em] text-[#FF4D73]">
+                  <span className="font-mono text-xs tracking-[0.18em] text-[#FF5C7F]">
                     {step.no}
                   </span>
                   <span className="h-px flex-1 mx-4 bg-white/10" />

@@ -1,26 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Compass, Flame, TrendingUp } from "lucide-react";
+import { Hammer, ShieldCheck, TrendingUp } from "lucide-react";
 
 const pillars = [
   {
     no: "01",
-    icon: Compass,
-    title: "Market-first strategy",
-    desc: "We don't launch on guesswork. Every engagement starts with deep buyer research, competitor benchmarking, and positioning clarity grounded in real demand.",
+    icon: Hammer,
+    title: "Built for Home Remodelers (and Service Brands)",
+    desc: "We focus on kitchen, bath, ADU, roofing, and whole-home remodeling contractors — so we already know how homeowners search, compare portfolios, and book estimates. We bring the same clarity to other service industries too.",
   },
   {
     no: "02",
-    icon: Flame,
-    title: "Data-driven creativity",
-    desc: "We merge art direction with performance science — testing creative hooks, visual hierarchy, and landing-page conversion before scaling your media budget.",
+    icon: ShieldCheck,
+    title: "Prove It First with Our $1,000 Pilot",
+    desc: "Don't lock into a blind retainer. Start with our $1,000 Pilot Program to see our communication, speed, and real inquiry flow firsthand — then transition smoothly into a 1-Year Full Brand Marketing Partnership.",
   },
   {
     no: "03",
     icon: TrendingUp,
-    title: "Built to grow",
-    desc: "Every campaign, website, and funnel we ship is engineered to generate qualified pipeline, lower acquisition cost, and compound revenue — not just win likes.",
+    title: "One Partner for Your Entire Brand",
+    desc: "Instead of juggling separate SEO agencies, web freelancers, social managers, and ad buyers, our 4 core services work together inside one simple plan — freeing you to stay focused on running job sites and closing deals.",
   },
 ];
 
@@ -35,11 +35,11 @@ export default function WhyUs() {
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
         <div className="max-w-3xl mb-12 sm:mb-14">
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
-            Why Katella Digital
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F] mb-3">
+            Why Contractors Choose Katella Digital
           </p>
           <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.08] text-3xl sm:text-4xl lg:text-[46px] text-white">
-            A creative agency in California built for measurable market impact.
+            Zero bloated menus. Just the 4 things that actually fill your calendar.
           </h2>
         </div>
 

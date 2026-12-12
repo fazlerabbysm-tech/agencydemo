@@ -1,6 +1,8 @@
 export interface NavServiceItem {
   label: string;
   href: string;
+  description?: string;
+  badge?: string;
   isPillar?: boolean;
 }
 
@@ -12,15 +14,15 @@ export interface NavServiceGroup {
 export const siteConfig = {
   name: "Katella Digital",
   legalName: "Katella Digital Marketing Agency",
-  tagline: "Full-Service Digital Marketing Agency in Anaheim, California",
+  tagline: "Growth Marketing Partner for Home Remodeling Contractors & Service Brands",
   description:
-    "Katella Digital is a full-service digital marketing, branding, web development, and AI search (GEO) agency in Anaheim, Orange County, California. Strategy, creative, and performance engineered to drive measurable revenue growth.",
+    "Katella Digital helps home remodeling contractors and growth-minded service businesses win consistent leads through SEO, Website Design & Maintenance, Social Media Management, and Google & Social Ads — starting with a $1,000 Pilot Program and a 100% Free Strategy Consultation.",
   url: "https://katella.digital",
   email: "info@katella.digital",
   phone: "+1 657-659-1056",
   phoneHref: "tel:+16576591056",
   whatsappUrl:
-    "https://wa.me/16576591056?text=Hi%20Katella%20Digital%2C%20I%27d%20like%20to%20discuss%20a%20digital%20marketing%20project.",
+    "https://wa.me/16576591056?text=Hi%20Katella%20Digital%2C%20I%27d%20like%20to%20book%20a%20free%20marketing%20consultation.",
   calendlyUrl: "https://calendly.com/katella-info/30min",
   hours: "Mon–Fri · 9 AM – 6 PM PST",
   address: {
@@ -55,96 +57,76 @@ export const siteConfig = {
 
 export const serviceMegaMenu: NavServiceGroup[] = [
   {
-    title: "Brand & Creative",
+    title: "Growth Packages",
     items: [
       {
-        label: "Brand Strategy & Identity",
-        href: "/branding",
+        label: "Growth Plan — $1,000 Pilot",
+        href: "/#packages",
+        description: "SEO + Website Maintenance + Social Media (Have a website)",
+        badge: "Pilot",
         isPillar: true,
       },
-      { label: "Brand Strategy", href: "/branding/brand-strategy" },
-      { label: "Brand Identity", href: "/branding/brand-identity" },
-      { label: "Logo Design", href: "/branding/logo-design" },
-      { label: "Motion Graphics", href: "/branding/motion-graphics" },
+      {
+        label: "Scale Plan — $1,600 Pilot",
+        href: "/#packages",
+        description: "Everything in Growth + Google & Social Media Ads",
+        badge: "Popular",
+        isPillar: true,
+      },
+      {
+        label: "Launch Plan — $1,250",
+        href: "/#packages",
+        description: "New Contractor Website + SEO + Maintenance + Social",
+        badge: "No Website",
+        isPillar: true,
+      },
+      {
+        label: "Custom Plan + Free Consultation",
+        href: "/contact",
+        description: "Pick any individual service tailored to your business",
+      },
     ],
   },
   {
-    title: "Marketing & Growth",
+    title: "4 Core Services",
     items: [
       {
-        label: "Digital Marketing",
-        href: "/digital-marketing",
-        isPillar: true,
+        label: "SEO & Local Search",
+        href: "/services/seo",
+        description: "Google Search, Google Maps & AI Search visibility",
       },
-      { label: "SEO", href: "/digital-marketing/seo" },
-      { label: "Local SEO", href: "/digital-marketing/local-seo" },
-      { label: "Google Ads", href: "/digital-marketing/google-ads" },
       {
-        label: "Performance Marketing",
-        href: "/digital-marketing/performance-marketing",
+        label: "Website Design & Maintenance",
+        href: "/services/website-maintenance",
+        description: "New contractor websites + monthly care & speed updates",
       },
-      { label: "Content Marketing", href: "/digital-marketing/content-marketing" },
-      { label: "AI Search (GEO)", href: "/digital-marketing/ai-search-geo" },
       {
         label: "Social Media Management",
-        href: "/digital-marketing/social-media-management",
-      },
-    ],
-  },
-  {
-    title: "Web & Apps",
-    items: [
-      {
-        label: "Web & App Development",
-        href: "/web-development",
-        isPillar: true,
-      },
-      { label: "UI/UX Design", href: "/web-development/ui-ux" },
-      {
-        label: "E-commerce Development",
-        href: "/web-development/ecommerce",
-      },
-      { label: "Web Applications", href: "/web-development/web-applications" },
-      {
-        label: "Mobile App Development",
-        href: "/web-development/mobile-apps",
-      },
-    ],
-  },
-  {
-    title: "Campaigns & Systems",
-    items: [
-      {
-        label: "Advertising Campaigns",
-        href: "/campaigns",
-        isPillar: true,
+        href: "/services/social-media-management",
+        description: "Before/after project showcases, reels & brand authority",
       },
       {
-        label: "Video & Brand Production",
-        href: "/campaigns/video-production",
-      },
-      {
-        label: "CRM & Marketing Automation",
-        href: "/campaigns/crm-automation",
+        label: "Google & Social Media Ads",
+        href: "/services/paid-ads",
+        description: "Google Search Ads + Facebook & Instagram lead campaigns",
       },
     ],
   },
 ];
 
 export const footerAgencyLinks = [
+  { label: "Packages & Pilot", href: "/#packages" },
   { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact us", href: "/contact" },
+  { label: "Free Consultation", href: "/contact" },
 ];
 
 export const footerServiceLinks = [
-  { label: "Digital Marketing & SEO", href: "/digital-marketing" },
-  { label: "Local SEO & Google Maps", href: "/digital-marketing/local-seo" },
-  { label: "AI Search (GEO)", href: "/digital-marketing/ai-search-geo" },
-  { label: "Brand Strategy & Identity", href: "/branding" },
-  { label: "Web & App Development", href: "/web-development" },
-  { label: "Advertising Campaigns", href: "/campaigns" },
-  { label: "CRM & Automation", href: "/campaigns/crm-automation" },
+  { label: "SEO & Local Search", href: "/services/seo" },
+  { label: "Website Design & Maintenance", href: "/services/website-maintenance" },
+  { label: "Social Media Management", href: "/services/social-media-management" },
+  { label: "Google & Social Media Ads", href: "/services/paid-ads" },
+  { label: "All Packages & Pricing", href: "/services" },
 ];
