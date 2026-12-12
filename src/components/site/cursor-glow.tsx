@@ -359,15 +359,15 @@ interface Star {
 
 export default function CursorGlow() {
   const pathname = usePathname();
-  const isAdminRoute =
-    pathname?.startsWith("/kd-ops-") || pathname?.startsWith("/admin");
-  const showParticles = !isAdminRoute;
+  const isAboutPage = pathname === "/about" || pathname === "/about/";
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
 
-  // Sitewide lightweight pointer spotlight for `.kd-obsidian-card-hover` cards & crystal-clear desktop cursor ring
+  // Tactile desktop cursor ring + card spotlight — active ONLY on /about
   useEffect(() => {
+    if (!isAboutPage) return;
+
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
     const pointer = {
       x: -9999,
@@ -387,7 +387,6 @@ export default function CursorGlow() {
         target?.closest("a, button, input, textarea, select, [role='button']")
       );
 
-      // Update cursor-following spotlight coordinates on hovered glass cards
       const hoverCard = target?.closest<HTMLElement>(".kd-obsidian-card-hover");
       if (hoverCard) {
         const rect = hoverCard.getBoundingClientRect();
@@ -435,11 +434,11 @@ export default function CursorGlow() {
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, []);
+  }, [isAboutPage]);
 
-  // Morphing particle canvas animation: active across ALL public pages with exact About-page opacity
+  // Morphing particle canvas animation: active ONLY on /about
   useEffect(() => {
-    if (!showParticles) return;
+    if (!isAboutPage) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -800,20 +799,22 @@ export default function CursorGlow() {
       document.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", resize);
     };
-  }, [showParticles, pathname]);
+  }, [isAboutPage]);
+
+  if (!isAboutPage) {
+    return null;
+  }
 
   return (
     <>
-      {/* Morphing particle sculpture — active across all public pages with exact About-page opacity */}
-      {showParticles && (
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="fixed inset-0 h-full w-full pointer-events-none z-[2] opacity-45 md:opacity-90"
-        />
-      )}
+      {/* Morphing particle sculpture — strictly on /about only */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="fixed inset-0 h-full w-full pointer-events-none z-[2] opacity-45 md:opacity-90"
+      />
 
-      {/* Crystal-clear tactile desktop cursor ring (zero blur — keeps hovered text razor sharp) + crimson core dot */}
+      {/* Crystal-clear tactile desktop cursor ring + crimson core dot — strictly on /about only */}
       <div
         ref={ringRef}
         aria-hidden="true"
