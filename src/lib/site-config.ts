@@ -60,6 +60,13 @@ export const serviceMegaMenu: NavServiceGroup[] = [
     title: "Growth Packages",
     items: [
       {
+        label: "Launch Plan — $1,250",
+        href: "/#packages",
+        description: "New Contractor Website + SEO + Maintenance + Social",
+        badge: "No Website",
+        isPillar: true,
+      },
+      {
         label: "Growth Plan — $1,000 Pilot",
         href: "/#packages",
         description: "SEO + Website Maintenance + Social Media (Have a website)",
@@ -67,17 +74,10 @@ export const serviceMegaMenu: NavServiceGroup[] = [
         isPillar: true,
       },
       {
-        label: "Scale Plan — $1,600 Pilot",
+        label: "Scale Plan — $2,500",
         href: "/#packages",
         description: "Everything in Growth + Google & Social Media Ads",
-        badge: "Popular",
-        isPillar: true,
-      },
-      {
-        label: "Launch Plan — $1,250",
-        href: "/#packages",
-        description: "New Contractor Website + SEO + Maintenance + Social",
-        badge: "No Website",
+        badge: "Full + Ads",
         isPillar: true,
       },
       {

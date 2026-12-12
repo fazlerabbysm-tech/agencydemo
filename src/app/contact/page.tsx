@@ -29,7 +29,7 @@ const contactFaqs = [
   },
   {
     q: "How does the $1,000 Pilot Program and 1-Year Partnership work?",
-    a: "If you already have a website, you can start with our Growth Plan Pilot starting at $1,000 (SEO, Website Maintenance & Social Media Management) or our Scale Plan starting at $1,600 (adding Google & Social Media Ads). Once you experience our execution and results, we move into a 1-Year Full Brand Marketing Partnership where we take complete responsibility for your brand's growth.",
+    a: "If you already have a website, start with our Growth Plan Pilot at $1,000 (SEO, Website Maintenance & Social Media Management) or scale faster with our Scale Plan at $2,500 (adding Google & Social Media Ads). Once you experience our execution and results, we transition into a 1-Year Full Brand Marketing Partnership.",
   },
   {
     q: "What if I'm starting fresh and don't have a website yet?",

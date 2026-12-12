@@ -1,5 +1,11 @@
+export interface PackageFeatureRow {
+  icon: "globe" | "search" | "wrench" | "share" | "megaphone" | "shield" | "calendar";
+  title: string;
+  meta: string;
+}
+
 export interface GrowthPackage {
-  id: "growth-plan" | "scale-plan" | "launch-plan";
+  id: "launch-plan" | "growth-plan" | "scale-plan";
   badge: string;
   audienceTag: string;
   name: string;
@@ -9,7 +15,7 @@ export interface GrowthPackage {
   commitmentNote: string;
   featured?: boolean;
   includedServiceSlugs: CoreServiceSlug[];
-  features: string[];
+  visualItems: PackageFeatureRow[];
   ctaLabel: string;
   contactOptionValue: string;
 }
@@ -30,6 +36,7 @@ export interface CoreServiceDetail {
   eyebrow: string;
   headline: string;
   summary: string;
+  shortDesc: string;
   contractorAngle: string;
   tags: string[];
   includedInPackages: string[];
@@ -41,102 +48,138 @@ export interface CoreServiceDetail {
 }
 
 export const FREE_CONSULTATION_HIGHLIGHT = {
-  badge: "100% Free Strategy Consultation",
-  headline: "Not sure which plan fits your remodeling business?",
+  badge: "100% Free Consultation",
+  headline: "Not sure which plan fits?",
   description:
-    "Book a free, no-obligation 30-minute consultation. We review your current website, Google Maps visibility, local competitors, and lead goals — and give you an honest growth roadmap you can keep either way.",
+    "Book a free 30-minute strategy call. We audit your local market and map your growth plan — zero pressure.",
   bullets: [
-    "100% Free · Zero sales pressure",
-    "Custom audit of your Google & social presence",
-    "Clear recommendation: Pilot, Launch, or Custom",
+    "100% Free · Zero obligation",
+    "Google & website visibility audit",
+    "Launch, Pilot, Scale, or Custom",
   ],
 } as const;
 
 export const GROWTH_PACKAGES: GrowthPackage[] = [
   {
-    id: "growth-plan",
-    badge: "Already Have a Website",
-    audienceTag: "Have a website · Start with the Pilot",
-    name: "Growth Plan",
-    tagline:
-      "Built for home remodeling contractors & service businesses that already have a website and want steady organic leads and a polished brand presence.",
-    startingPrice: "$1,000",
-    priceSublabel: "Starting Pilot Program",
-    commitmentNote:
-      "Start with our $1,000 Pilot to see our execution firsthand — then transition into a 1-Year Full Brand Marketing Partnership.",
+    id: "launch-plan",
+    badge: "No Website Yet",
+    audienceTag: "Starting fresh from zero",
+    name: "Launch Plan",
+    tagline: "Complete website & marketing launch for new remodeling brands.",
+    startingPrice: "$1,250",
+    priceSublabel: "Launch Build + Foundation",
+    commitmentNote: "Launch fast, then scale into a 1-Year Brand Partnership.",
     featured: false,
+    includedServiceSlugs: [
+      "website-maintenance",
+      "seo",
+      "social-media-management",
+    ],
+    visualItems: [
+      {
+        icon: "globe",
+        title: "Custom Website Build",
+        meta: "Mobile-first & lead-ready",
+      },
+      {
+        icon: "wrench",
+        title: "Website Maintenance",
+        meta: "Speed, care & updates",
+      },
+      {
+        icon: "search",
+        title: "Local SEO & Maps Setup",
+        meta: "Google Business Profile",
+      },
+      {
+        icon: "share",
+        title: "Social Media Setup",
+        meta: "Branded profiles & posts",
+      },
+    ],
+    ctaLabel: "Launch My Brand",
+    contactOptionValue: "Launch Plan — $1,250 (No Website Yet)",
+  },
+  {
+    id: "growth-plan",
+    badge: "Pilot Program",
+    audienceTag: "Already have a website",
+    name: "Growth Plan",
+    tagline: "Test our work first — then hand over your entire brand for 1 year.",
+    startingPrice: "$1,000",
+    priceSublabel: "Pilot → 1-Year Partnership",
+    commitmentNote: "Prove our quality with the Pilot before a 1-year commitment.",
+    featured: true,
     includedServiceSlugs: [
       "seo",
       "website-maintenance",
       "social-media-management",
     ],
-    features: [
-      "Local & Organic SEO (Google Search, Google Maps & AI Search)",
-      "Ongoing Website Maintenance, Speed & Conversion Updates",
-      "Social Media Management (Before/After Showcases & Consistency)",
-      "Monthly Lead & Visibility Scorecard",
-      "Direct Path to 1-Year Full Brand Marketing Ownership",
-      "Includes Free 30-Min Strategy Consultation",
+    visualItems: [
+      {
+        icon: "search",
+        title: "SEO & Google Maps",
+        meta: "Search + AI visibility",
+      },
+      {
+        icon: "wrench",
+        title: "Website Maintenance",
+        meta: "Updates, speed & CRO",
+      },
+      {
+        icon: "share",
+        title: "Social Media Management",
+        meta: "Reels & project showcases",
+      },
+      {
+        icon: "shield",
+        title: "1-Year Brand Track",
+        meta: "Full marketing ownership",
+      },
     ],
     ctaLabel: "Start $1,000 Pilot",
     contactOptionValue: "Growth Plan — $1,000 Pilot (Have Website)",
   },
   {
     id: "scale-plan",
-    badge: "Most Popular · Full Growth + Ads",
-    audienceTag: "Have a website · Scale faster with paid leads",
+    badge: "Full Growth + Ads",
+    audienceTag: "Ready to scale leads fast",
     name: "Scale Plan",
-    tagline:
-      "Everything in the Growth Plan plus high-intent Google Ads & Social Media Ads to fill your remodeling calendar faster while SEO compounds.",
-    startingPrice: "$1,600",
-    priceSublabel: "Starting Pilot Program (+ ad spend)",
-    commitmentNote:
-      "Begin with the Pilot to prove lead flow & ROI — then lock in our 1-Year All-In Brand Marketing Partnership.",
-    featured: true,
+    tagline: "Everything in Growth plus high-intent Google & Social Media Ads.",
+    startingPrice: "$2,500",
+    priceSublabel: "All-In Growth (+ ad spend)",
+    commitmentNote: "Complete organic + paid engine for 1-Year Brand Partners.",
+    featured: false,
     includedServiceSlugs: [
       "seo",
       "website-maintenance",
       "social-media-management",
       "paid-ads",
     ],
-    features: [
-      "Everything in Growth Plan (SEO, Website Maintenance & Social Media)",
-      "Google Search & Local Service Ads Management",
-      "Facebook & Instagram Lead Generation Campaigns",
-      "Dedicated Landing Page & Call-Tracking Optimization",
-      "Weekly Ad Performance & Cost-Per-Lead Optimization",
-      "1-Year Complete Brand Marketing Partnership Track",
+    visualItems: [
+      {
+        icon: "shield",
+        title: "All Growth Plan Included",
+        meta: "SEO · Web Care · Social",
+      },
+      {
+        icon: "megaphone",
+        title: "Google Search Ads",
+        meta: "High-intent buyer calls",
+      },
+      {
+        icon: "share",
+        title: "Facebook & IG Lead Ads",
+        meta: "Before/after ad funnels",
+      },
+      {
+        icon: "calendar",
+        title: "Weekly Optimization",
+        meta: "Call & ROI tracking",
+      },
     ],
-    ctaLabel: "Start Scale Pilot",
-    contactOptionValue: "Scale Plan — $1,600 Pilot (Growth + Paid Ads)",
-  },
-  {
-    id: "launch-plan",
-    badge: "Starting Fresh · No Website Yet",
-    audienceTag: "No website yet · Launch from zero",
-    name: "Launch Plan",
-    tagline:
-      "Designed for remodeling contractors and growing businesses starting from scratch who need a high-converting website and complete marketing foundation.",
-    startingPrice: "$1,250",
-    priceSublabel: "Starting Launch Package",
-    commitmentNote:
-      "We design & launch your website, set up your search & social presence, and scale with you into a 1-Year Brand Partnership.",
-    featured: false,
-    includedServiceSlugs: [
-      "website-maintenance",
-      "seo",
-      "social-media-management",
-    ],
-    features: [
-      "Custom High-Converting Contractor Website Design & Build",
-      "Ongoing Website Maintenance, Hosting Care & Security",
-      "Foundational Local SEO & Google Business Profile Setup",
-      "Social Media Brand Setup & Initial Content Management",
-      "Optional Google & Social Ads Add-On Once Live",
-      "Includes Free 30-Min Launch Consultation",
-    ],
-    ctaLabel: "Launch My Brand",
-    contactOptionValue: "Launch Plan — $1,250 (New Website + Growth)",
+    ctaLabel: "Start Scale Plan",
+    contactOptionValue: "Scale Plan — $2,500 (Growth + Paid Ads)",
   },
 ];
 
@@ -152,6 +195,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     headline: "Show up first when homeowners search for a trusted remodeler.",
     summary:
       "We rank home remodeling contractors and local service businesses on Google Search, the Google Maps 3-Pack, and AI tools like ChatGPT and Gemini — turning high-intent searches into booked estimates.",
+    shortDesc: "Rank #1 on Google Search, Maps & AI tools.",
     contractorAngle:
       "Built for kitchen, bath, ADU, roofing, flooring, and whole-home remodeling contractors (as well as other service brands) who want consistent inbound calls without renting every single click.",
     tags: [
@@ -237,6 +281,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     headline: "A fast, trustworthy website that turns visitors into booked jobs.",
     summary:
       "Whether you need a brand-new remodeling website built from scratch or reliable ongoing maintenance for your existing site, we keep your digital storefront lightning-fast, secure, and engineered to convert.",
+    shortDesc: "New contractor builds + monthly speed & care.",
     contractorAngle:
       "Homeowners judge craftsmanship in 3 seconds. We showcase your completed remodeling projects, licenses, and reviews cleanly — and keep every form, gallery, and mobile layout spotless month after month.",
     tags: [
@@ -294,7 +339,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     faqs: [
       {
         q: "What if I already have a website?",
-        a: "Choose our Growth Plan ($1,000 Pilot) or Scale Plan ($1,600 Pilot). We maintain, speed up, update, and optimize your existing site without forcing an unnecessary rebuild.",
+        a: "Choose our Growth Plan ($1,000 Pilot) or Scale Plan ($2,500). We maintain, speed up, update, and optimize your existing site without forcing an unnecessary rebuild.",
       },
       {
         q: "What if I don't have a website yet?",
@@ -322,6 +367,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     headline: "Turn your completed builds into a brand homeowners trust.",
     summary:
       "Consistent, high-craft social media management across Instagram, Facebook, and local channels — showcasing your transformations, educating homeowners, and keeping your company top-of-mind.",
+    shortDesc: "Before/after reels & consistent brand authority.",
     contractorAngle:
       "Before signing a $30k–$150k remodeling contract, homeowners check your Instagram and Facebook. We make sure your feed looks active, credible, and unmistakably premium while you stay focused on job sites.",
     tags: [
@@ -383,7 +429,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
       },
       {
         q: "Is Social Media Management included in the $1,000 Pilot?",
-        a: "Yes! Both the Growth Plan ($1,000 Pilot) and Scale Plan ($1,600 Pilot) include full Social Media Management alongside SEO and Website Maintenance.",
+        a: "Yes! Both the Growth Plan ($1,000 Pilot) and Scale Plan ($2,500) include full Social Media Management alongside SEO and Website Maintenance.",
       },
       {
         q: "Does this also work for non-remodeling industries?",
@@ -407,6 +453,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     headline: "Fill your estimate calendar fast with targeted paid campaigns.",
     summary:
       "High-intent Google Search Ads paired with thumb-stopping Facebook & Instagram lead campaigns — built to put qualified remodeling and service inquiries on your calendar right away.",
+    shortDesc: "Google Search & Meta lead ads that book jobs.",
     contractorAngle:
       "SEO builds long-term equity, while Google & Social Ads bring leads this week. Included inside our Scale Plan (or available standalone via Custom Plan) with strict wasted-spend protection.",
     tags: [
@@ -464,7 +511,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     faqs: [
       {
         q: "Which package includes Google & Social Media Ads?",
-        a: "Our Scale Plan ($1,600 Pilot) includes full Google Ads and Social Media Ads management on top of SEO, Website Maintenance, and Social Media Management. You can also choose Paid Ads standalone through our Custom Plan.",
+        a: "Our Scale Plan ($2,500) includes full Google Ads and Social Media Ads management on top of SEO, Website Maintenance, and Social Media Management. You can also choose Paid Ads standalone through our Custom Plan.",
       },
       {
         q: "Is ad spend included in the management fee?",

@@ -34,22 +34,20 @@ export default function FinalCTA() {
           <div className="relative z-10 px-7 sm:px-12 lg:px-16 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left high-impact headline & irresistible CTA */}
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F] mb-4">
-                100% Free Strategy Consultation
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F] mb-3">
+                100% Free Consultation
               </p>
               <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-3xl sm:text-5xl lg:text-[52px] text-white">
-                Ready for steady remodeling leads? Start with a free consultation
-                <span className="text-[#D61B44]">.</span>
+                Ready to book more jobs
+                <span className="text-[#D61B44]">?</span>
               </h2>
-              <p className="mt-5 text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
-                Start with our <strong className="text-white">$1,000 Pilot Program</strong> to
-                experience our work before moving into a 1-Year Full Brand
-                Marketing Partnership — or request a Custom Plan for your
-                business.
+              <p className="mt-4 text-base text-white/70 leading-relaxed max-w-lg">
+                Start with a free 30-minute strategy call or jump straight into
+                our <strong className="text-white">$1,000 Pilot</strong>.
               </p>
 
               {/* High-contrast CTA row */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() =>
@@ -61,7 +59,7 @@ export default function FinalCTA() {
                       })
                     )
                   }
-                  className="group inline-flex items-center gap-3 rounded-full bg-white hover:bg-white/92 text-[#050203] px-7 py-4 text-sm sm:text-base font-bold tracking-tight cursor-pointer shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-all"
+                  className="group inline-flex items-center gap-3 rounded-full bg-white hover:bg-white/92 text-[#050203] px-7 py-3.5 text-sm sm:text-base font-bold tracking-tight cursor-pointer shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-all"
                 >
                   <span>Start $1,000 Pilot</span>
                   <span className="h-7 w-7 rounded-full bg-[#050203] text-white flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
@@ -71,23 +69,21 @@ export default function FinalCTA() {
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/[0.14] hover:border-white/45 text-white px-6 py-4 text-sm font-semibold transition-all duration-200"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/[0.14] hover:border-white/45 text-white px-6 py-3.5 text-sm font-semibold transition-all duration-200"
                 >
-                  Book Free 30-Min Consultation
+                  Book Free Call
                 </Link>
               </div>
 
-              {/* Friction-removing micro-trust guarantees */}
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-white/70">
+              {/* Micro-trust guarantees */}
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/65">
                 {[
-                  "100% Free Strategy Consultation",
-                  "Pilot starting at $1,000",
-                  "Custom plans available for any industry",
+                  "Free consultation",
+                  "From $1,000 Pilot",
+                  "Custom plans available",
                 ].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-2">
-                    <span className="h-4 w-4 rounded-full bg-[#D61B44]/25 border border-[#FF5C7F]/55 flex items-center justify-center text-[#FF8CA4]">
-                      <Check className="h-2.5 w-2.5 stroke-[3]" />
-                    </span>
+                  <span key={item} className="inline-flex items-center gap-1.5">
+                    <Check className="h-3.5 w-3.5 text-[#FF5C7F]" />
                     {item}
                   </span>
                 ))}

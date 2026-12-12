@@ -13,9 +13,9 @@ export const contactServiceGroups: ServiceOptionGroup[] = [
   {
     group: "Growth Packages & Free Consultation",
     options: [
+      "Launch Plan — $1,250 (No Website Yet)",
       "Growth Plan — $1,000 Pilot (Have Website)",
-      "Scale Plan — $1,600 Pilot (Growth + Paid Ads)",
-      "Launch Plan — $1,250 (New Website + Growth)",
+      "Scale Plan — $2,500 (Growth + Paid Ads)",
       "Custom Plan — Pick Individual Services",
       "Free 30-Min Strategy Consultation",
     ],
