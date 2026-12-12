@@ -95,7 +95,7 @@ export default function Hero() {
             className="lg:col-span-6 space-y-5"
           >
             <Link
-              href="/portfolio"
+              href="/packages"
               className="group relative block rounded-3xl overflow-hidden border border-white/18 bg-[#070204] shadow-[0_28px_80px_rgba(0,0,0,0.68)] aspect-[16/10]"
             >
               <img

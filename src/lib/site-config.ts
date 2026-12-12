@@ -118,7 +118,6 @@ export const footerAgencyLinks = [
   { label: "Packages & Pricing", href: "/packages" },
   { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   { label: "Free Consultation", href: "/contact" },
 ];
