@@ -26,7 +26,7 @@ const TABS: {
   { id: "launch-plan", label: "Launch", priceTag: "$1,250/mo" },
   {
     id: "growth-plan",
-    label: "Growth",
+    label: "Growth Pilot",
     priceTag: "$1,000/mo",
     popular: true,
   },
@@ -35,11 +35,11 @@ const TABS: {
 ];
 
 function PlanBadgeIcon({ id }: { id: TabId }) {
-  if (id === "launch-plan") return <Rocket className="h-5 w-5 text-white" />;
+  if (id === "launch-plan") return <Rocket className="h-6 w-6 text-white" />;
   if (id === "growth-plan")
-    return <TrendingUp className="h-5 w-5 text-white" />;
-  if (id === "scale-plan") return <Zap className="h-5 w-5 text-white" />;
-  return <SlidersHorizontal className="h-5 w-5 text-white" />;
+    return <TrendingUp className="h-6 w-6 text-white" />;
+  if (id === "scale-plan") return <Zap className="h-6 w-6 text-white" />;
+  return <SlidersHorizontal className="h-6 w-6 text-white" />;
 }
 
 export default function PackagesSection({
@@ -63,21 +63,21 @@ export default function PackagesSection({
       data-shape="prism"
       data-ax="0.80"
       data-ay="0.50"
-      className="py-10 sm:py-16"
+      className="py-16 sm:py-22 lg:py-26"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
         {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9 sm:mb-11">
           <div>
-            <p className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white/65 mb-2">
-              <span className="h-[2px] w-5 bg-[#D61B44] inline-block" />
+            <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
+              <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
               Monthly Packages
             </p>
             <h2
-              className={`font-display font-bold tracking-[-0.03em] leading-[1.06] text-white ${
+              className={`font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-white ${
                 compactHeading
-                  ? "text-2xl sm:text-4xl"
-                  : "text-2xl sm:text-4xl"
+                  ? "text-3xl sm:text-4xl lg:text-[46px]"
+                  : "text-3xl sm:text-4xl lg:text-[50px]"
               }`}
             >
               Simple Monthly Plans
@@ -86,15 +86,15 @@ export default function PackagesSection({
 
           <Link
             href="/packages"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
           >
             Compare All 3 Plans
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Sleek Interactive 4-Tab Pricing Switcher */}
-        <div className="grid grid-cols-4 gap-1.5 sm:gap-2 rounded-2xl border border-white/12 bg-[#060204]/80 p-1.5 mb-5">
+        {/* Larger Interactive 4-Tab Pricing Switcher */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 rounded-2xl sm:rounded-3xl border border-white/14 bg-[#060204]/82 p-2 mb-6 sm:mb-8">
           {TABS.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -102,18 +102,18 @@ export default function PackagesSection({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative rounded-xl px-2 py-2.5 sm:px-4 sm:py-3 text-center transition-all duration-200 cursor-pointer ${
+                className={`relative rounded-xl sm:rounded-2xl px-4 py-3.5 sm:py-4 text-center transition-all duration-200 cursor-pointer ${
                   active
-                    ? "bg-gradient-to-r from-[#D61B44] to-[#A81436] text-white shadow-[0_6px_20px_rgba(214,27,68,0.4)]"
-                    : "text-white/65 hover:text-white hover:bg-white/[0.05]"
+                    ? "bg-gradient-to-r from-[#D61B44] to-[#A81436] text-white shadow-[0_8px_24px_rgba(214,27,68,0.42)]"
+                    : "text-white/70 hover:text-white hover:bg-white/[0.06]"
                 }`}
               >
-                <span className="block font-display font-bold text-xs sm:text-sm leading-tight">
+                <span className="block font-display font-bold text-sm sm:text-base leading-tight">
                   {tab.label}
                 </span>
                 <span
-                  className={`block font-mono text-[10px] sm:text-[11px] mt-0.5 ${
-                    active ? "text-white/90" : "text-white/45"
+                  className={`block font-mono text-xs sm:text-sm mt-1 ${
+                    active ? "text-white/95 font-semibold" : "text-white/50"
                   }`}
                 >
                   {tab.priceTag}
@@ -123,102 +123,102 @@ export default function PackagesSection({
           })}
         </div>
 
-        {/* Focused Active Plan Spotlight Card (zero vertical bloat!) */}
-        <div className="kd-obsidian-card rounded-3xl overflow-hidden border-white/16">
+        {/* Generous Active Plan Spotlight Card */}
+        <div className="kd-obsidian-card rounded-3xl overflow-hidden border-white/18 shadow-[0_24px_76px_rgba(0,0,0,0.58)]">
           <AnimatePresence mode="wait">
             {activePackage ? (
               <motion.div
                 key={activePackage.id}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22 }}
                 className="grid grid-cols-1 lg:grid-cols-12"
               >
                 {/* Left Price & Plan Summary */}
-                <div className="lg:col-span-5 p-6 sm:p-8 bg-gradient-to-br from-[#520819]/45 via-[#180309]/70 to-[#050203]/95 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between gap-6">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="h-11 w-11 rounded-2xl bg-[#D61B44] border border-[#FF6B8A]/50 flex items-center justify-center shadow-[0_8px_22px_rgba(214,27,68,0.4)]">
+                <div className="lg:col-span-5 p-7 sm:p-10 lg:p-12 bg-gradient-to-br from-[#520819]/45 via-[#180309]/75 to-[#050203]/95 border-b lg:border-b-0 lg:border-r border-white/12 flex flex-col justify-between gap-8">
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="h-13 w-13 rounded-2xl bg-[#D61B44] border border-[#FF6B8A]/55 flex items-center justify-center shadow-[0_10px_26px_rgba(214,27,68,0.42)]">
                         <PlanBadgeIcon id={activePackage.id} />
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#FF5C7F]/40 bg-[#D61B44]/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFD0DA]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF5C7F]/45 bg-[#D61B44]/22 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFD0DA]">
                         {activePackage.featured && (
-                          <Sparkles className="h-3 w-3 text-[#FF5C7F]" />
+                          <Sparkles className="h-3.5 w-3.5 text-[#FF5C7F]" />
                         )}
                         {activePackage.badge}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+                      <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
                         {activePackage.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-white/65 mt-1.5 leading-relaxed">
+                      <p className="text-sm sm:text-base text-white/70 mt-2 leading-relaxed">
                         {activePackage.tagline}
                       </p>
                     </div>
 
-                    <div className="pt-2 flex items-baseline gap-2">
-                      <span className="font-display font-extrabold text-4xl sm:text-5xl text-white tracking-tight tabular-nums leading-none">
+                    <div className="pt-2 flex items-baseline gap-2.5">
+                      <span className="font-display font-extrabold text-5xl sm:text-6xl text-white tracking-tight tabular-nums leading-none">
                         {activePackage.startingPrice}
                       </span>
-                      <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-[#FF6B8A] font-semibold">
+                      <span className="font-mono text-sm sm:text-base uppercase tracking-[0.14em] text-[#FF6B8A] font-semibold">
                         {activePackage.priceUnit}
                       </span>
                     </div>
-                    <p className="text-xs text-white/55">
+                    <p className="text-sm text-white/60">
                       {activePackage.priceSublabel}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() =>
                         openModalWithService(activePackage.contactOptionValue)
                       }
-                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-white/92 text-[#050203] px-5 py-3 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-white/92 text-[#050203] px-6 py-4 text-sm sm:text-base font-bold transition-colors cursor-pointer whitespace-nowrap shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
                     >
                       <span>{activePackage.ctaLabel}</span>
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5" />
                     </button>
                     <Link
                       href="/contact"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[0.05] hover:bg-white/[0.12] px-4 py-3 text-xs font-semibold text-white transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/22 bg-white/[0.06] hover:bg-white/[0.14] px-5 py-4 text-sm font-semibold text-white transition-colors whitespace-nowrap"
                     >
-                      <Calendar className="h-3.5 w-3.5 text-[#FF6B8A]" />
+                      <Calendar className="h-4 w-4 text-[#FF6B8A]" />
                       Free Call
                     </Link>
                   </div>
                 </div>
 
                 {/* Right 2x2 Visual Included Features Grid */}
-                <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                      <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/45">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                      <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50">
                         What&apos;s Included · Monthly
                       </p>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300 font-semibold">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-emerald-300 font-semibold">
                         100% Free Consultation
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                       {activePackage.visualItems.map((item) => (
                         <div
                           key={item.title}
-                          className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 flex items-start gap-3"
+                          className="rounded-2xl border border-white/12 bg-white/[0.035] p-5 flex items-start gap-3.5"
                         >
-                          <span className="mt-0.5 h-6 w-6 rounded-full flex items-center justify-center shrink-0 bg-emerald-400/15 border border-emerald-400/45 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.25)]">
-                            <Check className="h-3.5 w-3.5 stroke-[3]" />
+                          <span className="mt-0.5 h-7 w-7 rounded-full flex items-center justify-center shrink-0 bg-emerald-400/16 border border-emerald-400/45 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.28)]">
+                            <Check className="h-4 w-4 stroke-[3]" />
                           </span>
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-white leading-snug">
+                            <p className="text-base font-bold text-white leading-snug">
                               {item.title}
                             </p>
-                            <p className="text-xs text-white/55 mt-0.5 leading-relaxed">
+                            <p className="text-sm text-white/62 mt-1 leading-relaxed">
                               {item.meta}
                             </p>
                           </div>
@@ -227,7 +227,7 @@ export default function PackagesSection({
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
+                  <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm text-white/65">
                     <span>{activePackage.commitmentNote}</span>
                     <Link
                       href="/packages"
@@ -241,25 +241,25 @@ export default function PackagesSection({
             ) : (
               <motion.div
                 key="custom"
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-                className="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22 }}
+                className="p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
               >
-                <div className="lg:col-span-7 space-y-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300 font-semibold">
+                <div className="lg:col-span-7 space-y-4">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-emerald-300 font-semibold">
                     Custom Plan · 100% Free Consultation
                   </span>
-                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+                  <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
                     Pick only the services you want.
                   </h3>
-                  <p className="text-sm text-white/65 leading-relaxed max-w-xl">
+                  <p className="text-base text-white/70 leading-relaxed max-w-xl">
                     Need only SEO, Website Maintenance, Social Media, or Paid
                     Ads? Build your own monthly scope for home remodeling or any
                     other service industry.
                   </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="flex flex-wrap gap-2.5 pt-2">
                     {[
                       "SEO & Local Search",
                       "Website & Maintenance",
@@ -268,14 +268,14 @@ export default function PackagesSection({
                     ].map((chip) => (
                       <span
                         key={chip}
-                        className="rounded-full border border-white/14 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/85"
+                        className="rounded-full border border-white/16 bg-white/[0.05] px-4 py-1.5 text-sm font-medium text-white/90"
                       >
                         {chip}
                       </span>
                     ))}
                   </div>
                 </div>
-                <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+                <div className="lg:col-span-5 flex flex-col gap-3.5">
                   <button
                     type="button"
                     onClick={() =>
@@ -283,16 +283,16 @@ export default function PackagesSection({
                         "Custom Plan — Pick Individual Services"
                       )
                     }
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-white/92 text-[#050203] px-6 py-3.5 text-sm font-bold transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-white/92 text-[#050203] px-7 py-4 text-base font-bold transition-colors cursor-pointer"
                   >
                     Build Custom Plan
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-5 w-5" />
                   </button>
                   <Link
                     href="/contact"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.05] hover:bg-white/[0.12] px-6 py-3.5 text-xs font-semibold text-white transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-white/22 bg-white/[0.06] hover:bg-white/[0.14] px-7 py-4 text-sm font-semibold text-white transition-colors"
                   >
-                    <Calendar className="h-3.5 w-3.5 text-[#FF6B8A]" />
+                    <Calendar className="h-4 w-4 text-[#FF6B8A]" />
                     Book Free 30-Min Consultation
                   </Link>
                 </div>

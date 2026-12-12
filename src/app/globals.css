@@ -118,6 +118,12 @@
   }
   html {
     scroll-behavior: auto;
+    font-size: 16.5px;
+  }
+  @media (min-width: 1280px) {
+    html {
+      font-size: 17.5px;
+    }
   }
   body {
     @apply bg-background text-foreground;

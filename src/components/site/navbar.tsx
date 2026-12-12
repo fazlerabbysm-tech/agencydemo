@@ -231,7 +231,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-7">
           <Link
             href="/"
-            className={`text-[13px] font-medium tracking-wide transition-colors ${
+            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
               isActive("/")
                 ? "text-white font-semibold"
                 : "text-white/75 hover:text-white"
@@ -242,7 +242,7 @@ export default function Navbar() {
 
           <Link
             href="/about"
-            className={`text-[13px] font-medium tracking-wide transition-colors ${
+            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
               isActive("/about")
                 ? "text-white font-semibold"
                 : "text-white/75 hover:text-white"
@@ -262,7 +262,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setMegaOpen((prev) => !prev)}
               aria-expanded={megaOpen}
-              className={`inline-flex items-center gap-1.5 text-[13px] font-medium tracking-wide transition-colors py-2 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 text-[14.5px] font-medium tracking-wide transition-colors py-2 cursor-pointer ${
                 isActive("/services") || megaOpen
                   ? "text-white font-semibold"
                   : "text-white/75 hover:text-white"
@@ -349,7 +349,7 @@ export default function Navbar() {
 
           <Link
             href="/packages"
-            className={`text-[13px] font-medium tracking-wide transition-colors ${
+            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
               isActive("/packages")
                 ? "text-white font-semibold"
                 : "text-white/75 hover:text-white"
@@ -360,7 +360,7 @@ export default function Navbar() {
 
           <Link
             href="/portfolio"
-            className={`text-[13px] font-medium tracking-wide transition-colors ${
+            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
               isActive("/portfolio")
                 ? "text-white font-semibold"
                 : "text-white/75 hover:text-white"
@@ -371,7 +371,7 @@ export default function Navbar() {
 
           <Link
             href="/blog"
-            className={`text-[13px] font-medium tracking-wide transition-colors ${
+            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
               isActive("/blog")
                 ? "text-white font-semibold"
                 : "text-white/75 hover:text-white"
@@ -382,7 +382,7 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className={`text-[13px] font-medium tracking-wide transition-colors ${
+            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
               isActive("/contact")
                 ? "text-white font-semibold"
                 : "text-white/75 hover:text-white"
