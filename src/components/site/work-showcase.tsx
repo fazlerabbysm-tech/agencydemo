@@ -14,77 +14,78 @@ export default function WorkShowcase() {
       data-shape="bolt"
       data-ax="0.22"
       data-ay="0.50"
-      className="py-16 sm:py-20 lg:py-24"
+      className="py-10 sm:py-16"
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
-              Selected work
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-10">
+        {/* Header matching mockup */}
+        <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
+          <div>
+            <p className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white/65 mb-2">
+              <span className="h-[2px] w-5 bg-[#D61B44] inline-block" />
+              Our work
             </p>
-            <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.06] text-3xl sm:text-4xl lg:text-[46px] text-white">
-              Campaigns &amp; projects that drive real results.
+            <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.06] text-2xl sm:text-4xl text-white">
+              Featured Projects
             </h2>
           </div>
 
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-white/80 hover:text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
           >
-            All projects
-            <ArrowRight className="h-4 w-4 text-[#FF4D73]" />
+            View All Work
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        {/* 6-card portfolio showcase grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Horizontal Swipe Carousel on Mobile / 3-Col Grid on Desktop */}
+        <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {featuredWork.map((project, idx) => (
             <motion.div
               key={project.slug}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="w-[78vw] sm:w-[46vw] md:w-auto shrink-0 snap-start"
             >
               <Link
                 href={`/portfolio/${project.slug}`}
-                className="group kd-obsidian-card kd-obsidian-card-hover rounded-2xl overflow-hidden flex flex-col h-full"
+                className="group relative block rounded-2xl sm:rounded-3xl overflow-hidden border border-white/14 hover:border-[#FF5C7F]/55 bg-[#070204] aspect-[4/3] shadow-[0_14px_40px_rgba(0,0,0,0.48)] transition-all duration-300"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#0a0204]">
-                  <img
-                    src={project.heroImage}
-                    alt={`${project.title} — ${project.subtitle}`}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#060000]/85 via-[#060000]/15 to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full bg-[#060000]/80 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] font-medium text-white/85">
-                    {project.services[0]}
-                  </span>
-                </div>
+                <img
+                  src={project.heroImage}
+                  alt={`${project.title} — ${project.subtitle}`}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/95 via-[#040102]/30 to-transparent" />
 
-                <div className="p-6 flex-1 flex flex-col justify-between gap-5 bg-[#060000]/35 backdrop-blur-xl border-t border-white/10">
-                  <div>
-                    <h3 className="font-display font-bold text-xl text-white tracking-tight group-hover:text-[#FF4D73] transition-colors">
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-display font-bold text-base sm:text-lg text-white leading-tight truncate">
                       {project.title}
                     </h3>
-                    <p className="mt-2 text-sm text-white/65 leading-relaxed">
-                      {project.subtitle}
+                    <p className="text-[11px] sm:text-xs text-white/60 mt-0.5 truncate">
+                      {project.industry}
                     </p>
                   </div>
-
-                  <div className="flex items-center justify-between pt-3 border-t border-white/10">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
-                      {project.industry} · {project.year}
-                    </span>
-                    <span className="h-9 w-9 rounded-full bg-white text-[#060000] group-hover:bg-[#E81C49] group-hover:text-white flex items-center justify-center transition-colors">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
+                  <span className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 rounded-full bg-[#D61B44] group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors">
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
                 </div>
               </Link>
             </motion.div>
           ))}
+        </div>
+
+        {/* Subtle visual carousel dots on mobile */}
+        <div
+          aria-hidden="true"
+          className="flex md:hidden items-center justify-center gap-1.5 mt-3"
+        >
+          <span className="h-1.5 w-4 rounded-full bg-[#D61B44]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
+          <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
         </div>
       </div>
     </section>

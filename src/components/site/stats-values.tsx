@@ -1,12 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Globe, Rocket, Trophy, Users } from "lucide-react";
 
-const stats = [
-  { value: "9+ yrs", label: "Growth & digital craft" },
-  { value: "250+", label: "Brands & contractors served" },
-  { value: "3.8x", label: "Booked jobs with paid funnels" },
-  { value: "4.9★", label: "Client satisfaction score" },
+const metrics = [
+  { icon: Users, value: "250+", label: "Brands" },
+  { icon: Rocket, value: "500+", label: "Campaigns" },
+  { icon: Trophy, value: "9+", label: "Years" },
+  { icon: Globe, value: "Free", label: "Consultation" },
 ];
 
 export default function StatsValues() {
@@ -16,27 +16,34 @@ export default function StatsValues() {
       data-shape="bars"
       data-ax="0.22"
       data-ay="0.52"
-      className="py-10 sm:py-14"
+      className="py-4 sm:py-8"
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {stats.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[124px]"
-            >
-              <p className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] tracking-tight tabular-nums text-white">
-                {stat.value}
-              </p>
-              <p className="text-xs sm:text-sm text-white/55 mt-3">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-10">
+        {/* Single Unified Horizontal 4-Metric Ribbon matching mockup */}
+        <div className="kd-obsidian-card rounded-2xl border-white/14 px-2 py-4 sm:px-6 sm:py-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+            {metrics.map((m, idx) => {
+              const Icon = m.icon;
+              return (
+                <div
+                  key={m.label}
+                  className={`flex items-center justify-center gap-2.5 sm:gap-3 px-2 py-2.5 sm:py-1 ${
+                    idx >= 2 ? "border-t sm:border-t-0 border-white/10" : ""
+                  }`}
+                >
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[#FF4D73] shrink-0 stroke-[1.75]" />
+                  <div className="leading-tight">
+                    <p className="font-display font-extrabold text-base sm:text-xl text-white tabular-nums">
+                      {m.value}
+                    </p>
+                    <p className="text-[10.5px] sm:text-xs text-white/55">
+                      {m.label}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

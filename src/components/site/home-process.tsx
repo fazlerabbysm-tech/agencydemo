@@ -1,22 +1,28 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { BarChart3, Layers, Lightbulb, Search } from "lucide-react";
 
 const steps = [
   {
-    no: "01",
-    title: "Free Consultation",
-    desc: "30-minute audit of your market & goals — 100% free.",
+    icon: Search,
+    title: "Discover",
+    sub: "Free Consult",
   },
   {
-    no: "02",
-    title: "Start with the Pilot",
-    desc: "Launch from $1,000 to see real execution & lead flow first.",
+    icon: Lightbulb,
+    title: "Plan",
+    sub: "$1,000 Pilot",
   },
   {
-    no: "03",
-    title: "1-Year Brand Partner",
-    desc: "We take full ownership of your brand's marketing all year.",
+    icon: Layers,
+    title: "Create",
+    sub: "Build & Launch",
+  },
+  {
+    icon: BarChart3,
+    title: "Grow",
+    sub: "1-Yr Partner",
   },
 ];
 
@@ -27,42 +33,53 @@ export default function HomeProcess() {
       data-shape="orbit"
       data-ax="0.22"
       data-ay="0.50"
-      className="py-14 sm:py-18 lg:py-20"
+      className="py-10 sm:py-16"
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
-        <div className="mb-9">
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F] mb-2">
-            How It Works
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-10">
+        {/* Header matching mockup */}
+        <div className="mb-8 sm:mb-10">
+          <p className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white/65 mb-2">
+            <span className="h-[2px] w-5 bg-[#D61B44] inline-block" />
+            Our process
           </p>
-          <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.06] text-3xl sm:text-4xl text-white">
-            Zero risk. Clear path to scale.
+          <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.06] text-2xl sm:text-4xl text-white">
+            From Idea to Impact
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {steps.map((step, idx) => (
-            <motion.div
-              key={step.no}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-6 sm:p-7"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="font-mono text-xs font-bold text-[#FF5C7F]">
-                  {step.no}
-                </span>
-                <span className="h-px flex-1 bg-white/10" />
-              </div>
-              <h3 className="font-display font-bold text-xl text-white tracking-tight">
-                {step.title}
-              </h3>
-              <p className="text-sm text-white/60 leading-relaxed mt-1.5">
-                {step.desc}
-              </p>
-            </motion.div>
-          ))}
+        {/* 4 Connected Glowing Circular Icon Nodes */}
+        <div className="relative">
+          {/* Connecting Crimson Hairline */}
+          <div
+            aria-hidden="true"
+            className="absolute top-7 sm:top-8 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-[#D61B44]/40 via-[#FF5C7F]/75 to-[#D61B44]/40"
+          />
+
+          <div className="relative z-10 grid grid-cols-4 gap-2 sm:gap-6">
+            {steps.map((step, idx) => {
+              const Icon = step.icon;
+              return (
+                <motion.div
+                  key={step.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.4, delay: idx * 0.07 }}
+                  className="flex flex-col items-center text-center"
+                >
+                  <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-gradient-to-b from-[#6b0d22] via-[#2b050f] to-[#0a0205] border border-[#FF5C7F]/60 flex items-center justify-center text-white shadow-[0_0_24px_rgba(214,27,68,0.38)]">
+                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </div>
+                  <p className="font-display font-semibold text-xs sm:text-base text-white mt-3">
+                    {step.title}
+                  </p>
+                  <p className="font-mono text-[10px] sm:text-xs text-white/50 mt-0.5">
+                    {step.sub}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

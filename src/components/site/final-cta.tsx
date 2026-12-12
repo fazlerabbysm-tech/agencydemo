@@ -2,133 +2,72 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Mail, Phone, Clock } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
+import { ArrowUpRight } from "lucide-react";
 
 export default function FinalCTA() {
+  const openFreeConsult = () => {
+    window.dispatchEvent(
+      new CustomEvent("open-contact-modal", {
+        detail: { service: "Free 30-Min Strategy Consultation" },
+      })
+    );
+  };
+
   return (
     <section
       id="contact"
       data-shape="rocket"
       data-ax="0.76"
       data-ay="0.52"
-      className="py-16 sm:py-20 lg:py-24"
+      className="py-10 sm:py-16"
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55 }}
-          className="kd-keep-dark relative rounded-3xl overflow-hidden border border-white/20 bg-[#060000]/75 backdrop-blur-2xl shadow-[0_28px_90px_rgba(0,0,0,0.7)]"
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.45 }}
+          className="kd-keep-dark relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/16 bg-gradient-to-r from-[#070204] via-[#1b0309] to-[#4c0819] shadow-[0_24px_72px_rgba(0,0,0,0.62)]"
         >
-          {/* Bespoke crimson light-ribbon backdrop */}
-          <img
-            src="/images/home-cta-backdrop.webp"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover opacity-75"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#060000]/92 via-[#150207]/78 to-[#2F000A]/55" />
+          <div className="grid grid-cols-1 md:grid-cols-12 items-center">
+            {/* Left Visual Studio Accent Image */}
+            <div className="md:col-span-5 relative aspect-[16/9] md:aspect-auto md:h-full min-h-[180px] overflow-hidden">
+              <img
+                src="/images/home-creativity-agency.webp"
+                alt="Katella Digital growth partnership"
+                className="h-full w-full object-cover opacity-90"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent via-[#160208]/40 to-[#1b0309]" />
+            </div>
 
-          <div className="relative z-10 px-7 sm:px-12 lg:px-16 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left high-impact headline & irresistible CTA */}
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F] mb-3">
-                100% Free Consultation
-              </p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-3xl sm:text-5xl lg:text-[52px] text-white">
-                Ready to book more jobs
-                <span className="text-[#D61B44]">?</span>
+            {/* Right Clean Compact CTA Copy */}
+            <div className="md:col-span-7 p-6 sm:p-10 lg:p-12 space-y-4">
+              <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-2xl sm:text-4xl text-white">
+                Ready to grow
+                <br />
+                your business?
               </h2>
-              <p className="mt-4 text-base text-white/70 leading-relaxed max-w-lg">
-                Start with a free 30-minute strategy call or jump straight into
-                our <strong className="text-white">$1,000 Pilot</strong>.
+              <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-md">
+                Let&apos;s turn your goals into booked jobs. Book your 100% free
+                consultation or start with our $1,000/mo Pilot.
               </p>
 
-              {/* High-contrast CTA row */}
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() =>
-                    window.dispatchEvent(
-                      new CustomEvent("open-contact-modal", {
-                        detail: {
-                          service: "Growth Plan — $1,000 Pilot (Have Website)",
-                        },
-                      })
-                    )
-                  }
-                  className="group inline-flex items-center gap-3 rounded-full bg-white hover:bg-white/92 text-[#050203] px-7 py-3.5 text-sm sm:text-base font-bold tracking-tight cursor-pointer shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-all"
+                  onClick={openFreeConsult}
+                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E81C49] to-[#C7163E] hover:from-[#ff2958] hover:to-[#d91a45] text-white px-6 py-3 text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-[0_10px_28px_rgba(214,27,68,0.42)]"
                 >
-                  <span>Start $1,000 Pilot</span>
-                  <span className="h-7 w-7 rounded-full bg-[#050203] text-white flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
-                    <ArrowRight className="h-4 w-4 stroke-[2.5]" />
-                  </span>
+                  <span>Let&apos;s Talk</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
 
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/[0.14] hover:border-white/45 text-white px-6 py-3.5 text-sm font-semibold transition-all duration-200"
+                  href="/packages"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/[0.05] hover:bg-white/[0.12] px-5 py-3 text-xs sm:text-sm font-semibold text-white transition-colors"
                 >
-                  Book Free Call
+                  View Packages
                 </Link>
-              </div>
-
-              {/* Micro-trust guarantees */}
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/65">
-                {[
-                  "Free consultation",
-                  "From $1,000 Pilot",
-                  "Custom plans available",
-                ].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 text-[#FF5C7F]" />
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Right frosted glass instant-action summary card */}
-            <div className="lg:col-span-5">
-              <div className="kd-glass-tile rounded-2xl p-6 sm:p-7 space-y-5">
-                <div className="flex items-center justify-between border-b border-white/12 pb-4">
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF4D73]">
-                      Fast-track response
-                    </p>
-                    <p className="font-display font-bold text-lg text-white mt-0.5">
-                      Talk directly with a strategist
-                    </p>
-                  </div>
-                  <span className="h-10 w-10 rounded-xl bg-[#E81C49]/25 border border-[#FF4D73]/40 flex items-center justify-center text-[#FF6B8A] shrink-0">
-                    <Clock className="h-5 w-5" />
-                  </span>
-                </div>
-
-                <div className="space-y-3 text-sm">
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] hover:border-white/25 px-4 py-3 text-white/90 transition-colors"
-                  >
-                    <Mail className="h-4 w-4 text-[#FF4D73] shrink-0" />
-                    <span className="truncate font-medium">
-                      {siteConfig.email}
-                    </span>
-                  </a>
-                  <a
-                    href={siteConfig.phoneHref}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] hover:border-white/25 px-4 py-3 text-white/90 transition-colors"
-                  >
-                    <Phone className="h-4 w-4 text-[#FF4D73] shrink-0" />
-                    <span className="font-medium">{siteConfig.phone}</span>
-                  </a>
-                </div>
-
-                <p className="text-xs text-white/55 leading-relaxed">
-                  {siteConfig.address.short} · {siteConfig.hours}
-                </p>
               </div>
             </div>
           </div>
