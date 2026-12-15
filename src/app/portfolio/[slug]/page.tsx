@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BarChart3,
-  Check,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowRight, BarChart3, Check, ChevronRight } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import InlineContactForm from "@/components/site/inline-contact-form";
 import {
@@ -56,49 +50,52 @@ export default async function PortfolioDetailPage({
         ])}
       />
 
-      <div className="pt-28 sm:pt-32 lg:pt-40 pb-20">
-        <section className="pb-12 sm:pb-16">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-8">
+      <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 space-y-14">
+        {/* Hero */}
+        <section>
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 space-y-8">
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center gap-2 text-xs font-mono text-white/55"
+              className="flex items-center gap-2 text-xs font-mono text-neutral-500"
             >
-              <Link href="/" className="hover:text-white transition-colors">
+              <Link href="/" className="hover:text-neutral-950 transition-colors">
                 Home
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-white/35" />
+              <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
               <Link
                 href="/portfolio"
-                className="hover:text-white transition-colors"
+                className="hover:text-neutral-950 transition-colors"
               >
                 Portfolio
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-white/35" />
-              <span className="text-[#FF5C7F] truncate">{project.title}</span>
+              <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
+              <span className="text-[#D61B44] font-semibold truncate">
+                {project.title}
+              </span>
             </nav>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-full border border-[#FF5C7F]/45 bg-[#D61B44]/18 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFD0DA]">
+                  <span className="rounded-full bg-[#D61B44]/10 border border-[#D61B44]/25 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D61B44]">
                     {project.trade}
                   </span>
-                  <span className="font-mono text-xs text-white/55">
+                  <span className="font-mono text-xs text-neutral-500">
                     {project.timeline}
                   </span>
                 </div>
-                <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-4xl sm:text-5xl lg:text-[58px] text-white">
+                <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-4xl sm:text-5xl lg:text-[54px] text-neutral-950">
                   {project.title}
                 </h1>
-                <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
                   {project.subtitle}
                 </p>
 
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-2">
                   {project.services.map((svc) => (
                     <span
                       key={svc}
-                      className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white/85"
+                      className="rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-medium text-neutral-700"
                     >
                       {svc}
                     </span>
@@ -107,132 +104,106 @@ export default async function PortfolioDetailPage({
               </div>
 
               <div className="lg:col-span-5">
-                <div className="kd-obsidian-card rounded-3xl overflow-hidden">
+                <div className="rounded-3xl overflow-hidden border border-neutral-200 bg-white shadow-sm aspect-[16/11]">
                   <img
                     src={project.heroImage}
-                    alt={`${project.title} — ${project.trade}`}
-                    className="w-full aspect-[4/3] object-cover"
+                    alt={project.title}
+                    className="h-full w-full object-cover"
                   />
                 </div>
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* KPI Metrics */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4">
-              {project.metrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="kd-obsidian-card rounded-2xl p-6 sm:p-7"
-                >
-                  <p className="font-display font-extrabold text-3xl sm:text-4xl text-white">
-                    {m.value}
-                  </p>
-                  <p className="text-sm text-white/65 mt-2">{m.label}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* Challenge, Execution & Reporting */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
-              <div className="lg:col-span-5 kd-obsidian-card rounded-3xl p-7 sm:p-8 space-y-4">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5C7F]">
-                  The Challenge
+        {/* Metrics */}
+        <section>
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {project.metrics.map((m) => (
+              <div
+                key={m.label}
+                className="rounded-2xl border border-neutral-200 bg-white p-6"
+              >
+                <p className="font-display font-extrabold text-3xl text-[#D61B44] tabular-nums">
+                  {m.value}
                 </p>
-                <p className="text-base text-white/75 leading-relaxed">
-                  {project.challenge}
-                </p>
-                <div className="pt-4 border-t border-white/10 space-y-2">
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300 inline-flex items-center gap-2">
-                    <BarChart3 className="h-4 w-4" />
-                    Monthly &amp; 3-Month Reporting
-                  </p>
-                  <p className="text-sm text-white/70 leading-relaxed">
-                    {project.reportingSummary}
-                  </p>
-                </div>
+                <p className="text-sm text-neutral-600 mt-1">{m.label}</p>
               </div>
+            ))}
+          </div>
+        </section>
 
-              <div className="lg:col-span-7 kd-obsidian-card rounded-3xl p-7 sm:p-8 space-y-5">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5C7F]">
-                  What We Executed
-                </p>
-                <ul className="space-y-4">
-                  {project.execution.map((step) => (
-                    <li key={step} className="flex items-start gap-3">
-                      <span className="mt-1 h-5 w-5 rounded-full bg-emerald-400/18 border border-emerald-400/45 flex items-center justify-center text-emerald-300 shrink-0">
-                        <Check className="h-3 w-3 stroke-[3]" />
-                      </span>
-                      <span className="text-base text-white/80 leading-relaxed">
-                        {step}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+        {/* Challenge + Execution */}
+        <section>
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-5 rounded-3xl border border-neutral-200 bg-white p-7 space-y-3">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#D61B44] font-semibold">
+                The Challenge
+              </p>
+              <p className="text-base text-neutral-700 leading-relaxed">
+                {project.challenge}
+              </p>
+              <div className="pt-4 border-t border-neutral-100 flex items-start gap-2.5 text-sm text-neutral-600">
+                <BarChart3 className="h-4 w-4 text-[#D61B44] shrink-0 mt-0.5" />
+                <span>{project.reportingSummary}</span>
               </div>
             </div>
 
-            {/* More Projects */}
-            <div className="pt-8 space-y-5">
-              <div className="flex items-center justify-between">
-                <Link
-                  href="/portfolio"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-white/75 hover:text-white transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Back to All Portfolio
-                </Link>
-                <Link
-                  href="/packages"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors"
-                >
-                  View Monthly Packages <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {otherProjects.map((other) => (
-                  <Link
-                    key={other.slug}
-                    href={`/portfolio/${other.slug}`}
-                    className="kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-5 space-y-2"
+            <div className="lg:col-span-7 rounded-3xl border border-neutral-200 bg-white p-7 space-y-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#D61B44] font-semibold">
+                What We Executed
+              </p>
+              <ul className="space-y-3">
+                {project.execution.map((step) => (
+                  <li
+                    key={step}
+                    className="flex items-start gap-3 text-sm sm:text-base text-neutral-700 leading-relaxed"
                   >
-                    <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#FF8CA4]">
+                    <Check className="h-4 w-4 text-[#D61B44] shrink-0 mt-1" />
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* More Projects */}
+        <section>
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 space-y-5">
+            <h2 className="font-display font-bold text-2xl text-neutral-950">
+              More contractor case studies
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {otherProjects.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={`/portfolio/${other.slug}`}
+                  className="group kd-card rounded-2xl p-5 flex items-center justify-between gap-4"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-[#D61B44]">
                       {other.trade}
                     </p>
-                    <h3 className="font-display font-bold text-lg text-white">
+                    <p className="font-display font-bold text-lg text-neutral-950 group-hover:text-[#D61B44]">
                       {other.title}
-                    </h3>
-                    <p className="text-xs text-emerald-300 font-semibold">
-                      {other.headlineMetric}
                     </p>
-                  </Link>
-                ))}
-              </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-neutral-400 group-hover:text-[#D61B44] shrink-0" />
+                </Link>
+              ))}
             </div>
+          </div>
+        </section>
 
-            {/* Bottom Contact Form */}
-            <div className="pt-6">
-              <div className="kd-obsidian-card rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-5 space-y-3">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5C7F]">
-                    Free Strategy Call
-                  </p>
-                  <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
-                    Ready to scale your contracting company?
-                  </h2>
-                  <p className="text-sm text-white/70 leading-relaxed">
-                    Start with a $1,000/mo Pilot or book a free consultation —
-                    with clear monthly &amp; 3-month reporting.
-                  </p>
-                </div>
-                <div className="lg:col-span-7">
-                  <InlineContactForm
-                    defaultService="Growth Plan — $1,000/mo Pilot (Have Website)"
-                    heading="Book Your Free Contractor Consultation"
-                  />
-                </div>
-              </div>
-            </div>
+        {/* Form */}
+        <section>
+          <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
+            <InlineContactForm
+              heading="Want similar results for your trade?"
+              subheading="Book a free 30-minute consultation or start with our $1,000/mo Growth Pilot."
+              ctaLabel="Request Free Audit"
+            />
           </div>
         </section>
       </div>

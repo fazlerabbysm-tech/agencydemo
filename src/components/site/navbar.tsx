@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { siteConfig, serviceMegaMenu } from "@/lib/site-config";
 import BrandLogo from "@/components/site/brand-logo";
 
@@ -24,7 +24,6 @@ function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mobileOpenForPath, setMobileOpenForPath] = useState<string | null>(
     null
   );
@@ -36,27 +35,7 @@ export default function Navbar() {
   const mobileOpen = mobileOpenForPath === pathname;
 
   useEffect(() => {
-    const saved =
-      document.documentElement.getAttribute("data-theme") === "light"
-        ? "light"
-        : "dark";
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTheme(saved);
-  }, []);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("kd-theme", next);
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -105,15 +84,15 @@ export default function Navbar() {
 
   return (
     <header
-      className={`kd-site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled || mobileOpen || megaOpen
-          ? "bg-[#050203]/88 backdrop-blur-xl border-b border-white/10"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-white/92 backdrop-blur-xl border-b border-neutral-200 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+          : "bg-[#FAF9F6]/80 backdrop-blur-md border-b border-neutral-200/60"
       }`}
     >
       <nav
         aria-label="Main navigation"
-        className="mx-auto max-w-[1360px] px-5 sm:px-8 md:px-12 h-16 md:h-[72px] flex items-center justify-between gap-4"
+        className="mx-auto max-w-[1320px] px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4"
       >
         <Link
           href="/"
@@ -127,7 +106,7 @@ export default function Navbar() {
           <BrandLogo size="md" />
         </Link>
 
-        {/* Clean Single-Row Desktop Nav */}
+        {/* Clean Desktop Links */}
         <div className="hidden lg:flex items-center gap-7">
           <div
             ref={megaRef}
@@ -141,14 +120,14 @@ export default function Navbar() {
               aria-expanded={megaOpen}
               className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors py-2 cursor-pointer ${
                 isActive("/services") || megaOpen
-                  ? "text-white font-semibold"
-                  : "text-white/70 hover:text-white"
+                  ? "text-[#D61B44] font-semibold"
+                  : "text-neutral-600 hover:text-neutral-950"
               }`}
             >
               Services
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  megaOpen ? "rotate-180 text-[#E81C49]" : ""
+                  megaOpen ? "rotate-180 text-[#D61B44]" : ""
                 }`}
               />
             </button>
@@ -162,12 +141,12 @@ export default function Navbar() {
                   transition={{ duration: 0.16 }}
                   onMouseEnter={openMega}
                   onMouseLeave={scheduleCloseMega}
-                  className="kd-mega-menu fixed left-1/2 -translate-x-1/2 top-[70px] w-[min(740px,calc(100vw-48px))] rounded-2xl border border-white/12 bg-[#080305]/96 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.8)] overflow-hidden z-50"
+                  className="fixed left-1/2 -translate-x-1/2 top-[72px] w-[min(740px,calc(100vw-48px))] rounded-2xl border border-neutral-200 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.12)] overflow-hidden z-50"
                 >
                   <div className="grid grid-cols-2 gap-6 p-6">
                     {serviceMegaMenu.map((group) => (
                       <div key={group.title}>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF5C7F] mb-3">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D61B44] font-semibold mb-3">
                           {group.title}
                         </p>
                         <ul className="space-y-1">
@@ -176,20 +155,20 @@ export default function Navbar() {
                               <Link
                                 href={item.href}
                                 onClick={() => setMegaOpen(false)}
-                                className="block rounded-xl px-3 py-2 hover:bg-white/[0.06] transition-colors"
+                                className="block rounded-xl px-3 py-2 hover:bg-neutral-50 transition-colors"
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-sm font-semibold text-white">
+                                  <span className="text-sm font-semibold text-neutral-900">
                                     {item.label}
                                   </span>
                                   {item.badge && (
-                                    <span className="rounded-full bg-[#E81C49]/20 border border-[#E81C49]/40 px-2 py-0.5 font-mono text-[9px] uppercase text-[#FF8CA4]">
+                                    <span className="rounded-full bg-[#D61B44]/10 border border-[#D61B44]/25 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#D61B44]">
                                       {item.badge}
                                     </span>
                                   )}
                                 </div>
                                 {item.description && (
-                                  <p className="text-xs text-white/55 mt-0.5">
+                                  <p className="text-xs text-neutral-500 mt-0.5">
                                     {item.description}
                                   </p>
                                 )}
@@ -217,8 +196,8 @@ export default function Navbar() {
               href={item.href}
               className={`text-sm font-medium transition-colors ${
                 isActive(item.href)
-                  ? "text-white font-semibold"
-                  : "text-white/70 hover:text-white"
+                  ? "text-[#D61B44] font-semibold"
+                  : "text-neutral-600 hover:text-neutral-950"
               }`}
             >
               {item.label}
@@ -233,66 +212,30 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.04] hover:border-[#25D366]/50 hover:text-[#25D366] text-white/70 flex items-center justify-center transition-colors"
+            className="h-9 w-9 rounded-full border border-neutral-200 bg-white hover:border-[#25D366] hover:text-[#25D366] text-neutral-600 flex items-center justify-center transition-colors"
           >
             <WhatsAppIcon className="h-4 w-4" />
           </a>
 
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.04] hover:border-white/25 text-white/75 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4" />
-            ) : (
-              <Moon className="h-4 w-4 text-[#D61B44]" />
-            )}
-          </button>
-
-          <button
-            type="button"
             onClick={openContactModal}
-            className="inline-flex items-center gap-2 rounded-full bg-[#E81C49] hover:bg-[#ff2857] text-white px-5 py-2.5 text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#D61B44] hover:bg-[#b91539] text-white px-5 py-2.5 text-xs font-semibold tracking-wide transition-colors cursor-pointer shadow-sm"
           >
             <span>Book Free Call</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        {/* Mobile Actions */}
-        <div className="flex lg:hidden items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.04] text-white flex items-center justify-center"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4" />
-            ) : (
-              <Moon className="h-4 w-4 text-[#C71F42]" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setMobileOpenForPath(mobileOpen ? null : pathname)
-            }
-            aria-label="Toggle menu"
-            className="h-9 w-9 rounded-full border border-white/12 bg-white/[0.04] text-white flex items-center justify-center"
-          >
-            {mobileOpen ? (
-              <X className="h-4 w-4" />
-            ) : (
-              <Menu className="h-4 w-4" />
-            )}
-          </button>
-        </div>
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpenForPath(mobileOpen ? null : pathname)}
+          aria-label="Toggle menu"
+          className="lg:hidden h-9 w-9 rounded-full border border-neutral-200 bg-white text-neutral-900 flex items-center justify-center"
+        >
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </nav>
 
       {/* Mobile Drawer */}
@@ -302,14 +245,14 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-white/10 bg-[#070204]/98 backdrop-blur-xl overflow-hidden"
+            className="lg:hidden border-t border-neutral-200 bg-white overflow-hidden"
           >
             <div className="px-5 py-6 space-y-4">
               <div>
                 <button
                   type="button"
                   onClick={() => setMobileServicesOpen((p) => !p)}
-                  className="w-full flex items-center justify-between py-2 text-base font-medium text-white"
+                  className="w-full flex items-center justify-between py-2 text-base font-medium text-neutral-900"
                 >
                   <span>Services</span>
                   <ChevronDown
@@ -319,7 +262,7 @@ export default function Navbar() {
                   />
                 </button>
                 {mobileServicesOpen && (
-                  <div className="pl-3 pt-1 pb-2 space-y-2 border-l border-white/10">
+                  <div className="pl-3 pt-1 pb-2 space-y-2 border-l border-neutral-200">
                     {serviceMegaMenu
                       .flatMap((g) => g.items)
                       .map((item) => (
@@ -327,7 +270,7 @@ export default function Navbar() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setMobileOpenForPath(null)}
-                          className="block py-1 text-sm text-white/70 hover:text-white"
+                          className="block py-1 text-sm text-neutral-600 hover:text-neutral-950"
                         >
                           {item.label}
                         </Link>
@@ -347,7 +290,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpenForPath(null)}
-                  className="block py-2 text-base font-medium text-white/85 hover:text-white"
+                  className="block py-2 text-base font-medium text-neutral-700 hover:text-neutral-950"
                 >
                   {item.label}
                 </Link>
@@ -356,7 +299,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={openContactModal}
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#E81C49] text-white px-5 py-3 text-sm font-semibold"
+                className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#D61B44] text-white px-5 py-3 text-sm font-semibold"
               >
                 <span>Book Free Call</span>
                 <ArrowRight className="h-4 w-4" />

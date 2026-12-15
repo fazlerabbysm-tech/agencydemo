@@ -13,11 +13,11 @@ import {
 import { siteConfig } from "@/lib/site-config";
 
 const CONSULTATION_TOPICS = [
-  "Local SEO, Google Maps & AI Search",
-  "Google Ads & Paid Search",
-  "Web Design & Development",
-  "Brand Strategy & Identity",
-  "Full Digital Growth Consultation",
+  "Local & Organic SEO (Contractors)",
+  "PPC & Paid Ads (Google / Meta)",
+  "Web Development & Redesign",
+  "Social Media Management",
+  "$1,000/mo Growth Pilot Program",
 ];
 
 export default function CalendlyBooking() {
@@ -29,26 +29,8 @@ export default function CalendlyBooking() {
   const [notes, setNotes] = useState("");
   const [booked, setBooked] = useState(false);
   const [savingBooking, setSavingBooking] = useState(false);
-  const [isLightTheme, setIsLightTheme] = useState(false);
   const recordedRef = useRef(false);
 
-  // Sync Calendly widget theme with site dark/light mode
-  useEffect(() => {
-    const checkTheme = () => {
-      setIsLightTheme(
-        document.documentElement.getAttribute("data-theme") === "light"
-      );
-    };
-    checkTheme();
-    const observer = new MutationObserver(checkTheme);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  // Listen for official Calendly postMessage scheduling event
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (
@@ -99,20 +81,15 @@ export default function CalendlyBooking() {
     url.searchParams.set("embed_domain", "katella.digital");
     url.searchParams.set("embed_type", "Inline");
     url.searchParams.set("hide_gdpr_banner", "1");
-    url.searchParams.set("primary_color", "c71f42");
-    if (isLightTheme) {
-      url.searchParams.set("background_color", "ffffff");
-      url.searchParams.set("text_color", "1a0a0e");
-    } else {
-      url.searchParams.set("background_color", "100307");
-      url.searchParams.set("text_color", "ffffff");
-    }
+    url.searchParams.set("primary_color", "d61b44");
+    url.searchParams.set("background_color", "ffffff");
+    url.searchParams.set("text_color", "111111");
     if (name.trim()) url.searchParams.set("name", name.trim());
     if (email.trim()) url.searchParams.set("email", email.trim());
     if (notes.trim()) url.searchParams.set("a1", `${service} — ${notes.trim()}`);
     else if (service) url.searchParams.set("a1", service);
     return url.toString();
-  }, [name, email, service, notes, isLightTheme]);
+  }, [name, email, service, notes]);
 
   const handleOpenCalendar = (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,49 +100,51 @@ export default function CalendlyBooking() {
   };
 
   return (
-    <div className="kd-obsidian-card rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-6">
+    <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_16px_50px_rgba(0,0,0,0.05)] space-y-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-neutral-100 pb-6">
         <div className="space-y-2 max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] inline-flex items-center gap-2">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D61B44] font-semibold inline-flex items-center gap-2">
             <Calendar className="h-3.5 w-3.5" />
             Direct Scheduling · Calendly
           </p>
-          <h2 className="font-display font-bold tracking-[-0.03em] text-2xl sm:text-3xl lg:text-4xl text-white">
-            Book a 30-minute strategy consultation.
+          <h2 className="font-display font-bold tracking-[-0.03em] text-2xl sm:text-3xl text-neutral-950">
+            Book a 30-minute strategy call.
           </h2>
-          <p className="text-sm sm:text-base text-white/70 leading-relaxed">
-            Prefer to pick a time directly on our calendar? Enter your details
-            below and choose a slot that works for you — no pressure, just real
-            local data and practical next steps.
+          <p className="text-sm sm:text-base text-neutral-600">
+            Pick a slot directly on our calendar — zero pressure, just clear
+            local data and next steps.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <span className="kd-glass-tile inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white/85">
-            <Clock className="h-3.5 w-3.5 text-[#FF4D73]" />
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1.5 text-neutral-700 font-medium">
+            <Clock className="h-3.5 w-3.5 text-[#D61B44]" />
             30 Minutes
           </span>
-          <span className="kd-glass-tile inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white/85">
-            <Video className="h-3.5 w-3.5 text-[#FF4D73]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1.5 text-neutral-700 font-medium">
+            <Video className="h-3.5 w-3.5 text-[#D61B44]" />
             Video / Phone
           </span>
         </div>
       </div>
 
       {booked && (
-        <div className="rounded-2xl border border-emerald-400/40 bg-emerald-500/12 p-5 flex items-start gap-3.5">
-          <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 flex items-start gap-3.5">
+          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
           <div className="space-y-1 text-sm">
-            <p className="font-bold text-white">
-              Consultation scheduled! We&apos;re looking forward to speaking with
-              you{name ? `, ${name.split(/\s+/)[0]}` : ""}.
+            <p className="font-bold text-neutral-950">
+              Consultation scheduled! Looking forward to speaking with you
+              {name ? `, ${name.split(/\s+/)[0]}` : ""}.
             </p>
-            <p className="text-white/75 text-xs">
-              A calendar invitation has been sent to{" "}
-              <strong className="text-white">{email || "your inbox"}</strong>.{" "}
+            <p className="text-neutral-600 text-xs">
+              Calendar invite sent to{" "}
+              <strong className="text-neutral-950">
+                {email || "your inbox"}
+              </strong>
+              .{" "}
               {savingBooking
-                ? "Syncing your details with our strategy team..."
-                : "Our Anaheim team has received your booking details."}
+                ? "Syncing details..."
+                : "Our team has received your booking."}
             </p>
           </div>
         </div>
@@ -177,7 +156,7 @@ export default function CalendlyBooking() {
             <div>
               <label
                 htmlFor="cal-name"
-                className="block font-mono text-[11px] uppercase tracking-[0.16em] text-white/60 mb-1.5"
+                className="block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 font-semibold mb-1.5"
               >
                 Your Name *
               </label>
@@ -188,14 +167,14 @@ export default function CalendlyBooking() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="John Carter"
-                className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-950 placeholder:text-neutral-400 focus:bg-white focus:border-[#D61B44] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cal-email"
-                className="block font-mono text-[11px] uppercase tracking-[0.16em] text-white/60 mb-1.5"
+                className="block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 font-semibold mb-1.5"
               >
                 Work Email *
               </label>
@@ -206,14 +185,14 @@ export default function CalendlyBooking() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="john@company.com"
-                className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-950 placeholder:text-neutral-400 focus:bg-white focus:border-[#D61B44] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cal-phone"
-                className="block font-mono text-[11px] uppercase tracking-[0.16em] text-white/60 mb-1.5"
+                className="block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 font-semibold mb-1.5"
               >
                 Phone Number
               </label>
@@ -223,14 +202,14 @@ export default function CalendlyBooking() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 (714) 555-0192"
-                className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-950 placeholder:text-neutral-400 focus:bg-white focus:border-[#D61B44] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cal-service"
-                className="block font-mono text-[11px] uppercase tracking-[0.16em] text-white/60 mb-1.5"
+                className="block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 font-semibold mb-1.5"
               >
                 Focus Area
               </label>
@@ -238,7 +217,7 @@ export default function CalendlyBooking() {
                 id="cal-service"
                 value={service}
                 onChange={(e) => setService(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-[#120307] px-4 py-3 text-sm text-white focus:border-[#E81C49] focus:outline-none"
+                className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-950 focus:bg-white focus:border-[#D61B44] focus:outline-none"
               >
                 {CONSULTATION_TOPICS.map((topic) => (
                   <option key={topic} value={topic}>
@@ -252,7 +231,7 @@ export default function CalendlyBooking() {
           <div>
             <label
               htmlFor="cal-notes"
-              className="block font-mono text-[11px] uppercase tracking-[0.16em] text-white/60 mb-1.5"
+              className="block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 font-semibold mb-1.5"
             >
               Website or Quick Note (Optional)
             </label>
@@ -261,15 +240,15 @@ export default function CalendlyBooking() {
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="e.g. yourwebsite.com — looking to grow local calls in Orange County"
-              className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+              placeholder="e.g. yourwebsite.com — roofing contractor looking for more local calls"
+              className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-950 placeholder:text-neutral-400 focus:bg-white focus:border-[#D61B44] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
             <button
               type="submit"
-              className="kd-cta-glow inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#D61B44] hover:bg-[#b91539] px-7 py-3.5 text-sm font-semibold text-white cursor-pointer transition-colors"
             >
               <Calendar className="h-4 w-4" />
               Choose a Date &amp; Time
@@ -283,7 +262,7 @@ export default function CalendlyBooking() {
                 setBooked(false);
                 setStep("calendar");
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-white/60 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-neutral-950 transition-colors cursor-pointer"
             >
               Skip details and open calendar directly
               <ExternalLink className="h-3.5 w-3.5" />
@@ -293,11 +272,12 @@ export default function CalendlyBooking() {
       ) : (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-white/70">
+            <p className="text-xs text-neutral-600">
               {name && email ? (
                 <>
-                  Pre-filled for <strong className="text-white">{name}</strong>{" "}
-                  ({email}) · Select your preferred slot below.
+                  Pre-filled for{" "}
+                  <strong className="text-neutral-950">{name}</strong> ({email}
+                  ) · Select your preferred slot below.
                 </>
               ) : (
                 "Select your preferred date and time below."
@@ -307,7 +287,7 @@ export default function CalendlyBooking() {
               <button
                 type="button"
                 onClick={() => setStep("details")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-3.5 py-1.5 text-xs font-medium text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 px-3.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Edit Details
@@ -316,7 +296,7 @@ export default function CalendlyBooking() {
                 href={siteConfig.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#FF8CA4] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#D61B44] hover:underline"
               >
                 Open in new tab
                 <ExternalLink className="h-3 w-3" />
@@ -324,7 +304,7 @@ export default function CalendlyBooking() {
             </div>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#100307]">
+          <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-white">
             <iframe
               title="Schedule a 30-Minute Consultation with Katella Digital"
               src={calendlyIframeSrc}

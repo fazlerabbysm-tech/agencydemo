@@ -22,7 +22,7 @@ const PLANS = [
   {
     id: "growth-plan",
     name: "Growth Pilot",
-    tag: "Most Popular · Have a site",
+    tag: "Most Popular",
     price: "$1,000",
     popular: true,
     features: [
@@ -64,14 +64,14 @@ export default function PackagesSection({
 
   return (
     <section id="packages" className="py-14 sm:py-20">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 md:px-12">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF5C7F] mb-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D61B44] font-semibold mb-2">
               Transparent Monthly Pricing
             </p>
             <h2
-              className={`font-display font-extrabold tracking-[-0.03em] text-white ${
+              className={`font-display font-extrabold tracking-[-0.03em] text-neutral-950 ${
                 compactHeading ? "text-3xl sm:text-4xl" : "text-3xl sm:text-4xl"
               }`}
             >
@@ -81,7 +81,7 @@ export default function PackagesSection({
 
           <Link
             href="/packages"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-white/75 hover:text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-neutral-700 hover:text-[#D61B44] transition-colors shrink-0"
           >
             Full Comparison
             <ArrowUpRight className="h-4 w-4" />
@@ -93,22 +93,22 @@ export default function PackagesSection({
           {PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all ${
+              className={`rounded-3xl p-7 flex flex-col justify-between gap-6 transition-all ${
                 plan.popular
-                  ? "border border-[#E81C49]/70 bg-gradient-to-b from-[#2b0610]/70 to-[#090305] shadow-[0_20px_60px_rgba(232,28,73,0.18)]"
-                  : "border border-white/12 bg-white/[0.025]"
+                  ? "bg-[#0B090A] text-white border border-neutral-800 shadow-[0_24px_60px_rgba(0,0,0,0.16)]"
+                  : "bg-white text-neutral-900 border border-neutral-200 shadow-xs"
               }`}
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-display font-bold text-xl text-white">
+                  <span className="font-display font-bold text-xl">
                     {plan.name}
                   </span>
                   <span
                     className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
                       plan.popular
-                        ? "bg-[#E81C49] text-white"
-                        : "bg-white/[0.06] text-white/65"
+                        ? "bg-[#D61B44] text-white"
+                        : "bg-neutral-100 text-neutral-600"
                     }`}
                   >
                     {plan.tag}
@@ -116,19 +116,35 @@ export default function PackagesSection({
                 </div>
 
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-display font-extrabold text-4xl sm:text-5xl text-white tabular-nums">
+                  <span className="font-display font-extrabold text-4xl sm:text-5xl tabular-nums">
                     {plan.price}
                   </span>
-                  <span className="text-sm text-white/55">/ month</span>
+                  <span
+                    className={`text-sm ${
+                      plan.popular ? "text-white/60" : "text-neutral-500"
+                    }`}
+                  >
+                    / month
+                  </span>
                 </div>
 
-                <ul className="space-y-2.5 pt-2 border-t border-white/10">
+                <ul
+                  className={`space-y-2.5 pt-3 border-t ${
+                    plan.popular ? "border-white/10" : "border-neutral-100"
+                  }`}
+                >
                   {plan.features.map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-center gap-2.5 text-sm text-white/80"
+                      className={`flex items-center gap-2.5 text-sm ${
+                        plan.popular ? "text-white/85" : "text-neutral-700"
+                      }`}
                     >
-                      <Check className="h-4 w-4 text-[#FF5C7F] shrink-0" />
+                      <Check
+                        className={`h-4 w-4 shrink-0 ${
+                          plan.popular ? "text-[#FF5C7F]" : "text-[#D61B44]"
+                        }`}
+                      />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -140,8 +156,8 @@ export default function PackagesSection({
                 onClick={() => openModal(plan.modalValue)}
                 className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold transition-all cursor-pointer ${
                   plan.popular
-                    ? "bg-[#E81C49] hover:bg-[#ff2857] text-white"
-                    : "bg-white/[0.08] hover:bg-white/[0.15] text-white"
+                    ? "bg-[#D61B44] hover:bg-[#b91539] text-white"
+                    : "bg-neutral-950 hover:bg-[#D61B44] text-white"
                 }`}
               >
                 <span>{plan.cta}</span>
@@ -152,12 +168,12 @@ export default function PackagesSection({
         </div>
 
         {/* Clean Single-Row Custom + Free Consult Bar */}
-        <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-sm text-white/80">
-            <SlidersHorizontal className="h-4 w-4 text-[#FF5C7F] shrink-0" />
+        <div className="mt-5 rounded-2xl border border-neutral-200 bg-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-sm text-neutral-600">
+            <SlidersHorizontal className="h-4 w-4 text-[#D61B44] shrink-0" />
             <span>
               Need a custom mix or just advice?{" "}
-              <strong className="text-white">
+              <strong className="text-neutral-950">
                 Strategy consultations are 100% free.
               </strong>
             </span>
@@ -165,7 +181,7 @@ export default function PackagesSection({
           <button
             type="button"
             onClick={() => openModal("Custom Package / Free Consultation")}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D61B44] hover:text-neutral-950 transition-colors cursor-pointer shrink-0"
           >
             Request Custom Plan
             <ArrowUpRight className="h-4 w-4" />

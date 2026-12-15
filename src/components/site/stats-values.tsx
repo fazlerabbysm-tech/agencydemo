@@ -9,15 +9,17 @@ const metrics = [
 
 export default function StatsValues() {
   return (
-    <section id="proof" className="py-8 sm:py-12">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 md:px-12">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-7 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+    <section id="proof" className="py-6 sm:py-10">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+        <div className="rounded-2xl border border-neutral-200 bg-white px-6 py-7 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center shadow-xs">
           {metrics.map((m) => (
             <div key={m.label}>
-              <p className="font-display font-extrabold text-2xl sm:text-4xl text-white tabular-nums">
+              <p className="font-display font-extrabold text-2xl sm:text-4xl text-neutral-950 tabular-nums">
                 {m.value}
               </p>
-              <p className="text-xs sm:text-sm text-white/60 mt-1">{m.label}</p>
+              <p className="text-xs sm:text-sm text-neutral-500 font-medium mt-1">
+                {m.label}
+              </p>
             </div>
           ))}
         </div>

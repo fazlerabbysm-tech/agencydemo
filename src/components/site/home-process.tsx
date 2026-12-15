@@ -10,12 +10,12 @@ const steps = [
 export default function HomeProcess() {
   return (
     <section id="process" className="py-14 sm:py-20">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 md:px-12">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="mb-8 sm:mb-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF5C7F] mb-2">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D61B44] font-semibold mb-2">
             How We Work
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-3xl sm:text-4xl text-white">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-3xl sm:text-4xl text-neutral-950">
             4 simple steps to steady leads
           </h2>
         </div>
@@ -24,15 +24,15 @@ export default function HomeProcess() {
           {steps.map((s) => (
             <div
               key={s.num}
-              className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 space-y-2"
+              className="rounded-2xl border border-neutral-200 bg-white p-6 space-y-2 shadow-xs"
             >
-              <span className="font-mono text-xs font-bold text-[#E81C49]">
+              <span className="font-mono text-xs font-bold text-[#D61B44]">
                 {s.num}
               </span>
-              <h3 className="font-display font-bold text-xl text-white">
+              <h3 className="font-display font-bold text-xl text-neutral-950">
                 {s.title}
               </h3>
-              <p className="text-sm text-white/60">{s.sub}</p>
+              <p className="text-sm text-neutral-600">{s.sub}</p>
             </div>
           ))}
         </div>
