@@ -7,14 +7,14 @@ import { FOUNDER_CREDIBILITY } from "@/data/packages";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "About Katella Digital — Contractor Growth & 99Creatives (MO) Pedigree",
+  title: "About Katella Digital — Contractor Growth & Missouri Agency Pedigree",
   description:
-    "Led by a former Project Manager at 99Creatives (Missouri) with 30+ home remodeling SEO & web dev projects delivered. Serving roofers, plumbers, electricians, HVAC, and remodelers.",
+    "Led by a former Project Manager at a reputable Missouri agency with 30+ home remodeling SEO & web dev projects delivered. Serving roofers, plumbers, electricians, HVAC, and remodelers.",
   alternates: { canonical: "/about" },
 };
 
 const stats = [
-  { value: "30+", label: "Remodeling projects led at 99Creatives (MO)" },
+  { value: "30+", label: "Remodeling projects led at a reputable Missouri agency" },
   { value: "4", label: "Core contractor services" },
   { value: "1 & 3 Mo", label: "Clear reporting cadence" },
   { value: "$1,000", label: "Low-risk monthly pilot" },
@@ -24,7 +24,7 @@ const values = [
   {
     icon: Award,
     title: "Battle-Tested in Remodeling",
-    desc: "Our founder led 30+ remodeling SEO & web dev builds as Project Manager at 99Creatives in Missouri before launching Katella Digital.",
+    desc: "Our founder led 30+ remodeling SEO & web dev builds as Project Manager at a reputable Missouri agency before launching Katella Digital.",
   },
   {
     icon: BarChart3,

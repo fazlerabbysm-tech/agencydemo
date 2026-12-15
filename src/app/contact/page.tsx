@@ -27,7 +27,7 @@ const contactFaqs = [
   },
   {
     q: "What trades do you specialize in?",
-    a: "We specialize in home remodeling and home service contractors — roofers, plumbers, electricians, HVAC, and kitchen/bath remodelers — backed by 30+ remodeling SEO & web dev projects led at 99Creatives in Missouri.",
+    a: "We specialize in home remodeling and home service contractors — roofers, plumbers, electricians, HVAC, and kitchen/bath remodelers — backed by 30+ remodeling SEO & web dev projects led at a reputable Missouri agency.",
   },
   {
     q: "Can I choose a single service instead of a full package?",
@@ -130,7 +130,7 @@ export default function ContactPage() {
                   Track Record
                 </p>
                 <p className="font-semibold text-sm text-neutral-950">
-                  30+ Projects · 99Creatives (MO)
+                  30+ Projects · Missouri Agency PM
                 </p>
               </div>
             </div>

@@ -59,12 +59,12 @@ export interface CoreServiceDetail {
 }
 
 export const FOUNDER_CREDIBILITY = {
-  agency: "99Creatives",
+  agency: "Reputable Missouri Agency",
   location: "Missouri",
   projectsCount: "30+",
-  headline: "30+ Remodeling & Contractor Projects Led at 99Creatives (Missouri)",
+  headline: "30+ Remodeling & Contractor Projects Led at a Reputable Missouri Agency",
   summary:
-    "Before founding Katella Digital, our founder served as Project Manager at 99Creatives in Missouri — overseeing 30+ home remodeling SEO and web development campaigns for roofers, plumbers, electricians, HVAC pros, and general contractors.",
+    "Before founding Katella Digital, our founder served as Project Manager at a reputable digital agency in Missouri — overseeing 30+ home remodeling SEO and web development campaigns for roofers, plumbers, electricians, HVAC pros, and general contractors.",
 } as const;
 
 export const TARGET_TRADES = [
@@ -148,7 +148,7 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     shortPrice: "$1,000 / mo",
     priceSublabel: "Monthly Pilot · Web Dev + SEO + Social + Clear Reporting",
     commitmentNote:
-      "Proven 30+ remodeling project playbook from 99Creatives (Missouri).",
+      "Proven 30+ remodeling project playbook from a reputable Missouri agency.",
     featured: true,
     pillTags: ["Local SEO", "Web Dev & Care", "Social Media"],
     includedServiceSlugs: [

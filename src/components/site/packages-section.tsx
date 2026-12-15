@@ -3,54 +3,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, SlidersHorizontal } from "lucide-react";
 
-const PLANS = [
-  {
-    id: "launch-plan",
-    name: "Launch",
-    tag: "Need a new website",
-    price: "$1,250",
-    popular: false,
-    features: [
-      "Custom contractor website",
-      "Local SEO foundation",
-      "Social media setup",
-      "Monthly & 3-month reports",
-    ],
-    cta: "Start Launch",
-    modalValue: "Launch Plan — $1,250/mo",
-  },
-  {
-    id: "growth-plan",
-    name: "Growth Pilot",
-    tag: "Most Popular",
-    price: "$1,000",
-    popular: true,
-    features: [
-      "Local & Google Maps SEO",
-      "Website care & conversion CRO",
-      "Social media management",
-      "Monthly & 3-month ROI reports",
-    ],
-    cta: "Start $1,000 Pilot",
-    modalValue: "Growth Plan — $1,000/mo Pilot",
-  },
-  {
-    id: "scale-plan",
-    name: "Scale",
-    tag: "Max leads + Paid Ads",
-    price: "$2,500",
-    popular: false,
-    features: [
-      "Everything in Growth",
-      "Google & Meta PPC Ads",
-      "Dedicated landing pages",
-      "Bi-weekly + 3-mo reviews",
-    ],
-    cta: "Start Scale",
-    modalValue: "Scale Plan — $2,500/mo",
-  },
-];
-
 export default function PackagesSection({
   compactHeading = false,
 }: {
@@ -63,19 +15,19 @@ export default function PackagesSection({
   };
 
   return (
-    <section id="packages" className="py-14 sm:py-20">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+    <section id="packages" className="py-16 sm:py-24 bg-[#FAF9F6]">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D61B44] font-semibold mb-2">
-              Transparent Monthly Pricing
+              Monthly Growth Packages
             </p>
             <h2
               className={`font-display font-extrabold tracking-[-0.03em] text-neutral-950 ${
                 compactHeading ? "text-3xl sm:text-4xl" : "text-3xl sm:text-4xl"
               }`}
             >
-              Simple packages. Clear 1 &amp; 3-month reporting.
+              Start with our $1,000/mo Pilot
             </h2>
           </div>
 
@@ -83,98 +35,147 @@ export default function PackagesSection({
             href="/packages"
             className="inline-flex items-center gap-1 text-sm font-semibold text-neutral-700 hover:text-[#D61B44] transition-colors shrink-0"
           >
-            Full Comparison
+            Full Plan Comparison
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Clean 3-Column Pricing Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {PLANS.map((plan) => (
-            <div
-              key={plan.id}
-              className={`rounded-3xl p-7 flex flex-col justify-between gap-6 transition-all ${
-                plan.popular
-                  ? "bg-[#0B090A] text-white border border-neutral-800 shadow-[0_24px_60px_rgba(0,0,0,0.16)]"
-                  : "bg-white text-neutral-900 border border-neutral-200 shadow-xs"
-              }`}
-            >
-              <div className="space-y-5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-display font-bold text-xl">
-                    {plan.name}
-                  </span>
-                  <span
-                    className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
-                      plan.popular
-                        ? "bg-[#D61B44] text-white"
-                        : "bg-neutral-100 text-neutral-600"
-                    }`}
-                  >
-                    {plan.tag}
-                  </span>
-                </div>
-
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-display font-extrabold text-4xl sm:text-5xl tabular-nums">
-                    {plan.price}
-                  </span>
-                  <span
-                    className={`text-sm ${
-                      plan.popular ? "text-white/60" : "text-neutral-500"
-                    }`}
-                  >
-                    / month
-                  </span>
-                </div>
-
-                <ul
-                  className={`space-y-2.5 pt-3 border-t ${
-                    plan.popular ? "border-white/10" : "border-neutral-100"
-                  }`}
-                >
-                  {plan.features.map((feat) => (
-                    <li
-                      key={feat}
-                      className={`flex items-center gap-2.5 text-sm ${
-                        plan.popular ? "text-white/85" : "text-neutral-700"
-                      }`}
-                    >
-                      <Check
-                        className={`h-4 w-4 shrink-0 ${
-                          plan.popular ? "text-[#FF5C7F]" : "text-[#D61B44]"
-                        }`}
-                      />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => openModal(plan.modalValue)}
-                className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold transition-all cursor-pointer ${
-                  plan.popular
-                    ? "bg-[#D61B44] hover:bg-[#b91539] text-white"
-                    : "bg-neutral-950 hover:bg-[#D61B44] text-white"
-                }`}
-              >
-                <span>{plan.cta}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </button>
+        {/* Tier 1 — Featured Wide Horizontal Pilot Banner */}
+        <div className="rounded-3xl bg-[#0B090A] text-white p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-lg">
+          <div className="lg:col-span-4 space-y-2">
+            <span className="inline-block rounded-full bg-[#D61B44] px-3 py-1 text-[11px] font-semibold text-white">
+              Most Popular · Existing Website
+            </span>
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl">
+              Growth Pilot
+            </h3>
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-display font-extrabold text-4xl sm:text-5xl">
+                $1,000
+              </span>
+              <span className="text-sm text-white/60">/ month</span>
             </div>
-          ))}
+          </div>
+
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-white/85">
+            {[
+              "Local & Google Maps SEO",
+              "Website Maintenance & CRO",
+              "Social Media Management",
+              "1 & 3-Month ROI Reporting",
+            ].map((feat) => (
+              <div key={feat} className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-[#FF5C7F] shrink-0" />
+                <span>{feat}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="lg:col-span-3 flex lg:justify-end">
+            <button
+              type="button"
+              onClick={() => openModal("Growth Plan — $1,000/mo Pilot")}
+              className="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#D61B44] hover:bg-[#b91539] text-white px-7 py-3.5 text-sm font-semibold transition-colors cursor-pointer"
+            >
+              <span>Start $1,000 Pilot</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Clean Single-Row Custom + Free Consult Bar */}
-        <div className="mt-5 rounded-2xl border border-neutral-200 bg-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Tier 2 & 3 — Side-by-Side Launch & Scale */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="rounded-3xl border border-neutral-200 bg-white p-7 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                    Starting Fresh · No Site Yet
+                  </span>
+                  <h3 className="font-display font-bold text-2xl text-neutral-950">
+                    Launch Plan
+                  </h3>
+                </div>
+                <div className="text-right">
+                  <span className="font-display font-extrabold text-3xl text-neutral-950">
+                    $1,250
+                  </span>
+                  <span className="text-xs text-neutral-500"> / mo</span>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-neutral-700 pt-2 border-t border-neutral-100">
+                {[
+                  "Custom contractor website",
+                  "Local SEO foundation",
+                  "Social media launch",
+                  "1 & 3-month reporting",
+                ].map((f) => (
+                  <span key={f} className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-[#D61B44] shrink-0" />
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => openModal("Launch Plan — $1,250/mo")}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-neutral-950 hover:bg-[#D61B44] text-white px-5 py-3 text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Start Launch <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="rounded-3xl border border-neutral-200 bg-white p-7 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                    Max Leads + Paid Ads
+                  </span>
+                  <h3 className="font-display font-bold text-2xl text-neutral-950">
+                    Scale Plan
+                  </h3>
+                </div>
+                <div className="text-right">
+                  <span className="font-display font-extrabold text-3xl text-neutral-950">
+                    $2,500
+                  </span>
+                  <span className="text-xs text-neutral-500"> / mo</span>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-neutral-700 pt-2 border-t border-neutral-100">
+                {[
+                  "Everything in Growth",
+                  "Google & Meta PPC Ads",
+                  "Conversion landing pages",
+                  "Bi-weekly + 3-mo reviews",
+                ].map((f) => (
+                  <span key={f} className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-[#D61B44] shrink-0" />
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => openModal("Scale Plan — $2,500/mo")}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-neutral-950 hover:bg-[#D61B44] text-white px-5 py-3 text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Start Scale <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Custom Bar */}
+        <div className="rounded-2xl border border-neutral-200 bg-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-sm text-neutral-600">
             <SlidersHorizontal className="h-4 w-4 text-[#D61B44] shrink-0" />
             <span>
-              Need a custom mix or just advice?{" "}
+              Want a single service or custom scope?{" "}
               <strong className="text-neutral-950">
-                Strategy consultations are 100% free.
+                Consultations are 100% free.
               </strong>
             </span>
           </div>
@@ -183,8 +184,7 @@ export default function PackagesSection({
             onClick={() => openModal("Custom Package / Free Consultation")}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D61B44] hover:text-neutral-950 transition-colors cursor-pointer shrink-0"
           >
-            Request Custom Plan
-            <ArrowUpRight className="h-4 w-4" />
+            Request Custom Plan <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
       </div>

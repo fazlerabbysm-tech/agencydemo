@@ -10,7 +10,7 @@ import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 export const metadata: Metadata = {
   title: "Contractor Services & Packages — Web Dev, SEO, PPC & Social Media",
   description:
-    "Web Development, Local SEO, PPC & Paid Ads, and Social Media Management for roofers, plumbers, electricians, HVAC, and home remodeling contractors — with clear 1 & 3-month reporting and 30+ remodeling projects led at 99Creatives (Missouri).",
+    "Web Development, Local SEO, PPC & Paid Ads, and Social Media Management for roofers, plumbers, electricians, HVAC, and home remodeling contractors — with clear 1 & 3-month reporting and 30+ remodeling projects led at a reputable Missouri agency.",
   alternates: { canonical: "/services" },
 };
 
@@ -51,7 +51,7 @@ export default function ServicesHubPage() {
                 Web Development, Local SEO, PPC &amp; Paid Ads, and Social Media
                 Management — backed by{" "}
                 <strong className="text-neutral-950">
-                  30+ remodeling projects led at 99Creatives (Missouri)
+                  30+ remodeling projects led at a reputable Missouri agency
                 </strong>{" "}
                 and clear{" "}
                 <strong className="text-neutral-950">

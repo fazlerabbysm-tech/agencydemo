@@ -17,7 +17,7 @@ export const siteConfig = {
   tagline:
     "Web Development, SEO, PPC & Social Media for Roofers, Plumbers, Electricians, HVAC & Remodeling Contractors",
   description:
-    "Experienced growth marketing agency for home remodeling contractors — roofers, plumbers, electricians, HVAC, and general contractors. Led by a former 99Creatives (Missouri) Project Manager with 30+ remodeling SEO & web dev projects delivered, backed by clear Monthly & 3-Month reporting.",
+    "Experienced growth marketing agency for home remodeling contractors — roofers, plumbers, electricians, HVAC, and general contractors. Led by a former Project Manager at a reputable Missouri-based agency with 30+ remodeling SEO & web dev projects delivered, backed by clear Monthly & 3-Month reporting.",
   url: "https://katella.digital",
   email: "info@katella.digital",
   phone: "+1 657-659-1056",

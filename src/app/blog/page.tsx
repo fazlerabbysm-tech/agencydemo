@@ -49,7 +49,7 @@ export default function BlogHubPage() {
               <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
                 Practical guides on Web Development, Local SEO, PPC, and Social
                 Media for roofers, plumbers, electricians, HVAC teams, and
-                remodelers — backed by 30+ projects led at 99Creatives (MO).
+                remodelers — backed by 30+ projects led at a reputable Missouri agency.
               </p>
             </div>
           </div>

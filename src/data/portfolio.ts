@@ -91,23 +91,23 @@ export const contractorProjects: ContractorProject[] = [
   },
   {
     slug: "heartland-remodeling-track-record",
-    title: "Midwest Remodeling Portfolio (99Creatives Era)",
+    title: "Midwest Remodeling Track Record (30+ Projects)",
     trade: "Kitchen, Bath & General Remodeling",
     subtitle:
-      "30+ remodeling SEO & web development projects managed by our founder as Project Manager at 99Creatives in Missouri.",
+      "30+ remodeling SEO & web development projects managed by our founder as Project Manager at a reputable Missouri agency.",
     heroImage: "/images/portfolio-aurora-ecommerce.webp",
     timeline: "30+ Projects Led",
     services: ["Project Management", "Remodeling SEO", "Web Development"],
     headlineMetric: "30+ Projects Managed",
     metrics: [
       { value: "30+", label: "Remodeling SEO & web dev projects delivered" },
-      { value: "Missouri", label: "Agency PM leadership at 99Creatives" },
+      { value: "Missouri", label: "Agency PM leadership background" },
       { value: "100%", label: "Battle-tested home-service growth systems" },
     ],
     challenge:
       "Home remodeling contractors across Missouri and the Midwest needed an experienced partner who understood long sales cycles, high-ticket estimates, and local trust.",
     execution: [
-      "Led end-to-end project delivery across 30+ kitchen, bath, roofing, and exterior remodeling engagements at 99Creatives.",
+      "Led end-to-end project delivery across 30+ kitchen, bath, roofing, and exterior remodeling engagements at a reputable Missouri agency.",
       "Standardized mobile-first contractor web architecture, Google Maps local authority, and call-tracked lead funnels.",
       "Built the exact 1-month and 3-month transparent reporting cadence we now bring to every Katella Digital partner.",
     ],

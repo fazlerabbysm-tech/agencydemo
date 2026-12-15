@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Contractor Portfolio — Roofing, HVAC, Plumbing, Electrical & Remodeling",
   description:
-    "Explore contractor websites, Local SEO, PPC, and Social Media results — backed by 30+ remodeling SEO & web dev projects managed by our founder at 99Creatives in Missouri.",
+    "Explore contractor websites, Local SEO, PPC, and Social Media results — backed by 30+ remodeling SEO & web dev projects managed by our founder at a reputable Missouri agency.",
   alternates: { canonical: "/portfolio" },
 };
 

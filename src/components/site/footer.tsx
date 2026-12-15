@@ -69,7 +69,7 @@ export default function Footer({ className = "" }: { className?: string }) {
             <p className="text-sm text-white/65 leading-relaxed max-w-sm">
               Web dev, local SEO, PPC &amp; social media for roofers, plumbers,
               electricians, HVAC &amp; remodelers — backed by 30+ projects led
-              at 99Creatives (Missouri).
+              at a reputable Missouri agency.
             </p>
             <p className="text-xs text-white/50">
               <a
