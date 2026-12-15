@@ -2,86 +2,95 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { CORE_SERVICES } from "@/data/packages";
+import { ArrowUpRight, Globe, Megaphone, Search, Share2 } from "lucide-react";
 
-const CARD_TITLES: Record<string, [string, string]> = {
-  seo: ["Local &", "Organic SEO"],
-  "website-maintenance": ["Web", "Development"],
-  "social-media-management": ["Social Media", "Management"],
-  "paid-ads": ["PPC &", "Paid Ads"],
-};
+const SERVICES = [
+  {
+    slug: "website-maintenance",
+    title: "Web Development",
+    line: "Fast contractor sites built to turn clicks into calls.",
+    icon: Globe,
+    path: "/services/website-maintenance",
+  },
+  {
+    slug: "seo",
+    title: "Local & Organic SEO",
+    line: "Rank #1 on Google Maps in your service cities.",
+    icon: Search,
+    path: "/services/seo",
+  },
+  {
+    slug: "paid-ads",
+    title: "PPC & Paid Ads",
+    line: "High-intent Google & Meta leads on demand.",
+    icon: Megaphone,
+    path: "/services/paid-ads",
+  },
+  {
+    slug: "social-media-management",
+    title: "Social Media",
+    line: "Showcase before-and-after jobs across every platform.",
+    icon: Share2,
+    path: "/services/social-media-management",
+  },
+];
 
 export default function Services() {
   return (
-    <section
-      id="services"
-      data-shape="spark"
-      data-ax="0.78"
-      data-ay="0.52"
-      className="py-16 sm:py-22 lg:py-26"
-    >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-        {/* Section Header */}
-        <div className="flex items-end justify-between gap-4 mb-9 sm:mb-12">
+    <section id="services" className="py-14 sm:py-20">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 md:px-12">
+        <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
-            <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
-              <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
-              Built for roofers, plumbers, electricians &amp; HVAC
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF5C7F] mb-2">
+              4 Core Services
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl lg:text-[50px] text-white">
-              4 Core Contractor Services
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-3xl sm:text-4xl text-white">
+              Everything you need to win local jobs
             </h2>
           </div>
 
           <Link
             href="/services"
-            className="text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
+            className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-white/75 hover:text-white transition-colors"
           >
-            All Details →
+            All Details
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Larger, Grand 2x2 Full-Bleed Visual Image Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7">
-          {CORE_SERVICES.map((svc, idx) => {
-            const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {SERVICES.map((svc, idx) => {
+            const Icon = svc.icon;
             return (
               <motion.div
                 key={svc.slug}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
               >
                 <Link
                   href={svc.path}
-                  className="group relative block rounded-3xl overflow-hidden border border-white/16 hover:border-[#FF5C7F]/60 bg-[#070204] aspect-[16/10] sm:aspect-[16/9.5] shadow-[0_18px_50px_rgba(0,0,0,0.52)] transition-all duration-300"
+                  className="group h-full rounded-2xl border border-white/10 hover:border-[#E81C49]/60 bg-white/[0.025] hover:bg-white/[0.05] p-6 flex flex-col justify-between gap-6 transition-all"
                 >
-                  <img
-                    src={svc.heroImage}
-                    alt={`${svc.name} — Katella Digital`}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {/* Smooth Velvet Dark-Crimson Bottom Vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/94 via-[#1c0309]/40 to-transparent" />
-
-                  {/* Bottom Bold Title + Larger Crimson Circle Arrow */}
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 lg:p-8 flex items-end justify-between gap-4">
-                    <div className="min-w-0">
-                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[32px] leading-[1.1] text-white tracking-tight">
-                        <span className="block">{line1}</span>
-                        {line2 && <span className="block">{line2}</span>}
+                  <div className="space-y-4">
+                    <div className="h-11 w-11 rounded-xl bg-[#E81C49]/15 border border-[#E81C49]/35 flex items-center justify-center text-[#FF5C7F]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-display font-bold text-xl text-white group-hover:text-[#FF5C7F] transition-colors">
+                        {svc.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-white/70 mt-2 line-clamp-1">
-                        {svc.shortDesc}
+                      <p className="text-sm text-white/60 mt-1.5 leading-relaxed">
+                        {svc.line}
                       </p>
                     </div>
-
-                    <span className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-full bg-[#D61B44] group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors shadow-[0_6px_18px_rgba(214,27,68,0.45)]">
-                      <ArrowRight className="h-5 w-5" />
-                    </span>
                   </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 group-hover:text-white transition-colors">
+                    Learn more
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
                 </Link>
               </motion.div>
             );
