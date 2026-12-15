@@ -8,9 +8,10 @@ import { CORE_SERVICES } from "@/data/packages";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Packages & 4 Core Marketing Services for Remodeling Contractors",
+  title:
+    "Contractor Services & Packages — Web Dev, SEO, PPC & Social Media",
   description:
-    "Explore our 3 simple growth packages starting at $1,000 Pilot (Growth Plan, Scale Plan with Ads, Launch Plan for new websites), Custom Plan, Free Consultation, and 4 core services: SEO, Website Design & Maintenance, Social Media Management, and Paid Ads.",
+    "Web Development, Local SEO, PPC & Paid Ads, and Social Media Management for roofers, plumbers, electricians, HVAC, and home remodeling contractors — with clear 1 & 3-month reporting and 30+ remodeling projects led at 99Creatives (Missouri).",
   alternates: { canonical: "/services" },
 };
 
@@ -35,24 +36,27 @@ export default function ServicesHubPage() {
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
             <div className="max-w-3xl space-y-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF5C7F]">
-                Packages &amp; 4 Core Services
+                Roofers · Plumbers · Electricians · HVAC · Remodelers
               </p>
               <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-4xl sm:text-5xl lg:text-[62px] text-white text-balance">
-                Simple growth packages built for remodeling contractors
+                4 core growth services built for remodeling &amp; trade pros
                 <span className="text-[#D61B44]">.</span>
               </h1>
               <p className="text-base sm:text-lg text-white/72 leading-relaxed max-w-2xl">
-                No confusing menus or bloated retainers. Just{" "}
-                <strong className="text-white">4 high-impact services</strong>{" "}
-                bundled into clear packages — starting with a{" "}
-                <strong className="text-white">$1,000 Pilot Program</strong> and
-                a{" "}
+                Web Development, Local &amp; Organic SEO, PPC &amp; Paid Ads,
+                and Social Media Management — backed by{" "}
+                <strong className="text-white">
+                  30+ remodeling projects led at 99Creatives (Missouri)
+                </strong>
+                ,{" "}
+                <strong className="text-white">
+                  clear monthly &amp; 3-month reporting
+                </strong>
+                , and a{" "}
                 <strong className="text-white">
                   100% Free Strategy Consultation
                 </strong>
-                . While our specialty is home remodeling contractors, we also
-                partner with ambitious businesses across other service
-                industries.
+                .
               </p>
             </div>
           </div>

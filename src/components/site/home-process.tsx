@@ -16,13 +16,13 @@ const steps = [
   },
   {
     icon: Layers,
-    title: "Create",
-    sub: "Build & Launch",
+    title: "Launch",
+    sub: "Web, SEO, PPC & Social",
   },
   {
     icon: BarChart3,
-    title: "Grow",
-    sub: "1-Yr Partner",
+    title: "Report & Grow",
+    sub: "1 & 3-Mo Reporting",
   },
 ];
 

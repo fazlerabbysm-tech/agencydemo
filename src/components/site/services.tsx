@@ -6,10 +6,10 @@ import { ArrowRight } from "lucide-react";
 import { CORE_SERVICES } from "@/data/packages";
 
 const CARD_TITLES: Record<string, [string, string]> = {
-  seo: ["SEO &", "Local Search"],
-  "website-maintenance": ["Website &", "Maintenance"],
+  seo: ["Local &", "Organic SEO"],
+  "website-maintenance": ["Web", "Development"],
   "social-media-management": ["Social Media", "Management"],
-  "paid-ads": ["Google &", "Social Ads"],
+  "paid-ads": ["PPC &", "Paid Ads"],
 };
 
 export default function Services() {
@@ -27,10 +27,10 @@ export default function Services() {
           <div>
             <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
               <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
-              What we do
+              Built for roofers, plumbers, electricians &amp; HVAC
             </p>
             <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl lg:text-[50px] text-white">
-              Our Core Services
+              4 Core Contractor Services
             </h2>
           </div>
 

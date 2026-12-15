@@ -3,10 +3,10 @@
 import { Globe, Rocket, Trophy, Users } from "lucide-react";
 
 const metrics = [
-  { icon: Users, value: "250+", label: "Brands" },
-  { icon: Rocket, value: "500+", label: "Campaigns" },
-  { icon: Trophy, value: "9+", label: "Years" },
-  { icon: Globe, value: "Free", label: "Consultation" },
+  { icon: Trophy, value: "30+", label: "Remodeling Projects (99Creatives · MO)" },
+  { icon: Rocket, value: "4", label: "Core Contractor Services" },
+  { icon: Users, value: "1 & 3 Mo", label: "Clear Growth Reporting" },
+  { icon: Globe, value: "Free", label: "Strategy Consultation" },
 ];
 
 export default function StatsValues() {

@@ -13,10 +13,11 @@ export interface NavServiceGroup {
 
 export const siteConfig = {
   name: "Katella Digital",
-  legalName: "Katella Digital Marketing Agency",
-  tagline: "Growth Marketing Partner for Home Remodeling Contractors & Service Brands",
+  legalName: "Katella Digital — Contractor Growth Agency",
+  tagline:
+    "Web Development, SEO, PPC & Social Media for Roofers, Plumbers, Electricians, HVAC & Remodeling Contractors",
   description:
-    "Katella Digital helps home remodeling contractors and growth-minded service businesses win consistent leads through SEO, Website Design & Maintenance, Social Media Management, and Google & Social Ads — starting with a $1,000 Pilot Program and a 100% Free Strategy Consultation.",
+    "Experienced growth marketing agency for home remodeling contractors — roofers, plumbers, electricians, HVAC, and general contractors. Led by a former 99Creatives (Missouri) Project Manager with 30+ remodeling SEO & web dev projects delivered, backed by clear Monthly & 3-Month reporting.",
   url: "https://katella.digital",
   email: "info@katella.digital",
   phone: "+1 657-659-1056",
@@ -116,8 +117,9 @@ export const serviceMegaMenu: NavServiceGroup[] = [
 
 export const footerAgencyLinks = [
   { label: "Packages & Pricing", href: "/packages" },
-  { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "About us", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Free Consultation", href: "/contact" },
 ];

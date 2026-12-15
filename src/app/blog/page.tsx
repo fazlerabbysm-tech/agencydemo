@@ -8,9 +8,9 @@ import { blogPosts } from "@/data/blog";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Blog — Digital Marketing, SEO & AI Search (GEO) Insights",
+  title: "Contractor Growth Blog — Roofing, Plumbing, Electrical, HVAC & Remodeling",
   description:
-    "Practical notes on SEO, AI Search (GEO), Google Ads, brand identity, and conversion web engineering from the Katella Digital team in Anaheim, California.",
+    "Playbooks on Web Development, Local SEO, PPC, Social Media, and 1 & 3-month reporting for roofers, plumbers, electricians, HVAC, and home remodeling contractors.",
   alternates: { canonical: "/blog" },
 };
 
@@ -41,15 +41,17 @@ export default function BlogHubPage() {
 
             <div className="max-w-3xl space-y-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73]">
-                The journal
+                Contractor Playbooks
               </p>
               <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-4xl sm:text-5xl lg:text-[64px] text-white">
-                Ideas worth thinking about
+                Field-tested growth for remodeling &amp; trade pros
                 <span className="text-[#E81C49]">.</span>
               </h1>
               <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl">
-                Notes on digital marketing, SEO, AI Search (GEO), branding, and
-                high-converting web engineering from the Katella Digital team.
+                Practical guides on Web Development, Local SEO, PPC, and Social
+                Media for roofers, plumbers, electricians, HVAC teams, and
+                remodelers — backed by 30+ remodeling projects led at
+                99Creatives in Missouri.
               </p>
             </div>
           </div>

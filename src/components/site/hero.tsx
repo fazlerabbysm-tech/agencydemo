@@ -17,11 +17,11 @@ import {
 import { GROWTH_PACKAGES } from "@/data/packages";
 
 const trustedBrands = [
-  "AURORA",
-  "ECHO MOTORS",
-  "APEX SOLAR",
-  "VELA",
-  "MAISON NOIR",
+  "ROOFERS",
+  "PLUMBERS",
+  "ELECTRICIANS",
+  "HVAC PROS",
+  "REMODELERS",
 ];
 
 type WebsiteState = "has-site" | "no-site";
@@ -71,24 +71,24 @@ export default function Hero() {
           >
             <p className="inline-flex items-center gap-3 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/80">
               <span className="h-[2px] w-7 bg-[#D61B44] inline-block" />
-              Home Remodeling &amp; Service Growth Partner
+              Roofers · Plumbers · Electricians · HVAC · Remodelers
             </p>
 
-            <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.01] text-[42px] sm:text-6xl lg:text-[72px] text-white">
-              More Remodeling Jobs.
+            <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.01] text-[42px] sm:text-6xl lg:text-[70px] text-white">
+              More Trade &amp; Remodeling Jobs.
               <br />
-              <span className="text-[#E81C49]">One</span> Growth Partner.
+              <span className="text-[#E81C49]">One</span> Proven Partner.
             </h1>
 
             <p className="text-base sm:text-lg lg:text-xl text-white/75 leading-relaxed max-w-xl">
-              SEO, websites, social media &amp; paid ads built to fill your
-              calendar — start with a{" "}
+              Web dev, local SEO, PPC &amp; social media built for contractors —
+              backed by{" "}
               <strong className="text-white font-semibold">
-                $1,000/mo Pilot
+                30+ remodeling projects led at 99Creatives (Missouri)
               </strong>{" "}
-              and a{" "}
+              and{" "}
               <strong className="text-white font-semibold">
-                100% Free Consultation
+                clear 1 &amp; 3-month reporting
               </strong>
               .
             </p>
@@ -119,8 +119,8 @@ export default function Hero() {
             <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-white/70">
               {[
                 "100% Free Consultation",
-                "$1,000/mo Pilot → 1-Year Partner",
-                "Custom Plans Available",
+                "Monthly & 3-Month Reporting",
+                "30+ Projects Led at 99Creatives (MO)",
               ].map((item) => (
                 <span key={item} className="inline-flex items-center gap-2">
                   <span className="h-4 w-4 rounded-full bg-emerald-400/18 border border-emerald-400/50 flex items-center justify-center text-emerald-300">
@@ -275,15 +275,15 @@ export default function Hero() {
                   <div className="flex flex-wrap gap-2">
                     {[
                       {
-                        label: "SEO & Maps",
+                        label: "Local & Organic SEO",
                         icon: Search,
                         active: true,
                       },
                       {
                         label:
                           recommendedPlan.id === "launch-plan"
-                            ? "New Website + Care"
-                            : "Website Maintenance",
+                            ? "New Web Dev + Care"
+                            : "Web Development",
                         icon: Globe,
                         active: true,
                       },
@@ -293,7 +293,7 @@ export default function Hero() {
                         active: true,
                       },
                       {
-                        label: "Google & Meta Ads",
+                        label: "PPC & Paid Ads",
                         icon: Megaphone,
                         active: recommendedPlan.id === "scale-plan",
                       },
@@ -339,10 +339,10 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Inline Trusted By Growing Brands Strip */}
+        {/* Inline Built For Trades Strip */}
         <div className="mt-14 sm:mt-20 pt-8 border-t border-white/10">
           <p className="text-center font-mono text-xs uppercase tracking-[0.26em] text-white/50 mb-5">
-            Trusted by growing brands
+            Built for high-trust home service &amp; remodeling trades
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-3">
             {trustedBrands.map((brand, idx) => (

@@ -2,6 +2,7 @@ import Navbar from "@/components/site/navbar";
 import Hero from "@/components/site/hero";
 import Services from "@/components/site/services";
 import PackagesSection from "@/components/site/packages-section";
+import WorkShowcase from "@/components/site/work-showcase";
 import HomeProcess from "@/components/site/home-process";
 import StatsValues from "@/components/site/stats-values";
 import FinalCTA from "@/components/site/final-cta";
@@ -24,7 +25,10 @@ export default function Home() {
         {/* 03 — Interactive Monthly Packages Pricing Tabs */}
         <PackagesSection />
 
-        {/* 04 — Our Process: From Idea to Impact (4 Connected Circles) */}
+        {/* 04 — Contractor Portfolio & 99Creatives Track Record */}
+        <WorkShowcase />
+
+        {/* 05 — Our Process: From Idea to Impact (4 Connected Circles) */}
         <HomeProcess />
 
         {/* 06 — Unified 4-Metric Horizontal Ribbon */}
