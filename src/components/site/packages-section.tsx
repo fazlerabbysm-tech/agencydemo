@@ -4,10 +4,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Calendar,
   Check,
   Rocket,
-  SlidersHorizontal,
   Sparkles,
   TrendingUp,
   Zap,
@@ -179,49 +177,6 @@ export default function PackagesSection({
           })}
         </div>
 
-        {/* Bottom Custom Plan & 100% Free Consultation Strip */}
-        <div className="mt-7 kd-obsidian-card rounded-2xl sm:rounded-3xl border-white/14 p-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <span className="h-10 w-10 rounded-xl bg-[#D61B44]/20 border border-[#FF5C7F]/40 flex items-center justify-center text-[#FF5C7F] shrink-0">
-              <SlidersHorizontal className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="font-display font-bold text-base sm:text-lg text-white">
-                Need a Custom Plan or Free Advice?
-              </p>
-              <p className="text-xs sm:text-sm text-white/65">
-                Pick individual services (SEO, Website Care, Social, or Ads) —{" "}
-                <strong className="text-white">
-                  100% Free Strategy Consultation
-                </strong>{" "}
-                included.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() =>
-                openModalWithService("Free 30-Min Strategy Consultation")
-              }
-              className="inline-flex items-center gap-2 rounded-full border border-white/22 bg-white/[0.06] hover:bg-white/[0.14] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
-            >
-              <Calendar className="h-4 w-4 text-[#FF5C7F]" />
-              Free Call
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                openModalWithService("Custom Plan — Pick Individual Services")
-              }
-              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-white/92 text-[#050203] px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-            >
-              Request Custom Plan
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );

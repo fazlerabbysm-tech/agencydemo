@@ -10,7 +10,7 @@ export interface ContactFaqItem {
 }
 
 export default function ContactFaq({ faqs }: { faqs: ContactFaqItem[] }) {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
     <div className="space-y-3">

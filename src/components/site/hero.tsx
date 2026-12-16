@@ -77,12 +77,12 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Right Side — Interactive Mouse-Reactive Remodeling Industry Orbit */}
+          {/* Right Side — Interactive Mouse-Reactive Orbit (Desktop Only) */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            className="hidden lg:block lg:col-span-6"
           >
             <HeroIndustryOrbit />
           </motion.div>

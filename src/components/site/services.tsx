@@ -218,9 +218,9 @@ export default function Services() {
         </div>
       </div>
 
-      {/* Mobile: Horizontal Swipeable Cards */}
-      <div className="md:hidden py-14 px-5">
-        <div className="flex items-end justify-between gap-4 mb-7">
+      {/* Mobile: Continuously Moving Horizontal Service Cards */}
+      <div className="md:hidden py-10 overflow-hidden">
+        <div className="px-5 flex items-end justify-between gap-4 mb-6">
           <div>
             <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-white/70 mb-2">
               <span className="h-[2px] w-5 bg-[#D61B44] inline-block" />
@@ -239,34 +239,36 @@ export default function Services() {
           </Link>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-5 px-5">
-          {CORE_SERVICES.map((svc) => {
-            const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
-            return (
-              <Link
-                key={svc.slug}
-                href={svc.path}
-                className="group relative shrink-0 w-[85vw] snap-center rounded-3xl overflow-hidden border border-white/16 bg-[#070204] aspect-[16/10]"
-              >
-                <ServiceCardMedia svc={svc} />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/94 via-[#1c0309]/40 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-display font-extrabold text-xl leading-[1.1] text-white">
-                      <span className="block">{line1}</span>
-                      {line2 && <span className="block">{line2}</span>}
-                    </h3>
-                    <p className="text-xs text-white/70 mt-1 line-clamp-1">
-                      {svc.shortDesc}
-                    </p>
+        <div className="relative overflow-hidden marquee-pause">
+          <div className="flex w-max gap-4 marquee-track-left-slow px-2">
+            {[...CORE_SERVICES, ...CORE_SERVICES].map((svc, idx) => {
+              const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
+              return (
+                <Link
+                  key={`${svc.slug}-${idx}`}
+                  href={svc.path}
+                  className="group relative shrink-0 w-[78vw] max-w-[320px] rounded-3xl overflow-hidden border border-white/16 bg-[#070204] aspect-[16/10]"
+                >
+                  <ServiceCardMedia svc={svc} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/94 via-[#1c0309]/40 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-display font-extrabold text-lg leading-[1.1] text-white">
+                        <span className="block">{line1}</span>
+                        {line2 && <span className="block">{line2}</span>}
+                      </h3>
+                      <p className="text-xs text-white/70 mt-1 line-clamp-1">
+                        {svc.shortDesc}
+                      </p>
+                    </div>
+                    <span className="h-9 w-9 shrink-0 rounded-full bg-[#D61B44] text-white flex items-center justify-center">
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
                   </div>
-                  <span className="h-10 w-10 shrink-0 rounded-full bg-[#D61B44] text-white flex items-center justify-center">
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
