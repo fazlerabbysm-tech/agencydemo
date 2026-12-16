@@ -110,7 +110,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute left-0 top-full pt-3 w-[250px]"
+                  className="absolute left-0 top-full pt-3 w-max min-w-[260px]"
                 >
                   <div className="rounded-2xl border border-white/15 bg-[#080204]/95 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
                     {serviceMegaMenu.map((group) => (
