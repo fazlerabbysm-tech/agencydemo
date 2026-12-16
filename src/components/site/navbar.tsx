@@ -110,9 +110,9 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute left-0 top-full pt-3 w-[320px]"
+                  className="absolute left-0 top-full pt-3 w-[250px]"
                 >
-                  <div className="rounded-2xl border border-white/15 bg-[#080204]/95 backdrop-blur-2xl p-3 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+                  <div className="rounded-2xl border border-white/15 bg-[#080204]/95 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
                     {serviceMegaMenu.map((group) => (
                       <div key={group.title} className="space-y-1">
                         {group.items.map((item) => (
@@ -120,16 +120,9 @@ export default function Navbar() {
                             key={item.href}
                             href={item.href}
                             onClick={() => setServicesDropdownOpen(false)}
-                            className="block rounded-xl px-3.5 py-2.5 hover:bg-white/[0.06] transition-colors"
+                            className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] whitespace-nowrap transition-colors"
                           >
-                            <p className="text-sm font-semibold text-white">
-                              {item.label}
-                            </p>
-                            {item.description && (
-                              <p className="text-xs text-white/55 mt-0.5 line-clamp-1">
-                                {item.description}
-                              </p>
-                            )}
+                            {item.label}
                           </Link>
                         ))}
                       </div>
