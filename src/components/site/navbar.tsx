@@ -17,8 +17,6 @@ import {
   Instagram,
   Linkedin,
   Youtube,
-  Sun,
-  Moon,
 } from "lucide-react";
 import { siteConfig, serviceMegaMenu } from "@/lib/site-config";
 import BrandLogo from "@/components/site/brand-logo";
@@ -52,7 +50,6 @@ function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mobileOpenForPath, setMobileOpenForPath] = useState<string | null>(
     null
   );
@@ -62,26 +59,6 @@ export default function Navbar() {
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const mobileOpen = mobileOpenForPath === pathname;
-
-  useEffect(() => {
-    const saved =
-      document.documentElement.getAttribute("data-theme") === "light"
-        ? "light"
-        : "dark";
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTheme(saved);
-  }, []);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("kd-theme", next);
-    } catch {
-      // Ignore storage errors in private mode
-    }
-  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -359,7 +336,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Right Utility Cluster: WhatsApp + Dark/Light Mode + Free Consultation */}
+        {/* Right Utility Cluster: WhatsApp + Free Consultation */}
         <div className="hidden lg:flex items-center gap-2.5">
           <a
             href={siteConfig.whatsappUrl}
@@ -374,24 +351,6 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            title={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            className="h-10 w-10 rounded-full border border-white/15 bg-white/[0.06] hover:border-[#D61B44]/60 hover:bg-[#D61B44]/15 text-white flex items-center justify-center transition-all duration-200 cursor-pointer"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4 text-[#FF8CA4]" />
-            ) : (
-              <Moon className="h-4 w-4 text-[#D61B44]" />
-            )}
-          </button>
-
-          <button
-            type="button"
             onClick={openContactModal}
             className="group inline-flex items-center gap-2 rounded-full bg-white hover:bg-white/92 text-[#050203] px-5 py-2.5 text-xs font-bold tracking-[0.06em] uppercase transition-all duration-200 cursor-pointer shadow-[0_6px_22px_rgba(0,0,0,0.4)]"
           >
@@ -400,7 +359,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Actions: WhatsApp + Theme Toggle + Hamburger */}
+        {/* Mobile Actions: WhatsApp + Hamburger */}
         <div className="flex lg:hidden items-center gap-2">
           <a
             href={siteConfig.whatsappUrl}
@@ -411,21 +370,6 @@ export default function Navbar() {
           >
             <WhatsAppIcon className="h-4 w-4" />
           </a>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.06] text-white flex items-center justify-center"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4 text-[#FF8CA4]" />
-            ) : (
-              <Moon className="h-4 w-4 text-[#C71F42]" />
-            )}
-          </button>
 
           <button
             type="button"
