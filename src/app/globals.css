@@ -133,6 +133,21 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  @media (hover: hover) and (pointer: fine) {
+    html,
+    body,
+    a,
+    button,
+    [role="button"],
+    input,
+    textarea,
+    select,
+    label,
+    summary,
+    * {
+      cursor: none !important;
+    }
+  }
 }
 
 /* Signature Deep Obsidian + Sweeping Diagonal Vivid Silk Red Backdrop */
@@ -264,14 +279,14 @@
 
 @keyframes kd-water-ripple {
   0% {
-    transform: translate(-50%, -50%) scale(0.18);
-    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.65;
   }
   65% {
-    opacity: 0.3;
+    opacity: 0.28;
   }
   100% {
-    transform: translate(-50%, -50%) scale(2.8);
+    transform: translate(-50%, -50%) scale(1.85);
     opacity: 0;
   }
 }

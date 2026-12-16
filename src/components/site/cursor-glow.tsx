@@ -411,7 +411,6 @@ export default function CursorGlow() {
       active: false,
       hoveringInteractive: false,
     };
-    const homePos = { x: -100, y: -100 };
     let homeRafId = 0;
 
     const onPointerMove = (e: PointerEvent) => {
@@ -438,11 +437,9 @@ export default function CursorGlow() {
     const updateHomeCursor = () => {
       if (homeCursorRef.current) {
         if (pointer.active) {
-          homePos.x += (pointer.x - homePos.x) * 0.2;
-          homePos.y += (pointer.y - homePos.y) * 0.2;
-          const scale = pointer.hoveringInteractive ? 1.18 : 1;
+          const scale = pointer.hoveringInteractive ? 1.2 : 1;
           homeCursorRef.current.style.opacity = "1";
-          homeCursorRef.current.style.transform = `translate3d(${Math.round(homePos.x + 14)}px, ${Math.round(homePos.y + 14)}px, 0) scale(${scale})`;
+          homeCursorRef.current.style.transform = `translate3d(${Math.round(pointer.x - 14)}px, ${Math.round(pointer.y - 14)}px, 0) scale(${scale})`;
         } else {
           homeCursorRef.current.style.opacity = "0";
         }
@@ -925,17 +922,17 @@ export default function CursorGlow() {
       )}
 
       {!isAboutPage && (
-        /* Desktop Home-icon cursor follower — all pages except /about */
+        /* Desktop Home-icon cursor replacing OS pointer — all pages except /about */
         <div
           ref={homeCursorRef}
           aria-hidden="true"
-          className="hidden lg:flex fixed top-0 left-0 h-8 w-8 rounded-full border border-[#FF2E55]/60 bg-[#070103]/85 backdrop-blur-md items-center justify-center shadow-[0_0_20px_rgba(235,15,56,0.45)] pointer-events-none z-[70] opacity-0 transition-[opacity,transform] duration-150 will-change-transform"
+          className="hidden lg:flex fixed top-0 left-0 h-7 w-7 rounded-full border border-[#FF2E55]/75 bg-[#070103]/90 backdrop-blur-md items-center justify-center shadow-[0_0_16px_rgba(235,15,56,0.55)] pointer-events-none z-[70] opacity-0 transition-opacity duration-150 will-change-transform"
         >
           <Home className="h-3.5 w-3.5 text-[#FF2E55]" />
         </div>
       )}
 
-      {/* Mobile-only gentle water-wave ("dhew") tap ripple across all pages */}
+      {/* Mobile-only compact water-wave ("dhew") tap ripple across all pages */}
       <div
         aria-hidden="true"
         className="lg:hidden fixed inset-0 pointer-events-none z-[75] overflow-hidden"
@@ -946,8 +943,8 @@ export default function CursorGlow() {
             style={{ left: r.x, top: r.y }}
             className="absolute pointer-events-none"
           >
-            <span className="block h-14 w-14 rounded-full border border-[#FF2E55]/65 bg-[radial-gradient(circle,rgba(255,46,85,0.22)_0%,transparent_70%)] animate-[kd-water-ripple_900ms_cubic-bezier(0.22,1,0.36,1)_forwards]" />
-            <span className="absolute inset-0 block h-14 w-14 rounded-full border border-white/40 animate-[kd-water-ripple_1000ms_cubic-bezier(0.22,1,0.36,1)_140ms_forwards] opacity-0" />
+            <span className="block h-7 w-7 rounded-full border border-[#FF2E55]/65 bg-[radial-gradient(circle,rgba(255,46,85,0.22)_0%,transparent_70%)] animate-[kd-water-ripple_800ms_cubic-bezier(0.22,1,0.36,1)_forwards]" />
+            <span className="absolute inset-0 block h-7 w-7 rounded-full border border-white/40 animate-[kd-water-ripple_900ms_cubic-bezier(0.22,1,0.36,1)_120ms_forwards] opacity-0" />
           </div>
         ))}
       </div>
