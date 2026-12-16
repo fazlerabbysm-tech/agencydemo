@@ -7,7 +7,6 @@ import {
   Clock,
   Mail,
   MessageCircle,
-  Phone,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import InlineContactForm from "@/components/site/inline-contact-form";
@@ -123,26 +122,6 @@ export default function ContactPage() {
                         </div>
                       </div>
                       <ArrowUpRight className="h-4 w-4 text-[#25D366]" />
-                    </a>
-
-                    <a
-                      href={siteConfig.phoneHref}
-                      className="kd-glass-tile kd-obsidian-card-hover rounded-2xl p-4 flex items-center justify-between gap-4"
-                    >
-                      <div className="flex items-center gap-3.5">
-                        <span className="kd-icon-box h-10 w-10 rounded-xl flex items-center justify-center">
-                          <Phone className="h-4 w-4" />
-                        </span>
-                        <div>
-                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
-                            Phone
-                          </p>
-                          <p className="text-sm font-semibold text-white">
-                            {siteConfig.phone}
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowUpRight className="h-4 w-4 text-white/50" />
                     </a>
 
                     <a

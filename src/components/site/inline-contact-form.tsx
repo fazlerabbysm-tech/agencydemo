@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight,
   Building2,
@@ -62,6 +62,9 @@ export default function InlineContactForm({
   const [errorMsg, setErrorMsg] = useState("");
   const [mathQ, setMathQ] = useState({ a: 3, b: 4, answer: "" });
   const [mathVerified, setMathVerified] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     const a = Math.floor(Math.random() * 8) + 2;
@@ -69,6 +72,72 @@ export default function InlineContactForm({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathQ({ a, b, answer: "" });
   }, []);
+
+  useEffect(() => {
+    if (status === "success") return;
+
+    type TurnstileWindow = Window & {
+      turnstile?: {
+        render: (
+          container: HTMLElement,
+          options: {
+            sitekey: string;
+            callback: (token: string) => void;
+            "expired-callback"?: () => void;
+            "error-callback"?: () => void;
+            theme?: "light" | "dark" | "auto";
+          }
+        ) => string;
+        remove?: (widgetId: string) => void;
+      };
+    };
+
+    const renderWidget = () => {
+      const w = window as TurnstileWindow;
+      if (!w.turnstile || !turnstileRef.current) return;
+      if (widgetIdRef.current && w.turnstile.remove) {
+        w.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+      widgetIdRef.current = w.turnstile.render(turnstileRef.current, {
+        sitekey:
+          process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+          "0x4AAAAAAGA9ybOPDfkQVn6e",
+        callback: (token: string) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(null),
+        "error-callback": () => setTurnstileToken(null),
+        theme: "dark",
+      });
+    };
+
+    const w = window as TurnstileWindow;
+    let scriptEl = document.getElementById(
+      "cf-turnstile-script"
+    ) as HTMLScriptElement | null;
+
+    if (w.turnstile) {
+      renderWidget();
+    } else if (scriptEl) {
+      scriptEl.addEventListener("load", renderWidget);
+    } else {
+      scriptEl = document.createElement("script");
+      scriptEl.id = "cf-turnstile-script";
+      scriptEl.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      scriptEl.async = true;
+      scriptEl.defer = true;
+      scriptEl.addEventListener("load", renderWidget);
+      document.head.appendChild(scriptEl);
+    }
+
+    return () => {
+      scriptEl?.removeEventListener("load", renderWidget);
+      const win = window as TurnstileWindow;
+      if (widgetIdRef.current && win.turnstile?.remove) {
+        win.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+    };
+  }, [status]);
 
   const checkMath = (val: string) => {
     const num = parseInt(val, 10);
@@ -110,11 +179,13 @@ export default function InlineContactForm({
           details: enrichedDetails,
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
+          ...(turnstileToken ? { turnstileToken } : {}),
         }),
       });
       const data = await res.json();
       if (data.success) {
         setStatus("success");
+        setTurnstileToken(null);
         setForm({
           name: "",
           email: "",
@@ -179,6 +250,7 @@ export default function InlineContactForm({
               onClick={() => {
                 setStatus("idle");
                 setMathVerified(false);
+                setTurnstileToken(null);
                 setMathQ((prev) => ({ ...prev, answer: "" }));
               }}
               className="mt-2 inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/[0.14] px-5 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
@@ -358,6 +430,8 @@ export default function InlineContactForm({
                 />
               </div>
             </div>
+
+            <div ref={turnstileRef} className="min-h-[20px]" />
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
               <div
