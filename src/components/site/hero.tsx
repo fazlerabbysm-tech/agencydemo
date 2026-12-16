@@ -88,25 +88,36 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Inline Trusted By Growing Brands Strip */}
+        {/* Inline Moving Trusted By Growing Brands Marquee */}
         <div className="mt-14 sm:mt-20 pt-8 border-t border-white/10">
           <p className="text-center font-mono text-xs uppercase tracking-[0.26em] text-white/50 mb-5">
             Trusted by growing brands
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-3">
-            {trustedBrands.map((brand, idx) => (
-              <div key={brand} className="flex items-center gap-8 sm:gap-12">
-                <span className="font-display font-semibold text-sm sm:text-base tracking-[0.2em] text-white/70 hover:text-white transition-colors">
-                  {brand}
-                </span>
-                {idx < trustedBrands.length - 1 && (
+          <div className="relative overflow-hidden marquee-pause">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 kd-marquee-fade-left z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 kd-marquee-fade-right z-10" />
+
+            <div className="flex w-max marquee-track-left-slow">
+              {[
+                ...trustedBrands,
+                ...trustedBrands,
+                ...trustedBrands,
+                ...trustedBrands,
+              ].map((brand, idx) => (
+                <div
+                  key={`${brand}-${idx}`}
+                  className="flex items-center px-7 sm:px-10"
+                >
+                  <span className="font-display font-semibold text-sm sm:text-base tracking-[0.2em] text-white/65 hover:text-white transition-colors whitespace-nowrap">
+                    {brand}
+                  </span>
                   <span
                     aria-hidden="true"
-                    className="hidden sm:inline-block h-4 w-px bg-white/15"
+                    className="ml-7 sm:ml-10 h-1.5 w-1.5 rounded-full bg-[#D61B44]/75"
                   />
-                )}
-              </div>
-            ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
