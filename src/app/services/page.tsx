@@ -101,9 +101,8 @@ export default function ServicesHubPage() {
                     </div>
                   </div>
 
-                  <div className="px-6 sm:px-7 py-4 border-t border-white/10 flex items-center justify-between text-xs text-white/55">
-                    <span>In: {svc.includedInPackages.join(" · ")}</span>
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-white shrink-0 ml-2">
+                  <div className="px-6 sm:px-7 py-4 border-t border-white/10 flex items-center justify-end text-xs text-white/55">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-white shrink-0">
                       Explore
                       <ArrowRight className="h-3.5 w-3.5 text-[#FF2E55]" />
                     </span>

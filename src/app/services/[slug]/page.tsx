@@ -8,7 +8,6 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  ShieldCheck,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import {
@@ -155,28 +154,6 @@ export default async function CoreServiceDetailPage({
                   {service.summary}
                 </p>
 
-                {/* Included in Packages badges */}
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 mr-1">
-                    Included in:
-                  </span>
-                  {service.includedInPackages.map((pkg) => (
-                    <Link
-                      key={pkg}
-                      href="/packages"
-                      className="rounded-full border border-[#FF2E55]/40 bg-[#EB0F38]/15 hover:bg-[#EB0F38]/28 px-3 py-1 text-xs font-semibold text-[#FFD0DA] transition-colors"
-                    >
-                      {pkg}
-                    </Link>
-                  ))}
-                  <Link
-                    href="/packages"
-                    className="rounded-full border border-white/18 bg-white/[0.05] hover:bg-white/[0.12] px-3 py-1 text-xs font-medium text-white/80 transition-colors"
-                  >
-                    Custom Plan
-                  </Link>
-                </div>
-
                 {/* CTAs */}
                 <div className="flex flex-wrap items-center gap-3.5 pt-2">
                   <Link
@@ -201,14 +178,6 @@ export default async function CoreServiceDetailPage({
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <ServiceDetailHeroMedia service={service} />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050102] via-transparent to-transparent opacity-75" />
-                  </div>
-                  <div className="p-5 sm:p-6 bg-[#050102]/95 border-t border-white/10">
-                    <div className="flex items-center gap-2 text-xs text-emerald-300 font-semibold">
-                      <ShieldCheck className="h-4 w-4 shrink-0" />
-                      <span>
-                        Start with our $1,000 Pilot · 100% Free Consultation
-                      </span>
-                    </div>
                   </div>
                 </div>
               </div>
