@@ -307,13 +307,12 @@ export default function Navbar() {
 
           <Link
             href="/packages"
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[13.5px] font-semibold tracking-wide transition-all ${
+            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
               isActive("/packages")
-                ? "border-[#FF5C7F] bg-[#D61B44] text-white shadow-[0_0_20px_rgba(214,27,68,0.45)]"
-                : "border-[#FF5C7F]/45 bg-[#D61B44]/18 text-white hover:bg-[#D61B44]/32 shadow-[0_0_16px_rgba(214,27,68,0.25)]"
+                ? "text-white font-semibold"
+                : "text-white/75 hover:text-white"
             }`}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF8CA4]" />
             Package
           </Link>
 
