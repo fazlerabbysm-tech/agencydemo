@@ -58,33 +58,15 @@ export interface CoreServiceDetail {
   guideSlugs: string[];
 }
 
-export const FOUNDER_CREDIBILITY = {
-  agency: "Reputable Missouri Agency",
-  location: "Missouri",
-  projectsCount: "30+",
-  headline: "30+ Remodeling & Contractor Projects Led at a Reputable Missouri Agency",
-  summary:
-    "Before founding Katella Digital, our founder served as Project Manager at a reputable digital agency in Missouri — overseeing 30+ home remodeling SEO and web development campaigns for roofers, plumbers, electricians, HVAC pros, and general contractors.",
-} as const;
-
-export const TARGET_TRADES = [
-  "Roofers",
-  "Plumbers",
-  "Electricians",
-  "HVAC Contractors",
-  "Kitchen & Bath Remodelers",
-  "General Contractors",
-] as const;
-
 export const FREE_CONSULTATION_HIGHLIGHT = {
   badge: "100% Free Consultation",
-  headline: "Not sure which plan fits your trade?",
+  headline: "Not sure which plan fits?",
   description:
-    "Book a free 30-minute strategy call. We audit your local Google Maps rankings, website, and competitors — and map your 1-month and 3-month roadmap with zero pressure.",
+    "Book a free 30-minute strategy call. We audit your local market and map your growth plan — zero pressure.",
   bullets: [
     "100% Free · Zero obligation",
-    "Monthly & 3-Month (90-Day) clear reporting",
-    "Launch, Growth Pilot, Scale, or Custom",
+    "Google & website visibility audit",
+    "Launch, Pilot, Scale, or Custom",
   ],
 } as const;
 
@@ -93,18 +75,17 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     id: "launch-plan",
     planNo: "01",
     badge: "No Website Yet",
-    audienceTag: "New Contractors",
+    audienceTag: "For New Contractors",
     name: "Launch Plan",
     tagline:
-      "For roofers, plumbers, HVAC & remodelers starting fresh with a high-converting website, SEO & social setup.",
+      "No website yet? Launch fast with a conversion-ready website, SEO foundation & social presence.",
     startingPrice: "$1,250",
     priceUnit: "/ month",
     shortPrice: "$1,250 / mo",
-    priceSublabel: "Monthly · Web Dev + SEO + Social + Monthly Reporting",
-    commitmentNote:
-      "Includes monthly & 3-month progress reports as you grow into a 1-Year Partner.",
+    priceSublabel: "Monthly · Custom Website Build + Growth Foundation",
+    commitmentNote: "Launch smoothly, then scale into a 1-Year Brand Partnership.",
     featured: false,
-    pillTags: ["Web Development", "Local SEO", "Social Setup"],
+    pillTags: ["Website Build", "Local SEO", "Social Setup"],
     includedServiceSlugs: [
       "website-maintenance",
       "seo",
@@ -114,22 +95,22 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
       {
         icon: "globe",
         title: "Custom Contractor Website",
-        meta: "Built for roofers, plumbers, HVAC, electricians & remodelers",
+        meta: "Fast, mobile-first site engineered for remodeling leads",
       },
       {
         icon: "wrench",
-        title: "Ongoing Web Maintenance",
-        meta: "Speed optimization, security, backups & project photo updates",
+        title: "Ongoing Website Maintenance",
+        meta: "Speed optimization, security, backups & monthly updates",
       },
       {
         icon: "search",
         title: "Local SEO & Google Maps Setup",
-        meta: "Google Business Profile & service-area search foundation",
+        meta: "Google Business Profile optimization & local rankings",
       },
       {
-        icon: "calendar",
-        title: "Monthly & 3-Month Reporting",
-        meta: "Clear call, form & ranking reports every month & quarter",
+        icon: "share",
+        title: "Social Media Setup & Management",
+        meta: "Branded profiles, project showcases & consistent posting",
       },
     ],
     ctaLabel: "Choose Launch Plan",
@@ -142,15 +123,14 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     audienceTag: "Already Have a Website",
     name: "Growth Plan",
     tagline:
-      "Start with our $1,000/mo Pilot with clear 1-month & 3-month reporting — then move into a 1-Year Brand Partnership.",
+      "Start with our $1,000/mo Pilot to experience our quality — then transition into a 1-Year Full Brand Partnership.",
     startingPrice: "$1,000",
     priceUnit: "/ month",
     shortPrice: "$1,000 / mo",
-    priceSublabel: "Monthly Pilot · Web Dev + SEO + Social + Clear Reporting",
-    commitmentNote:
-      "Proven 30+ remodeling project playbook from a reputable Missouri agency.",
+    priceSublabel: "Monthly Pilot → 1-Year Full Brand Marketing Partnership",
+    commitmentNote: "Test our execution risk-free before committing for the year.",
     featured: true,
-    pillTags: ["Local SEO", "Web Dev & Care", "Social Media"],
+    pillTags: ["Local SEO", "Web Maintenance", "Social Media"],
     includedServiceSlugs: [
       "seo",
       "website-maintenance",
@@ -159,23 +139,23 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     visualItems: [
       {
         icon: "search",
-        title: "Contractor SEO & Maps 3-Pack",
-        meta: "Rank for high-intent local remodeling & trade searches",
+        title: "Full Local & Organic SEO",
+        meta: "Google Search, Map Pack & AI Search (ChatGPT/Gemini)",
       },
       {
         icon: "wrench",
-        title: "Web Dev & Conversion Care",
-        meta: "Speed fixes, landing updates & estimate-form optimization",
+        title: "Website Maintenance & CRO",
+        meta: "Monthly updates, speed care & lead-form optimization",
       },
       {
         icon: "share",
         title: "Social Media Management",
-        meta: "Job-site before/after reels & consistent local authority",
+        meta: "Before/after reels, project showcases & brand consistency",
       },
       {
         icon: "shield",
-        title: "Monthly & 3-Month Reporting",
-        meta: "Transparent lead, call & ranking scorecards every 30 & 90 days",
+        title: "1-Year Brand Partnership Track",
+        meta: "Full brand marketing ownership once you love the Pilot",
       },
     ],
     ctaLabel: "Choose Growth Plan",
@@ -184,19 +164,18 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
   {
     id: "scale-plan",
     planNo: "03",
-    badge: "Full Growth + PPC",
-    audienceTag: "Scale Jobs Faster",
+    badge: "Full Growth + Ads",
+    audienceTag: "Scale Leads Faster",
     name: "Scale Plan",
     tagline:
-      "Everything in Growth plus high-intent Google PPC & Social Media Ads to book estimates this week.",
+      "Everything in Growth plus high-intent Google Ads & Social Media Ads to fill your remodeling calendar faster.",
     startingPrice: "$2,500",
     priceUnit: "/ month",
     shortPrice: "$2,500 / mo",
-    priceSublabel: "Monthly Full-Scale · Web Dev + SEO + PPC + Social (+ ad spend)",
-    commitmentNote:
-      "Complete organic + paid contractor engine with monthly & 3-month ROI reviews.",
+    priceSublabel: "Monthly Full-Scale Management (+ ad spend)",
+    commitmentNote: "Complete organic + paid engine under one roof all year.",
     featured: false,
-    pillTags: ["All Growth Plan", "Google PPC", "Meta Lead Ads"],
+    pillTags: ["All Growth Plan", "Google Ads", "Meta Lead Ads"],
     includedServiceSlugs: [
       "seo",
       "website-maintenance",
@@ -206,23 +185,23 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     visualItems: [
       {
         icon: "shield",
-        title: "Full Web Dev, SEO & Social",
-        meta: "Complete Growth Plan foundation included every month",
+        title: "Everything in Growth Plan",
+        meta: "SEO, Website Maintenance & Social Media Management",
       },
       {
         icon: "megaphone",
-        title: "Google Search & LSA PPC",
-        meta: "Capture urgent roofing, plumbing, HVAC & electrical calls",
+        title: "Google Search & Local Ads",
+        meta: "Capture homeowners actively searching for remodelers",
       },
       {
         icon: "share",
-        title: "Facebook & IG Lead Ads",
-        meta: "Targeted remodeling offers & local homeowner retargeting",
+        title: "Facebook & Instagram Lead Ads",
+        meta: "Before/after project ads & local retargeting funnels",
       },
       {
         icon: "calendar",
-        title: "Monthly & 3-Month ROI Reports",
-        meta: "Tracked phone calls, cost-per-booked-job & 90-day scaling",
+        title: "Weekly Optimization & Tracking",
+        meta: "Call tracking, cost-per-lead tuning & strategy reports",
       },
     ],
     ctaLabel: "Choose Scale Plan",
@@ -232,7 +211,7 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
 
 export const PACKAGE_COMPARISON_ROWS: PackageComparisonRow[] = [
   {
-    capability: "Web Development & Conversion UX",
+    capability: "Custom Website Build / Optimization",
     launch: "New Build",
     growth: "CRO & Care",
     scale: "Revamp + CRO",
@@ -244,7 +223,7 @@ export const PACKAGE_COMPARISON_ROWS: PackageComparisonRow[] = [
     scale: true,
   },
   {
-    capability: "Local SEO & Google Maps 3-Pack",
+    capability: "SEO & Google Maps Visibility",
     launch: "Foundational",
     growth: "Full Growth SEO",
     scale: "Advanced SEO + AI",
@@ -256,7 +235,7 @@ export const PACKAGE_COMPARISON_ROWS: PackageComparisonRow[] = [
     scale: true,
   },
   {
-    capability: "Google Ads (PPC) & Local Service Ads",
+    capability: "Google Search & Local Ads",
     launch: false,
     growth: false,
     scale: true,
@@ -268,13 +247,13 @@ export const PACKAGE_COMPARISON_ROWS: PackageComparisonRow[] = [
     scale: true,
   },
   {
-    capability: "Monthly & 3-Month (90-Day) Reporting",
+    capability: "100% Free Strategy Consultation",
     launch: true,
     growth: true,
     scale: true,
   },
   {
-    capability: "100% Free Strategy Consultation",
+    capability: "1-Year Full Brand Partnership Track",
     launch: true,
     growth: true,
     scale: true,

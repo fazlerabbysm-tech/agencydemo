@@ -19,7 +19,7 @@ export default function ContactFaq({ faqs }: { faqs: ContactFaqItem[] }) {
         return (
           <div
             key={faq.q}
-            className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-xs"
+            className="kd-obsidian-card rounded-2xl overflow-hidden"
           >
             <button
               type="button"
@@ -27,10 +27,10 @@ export default function ContactFaq({ faqs }: { faqs: ContactFaqItem[] }) {
               aria-expanded={isOpen}
               className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
             >
-              <span className="font-display font-semibold text-base sm:text-lg text-neutral-950">
+              <span className="font-display font-semibold text-base sm:text-lg text-white">
                 {faq.q}
               </span>
-              <span className="h-8 w-8 shrink-0 rounded-full border border-neutral-200 bg-neutral-50 flex items-center justify-center text-neutral-700">
+              <span className="h-8 w-8 shrink-0 rounded-full border border-white/15 bg-white/[0.05] flex items-center justify-center text-white">
                 {isOpen ? <Minus size={16} /> : <Plus size={16} />}
               </span>
             </button>
@@ -40,10 +40,10 @@ export default function ContactFaq({ faqs }: { faqs: ContactFaqItem[] }) {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.22 }}
                   className="overflow-hidden"
                 >
-                  <div className="px-6 pb-5 pt-4 border-t border-neutral-100 text-sm sm:text-[15px] text-neutral-600 leading-relaxed">
+                  <div className="px-6 pb-5 pt-4 border-t border-white/10 text-sm sm:text-[15px] text-white/70 leading-relaxed">
                     {faq.a}
                   </div>
                 </motion.div>

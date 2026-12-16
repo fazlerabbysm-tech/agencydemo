@@ -23,10 +23,10 @@ export const contactServiceGroups: ServiceOptionGroup[] = [
   {
     group: "4 Core Individual Services",
     options: [
-      "Local & Organic SEO",
-      "Web Development & Care",
+      "SEO & Local Search",
+      "Website Design & Maintenance",
       "Social Media Management",
-      "PPC & Paid Ads",
+      "Google & Social Media Ads",
     ],
   },
 ];
@@ -67,26 +67,27 @@ export default function ServiceSelect({
 
   return (
     <div ref={wrapperRef} className="relative">
+      {/* Trigger button */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-sm transition-all cursor-pointer border ${
+        className={`w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-sm transition-all duration-200 cursor-pointer backdrop-blur-xl border ${
           open
-            ? "bg-white border-[#D61B44] ring-2 ring-[#D61B44]/15"
-            : "bg-neutral-50 border-neutral-200 hover:border-neutral-300"
+            ? "kd-service-trigger-open bg-[#140308]/85 border-[#E81C49] shadow-[0_0_0_3px_rgba(232,28,73,0.18)]"
+            : "bg-[#060000]/60 border-white/15 hover:border-white/30"
         }`}
       >
         <span className="flex items-center gap-2.5 min-w-0">
           <Layers
-            className={`h-4 w-4 shrink-0 ${
-              value || open ? "text-[#D61B44]" : "text-neutral-400"
+            className={`h-4 w-4 shrink-0 transition-colors ${
+              value || open ? "text-[#FF4D73]" : "text-white/40"
             }`}
           />
           <span
             className={`truncate ${
-              value ? "text-neutral-950 font-medium" : "text-neutral-400"
+              value ? "text-white font-medium" : "text-white/40"
             }`}
           >
             {value || placeholder}
@@ -95,25 +96,36 @@ export default function ServiceSelect({
 
         <ChevronDown
           className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-            open ? "rotate-180 text-[#D61B44]" : "text-neutral-400"
+            open ? "rotate-180 text-[#FF4D73]" : "text-white/50"
           }`}
         />
       </button>
 
+      {/* Custom branded dark-crimson glass dropdown menu */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.14 }}
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
             role="listbox"
-            className="absolute left-0 right-0 mt-2 z-50 rounded-2xl border border-neutral-200 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.12)] overflow-hidden"
+            className="kd-service-dropdown absolute left-0 right-0 mt-2 z-50 rounded-2xl border border-white/18 bg-[#0b0104]/96 backdrop-blur-2xl shadow-[0_24px_64px_rgba(0,0,0,0.85),0_0_28px_rgba(199,31,66,0.2)] overflow-hidden"
           >
+            {/* Top crimson gradient hairline */}
+            <div
+              aria-hidden="true"
+              className="h-[2px] w-full"
+              style={{
+                background:
+                  "linear-gradient(90deg, #2F000A 0%, #9A0E28 40%, #E81C49 75%, #FF4D73 100%)",
+              }}
+            />
+
             <div className="max-h-64 overflow-y-auto p-2 space-y-2.5">
               {contactServiceGroups.map((grp) => (
                 <div key={grp.group}>
-                  <p className="px-3 pt-1.5 pb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D61B44] font-semibold">
+                  <p className="px-3 pt-1.5 pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF4D73]/85">
                     {grp.group}
                   </p>
                   <div className="space-y-0.5">
@@ -129,15 +141,17 @@ export default function ServiceSelect({
                             onChange(opt);
                             setOpen(false);
                           }}
-                          className={`w-full flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-[13px] transition-colors cursor-pointer ${
+                          className={`w-full flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-[13px] transition-all cursor-pointer ${
                             selected
-                              ? "bg-[#D61B44]/10 text-[#D61B44] font-semibold"
-                              : "text-neutral-700 hover:text-neutral-950 hover:bg-neutral-50"
+                              ? "bg-gradient-to-r from-[#C71F42]/35 via-[#9A0E28]/25 to-transparent text-white font-semibold border border-[#E81C49]/40"
+                              : "text-white/75 hover:text-white hover:bg-white/[0.07] border border-transparent"
                           }`}
                         >
                           <span className="truncate">{opt}</span>
                           {selected && (
-                            <Check className="h-3.5 w-3.5 text-[#D61B44] shrink-0" />
+                            <span className="h-4 w-4 rounded-full bg-[#E81C49] text-white flex items-center justify-center shrink-0">
+                              <Check className="h-2.5 w-2.5 stroke-[3]" />
+                            </span>
                           )}
                         </button>
                       );
