@@ -22,12 +22,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const stats = [
-  { value: "9+ yrs", label: "Driving measurable digital growth" },
-  { value: "250+", label: "Brands & long-term partners" },
-  { value: "500+", label: "Campaigns, sites & launches shipped" },
-  { value: "4.9★", label: "Average client satisfaction score" },
-];
 
 const values = [
   {
@@ -212,69 +206,6 @@ export default function AboutPage() {
                 shared revenue scorecard.
               </p>
             </div>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[148px]"
-                >
-                  <p className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-white tabular-nums tracking-tight">
-                    {s.value}
-                  </p>
-                  <p className="text-xs sm:text-sm text-white/65 mt-3">
-                    {s.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* 3-Pillar Regional Growth Vision */}
-            <div className="kd-obsidian-card rounded-3xl p-7 sm:p-10 space-y-6">
-              <div className="max-w-3xl space-y-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73]">
-                  Built for modern growth
-                </p>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
-                  Driving measurable market impact across Orange County &amp;
-                  nationwide.
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {[
-                  [
-                    "01",
-                    "Category Ambition",
-                    "Helping local California operators and high-growth B2B brands out-position legacy national competitors.",
-                  ],
-                  [
-                    "02",
-                    "AI-Era Readiness",
-                    "Structuring every site, brand entity, and content cluster to win both Google Search and AI answer engines.",
-                  ],
-                  [
-                    "03",
-                    "Commercial Craft",
-                    "Blending unmistakable creative taste with hard unit economics — CAC, payback period, and verified pipeline.",
-                  ],
-                ].map(([no, title, desc]) => (
-                  <div
-                    key={no}
-                    className="kd-glass-tile kd-obsidian-card-hover rounded-2xl p-5 space-y-2"
-                  >
-                    <span className="font-mono text-xs font-bold text-[#FF4D73]">
-                      {no}
-                    </span>
-                    <h3 className="font-display font-bold text-base text-white">
-                      {title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                      {desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
@@ -433,42 +364,23 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
               {teamMembers.map((member) => (
                 <article
                   key={member.name}
                   className="group kd-obsidian-card kd-obsidian-card-hover rounded-2xl overflow-hidden flex flex-col"
                 >
-                  <div className="p-6 pb-4 flex items-center gap-4">
-                    <div className="h-16 w-16 shrink-0 rounded-2xl overflow-hidden border border-white/15 group-hover:border-[#FF4D73]/70 transition-colors">
-                      <img
-                        src={member.image}
-                        alt={`${member.name} — ${member.role}`}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-bold text-lg text-white leading-snug">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs font-medium text-[#FF4D73] mt-0.5">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#070204]">
+                    <img
+                      src={member.image}
+                      alt={member.role}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#040102] via-[#040102]/25 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3.5">
+                      <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
                         {member.role}
                       </p>
-                    </div>
-                  </div>
-
-                  <div className="px-6 pb-6 flex-1 flex flex-col justify-between gap-5">
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      {member.bio}
-                    </p>
-
-                    <div className="kd-glass-tile rounded-xl px-4 py-2.5 flex items-center justify-between gap-3">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
-                        Motto
-                      </span>
-                      <span className="text-xs font-semibold text-white/90 text-right">
-                        {member.motto}
-                      </span>
                     </div>
                   </div>
                 </article>
