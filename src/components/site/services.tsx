@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -26,18 +26,18 @@ function ServiceFocusCard({
 }) {
   const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
   const center = idx / (total - 1);
-  const spread = 0.34;
+  const spread = 0.36;
 
   const scale = useTransform(
     scrollYProgress,
     [center - spread, center, center + spread],
-    [0.86, 1.06, 0.86]
+    [0.88, 1.05, 0.88]
   );
 
   const opacity = useTransform(
     scrollYProgress,
     [center - spread, center, center + spread],
-    [0.45, 1, 0.45]
+    [0.5, 1, 0.5]
   );
 
   const glowOpacity = useTransform(
@@ -49,7 +49,7 @@ function ServiceFocusCard({
   return (
     <motion.div
       style={{ scale, opacity }}
-      className="relative shrink-0 w-[62vw] max-w-[640px] min-w-[440px] will-change-transform"
+      className="relative shrink-0 w-[520px] lg:w-[600px] will-change-transform"
     >
       {/* Active Crimson Focus Ring */}
       <motion.div
@@ -97,14 +97,35 @@ function ServiceFocusCard({
 
 export default function Services() {
   const scrollSectionRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [maxX, setMaxX] = useState(1200);
+
+  useEffect(() => {
+    const measure = () => {
+      if (!viewportRef.current || !trackRef.current) return;
+      const overflow =
+        trackRef.current.scrollWidth - viewportRef.current.clientWidth;
+      setMaxX(Math.max(0, overflow));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    if (trackRef.current) ro.observe(trackRef.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: scrollSectionRef,
     offset: ["start start", "end end"],
   });
 
-  // Move track smoothly from right to left as user scrolls down
-  const trackX = useTransform(scrollYProgress, [0, 1], ["18vw", "-128vw"]);
+  // Move track smoothly from right to left and stop cleanly with last card centered/visible
+  const trackX = useTransform(scrollYProgress, [0, 1], [0, -maxX]);
   const progressScaleX = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
 
   return (
@@ -142,10 +163,11 @@ export default function Services() {
           </div>
 
           {/* Horizontal Moving Track */}
-          <div className="w-full overflow-visible">
+          <div ref={viewportRef} className="w-full overflow-hidden">
             <motion.div
+              ref={trackRef}
               style={{ x: trackX }}
-              className="flex items-center gap-8 lg:gap-12 will-change-transform"
+              className="flex items-center gap-8 lg:gap-12 w-max px-[max(3rem,calc(50vw-300px))] will-change-transform"
             >
               {CORE_SERVICES.map((svc, idx) => (
                 <ServiceFocusCard
