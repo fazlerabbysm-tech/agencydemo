@@ -1,9 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { CORE_SERVICES } from "@/data/packages";
+import { CORE_SERVICES, type CoreServiceDetail } from "@/data/packages";
 
 const CARD_TITLES: Record<string, [string, string]> = {
   seo: ["SEO &", "Local Search"],
@@ -12,78 +13,218 @@ const CARD_TITLES: Record<string, [string, string]> = {
   "paid-ads": ["Google &", "Social Ads"],
 };
 
+function ServiceFocusCard({
+  svc,
+  idx,
+  total,
+  scrollYProgress,
+}: {
+  svc: CoreServiceDetail;
+  idx: number;
+  total: number;
+  scrollYProgress: MotionValue<number>;
+}) {
+  const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
+  const center = idx / (total - 1);
+  const spread = 0.34;
+
+  const scale = useTransform(
+    scrollYProgress,
+    [center - spread, center, center + spread],
+    [0.86, 1.06, 0.86]
+  );
+
+  const opacity = useTransform(
+    scrollYProgress,
+    [center - spread, center, center + spread],
+    [0.45, 1, 0.45]
+  );
+
+  const glowOpacity = useTransform(
+    scrollYProgress,
+    [center - 0.18, center, center + 0.18],
+    [0, 1, 0]
+  );
+
+  return (
+    <motion.div
+      style={{ scale, opacity }}
+      className="relative shrink-0 w-[62vw] max-w-[640px] min-w-[440px] will-change-transform"
+    >
+      {/* Active Crimson Focus Ring */}
+      <motion.div
+        aria-hidden="true"
+        style={{ opacity: glowOpacity }}
+        className="pointer-events-none absolute -inset-[2px] rounded-[26px] bg-gradient-to-r from-[#FF5C7F]/70 via-[#D61B44]/60 to-[#FF5C7F]/70 blur-[2px]"
+      />
+
+      <Link
+        href={svc.path}
+        className="group relative block rounded-3xl overflow-hidden border border-white/18 bg-[#070204] aspect-[16/10] shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+      >
+        <img
+          src={svc.heroImage}
+          alt={`${svc.name} — Katella Digital`}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/95 via-[#1c0309]/45 to-transparent" />
+
+        {/* Top Badge */}
+        <span className="absolute top-5 left-6 rounded-full border border-white/20 bg-[#050203]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF8CA4]">
+          {svc.no} · {svc.shortTitle}
+        </span>
+
+        {/* Bottom Content */}
+        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4">
+          <div className="min-w-0">
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[36px] leading-[1.08] text-white tracking-tight">
+              <span className="block">{line1}</span>
+              {line2 && <span className="block">{line2}</span>}
+            </h3>
+            <p className="text-sm sm:text-base text-white/75 mt-2 line-clamp-1">
+              {svc.shortDesc}
+            </p>
+          </div>
+
+          <span className="h-12 w-12 shrink-0 rounded-full bg-[#D61B44] group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors shadow-[0_6px_18px_rgba(214,27,68,0.45)]">
+            <ArrowRight className="h-5 w-5" />
+          </span>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
+
 export default function Services() {
+  const scrollSectionRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: scrollSectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  // Move track smoothly from right to left as user scrolls down
+  const trackX = useTransform(scrollYProgress, [0, 1], ["18vw", "-128vw"]);
+  const progressScaleX = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
+
   return (
     <section
       id="services"
       data-shape="spark"
       data-ax="0.78"
       data-ay="0.52"
-      className="py-16 sm:py-22 lg:py-26"
+      className="relative"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-        {/* Section Header */}
-        <div className="flex items-end justify-between gap-4 mb-9 sm:mb-12">
+      {/* Desktop: Sticky Right-to-Left Scroll Showcase with Center Focus Zoom */}
+      <div
+        ref={scrollSectionRef}
+        className="hidden md:block relative h-[260vh]"
+      >
+        <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden py-12">
+          {/* Header */}
+          <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12 mb-10 flex items-end justify-between gap-4">
+            <div>
+              <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
+                <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
+                What we do · Scroll to explore
+              </p>
+              <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-4xl lg:text-[52px] text-white">
+                Our Core Services
+              </h2>
+            </div>
+
+            <Link
+              href="/services"
+              className="text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
+            >
+              All Details →
+            </Link>
+          </div>
+
+          {/* Horizontal Moving Track */}
+          <div className="w-full overflow-visible">
+            <motion.div
+              style={{ x: trackX }}
+              className="flex items-center gap-8 lg:gap-12 will-change-transform"
+            >
+              {CORE_SERVICES.map((svc, idx) => (
+                <ServiceFocusCard
+                  key={svc.slug}
+                  svc={svc}
+                  idx={idx}
+                  total={CORE_SERVICES.length}
+                  scrollYProgress={scrollYProgress}
+                />
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Bottom Scroll Progress Track */}
+          <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12 mt-10 flex items-center justify-between gap-6">
+            <div className="h-1 flex-1 max-w-md rounded-full bg-white/10 overflow-hidden">
+              <motion.div
+                style={{ scaleX: progressScaleX, transformOrigin: "left" }}
+                className="h-full w-full bg-gradient-to-r from-[#D61B44] to-[#FF5C7F]"
+              />
+            </div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">
+              01 — 04 Core Services
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile: Horizontal Swipeable Cards */}
+      <div className="md:hidden py-14 px-5">
+        <div className="flex items-end justify-between gap-4 mb-7">
           <div>
-            <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
-              <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-white/70 mb-2">
+              <span className="h-[2px] w-5 bg-[#D61B44] inline-block" />
               What we do
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl lg:text-[50px] text-white">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-3xl text-white">
               Our Core Services
             </h2>
           </div>
 
           <Link
             href="/services"
-            className="text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
+            className="text-xs font-semibold text-[#FF5C7F] shrink-0"
           >
             All Details →
           </Link>
         </div>
 
-        {/* Larger, Grand 2x2 Full-Bleed Visual Image Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7">
-          {CORE_SERVICES.map((svc, idx) => {
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-5 px-5">
+          {CORE_SERVICES.map((svc) => {
             const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
             return (
-              <motion.div
+              <Link
                 key={svc.slug}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                href={svc.path}
+                className="group relative shrink-0 w-[85vw] snap-center rounded-3xl overflow-hidden border border-white/16 bg-[#070204] aspect-[16/10]"
               >
-                <Link
-                  href={svc.path}
-                  className="group relative block rounded-3xl overflow-hidden border border-white/16 hover:border-[#FF5C7F]/60 bg-[#070204] aspect-[16/10] sm:aspect-[16/9.5] shadow-[0_18px_50px_rgba(0,0,0,0.52)] transition-all duration-300"
-                >
-                  <img
-                    src={svc.heroImage}
-                    alt={`${svc.name} — Katella Digital`}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {/* Smooth Velvet Dark-Crimson Bottom Vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/94 via-[#1c0309]/40 to-transparent" />
-
-                  {/* Bottom Bold Title + Larger Crimson Circle Arrow */}
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 lg:p-8 flex items-end justify-between gap-4">
-                    <div className="min-w-0">
-                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[32px] leading-[1.1] text-white tracking-tight">
-                        <span className="block">{line1}</span>
-                        {line2 && <span className="block">{line2}</span>}
-                      </h3>
-                      <p className="text-sm sm:text-base text-white/70 mt-2 line-clamp-1">
-                        {svc.shortDesc}
-                      </p>
-                    </div>
-
-                    <span className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-full bg-[#D61B44] group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors shadow-[0_6px_18px_rgba(214,27,68,0.45)]">
-                      <ArrowRight className="h-5 w-5" />
-                    </span>
+                <img
+                  src={svc.heroImage}
+                  alt={`${svc.name} — Katella Digital`}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/94 via-[#1c0309]/40 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-display font-extrabold text-xl leading-[1.1] text-white">
+                      <span className="block">{line1}</span>
+                      {line2 && <span className="block">{line2}</span>}
+                    </h3>
+                    <p className="text-xs text-white/70 mt-1 line-clamp-1">
+                      {svc.shortDesc}
+                    </p>
                   </div>
-                </Link>
-              </motion.div>
+                  <span className="h-10 w-10 shrink-0 rounded-full bg-[#D61B44] text-white flex items-center justify-center">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </Link>
             );
           })}
         </div>
