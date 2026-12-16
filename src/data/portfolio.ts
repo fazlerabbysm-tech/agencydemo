@@ -20,7 +20,7 @@ export const contractorProjects: ContractorProject[] = [
     trade: "Roofing Contractor",
     subtitle:
       "Full website rebuild, local Google Maps SEO, and Google Search PPC delivering steady roof replacement estimates.",
-    heroImage: "/images/portfolio-apex-solar.webp",
+    heroImage: "/images/editorial/hero-roofing.jpg",
     timeline: "3-Month Sprint",
     services: ["Web Development", "Local SEO", "Google PPC"],
     headlineMetric: "+215% Estimate Requests",
@@ -45,7 +45,7 @@ export const contractorProjects: ContractorProject[] = [
     trade: "HVAC & Plumbing",
     subtitle:
       "24/7 emergency service web conversion engine paired with Local SEO and Google Ads for year-round dispatch.",
-    heroImage: "/images/service-local-seo.webp",
+    heroImage: "/images/editorial/plumbing-hvac.jpg",
     timeline: "3-Month Growth",
     services: ["Web Development", "Local SEO", "PPC & Social"],
     headlineMetric: "3.8x Booked Dispatch Calls",
@@ -70,7 +70,7 @@ export const contractorProjects: ContractorProject[] = [
     trade: "Electrical Contractor",
     subtitle:
       "Brand-aligned web presence, panel-upgrade SEO, and social media showcases winning high-ticket residential jobs.",
-    heroImage: "/images/service-web-app-dev.webp",
+    heroImage: "/images/editorial/electrical-exterior.jpg",
     timeline: "Monthly + 3-Mo Review",
     services: ["Web Development", "Local SEO", "Social Media"],
     headlineMetric: "Top 3 Maps in 6 Cities",
@@ -95,7 +95,7 @@ export const contractorProjects: ContractorProject[] = [
     trade: "Kitchen, Bath & General Remodeling",
     subtitle:
       "30+ remodeling SEO & web development projects managed by our founder as Project Manager at 99Creatives in Missouri.",
-    heroImage: "/images/portfolio-aurora-ecommerce.webp",
+    heroImage: "/images/editorial/kitchen-remodel.jpg",
     timeline: "30+ Projects Led",
     services: ["Project Management", "Remodeling SEO", "Web Development"],
     headlineMetric: "30+ Projects Managed",

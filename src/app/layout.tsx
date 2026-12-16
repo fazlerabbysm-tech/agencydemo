@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Inter,
+  JetBrains_Mono,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import GlobalContactModal from "@/components/site/global-contact-modal";
@@ -29,6 +34,14 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -37,15 +50,15 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "digital marketing agency Anaheim",
-    "marketing agency Orange County",
-    "full-service marketing agency California",
+    "contractor marketing agency",
+    "home remodeling SEO agency",
+    "roofing web design and SEO",
+    "plumber marketing agency",
+    "HVAC PPC and local SEO",
+    "electrician digital marketing",
     "Katella Digital",
-    "SEO agency Anaheim",
-    "AI search optimization GEO",
-    "brand strategy and identity",
-    "web and app development Orange County",
-    "performance marketing California",
+    "kitchen and bath remodeler marketing",
+    "contractor Google Maps SEO",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -84,7 +97,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className="dark" suppressHydrationWarning>
       <head>
         {/* Google Tag Manager */}
         <script
@@ -98,16 +111,11 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`,
           }}
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('kd-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}`,
-          }}
-        />
         <JsonLd data={getOrganizationSchema()} />
         <JsonLd data={getWebsiteSchema()} />
       </head>
       <body
-        className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} kd-canvas-bg antialiased text-white font-sans selection:bg-[#C71F42] selection:text-white`}
+        className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} bg-[#040102] antialiased text-[#F7F3F4] font-sans selection:bg-[#D61B44] selection:text-white`}
       >
         <ScrollToTop />
         {children}

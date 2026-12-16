@@ -8,6 +8,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -946,6 +947,55 @@ details > summary::-webkit-details-marker {
 
 /* Scrollbar styling for dark theme */
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #C71F42; }
+::-webkit-scrollbar-track { background: #040102; }
+::-webkit-scrollbar-thumb { background: #261419; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #D61B44; }
+
+/* ==================== EDITORIAL OBSIDIAN & CRIMSON STUDIO SYSTEM ==================== */
+.kd-editorial-canvas {
+  background-color: #040102;
+  color: #F7F3F4;
+  background-image:
+    radial-gradient(ellipse 68% 36% at 78% -6%, rgba(214, 27, 68, 0.14) 0%, rgba(120, 14, 38, 0.04) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 28% at 14% 96%, rgba(214, 27, 68, 0.08) 0%, transparent 68%);
+}
+
+.kd-editorial-surface {
+  background-color: #0A0507;
+  border: 1px solid rgba(247, 243, 244, 0.1);
+}
+
+.kd-editorial-surface-elevated {
+  background-color: #12090C;
+  border: 1px solid rgba(247, 243, 244, 0.14);
+}
+
+.kd-editorial-hairline {
+  border-color: rgba(247, 243, 244, 0.11);
+}
+
+.kd-editorial-serif {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.kd-editorial-underline {
+  position: relative;
+}
+
+.kd-editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: #E81C49;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kd-editorial-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}

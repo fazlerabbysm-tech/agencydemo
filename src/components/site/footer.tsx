@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Loader2 } from "lucide-react";
 import {
   siteConfig,
   footerAgencyLinks,
@@ -41,8 +41,8 @@ export default function Footer({ className = "" }: { className?: string }) {
       if (res.ok && data.success) {
         setSubscribedMessage(
           data.alreadySubscribed
-            ? "Already subscribed!"
-            : "Subscribed! Thanks for joining."
+            ? "Already subscribed."
+            : "Subscribed — see you next month."
         );
         setNewsletterEmail("");
       } else {
@@ -57,48 +57,80 @@ export default function Footer({ className = "" }: { className?: string }) {
 
   return (
     <footer
-      className={`kd-site-footer relative z-20 bg-[#050203] text-white border-t border-white/10 ${className}`}
+      className={`kd-site-footer relative z-20 bg-[#040102] text-[#F7F3F4] border-t border-[#F7F3F4]/12 ${className}`}
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 md:px-12 pt-14 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Brand */}
-          <div className="lg:col-span-4 space-y-4">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
+        {/* Top Architectural Band */}
+        <div className="py-12 md:py-16 border-b border-[#F7F3F4]/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="space-y-4 max-w-xl">
             <Link href="/" className="inline-flex items-center">
               <BrandLogo size="lg" forceDarkSurface />
             </Link>
-            <p className="text-sm text-white/60 leading-relaxed max-w-sm">
-              Web dev, local SEO, PPC &amp; social media for roofers, plumbers,
-              electricians, HVAC &amp; remodelers — backed by 30+ projects led
-              at 99Creatives (Missouri).
-            </p>
-            <p className="text-xs text-white/50">
-              <a
-                href={siteConfig.phoneHref}
-                className="hover:text-white transition-colors"
-              >
-                {siteConfig.phone}
-              </a>
-              {" · "}
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="hover:text-white transition-colors"
-              >
-                {siteConfig.email}
-              </a>
+            <p className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#F7F3F4]/90 leading-snug">
+              Built for contractors who{" "}
+              <span className="kd-editorial-serif italic font-normal text-[#FF5C7F]">
+                build for a living.
+              </span>
             </p>
           </div>
 
-          {/* Agency */}
+          <div className="flex flex-wrap items-center gap-6 text-sm">
+            <a
+              href={siteConfig.phoneHref}
+              className="font-mono text-xs uppercase tracking-[0.12em] text-[#A99DA0] hover:text-[#F7F3F4] transition-colors"
+            >
+              {siteConfig.phone}
+            </a>
+            <span aria-hidden="true" className="text-[#F7F3F4]/20">
+              /
+            </span>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="font-mono text-xs uppercase tracking-[0.12em] text-[#A99DA0] hover:text-[#F7F3F4] transition-colors"
+            >
+              {siteConfig.email}
+            </a>
+            <a
+              href={siteConfig.calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-[#F7F3F4]/20 hover:border-[#E81C49] hover:text-[#FF5C7F] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors"
+            >
+              <span>Free 30-Min Call</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Middle Structured Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 py-14 border-b border-[#F7F3F4]/10">
+          {/* Credibility & Address */}
+          <div className="lg:col-span-4 space-y-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#6D6064]">
+              Track Record
+            </p>
+            <p className="text-sm text-[#A99DA0] leading-relaxed max-w-sm">
+              Web development, local SEO, PPC &amp; social media for roofers,
+              plumbers, electricians, HVAC &amp; kitchen/bath remodelers. Led by
+              a former 99Creatives (Missouri) Project Manager with 30+
+              remodeling projects delivered.
+            </p>
+            <p className="font-mono text-[11px] text-[#6D6064]">
+              {siteConfig.address.short} · {siteConfig.hours}
+            </p>
+          </div>
+
+          {/* Agency Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-[11px] tracking-[0.2em] uppercase text-white/45 mb-4">
-              Agency
+            <h3 className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6D6064] mb-5">
+              Navigation
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {footerAgencyLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className="text-sm text-[#A99DA0] hover:text-[#F7F3F4] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -107,17 +139,17 @@ export default function Footer({ className = "" }: { className?: string }) {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Core Services */}
           <div className="lg:col-span-3">
-            <h3 className="font-mono text-[11px] tracking-[0.2em] uppercase text-white/45 mb-4">
+            <h3 className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6D6064] mb-5">
               4 Core Services
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {footerServiceLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className="text-sm text-[#A99DA0] hover:text-[#F7F3F4] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -127,22 +159,24 @@ export default function Footer({ className = "" }: { className?: string }) {
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-mono text-[11px] tracking-[0.2em] uppercase text-white/45">
-              Contractor Playbooks
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#6D6064]">
+              Monthly Field Notes
             </h3>
-            <p className="text-sm text-white/60">
-              Monthly SEO &amp; lead-gen notes. Zero spam.
+            <p className="text-sm text-[#A99DA0] leading-relaxed">
+              One practical contractor SEO &amp; lead-gen note per month. Zero
+              fluff.
             </p>
             {subscribedMessage ? (
-              <div className="rounded-xl border border-[#E81C49]/40 bg-[#E81C49]/10 px-4 py-2.5 text-sm text-white flex items-center gap-2">
-                <Check className="h-4 w-4 text-[#FF5C7F]" />
+              <div className="border border-[#D61B44]/50 bg-[#14070B] px-4 py-3 text-xs font-mono text-[#F7F3F4] flex items-center gap-2">
+                <Check className="h-3.5 w-3.5 text-[#FF5C7F]" />
                 <span>{subscribedMessage}</span>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="space-y-1.5">
-                <div className="flex items-center rounded-full border border-white/12 bg-white/[0.03] p-1 focus-within:border-[#E81C49] transition-colors">
+              <form onSubmit={handleSubscribe} className="space-y-2">
+                <div className="flex items-stretch border border-[#F7F3F4]/15 bg-[#0A0507] focus-within:border-[#E81C49] transition-colors">
                   <input
+                    id="footer-newsletter-email"
                     type="email"
                     required
                     disabled={subscribing}
@@ -153,36 +187,38 @@ export default function Footer({ className = "" }: { className?: string }) {
                     }}
                     placeholder="you@company.com"
                     aria-label="Email address"
-                    className="w-full bg-transparent px-3.5 py-1.5 text-sm text-white placeholder:text-white/35 focus:outline-none"
+                    className="w-full bg-transparent px-3.5 py-2.5 text-sm text-[#F7F3F4] placeholder:text-[#6D6064] focus:outline-none"
                   />
                   <button
+                    id="footer-newsletter-submit"
                     type="submit"
                     disabled={subscribing}
                     aria-label="Subscribe"
-                    className="h-8 w-8 shrink-0 rounded-full bg-[#E81C49] hover:bg-[#ff2857] text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="px-4 shrink-0 bg-[#D61B44] hover:bg-[#E81C49] text-white flex items-center justify-center transition-colors cursor-pointer"
                   >
                     {subscribing ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-4 w-4" />
                     )}
                   </button>
                 </div>
                 {subscribeError && (
-                  <p className="text-xs text-[#FF8CA4] pl-2">
-                    {subscribeError}
-                  </p>
+                  <p className="text-xs text-[#FF5C7F]">{subscribeError}</p>
                 )}
               </form>
             )}
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/45">
+        {/* Bottom Legal & Trade Ledger */}
+        <div className="py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-[#6D6064]">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <p>Roofers · Plumbers · Electricians · HVAC · Remodelers</p>
+          <p className="uppercase tracking-[0.14em]">
+            Roofers · Plumbers · Electricians · HVAC · Kitchen &amp; Bath
+          </p>
         </div>
       </div>
     </footer>

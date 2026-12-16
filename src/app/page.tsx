@@ -7,12 +7,10 @@ import WorkShowcase from "@/components/site/work-showcase";
 import HomeProcess from "@/components/site/home-process";
 import FinalCTA from "@/components/site/final-cta";
 import Footer from "@/components/site/footer";
-import CursorGlow from "@/components/site/cursor-glow";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col text-white relative kd-canvas-bg">
-      <CursorGlow />
+    <div className="min-h-screen flex flex-col text-[#F7F3F4] relative kd-editorial-canvas">
       <Navbar />
       <main className="flex-1 relative z-10">
         <Hero />

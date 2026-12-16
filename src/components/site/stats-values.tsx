@@ -1,24 +1,59 @@
 "use client";
 
-const metrics = [
-  { value: "30+", label: "Remodeling Projects (99Creatives · MO)" },
-  { value: "4", label: "Core Contractor Services" },
-  { value: "1 & 3 Mo", label: "Transparent Reporting" },
-  { value: "$0", label: "Free Strategy Call" },
-];
+import { motion } from "framer-motion";
+
+const PROOF_METRICS = [
+  {
+    value: "30+",
+    label: "Remodeling Projects Led",
+    detail: "SEO & web delivery as PM at 99Creatives (Missouri)",
+  },
+  {
+    value: "30 / 90",
+    label: "Day Reporting Rhythm",
+    detail: "Clear monthly & 3-month call, map & ROI scorecards",
+  },
+  {
+    value: "4",
+    label: "Integrated Disciplines",
+    detail: "Web dev, local SEO, paid ads & social under one roof",
+  },
+  {
+    value: "$0",
+    label: "Free Strategy Audit",
+    detail: "30-min market & competitor review before you spend a dime",
+  },
+] as const;
 
 export default function StatsValues() {
   return (
-    <section id="proof" className="py-8 sm:py-12">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 md:px-12">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-7 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-          {metrics.map((m) => (
-            <div key={m.label}>
-              <p className="font-display font-extrabold text-2xl sm:text-4xl text-white tabular-nums">
-                {m.value}
+    <section
+      aria-label="Agency proof metrics"
+      className="relative border-y border-[#F7F3F4]/12 bg-[#070305]"
+    >
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F7F3F4]/10">
+          {PROOF_METRICS.map((item, idx) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.3, delay: idx * 0.03 }}
+              className="py-9 sm:py-11 sm:px-7 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-4"
+            >
+              <p className="font-display font-bold text-4xl sm:text-[46px] leading-none tracking-[-0.04em] text-[#F7F3F4]">
+                {item.value}
               </p>
-              <p className="text-xs sm:text-sm text-white/60 mt-1">{m.label}</p>
-            </div>
+              <div className="space-y-1">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF5C7F]">
+                  {item.label}
+                </p>
+                <p className="text-sm text-[#A99DA0] leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
