@@ -225,10 +225,10 @@ export default function Footer({ className = "" }: { className?: string }) {
       </div>
 
       {/* Full-Width Brand Wordmark — each character pops on hover */}
-      <div className="relative w-full px-2 sm:px-4 pt-8 sm:pt-10 pb-4 sm:pb-6 text-center select-none overflow-x-clip">
+      <div className="relative w-full px-2 sm:px-4 pt-6 sm:pt-8 pb-4 sm:pb-6 text-center select-none overflow-visible">
         <p
           aria-label={`${siteConfig.name}.`}
-          className="font-display font-extrabold tracking-[-0.045em] leading-[1.15] py-[0.08em] whitespace-nowrap text-[12.1vw]"
+          className="font-display font-extrabold tracking-[-0.045em] leading-[1.3] whitespace-nowrap text-[11.8vw]"
         >
           {"Katella Digital".split("").map((char, i) =>
             char === " " ? (
@@ -237,7 +237,7 @@ export default function Footer({ className = "" }: { className?: string }) {
               <span
                 key={i}
                 aria-hidden="true"
-                className="inline-block cursor-default bg-gradient-to-b from-[#FF6B8A] via-[#E81C49] to-[#B0163A] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(232,28,73,0.25)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[0.1em] hover:scale-[1.12] hover:from-[#FFC2CF] hover:via-[#FF5C7F] hover:to-[#E81C49] hover:drop-shadow-[0_0_36px_rgba(255,92,127,0.6)]"
+                className="inline-block leading-[1.3] py-[0.12em] cursor-default bg-gradient-to-b from-[#FF6B8A] via-[#E81C49] to-[#B0163A] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(232,28,73,0.25)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[0.1em] hover:scale-[1.12] hover:from-[#FFC2CF] hover:via-[#FF5C7F] hover:to-[#E81C49] hover:drop-shadow-[0_0_36px_rgba(255,92,127,0.6)]"
               >
                 {char}
               </span>
@@ -245,7 +245,7 @@ export default function Footer({ className = "" }: { className?: string }) {
           )}
           <span
             aria-hidden="true"
-            className="inline-block cursor-default text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.75)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[0.1em] hover:scale-[1.3]"
+            className="inline-block leading-[1.3] py-[0.12em] cursor-default text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.85)] animate-[pulse_1.4s_ease-in-out_infinite] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[0.1em] hover:scale-[1.3]"
           >
             .
           </span>
