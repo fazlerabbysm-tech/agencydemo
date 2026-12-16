@@ -31,25 +31,25 @@ function ServiceFocusCard({
   const scale = useTransform(
     scrollYProgress,
     [center - spread, center, center + spread],
-    [0.88, 1.05, 0.88]
+    [0.92, 1.04, 0.92]
   );
 
   const opacity = useTransform(
     scrollYProgress,
     [center - spread, center, center + spread],
-    [0.5, 1, 0.5]
+    [0.65, 1, 0.65]
   );
 
   const glowOpacity = useTransform(
     scrollYProgress,
-    [center - 0.18, center, center + 0.18],
+    [center - 0.2, center, center + 0.2],
     [0, 1, 0]
   );
 
   return (
     <motion.div
       style={{ scale, opacity }}
-      className="relative shrink-0 w-[520px] lg:w-[600px] will-change-transform"
+      className="relative shrink-0 w-[480px] lg:w-[560px] will-change-transform"
     >
       {/* Active Crimson Focus Ring */}
       <motion.div
@@ -77,7 +77,7 @@ function ServiceFocusCard({
         {/* Bottom Content */}
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4">
           <div className="min-w-0">
-            <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[36px] leading-[1.08] text-white tracking-tight">
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[34px] leading-[1.08] text-white tracking-tight">
               <span className="block">{line1}</span>
               {line2 && <span className="block">{line2}</span>}
             </h3>
@@ -99,7 +99,7 @@ export default function Services() {
   const scrollSectionRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [maxX, setMaxX] = useState(1200);
+  const [maxX, setMaxX] = useState(900);
 
   useEffect(() => {
     const measure = () => {
@@ -124,7 +124,7 @@ export default function Services() {
     offset: ["start start", "end end"],
   });
 
-  // Move track smoothly from right to left and stop cleanly with last card centered/visible
+  // Move track smoothly from right to left and stop flush with right edge (zero empty gap)
   const trackX = useTransform(scrollYProgress, [0, 1], [0, -maxX]);
   const progressScaleX = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
 
@@ -139,7 +139,7 @@ export default function Services() {
       {/* Desktop: Sticky Right-to-Left Scroll Showcase with Center Focus Zoom */}
       <div
         ref={scrollSectionRef}
-        className="hidden md:block relative h-[260vh]"
+        className="hidden md:block relative h-[240vh]"
       >
         <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden py-12">
           {/* Header */}
@@ -163,11 +163,11 @@ export default function Services() {
           </div>
 
           {/* Horizontal Moving Track */}
-          <div ref={viewportRef} className="w-full overflow-hidden">
+          <div ref={viewportRef} className="w-full overflow-hidden py-4">
             <motion.div
               ref={trackRef}
               style={{ x: trackX }}
-              className="flex items-center gap-8 lg:gap-12 w-max px-[max(3rem,calc(50vw-300px))] will-change-transform"
+              className="flex items-center gap-6 lg:gap-8 w-max px-[max(2rem,calc((100vw-1440px)/2+3rem))] will-change-transform"
             >
               {CORE_SERVICES.map((svc, idx) => (
                 <ServiceFocusCard
