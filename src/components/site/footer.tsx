@@ -222,22 +222,39 @@ export default function Footer({ className = "" }: { className?: string }) {
             </ul>
           </div>
         </div>
+      </div>
 
-        {/* Massive Edge-to-Edge Brand Wordmark */}
-        <div className="pt-8 sm:pt-10 pb-6 sm:pb-8 text-center select-none overflow-x-clip">
-          <p
-            aria-label={siteConfig.name}
-            className="font-display font-extrabold tracking-[-0.045em] leading-[1.15] py-2 whitespace-nowrap text-[clamp(2.45rem,11.3vw,11.75rem)] bg-gradient-to-b from-[#FF6B8A] via-[#E81C49] to-[#B0163A] bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(232,28,73,0.28)]"
+      {/* Full-Width Brand Wordmark — each character pops on hover */}
+      <div className="relative w-full px-2 sm:px-4 pt-8 sm:pt-10 pb-4 sm:pb-6 text-center select-none overflow-x-clip">
+        <p
+          aria-label={`${siteConfig.name}.`}
+          className="font-display font-extrabold tracking-[-0.045em] leading-[1.15] py-[0.08em] whitespace-nowrap text-[12.1vw]"
+        >
+          {"Katella Digital".split("").map((char, i) =>
+            char === " " ? (
+              <span key={i} aria-hidden="true" className="inline-block w-[0.22em]" />
+            ) : (
+              <span
+                key={i}
+                aria-hidden="true"
+                className="inline-block cursor-default bg-gradient-to-b from-[#FF6B8A] via-[#E81C49] to-[#B0163A] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(232,28,73,0.25)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[0.1em] hover:scale-[1.12] hover:from-[#FFC2CF] hover:via-[#FF5C7F] hover:to-[#E81C49] hover:drop-shadow-[0_0_36px_rgba(255,92,127,0.6)]"
+              >
+                {char}
+              </span>
+            )
+          )}
+          <span
+            aria-hidden="true"
+            className="inline-block cursor-default text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.75)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[0.1em] hover:scale-[1.3]"
           >
-            Katella Digital
-            <span className="text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.75)]">
-              .
-            </span>
-          </p>
-        </div>
+            .
+          </span>
+        </p>
+      </div>
 
-        {/* Bottom Minimal Copyright Bar */}
-        <div className="border-t border-white/10 py-6 flex items-center justify-center font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-white/45">
+      {/* Bottom Minimal Copyright Bar */}
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
+        <div className="border-t border-white/10 py-7 flex items-center justify-center font-mono text-xs sm:text-sm tracking-[0.16em] uppercase text-white/55">
           <p className="text-center">
             © {year} KATELLA DIGITAL — ANAHEIM, CALIFORNIA
           </p>
