@@ -46,14 +46,10 @@ export default function Hero() {
             </h1>
 
             <p className="text-base sm:text-lg lg:text-xl text-white/75 leading-relaxed max-w-xl">
-              SEO, websites, social media &amp; paid ads built to fill your
-              calendar — start with a{" "}
+              We build trusted local brands for home remodeling &amp; trade
+              businesses — backed by experienced leadership across{" "}
               <strong className="text-white font-semibold">
-                $1,000/mo Pilot
-              </strong>{" "}
-              and a{" "}
-              <strong className="text-white font-semibold">
-                100% Free Consultation
+                30+ remodeling growth campaigns
               </strong>
               .
             </p>
