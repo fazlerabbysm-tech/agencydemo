@@ -227,7 +227,7 @@ export default function Footer({ className = "" }: { className?: string }) {
         <div className="pt-8 sm:pt-10 pb-6 sm:pb-8 text-center select-none overflow-x-clip">
           <p
             aria-label={siteConfig.name}
-            className="font-display font-extrabold tracking-[-0.04em] leading-[1.15] py-2 whitespace-nowrap text-[clamp(2.4rem,10.8vw,10.25rem)] bg-gradient-to-b from-[#FF6B8A] via-[#E81C49] to-[#B0163A] bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(232,28,73,0.28)]"
+            className="font-display font-extrabold tracking-[-0.045em] leading-[1.15] py-2 whitespace-nowrap text-[clamp(2.45rem,11.3vw,11.75rem)] bg-gradient-to-b from-[#FF6B8A] via-[#E81C49] to-[#B0163A] bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(232,28,73,0.28)]"
           >
             Katella Digital
             <span className="text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.75)]">
@@ -236,35 +236,10 @@ export default function Footer({ className = "" }: { className?: string }) {
           </p>
         </div>
 
-        {/* Bottom Minimal Bar */}
-        <div className="border-t border-white/10 py-6 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-white/45">
-          <p className="text-center md:text-left">
+        {/* Bottom Minimal Copyright Bar */}
+        <div className="border-t border-white/10 py-6 flex items-center justify-center font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-white/45">
+          <p className="text-center">
             © {year} KATELLA DIGITAL — ANAHEIM, CALIFORNIA
-          </p>
-
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 text-white/55"
-          >
-            <Link href="/services" className="hover:text-white transition-colors">
-              Services
-            </Link>
-            <Link href="/packages" className="hover:text-white transition-colors">
-              Packages
-            </Link>
-            <Link href="/about" className="hover:text-white transition-colors">
-              About
-            </Link>
-            <Link href="/blog" className="hover:text-white transition-colors">
-              Blog
-            </Link>
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Contact
-            </Link>
-          </nav>
-
-          <p className="text-center md:text-right text-white/45">
-            DRIVING GROWTH, ENGINEERED
           </p>
         </div>
       </div>
