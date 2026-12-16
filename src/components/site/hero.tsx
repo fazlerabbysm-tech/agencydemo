@@ -33,18 +33,6 @@ export default function Hero() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 space-y-6"
           >
-            {/* Eyebrow Pill + Tagline */}
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-xs font-medium text-white/90">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#EB0F38]" />
-                Growth Agency
-              </span>
-              <span className="hidden sm:inline-block h-px w-8 bg-white/20" />
-              <span className="text-xs text-white/55 font-medium">
-                Building Contractor Brands That Win
-              </span>
-            </div>
-
             {/* 3-Line Bold Display Headline */}
             <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-[42px] sm:text-6xl lg:text-[66px] text-white">
               Websites &amp; SEO
@@ -82,34 +70,6 @@ export default function Hero() {
                 </span>
                 <span>View Packages</span>
               </Link>
-            </div>
-
-            {/* 3-Metric Proof Row */}
-            <div className="pt-5 border-t border-white/10 grid grid-cols-3 gap-4 sm:gap-8 max-w-md">
-              <div>
-                <p className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
-                  30<span className="text-[#FF2E55]">+</span>
-                </p>
-                <p className="text-[11px] sm:text-xs text-white/55 mt-1">
-                  Remodeling Campaigns
-                </p>
-              </div>
-              <div>
-                <p className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
-                  $1,000
-                </p>
-                <p className="text-[11px] sm:text-xs text-white/55 mt-1">
-                  Monthly Pilot Start
-                </p>
-              </div>
-              <div>
-                <p className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
-                  100<span className="text-[#FF2E55]">%</span>
-                </p>
-                <p className="text-[11px] sm:text-xs text-white/55 mt-1">
-                  Free Consultation
-                </p>
-              </div>
             </div>
           </motion.div>
 
