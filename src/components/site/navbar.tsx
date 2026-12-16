@@ -240,7 +240,7 @@ export default function Navbar() {
             Home
           </Link>
 
-          {/* Services Dropdown (Services Only — No Packages) */}
+          {/* Services Dropdown (Clean Vertical List — Service Names Only) */}
           <div
             ref={megaRef}
             className="relative"
@@ -268,64 +268,37 @@ export default function Navbar() {
             <AnimatePresence>
               {megaOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.18, ease: "easeOut" }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.16, ease: "easeOut" }}
                   onMouseEnter={openMega}
                   onMouseLeave={scheduleCloseMega}
-                  className="kd-mega-menu fixed left-1/2 -translate-x-1/2 top-[76px] w-[min(620px,calc(100vw-48px))] rounded-2xl border border-white/14 bg-[#070204]/96 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.78)] overflow-hidden z-50"
+                  className="kd-mega-menu absolute left-0 top-full pt-2 w-64 z-50"
                 >
-                  <div className="p-6">
-                    {serviceMegaMenu.map((group) => (
-                      <div key={group.title}>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF5C7F] mb-3">
-                          {group.title}
-                        </p>
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {group.items.map((item) => (
-                            <li key={`${item.href}-${item.label}`}>
-                              <Link
-                                href={item.href}
-                                onClick={() => setMegaOpen(false)}
-                                className="block rounded-xl px-3.5 py-3 hover:bg-white/[0.06] transition-colors border border-transparent hover:border-white/10"
-                              >
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="text-[13.5px] font-semibold text-white">
-                                    {item.label}
-                                  </span>
-                                  {item.badge && (
-                                    <span className="rounded-full border border-[#FF5C7F]/40 bg-[#D61B44]/20 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#FFD0DA]">
-                                      {item.badge}
-                                    </span>
-                                  )}
-                                </div>
-                                {item.description && (
-                                  <p className="text-[11.5px] text-white/55 mt-1 leading-snug">
-                                    {item.description}
-                                  </p>
-                                )}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Mega-Menu Footer Strip */}
-                  <div className="kd-mega-footer flex items-center justify-between px-6 py-3.5 border-t border-white/10 bg-[#040102]/85">
-                    <p className="text-xs text-white/65">
-                      Built for home remodeling &amp; trade contractors.
-                    </p>
-                    <Link
-                      href="/services"
-                      onClick={() => setMegaOpen(false)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:text-[#FF5C7F] transition-colors"
-                    >
-                      All Services
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                  <div className="rounded-2xl border border-white/14 bg-[#070204]/96 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.75)] p-2 space-y-1">
+                    {serviceMegaMenu
+                      .flatMap((group) => group.items)
+                      .map((item) => (
+                        <Link
+                          key={`${item.href}-${item.label}`}
+                          href={item.href}
+                          onClick={() => setMegaOpen(false)}
+                          className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] transition-colors"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    <div className="pt-1 mt-1 border-t border-white/10">
+                      <Link
+                        href="/services"
+                        onClick={() => setMegaOpen(false)}
+                        className="flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#FF5C7F] hover:text-white hover:bg-white/[0.06] transition-colors"
+                      >
+                        <span>All Services</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -334,12 +307,13 @@ export default function Navbar() {
 
           <Link
             href="/packages"
-            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[13.5px] font-semibold tracking-wide transition-all ${
               isActive("/packages")
-                ? "text-white font-semibold"
-                : "text-white/75 hover:text-white"
+                ? "border-[#FF5C7F] bg-[#D61B44] text-white shadow-[0_0_20px_rgba(214,27,68,0.45)]"
+                : "border-[#FF5C7F]/45 bg-[#D61B44]/18 text-white hover:bg-[#D61B44]/32 shadow-[0_0_16px_rgba(214,27,68,0.25)]"
             }`}
           >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF8CA4]" />
             Package
           </Link>
 
