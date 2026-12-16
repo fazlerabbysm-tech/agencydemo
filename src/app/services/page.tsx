@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
+import FinalCTA from "@/components/site/final-cta";
 import { CORE_SERVICES, type CoreServiceDetail } from "@/data/packages";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
@@ -110,40 +111,10 @@ export default function ServicesHubPage() {
                 </Link>
               ))}
             </div>
-
-            {/* Clean Bottom CTA Strip */}
-            <div className="mt-12 kd-obsidian-card rounded-3xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="max-w-xl space-y-2">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2E55]">
-                  Packages &amp; Free Consultation
-                </p>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
-                  Ready to bundle these into a monthly plan?
-                </h2>
-                <p className="text-sm text-white/65">
-                  Start with our $1,000/mo Pilot or book a free 30-minute
-                  strategy audit.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Link
-                  href="/packages"
-                  className="kd-cta-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white"
-                >
-                  <span>Compare Packages</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.05] hover:bg-white hover:text-[#050203] px-6 py-3.5 text-sm font-semibold text-white transition-all"
-                >
-                  <span>Book Free Call</span>
-                </Link>
-              </div>
-            </div>
           </div>
         </section>
+
+        <FinalCTA />
       </div>
     </PageShell>
   );

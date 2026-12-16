@@ -10,6 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
+import FinalCTA from "@/components/site/final-cta";
 import {
   CORE_SERVICES,
   getCoreServiceBySlug,
@@ -276,16 +277,18 @@ export default async function CoreServiceDetailPage({
           </div>
         </section>
 
-        {/* FAQ Accordion */}
+        {/* FAQ Accordion (Centered) */}
         <section className="py-10 sm:py-12">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-            <div className="max-w-3xl space-y-4">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF2E55]">
-                Common Questions
-              </p>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight pb-2">
-                Frequently Asked Questions
-              </h2>
+            <div className="max-w-3xl mx-auto space-y-4">
+              <div className="text-center space-y-2 pb-4">
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF2E55]">
+                  Common Questions
+                </p>
+                <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+                  Frequently Asked Questions
+                </h2>
+              </div>
 
               <div className="space-y-3">
                 {service.faqs.map((item) => (
@@ -348,41 +351,7 @@ export default async function CoreServiceDetailPage({
           </div>
         </section>
 
-        {/* Clean CTA Banner */}
-        <section className="pt-6">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-            <div className="kd-obsidian-card rounded-3xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="max-w-xl space-y-2">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2E55]">
-                  100% Free Consultation
-                </p>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
-                  Ready to grow with {service.shortTitle}?
-                </h2>
-                <p className="text-sm text-white/65">
-                  Start inside our $1,000 Pilot Program or request a Custom Plan
-                  tailored to {service.name}.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Link
-                  href="/contact"
-                  className="kd-cta-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white"
-                >
-                  <span>Book Free Consultation</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/packages"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.05] hover:bg-white hover:text-[#050203] px-6 py-3.5 text-sm font-semibold text-white transition-all"
-                >
-                  <span>Compare Packages</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <FinalCTA />
       </div>
     </PageShell>
   );

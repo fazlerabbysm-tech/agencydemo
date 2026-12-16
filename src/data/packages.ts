@@ -340,6 +340,14 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
         q: "Can I hire Katella Digital for SEO only?",
         a: "Yes! While most clients choose our Growth Plan or Scale Plan for full-brand coverage, our Custom Plan lets you pick SEO as a standalone engagement.",
       },
+      {
+        q: "How long does it take to see Google Maps & Search results?",
+        a: "Most contractors see measurable Google Business Profile call and map-pack movement within 30 to 60 days, with stronger organic rankings compounding over 3 to 6 months.",
+      },
+      {
+        q: "What kind of SEO reporting will I receive?",
+        a: "You get clear monthly and 3-month performance reports tracking keyword rankings, Google Maps calls, organic form leads, and exact next steps — zero vanity metrics.",
+      },
     ],
     guideSlugs: [
       "california-local-seo-google-maps-playbook",
@@ -425,6 +433,14 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
       {
         q: "Can you upload our new remodeling project photos every month?",
         a: "Absolutely. Send us job-site before/after photos via WhatsApp or email and we format, compress, and publish them cleanly to your site and social profiles.",
+      },
+      {
+        q: "Will I own my domain and website?",
+        a: "Yes, 100%. Your domain, hosting access, and website assets stay under your business ownership at all times.",
+      },
+      {
+        q: "How fast can a new contractor website go live?",
+        a: "A custom, mobile-first contractor website typically goes from kickoff to live launch in 2 to 3 weeks, complete with quote forms and local SEO setup.",
       },
     ],
     guideSlugs: [
@@ -512,6 +528,14 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
         q: "Does this also work for non-remodeling industries?",
         a: "Yes — we tailor the exact visual storytelling and posting cadence to any local service, hospitality, healthcare, or commercial brand.",
       },
+      {
+        q: "Which platforms do you manage?",
+        a: "We focus on the channels where homeowners actually check contractors — Instagram, Facebook, and Google Business Profile photo/post updates.",
+      },
+      {
+        q: "Do I approve posts before they go live?",
+        a: "Yes. You can review your monthly content batch ahead of time or let our team publish automatically once your brand templates are approved.",
+      },
     ],
     guideSlugs: [
       "performance-creative-that-actually-converts",
@@ -597,6 +621,14 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
       {
         q: "How quickly can leads start coming in?",
         a: "Most Google Search and Facebook/Instagram campaigns go live within 5–7 business days and begin generating tracked homeowner inquiries within the first two weeks.",
+      },
+      {
+        q: "How do you prevent wasted ad spend on bad clicks?",
+        a: "We use exact-match buyer keywords, strict negative keyword lists, zip-code targeting, and qualifying lead forms so you don't pay for DIYers or out-of-area clicks.",
+      },
+      {
+        q: "Do you track phone calls and form leads from ads?",
+        a: "Yes. Every campaign includes call tracking and conversion attribution so you see exact cost-per-lead and booked estimate performance every month.",
       },
     ],
     guideSlugs: [
