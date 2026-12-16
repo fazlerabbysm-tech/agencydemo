@@ -227,7 +227,7 @@ export default function Navbar() {
           <BrandLogo size="md" />
         </Link>
 
-        {/* Desktop Nav Links + Mega-Menu */}
+        {/* Desktop Nav Links: Home, Services, Package, Company, Contact */}
         <div className="hidden lg:flex items-center gap-7">
           <Link
             href="/"
@@ -240,18 +240,7 @@ export default function Navbar() {
             Home
           </Link>
 
-          <Link
-            href="/about"
-            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
-              isActive("/about")
-                ? "text-white font-semibold"
-                : "text-white/75 hover:text-white"
-            }`}
-          >
-            About Us
-          </Link>
-
-          {/* Services Mega-Menu Trigger */}
+          {/* Services Dropdown (Services Only — No Packages) */}
           <div
             ref={megaRef}
             className="relative"
@@ -285,28 +274,24 @@ export default function Navbar() {
                   transition={{ duration: 0.18, ease: "easeOut" }}
                   onMouseEnter={openMega}
                   onMouseLeave={scheduleCloseMega}
-                  className="kd-mega-menu fixed left-1/2 -translate-x-1/2 top-[76px] w-[min(780px,calc(100vw-48px))] rounded-2xl border border-white/14 bg-[#070204]/96 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.78)] overflow-hidden z-50"
+                  className="kd-mega-menu fixed left-1/2 -translate-x-1/2 top-[76px] w-[min(620px,calc(100vw-48px))] rounded-2xl border border-white/14 bg-[#070204]/96 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.78)] overflow-hidden z-50"
                 >
-                  <div className="grid grid-cols-2 gap-6 p-6">
+                  <div className="p-6">
                     {serviceMegaMenu.map((group) => (
                       <div key={group.title}>
                         <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF5C7F] mb-3">
                           {group.title}
                         </p>
-                        <ul className="space-y-1.5">
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {group.items.map((item) => (
                             <li key={`${item.href}-${item.label}`}>
                               <Link
                                 href={item.href}
                                 onClick={() => setMegaOpen(false)}
-                                className={`block rounded-xl px-3 py-2.5 transition-colors ${
-                                  item.isPillar
-                                    ? "bg-white/[0.04] hover:bg-[#D61B44]/18"
-                                    : "hover:bg-white/[0.06]"
-                                }`}
+                                className="block rounded-xl px-3.5 py-3 hover:bg-white/[0.06] transition-colors border border-transparent hover:border-white/10"
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-[13px] font-semibold text-white">
+                                  <span className="text-[13.5px] font-semibold text-white">
                                     {item.label}
                                   </span>
                                   {item.badge && (
@@ -316,7 +301,7 @@ export default function Navbar() {
                                   )}
                                 </div>
                                 {item.description && (
-                                  <p className="text-[11px] text-white/55 mt-0.5 leading-snug">
+                                  <p className="text-[11.5px] text-white/55 mt-1 leading-snug">
                                     {item.description}
                                   </p>
                                 )}
@@ -331,14 +316,14 @@ export default function Navbar() {
                   {/* Mega-Menu Footer Strip */}
                   <div className="kd-mega-footer flex items-center justify-between px-6 py-3.5 border-t border-white/10 bg-[#040102]/85">
                     <p className="text-xs text-white/65">
-                      Start with a <strong className="text-white">$1,000 Pilot</strong> · 100% Free Consultation included.
+                      Built for home remodeling &amp; trade contractors.
                     </p>
                     <Link
                       href="/services"
                       onClick={() => setMegaOpen(false)}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:text-[#FF5C7F] transition-colors"
                     >
-                      Packages &amp; Services
+                      All Services
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -355,19 +340,39 @@ export default function Navbar() {
                 : "text-white/75 hover:text-white"
             }`}
           >
-            Packages
+            Package
           </Link>
 
-          <Link
-            href="/blog"
-            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
-              isActive("/blog")
-                ? "text-white font-semibold"
-                : "text-white/75 hover:text-white"
-            }`}
-          >
-            Blog
-          </Link>
+          {/* Company Dropdown (About Us & Blog) */}
+          <div className="relative group">
+            <Link
+              href="/about"
+              className={`inline-flex items-center gap-1.5 text-[14.5px] font-medium tracking-wide transition-colors py-2 ${
+                isActive("/about") || isActive("/blog")
+                  ? "text-white font-semibold"
+                  : "text-white/75 hover:text-white"
+              }`}
+            >
+              Company
+              <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
+            </Link>
+            <div className="pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-52 z-50">
+              <div className="rounded-2xl border border-white/14 bg-[#070204]/96 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.75)] p-2 space-y-1">
+                <Link
+                  href="/about"
+                  className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] transition-colors"
+                >
+                  About Us
+                </Link>
+                <Link
+                  href="/blog"
+                  className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] transition-colors"
+                >
+                  Blog
+                </Link>
+              </div>
+            </div>
+          </div>
 
           <Link
             href="/contact"
@@ -479,13 +484,6 @@ export default function Navbar() {
               >
                 Home
               </Link>
-              <Link
-                href="/about"
-                onClick={() => setMobileOpenForPath(null)}
-                className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
-              >
-                About Us
-              </Link>
 
               {/* Expandable Services Accordion */}
               <div className="border-b border-white/[0.08] pb-2">
@@ -546,15 +544,31 @@ export default function Navbar() {
                 onClick={() => setMobileOpenForPath(null)}
                 className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
               >
-                Packages
+                Package
               </Link>
-              <Link
-                href="/blog"
-                onClick={() => setMobileOpenForPath(null)}
-                className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
-              >
-                Blog
-              </Link>
+
+              <div className="border-b border-white/[0.08] py-2 space-y-2">
+                <p className="text-lg font-display font-semibold text-white">
+                  Company
+                </p>
+                <div className="pl-3 flex flex-col gap-1.5">
+                  <Link
+                    href="/about"
+                    onClick={() => setMobileOpenForPath(null)}
+                    className="py-1 text-sm text-white/80 hover:text-white"
+                  >
+                    About Us
+                  </Link>
+                  <Link
+                    href="/blog"
+                    onClick={() => setMobileOpenForPath(null)}
+                    className="py-1 text-sm text-white/80 hover:text-white"
+                  >
+                    Blog
+                  </Link>
+                </div>
+              </div>
+
               <Link
                 href="/contact"
                 onClick={() => setMobileOpenForPath(null)}

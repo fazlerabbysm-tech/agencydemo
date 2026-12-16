@@ -57,37 +57,6 @@ export const siteConfig = {
 
 export const serviceMegaMenu: NavServiceGroup[] = [
   {
-    title: "Monthly Growth Packages",
-    items: [
-      {
-        label: "Launch Plan — $1,250 / mo",
-        href: "/packages",
-        description: "New Contractor Website + SEO + Maintenance + Social",
-        badge: "No Website",
-        isPillar: true,
-      },
-      {
-        label: "Growth Plan — $1,000 / mo",
-        href: "/packages",
-        description: "SEO + Website Maintenance + Social Media (Pilot)",
-        badge: "Pilot",
-        isPillar: true,
-      },
-      {
-        label: "Scale Plan — $2,500 / mo",
-        href: "/packages",
-        description: "Everything in Growth + Google & Social Media Ads",
-        badge: "Full + Ads",
-        isPillar: true,
-      },
-      {
-        label: "Custom Plan + Free Consultation",
-        href: "/packages#package-quote-form",
-        description: "Pick any individual service tailored to your business",
-      },
-    ],
-  },
-  {
     title: "4 Core Services",
     items: [
       {
