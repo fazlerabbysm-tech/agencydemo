@@ -9,30 +9,9 @@ import {
   X,
   ChevronDown,
   ArrowRight,
-  Phone,
-  Mail,
-  MapPin,
-  Clock,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Youtube,
 } from "lucide-react";
 import { siteConfig, serviceMegaMenu } from "@/lib/site-config";
 import BrandLogo from "@/components/site/brand-logo";
-
-function XIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -103,77 +82,7 @@ export default function Navbar() {
           : "bg-[#060000]/45 backdrop-blur-md border-b border-white/[0.06]"
       }`}
     >
-      {/* Top Utility Bar — desktop only, collapses smoothly on scroll */}
-      <div
-        className={`kd-topbar hidden lg:block overflow-hidden transition-all duration-300 border-b border-white/[0.07] bg-[#060000]/65 ${
-          scrolled ? "max-h-0 opacity-0 border-b-0" : "max-h-10 opacity-100"
-        }`}
-      >
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10 h-9 flex items-center justify-between text-[11px] text-white/70">
-          <div className="flex items-center gap-5">
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-            >
-              <Phone className="h-3 w-3 text-[#C71F42]" />
-              <span>{siteConfig.phone}</span>
-            </a>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-            >
-              <Mail className="h-3 w-3 text-[#C71F42]" />
-              <span>{siteConfig.email}</span>
-            </a>
-            <span className="inline-flex items-center gap-1.5 text-white/60">
-              <MapPin className="h-3 w-3 text-[#C71F42]" />
-              <span>{siteConfig.address.short}</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-white/60">
-              <Clock className="h-3 w-3 text-[#C71F42]" />
-              <span>{siteConfig.hours}</span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="text-white/40 font-mono uppercase tracking-[0.16em] text-[10px]">
-              Follow:
-            </span>
-            {siteConfig.socials.map((social) => {
-              const isPlaceholder = social.href === "#";
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target={isPlaceholder ? undefined : "_blank"}
-                  rel={isPlaceholder ? undefined : "noopener noreferrer"}
-                  onClick={(e) => {
-                    if (isPlaceholder) e.preventDefault();
-                  }}
-                  aria-label={social.label}
-                  className="text-white/60 hover:text-[#C71F42] transition-colors"
-                >
-                  {social.label === "Facebook" && (
-                    <Facebook className="h-3.5 w-3.5" />
-                  )}
-                  {social.label === "Instagram" && (
-                    <Instagram className="h-3.5 w-3.5" />
-                  )}
-                  {social.label === "LinkedIn" && (
-                    <Linkedin className="h-3.5 w-3.5" />
-                  )}
-                  {social.label === "X" && <XIcon className="h-3 w-3" />}
-                  {social.label === "YouTube" && (
-                    <Youtube className="h-3.5 w-3.5" />
-                  )}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar */}
+      {/* Main Navigation Row */}
       <nav
         aria-label="Main navigation"
         className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4"
