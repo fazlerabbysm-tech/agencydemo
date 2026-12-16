@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
-  CheckCircle2,
   ChevronDown,
-  Loader2,
   Minus,
   Rocket,
-  Send,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -22,40 +19,6 @@ import {
   PACKAGE_COMPARISON_ROWS,
   type GrowthPackage,
 } from "@/data/packages";
-
-type PackageChoiceId = GrowthPackage["id"] | "custom-plan";
-
-const PACKAGE_CHOICES: {
-  id: PackageChoiceId;
-  label: string;
-  price: string;
-  serviceValue: string;
-}[] = [
-  {
-    id: "launch-plan",
-    label: "Launch Plan",
-    price: "$1,250 / mo",
-    serviceValue: "Launch Plan — $1,250/mo (No Website Yet)",
-  },
-  {
-    id: "growth-plan",
-    label: "Growth Plan",
-    price: "$1,000 / mo",
-    serviceValue: "Growth Plan — $1,000/mo Pilot (Have Website)",
-  },
-  {
-    id: "scale-plan",
-    label: "Scale Plan",
-    price: "$2,500 / mo",
-    serviceValue: "Scale Plan — $2,500/mo (Growth + Paid Ads)",
-  },
-  {
-    id: "custom-plan",
-    label: "Custom Plan",
-    price: "Custom · Free Consult",
-    serviceValue: "Custom Plan — Pick Individual Services",
-  },
-];
 
 const PILOT_STEPS = [
   {
@@ -90,7 +53,7 @@ const PACKAGE_FAQS = [
   },
   {
     q: "Can I pick just one or two services instead of a full package?",
-    a: "Yes! Select the Custom Plan in the form below (or book a free consultation) and we'll put together a tailored scope for only the services you need.",
+    a: "Yes! Select the Custom Plan (or book a free consultation) and we'll put together a tailored scope for only the services you need.",
   },
 ];
 
@@ -137,151 +100,12 @@ function ComparisonCell({
 }
 
 export default function PackagesPageClient() {
-  const [selectedPlanId, setSelectedPlanId] =
-    useState<PackageChoiceId>("growth-plan");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    details: "",
-  });
-  const [mathQ, setMathQ] = useState({ a: 4, b: 3, answer: "" });
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const turnstileRef = useRef<HTMLDivElement>(null);
-  const widgetIdRef = useRef<string | null>(null);
-  const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error"
-  >("idle");
-  const [errorMsg, setErrorMsg] = useState("");
 
-  useEffect(() => {
-    const a = Math.floor(Math.random() * 7) + 2;
-    const b = Math.floor(Math.random() * 7) + 2;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMathQ({ a, b, answer: "" });
-  }, []);
-
-  useEffect(() => {
-    if (status === "success") return;
-
-    type TurnstileWindow = Window & {
-      turnstile?: {
-        render: (
-          container: HTMLElement,
-          options: {
-            sitekey: string;
-            callback: (token: string) => void;
-            "expired-callback"?: () => void;
-            "error-callback"?: () => void;
-            theme?: "light" | "dark" | "auto";
-          }
-        ) => string;
-        remove?: (widgetId: string) => void;
-      };
-    };
-
-    const renderWidget = () => {
-      const w = window as TurnstileWindow;
-      if (!w.turnstile || !turnstileRef.current) return;
-      if (widgetIdRef.current && w.turnstile.remove) {
-        w.turnstile.remove(widgetIdRef.current);
-        widgetIdRef.current = null;
-      }
-      widgetIdRef.current = w.turnstile.render(turnstileRef.current, {
-        sitekey:
-          process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
-          "0x4AAAAAAGA9ybOPDfkQVn6e",
-        callback: (token: string) => setTurnstileToken(token),
-        "expired-callback": () => setTurnstileToken(null),
-        "error-callback": () => setTurnstileToken(null),
-        theme: "dark",
-      });
-    };
-
-    const w = window as TurnstileWindow;
-    let scriptEl = document.getElementById(
-      "cf-turnstile-script"
-    ) as HTMLScriptElement | null;
-
-    if (w.turnstile) {
-      renderWidget();
-    } else if (scriptEl) {
-      scriptEl.addEventListener("load", renderWidget);
-    } else {
-      scriptEl = document.createElement("script");
-      scriptEl.id = "cf-turnstile-script";
-      scriptEl.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-      scriptEl.async = true;
-      scriptEl.defer = true;
-      scriptEl.addEventListener("load", renderWidget);
-      document.head.appendChild(scriptEl);
-    }
-
-    return () => {
-      scriptEl?.removeEventListener("load", renderWidget);
-      const win = window as TurnstileWindow;
-      if (widgetIdRef.current && win.turnstile?.remove) {
-        win.turnstile.remove(widgetIdRef.current);
-        widgetIdRef.current = null;
-      }
-    };
-  }, [status]);
-
-  const activeChoice =
-    PACKAGE_CHOICES.find((c) => c.id === selectedPlanId) || PACKAGE_CHOICES[1];
-
-  const mathValid =
-    mathQ.answer.trim() !== "" && Number(mathQ.answer) === mathQ.a + mathQ.b;
-
-  const selectAndScrollToForm = (planId: PackageChoiceId) => {
-    setSelectedPlanId(planId);
-    const el = document.getElementById("package-quote-form");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!mathValid || status === "submitting") return;
-    setStatus("submitting");
-    setErrorMsg("");
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim() || "Not provided",
-          service: activeChoice.serviceValue,
-          details: form.details.trim(),
-          mathAnswer: mathQ.answer,
-          mathExpected: mathQ.a + mathQ.b,
-          ...(turnstileToken ? { turnstileToken } : {}),
-        }),
-      });
-
-      const data = (await res.json()) as { success?: boolean; error?: string };
-      if (res.ok && data.success) {
-        setStatus("success");
-        setTurnstileToken(null);
-        setForm({ name: "", phone: "", email: "", details: "" });
-        const a = Math.floor(Math.random() * 7) + 2;
-        const b = Math.floor(Math.random() * 7) + 2;
-        setMathQ({ a, b, answer: "" });
-      } else {
-        setStatus("error");
-        setErrorMsg(
-          data.error || "Could not submit your inquiry. Please try again."
-        );
-      }
-    } catch {
-      setStatus("error");
-      setErrorMsg("Network error. Please try again in a moment.");
-    }
+  const openModalWithService = (service: string) => {
+    window.dispatchEvent(
+      new CustomEvent("open-contact-modal", { detail: { service } })
+    );
   };
 
   return (
@@ -412,7 +236,7 @@ export default function PackagesPageClient() {
                 <div className="relative z-10 mt-8 pt-2">
                   <button
                     type="button"
-                    onClick={() => selectAndScrollToForm(pkg.id)}
+                    onClick={() => openModalWithService(pkg.contactOptionValue)}
                     className={`w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer transition-all duration-200 ${
                       pkg.featured
                         ? "bg-white text-[#050203] hover:bg-white/92 shadow-[0_12px_32px_rgba(0,0,0,0.5)]"
@@ -469,7 +293,9 @@ export default function PackagesPageClient() {
 
             <button
               type="button"
-              onClick={() => selectAndScrollToForm("custom-plan")}
+              onClick={() =>
+                openModalWithService("Custom Plan — Pick Individual Services")
+              }
               className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white hover:text-[#050203] px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-all cursor-pointer"
             >
               <span>Request Custom Plan</span>
@@ -580,6 +406,19 @@ export default function PackagesPageClient() {
                 </table>
               </div>
             </div>
+
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  openModalWithService("Free 30-Min Strategy Consultation")
+                }
+                className="kd-cta-glow inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-bold uppercase tracking-wider text-white cursor-pointer"
+              >
+                <span>Book Free Consultation</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           {/* 03B — Package FAQs */}
@@ -627,201 +466,6 @@ export default function PackagesPageClient() {
             </div>
           </div>
 
-          {/* 04 — Minimal Package Consultation Form */}
-          <div
-            id="package-quote-form"
-            className="mt-16 md:mt-24 scroll-mt-28 max-w-3xl mx-auto"
-          >
-            <div className="kd-obsidian-card rounded-3xl p-6 sm:p-9">
-              <div className="mb-6">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] uppercase text-emerald-300 mb-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  100% Free Consultation
-                </span>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
-                  Start with a package
-                </h2>
-                <p className="mt-1.5 text-sm text-white/60">
-                  Pick a plan and share your goals — we&apos;ll reply within 24
-                  hours.
-                </p>
-              </div>
-
-              {status === "success" ? (
-                <div className="rounded-2xl border border-emerald-400/40 bg-emerald-500/12 p-6 text-center space-y-3">
-                  <CheckCircle2 className="h-9 w-9 text-emerald-400 mx-auto" />
-                  <h3 className="font-display font-bold text-lg text-white">
-                    Request Received!
-                  </h3>
-                  <p className="text-sm text-white/75 max-w-md mx-auto">
-                    Thank you! We&apos;ve received your inquiry for{" "}
-                    <strong className="text-white">{activeChoice.label}</strong>{" "}
-                    and sent a confirmation email.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStatus("idle");
-                      setTurnstileToken(null);
-                    }}
-                    className="mt-2 inline-flex items-center rounded-full border border-white/20 bg-white/[0.06] px-5 py-2 text-xs font-semibold text-white hover:bg-white/[0.14] cursor-pointer"
-                  >
-                    Send Another Inquiry
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
-                        Package *
-                      </label>
-                      <select
-                        required
-                        value={selectedPlanId}
-                        onChange={(e) =>
-                          setSelectedPlanId(e.target.value as PackageChoiceId)
-                        }
-                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm focus:border-[#FF5C7F] focus:outline-none transition-colors cursor-pointer"
-                      >
-                        {PACKAGE_CHOICES.map((choice) => (
-                          <option
-                            key={choice.id}
-                            value={choice.id}
-                            className="bg-[#0b0406] text-white"
-                          >
-                            {choice.label} ({choice.price})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={(e) =>
-                          setForm({ ...form, name: e.target.value })
-                        }
-                        placeholder="Your full name"
-                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={form.email}
-                        onChange={(e) =>
-                          setForm({ ...form, email: e.target.value })
-                        }
-                        placeholder="you@yourbusiness.com"
-                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
-                        Phone{" "}
-                        <span className="text-white/35 normal-case">
-                          (optional)
-                        </span>
-                      </label>
-                      <input
-                        type="tel"
-                        value={form.phone}
-                        onChange={(e) =>
-                          setForm({ ...form, phone: e.target.value })
-                        }
-                        placeholder="+1 (555) 123-4567"
-                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
-                      Project Details *
-                    </label>
-                    <textarea
-                      required
-                      rows={3}
-                      value={form.details}
-                      onChange={(e) =>
-                        setForm({ ...form, details: e.target.value })
-                      }
-                      placeholder={`Tell us about your business and goals for ${activeChoice.label}...`}
-                      className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors resize-none"
-                    />
-                  </div>
-
-                  <div ref={turnstileRef} className="min-h-[20px]" />
-
-                  {status === "error" && errorMsg && (
-                    <p className="text-xs text-[#FF8CA4] font-medium">
-                      {errorMsg}
-                    </p>
-                  )}
-
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex items-center gap-2 bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-2.5">
-                        <span className="text-white text-xs font-mono">
-                          {mathQ.a} + {mathQ.b} =
-                        </span>
-                        <input
-                          type="number"
-                          required
-                          value={mathQ.answer}
-                          onChange={(e) =>
-                            setMathQ({ ...mathQ, answer: e.target.value })
-                          }
-                          placeholder="?"
-                          aria-label="Math verification answer"
-                          className="w-12 bg-transparent border-b border-white/30 text-white text-sm text-center focus:border-[#FF5C7F] focus:outline-none"
-                        />
-                      </div>
-                      <span className="text-[11px] font-mono tracking-[0.12em] uppercase text-white/45">
-                        Verify
-                      </span>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={!mathValid || status === "submitting"}
-                      className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-200 ${
-                        mathValid && status !== "submitting"
-                          ? "bg-white hover:bg-white/92 text-[#050203] cursor-pointer shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
-                          : "bg-white/10 text-white/35 border border-white/10 cursor-not-allowed"
-                      }`}
-                    >
-                      {status === "submitting" ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          Submitting...
-                        </>
-                      ) : (
-                        <>
-                          Request Quote
-                          <Send className="h-3.5 w-3.5" />
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
         </div>
       </section>
     </div>
