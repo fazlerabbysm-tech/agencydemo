@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  ArrowUpRight,
   Facebook,
   Instagram,
   Linkedin,
@@ -221,41 +220,6 @@ export default function Footer({ className = "" }: { className?: string }) {
                 {siteConfig.address.city}, {siteConfig.address.region}
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* Floating Strategy Audit CTA Pill */}
-        <div className="flex justify-center pt-12">
-          <div className="w-full max-w-2xl rounded-2xl border border-white/12 bg-[#0d0407]/85 backdrop-blur-md px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#FF6B8A] mb-1">
-                Start Growing Today
-              </p>
-              <p className="font-display font-bold text-base sm:text-[17px] text-white tracking-tight">
-                Book your free 30-minute strategy audit.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <a
-                href={siteConfig.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#D61B44] to-[#FF4D73] hover:brightness-110 px-5 py-2.5 text-xs font-bold text-white shadow-[0_0_24px_rgba(232,28,73,0.45)] transition-all"
-              >
-                <span>Free Call</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={siteConfig.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] px-4 py-2.5 text-xs font-semibold text-white/90 transition-colors"
-              >
-                <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
-                <span>WhatsApp</span>
-              </a>
-            </div>
           </div>
         </div>
 
