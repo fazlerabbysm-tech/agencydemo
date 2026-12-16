@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Home } from "lucide-react";
 
 type ShapeName =
   | "growth-arrow"
@@ -357,12 +358,108 @@ interface Star {
   ph: number;
 }
 
+interface WaterRipple {
+  id: number;
+  x: number;
+  y: number;
+}
+
 export default function CursorGlow() {
   const pathname = usePathname();
   const isAboutPage = pathname === "/about" || pathname === "/about/";
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
+  const homeCursorRef = useRef<HTMLDivElement>(null);
+  const [ripples, setRipples] = useState<WaterRipple[]>([]);
+
+  // Mobile-only gentle water-wave ("dhew") tap ripple across ALL pages
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+
+    const onTap = (e: PointerEvent) => {
+      const isMobileOrTouch =
+        e.pointerType === "touch" || window.innerWidth < 1024;
+      if (!isMobileOrTouch) return;
+
+      const id = Date.now() + Math.random();
+      setRipples((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY }]);
+
+      const t = setTimeout(() => {
+        setRipples((prev) => prev.filter((r) => r.id !== id));
+      }, 1050);
+      timers.push(t);
+    };
+
+    window.addEventListener("pointerdown", onTap, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", onTap);
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+
+  // Desktop Home-icon mouse follower — active on all pages EXCEPT /about
+  useEffect(() => {
+    if (isAboutPage) return;
+
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!isFinePointer) return;
+
+    const pointer = {
+      x: -9999,
+      y: -9999,
+      active: false,
+      hoveringInteractive: false,
+    };
+    const homePos = { x: -100, y: -100 };
+    let homeRafId = 0;
+
+    const onPointerMove = (e: PointerEvent) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+      const target = e.target as HTMLElement | null;
+      pointer.hoveringInteractive = Boolean(
+        target?.closest("a, button, input, textarea, select, [role='button']")
+      );
+
+      const hoverCard = target?.closest<HTMLElement>(".kd-obsidian-card-hover");
+      if (hoverCard) {
+        const rect = hoverCard.getBoundingClientRect();
+        hoverCard.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        hoverCard.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      }
+    };
+
+    const onPointerLeave = () => {
+      pointer.active = false;
+    };
+
+    const updateHomeCursor = () => {
+      if (homeCursorRef.current) {
+        if (pointer.active) {
+          homePos.x += (pointer.x - homePos.x) * 0.2;
+          homePos.y += (pointer.y - homePos.y) * 0.2;
+          const scale = pointer.hoveringInteractive ? 1.18 : 1;
+          homeCursorRef.current.style.opacity = "1";
+          homeCursorRef.current.style.transform = `translate3d(${Math.round(homePos.x + 14)}px, ${Math.round(homePos.y + 14)}px, 0) scale(${scale})`;
+        } else {
+          homeCursorRef.current.style.opacity = "0";
+        }
+      }
+      homeRafId = requestAnimationFrame(updateHomeCursor);
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("pointerleave", onPointerLeave);
+    homeRafId = requestAnimationFrame(updateHomeCursor);
+
+    return () => {
+      cancelAnimationFrame(homeRafId);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, [isAboutPage]);
 
   // Tactile desktop cursor ring + card spotlight — active ONLY on /about
   useEffect(() => {
@@ -451,7 +548,8 @@ export default function CursorGlow() {
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
 
     const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 480 : 1050;
+    if (isMobile) return;
+    const particleCount = 1050;
 
     // Collect every <section> inside <main> starting from the Hero (falls back to <main> if a page has no <section>)
     const queriedSections = Array.from(
@@ -801,30 +899,58 @@ export default function CursorGlow() {
     };
   }, [isAboutPage]);
 
-  if (!isAboutPage) {
-    return null;
-  }
-
   return (
     <>
-      {/* Morphing particle sculpture — strictly on /about only */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="fixed inset-0 h-full w-full pointer-events-none z-[2] opacity-45 md:opacity-90"
-      />
+      {isAboutPage && (
+        <>
+          {/* Morphing particle sculpture — desktop /about only (hidden on mobile) */}
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="hidden md:block fixed inset-0 h-full w-full pointer-events-none z-[2] opacity-90"
+          />
 
-      {/* Crystal-clear tactile desktop cursor ring + crimson core dot — strictly on /about only */}
+          {/* Tactile desktop cursor ring + crimson core dot — /about only */}
+          <div
+            ref={ringRef}
+            aria-hidden="true"
+            className="hidden lg:block fixed top-0 left-0 h-9 w-9 rounded-full border border-white/45 bg-transparent backdrop-brightness-[1.06] backdrop-contrast-[1.05] pointer-events-none z-[70] opacity-0 transition-[opacity,width,height,border-color] duration-200 will-change-transform"
+          />
+          <div
+            ref={dotRef}
+            aria-hidden="true"
+            className="hidden lg:block fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF4D73] shadow-[0_0_10px_#E81C49] pointer-events-none z-[70] opacity-0 transition-opacity duration-150 will-change-transform"
+          />
+        </>
+      )}
+
+      {!isAboutPage && (
+        /* Desktop Home-icon cursor follower — all pages except /about */
+        <div
+          ref={homeCursorRef}
+          aria-hidden="true"
+          className="hidden lg:flex fixed top-0 left-0 h-8 w-8 rounded-full border border-[#FF2E55]/60 bg-[#070103]/85 backdrop-blur-md items-center justify-center shadow-[0_0_20px_rgba(235,15,56,0.45)] pointer-events-none z-[70] opacity-0 transition-[opacity,transform] duration-150 will-change-transform"
+        >
+          <Home className="h-3.5 w-3.5 text-[#FF2E55]" />
+        </div>
+      )}
+
+      {/* Mobile-only gentle water-wave ("dhew") tap ripple across all pages */}
       <div
-        ref={ringRef}
         aria-hidden="true"
-        className="hidden lg:block fixed top-0 left-0 h-9 w-9 rounded-full border border-white/45 bg-transparent backdrop-brightness-[1.06] backdrop-contrast-[1.05] pointer-events-none z-[70] opacity-0 transition-[opacity,width,height,border-color] duration-200 will-change-transform"
-      />
-      <div
-        ref={dotRef}
-        aria-hidden="true"
-        className="hidden lg:block fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF4D73] shadow-[0_0_10px_#E81C49] pointer-events-none z-[70] opacity-0 transition-opacity duration-150 will-change-transform"
-      />
+        className="lg:hidden fixed inset-0 pointer-events-none z-[75] overflow-hidden"
+      >
+        {ripples.map((r) => (
+          <div
+            key={r.id}
+            style={{ left: r.x, top: r.y }}
+            className="absolute pointer-events-none"
+          >
+            <span className="block h-14 w-14 rounded-full border border-[#FF2E55]/65 bg-[radial-gradient(circle,rgba(255,46,85,0.22)_0%,transparent_70%)] animate-[kd-water-ripple_900ms_cubic-bezier(0.22,1,0.36,1)_forwards]" />
+            <span className="absolute inset-0 block h-14 w-14 rounded-full border border-white/40 animate-[kd-water-ripple_1000ms_cubic-bezier(0.22,1,0.36,1)_140ms_forwards] opacity-0" />
+          </div>
+        ))}
+      </div>
     </>
   );
 }
