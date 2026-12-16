@@ -57,33 +57,6 @@ const PACKAGE_CHOICES: {
   },
 ];
 
-const QUICK_FIT_OPTIONS: {
-  id: PackageChoiceId;
-  situation: string;
-  recommendation: string;
-}[] = [
-  {
-    id: "launch-plan",
-    situation: "No website yet",
-    recommendation: "Launch Plan · $1,250/mo",
-  },
-  {
-    id: "growth-plan",
-    situation: "Have a site, want steady leads",
-    recommendation: "Growth Pilot · $1,000/mo",
-  },
-  {
-    id: "scale-plan",
-    situation: "Want fast leads + Paid Ads",
-    recommendation: "Scale Plan · $2,500/mo",
-  },
-  {
-    id: "custom-plan",
-    situation: "Need only specific services",
-    recommendation: "Custom Plan · Free Consult",
-  },
-];
-
 const PILOT_STEPS = [
   {
     step: "01",
@@ -321,9 +294,9 @@ export default function PackagesPageClient() {
         className="pb-14 sm:pb-18"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
-          <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#FF5C7F] mb-5 flex items-center gap-3">
+          <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#FF5C7F] mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-[#FF5C7F]" />
-            Monthly Growth Packages · Home Remodeling &amp; Service Brands
+            Monthly Packages
           </p>
           <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[0.98] text-4xl sm:text-6xl lg:text-[68px] text-white max-w-4xl">
             Simple, clear packages for{" "}
@@ -331,43 +304,13 @@ export default function PackagesPageClient() {
               every stage of growth.
             </span>
           </h1>
-          <p className="mt-6 text-base sm:text-lg text-white/72 leading-relaxed max-w-2xl">
-            Start fresh with a new website, test our{" "}
-            <strong className="text-white">$1,000 / month Pilot</strong> before
-            moving into a 1-Year Brand Partnership, or scale faster with Google
-            &amp; Social Ads — every plan starts with a{" "}
-            <strong className="text-white">100% Free Consultation</strong>.
+          <p className="mt-5 text-base sm:text-lg text-white/70 leading-relaxed max-w-xl">
+            Start with a{" "}
+            <strong className="text-white">$1,000/mo Pilot</strong> or build
+            from scratch —{" "}
+            <strong className="text-white">100% Free Consultation</strong>{" "}
+            included.
           </p>
-
-          {/* Interactive Quick Plan Finder */}
-          <div className="mt-8 sm:mt-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 mb-3">
-              Not sure where to start? Pick your current stage:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {QUICK_FIT_OPTIONS.map((opt) => {
-                const active = selectedPlanId === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => selectAndScrollToForm(opt.id)}
-                    className={`text-left rounded-2xl border p-4 transition-all cursor-pointer ${
-                      active
-                        ? "border-[#FF2E55] bg-[#EB0F38]/18 shadow-[0_0_24px_rgba(235,15,56,0.22)]"
-                        : "border-white/15 bg-white/[0.03] hover:border-white/35"
-                    }`}
-                  >
-                    <p className="text-xs text-white/65">{opt.situation}</p>
-                    <p className="mt-1 font-display font-bold text-sm text-white flex items-center justify-between gap-2">
-                      <span>{opt.recommendation}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#FF2E55] shrink-0" />
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </section>
 
