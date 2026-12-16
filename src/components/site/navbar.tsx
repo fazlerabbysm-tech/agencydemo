@@ -1,30 +1,38 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Menu,
-  X,
-  ChevronDown,
-  ArrowRight,
-} from "lucide-react";
-import { siteConfig, serviceMegaMenu } from "@/lib/site-config";
+import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { serviceMegaMenu } from "@/lib/site-config";
 import BrandLogo from "@/components/site/brand-logo";
+
+function StaggeredMenuIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <line x1="6" y1="7" x2="18" y2="7" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="8" y1="17" x2="16" y2="17" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpenForPath, setMobileOpenForPath] = useState<string | null>(
-    null
-  );
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
-  const megaRef = useRef<HTMLDivElement>(null);
-  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [menuOpenForPath, setMenuOpenForPath] = useState<string | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
-  const mobileOpen = mobileOpenForPath === pathname;
+  const menuOpen = menuOpenForPath === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -33,351 +41,183 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMegaOpen(false);
-        setMobileOpenForPath(null);
-      }
-    };
-    const onClickOutside = (e: MouseEvent) => {
-      if (megaRef.current && !megaRef.current.contains(e.target as Node)) {
-        setMegaOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onClickOutside);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onClickOutside);
-    };
-  }, []);
-
-  const openMega = () => {
-    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
-    setMegaOpen(true);
-  };
-
-  const scheduleCloseMega = () => {
-    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
-    closeTimeoutRef.current = setTimeout(() => setMegaOpen(false), 140);
-  };
-
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
-
   const openContactModal = () => {
-    setMobileOpenForPath(null);
-    setMegaOpen(false);
+    setMenuOpenForPath(null);
     window.dispatchEvent(new CustomEvent("open-contact-modal"));
   };
 
   return (
     <header
       className={`kd-site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || mobileOpen || megaOpen
-          ? "bg-[#060000]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
-          : "bg-[#060000]/45 backdrop-blur-md border-b border-white/[0.06]"
+        scrolled || menuOpen
+          ? "bg-[#040102]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
-      {/* Main Navigation Row */}
+      {/* Minimalist Top Bar: Brand Logo Left + Circular Menu Trigger Right */}
       <nav
         aria-label="Main navigation"
-        className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4"
+        className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 h-16 md:h-20 flex items-center justify-between gap-4"
       >
-        {/* Brand Logo */}
         <Link
           href="/"
-          onClick={() => {
-            setMegaOpen(false);
-            setMobileOpenForPath(null);
-          }}
-          className="flex items-center group shrink-0"
-          aria-label="Katella Digital Home"
+          className="inline-flex items-center group"
+          onClick={() => setMenuOpenForPath(null)}
         >
           <BrandLogo size="md" />
         </Link>
 
-        {/* Desktop Nav Links: Home, Services, Package, Company, Contact */}
-        <div className="hidden lg:flex items-center gap-7">
-          <Link
-            href="/"
-            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
-              isActive("/")
-                ? "text-white font-semibold"
-                : "text-white/75 hover:text-white"
-            }`}
-          >
-            Home
-          </Link>
-
-          {/* Services Dropdown (Clean Vertical List — Service Names Only) */}
-          <div
-            ref={megaRef}
-            className="relative"
-            onMouseEnter={openMega}
-            onMouseLeave={scheduleCloseMega}
-          >
-            <button
-              type="button"
-              onClick={() => setMegaOpen((prev) => !prev)}
-              aria-expanded={megaOpen}
-              className={`inline-flex items-center gap-1.5 text-[14.5px] font-medium tracking-wide transition-colors py-2 cursor-pointer ${
-                isActive("/services") || megaOpen
-                  ? "text-white font-semibold"
-                  : "text-white/75 hover:text-white"
-              }`}
-            >
-              Services
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  megaOpen ? "rotate-180 text-[#C71F42]" : ""
-                }`}
-              />
-            </button>
-
-            <AnimatePresence>
-              {megaOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.16, ease: "easeOut" }}
-                  onMouseEnter={openMega}
-                  onMouseLeave={scheduleCloseMega}
-                  className="kd-mega-menu absolute left-0 top-full pt-2 w-64 z-50"
-                >
-                  <div className="rounded-2xl border border-white/14 bg-[#070204]/96 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.75)] p-2 space-y-1">
-                    {serviceMegaMenu
-                      .flatMap((group) => group.items)
-                      .map((item) => (
-                        <Link
-                          key={`${item.href}-${item.label}`}
-                          href={item.href}
-                          onClick={() => setMegaOpen(false)}
-                          className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] transition-colors"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    <div className="pt-1 mt-1 border-t border-white/10">
-                      <Link
-                        href="/services"
-                        onClick={() => setMegaOpen(false)}
-                        className="flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#FF5C7F] hover:text-white hover:bg-white/[0.06] transition-colors"
-                      >
-                        <span>All Services</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <Link
-            href="/packages"
-            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
-              isActive("/packages")
-                ? "text-white font-semibold"
-                : "text-white/75 hover:text-white"
-            }`}
-          >
-            Package
-          </Link>
-
-          {/* Company Dropdown (About Us & Blog) */}
-          <div className="relative group">
-            <Link
-              href="/about"
-              className={`inline-flex items-center gap-1.5 text-[14.5px] font-medium tracking-wide transition-colors py-2 ${
-                isActive("/about") || isActive("/blog")
-                  ? "text-white font-semibold"
-                  : "text-white/75 hover:text-white"
-              }`}
-            >
-              Company
-              <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
-            </Link>
-            <div className="pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-52 z-50">
-              <div className="rounded-2xl border border-white/14 bg-[#070204]/96 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.75)] p-2 space-y-1">
-                <Link
-                  href="/about"
-                  className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] transition-colors"
-                >
-                  About Us
-                </Link>
-                <Link
-                  href="/blog"
-                  className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] transition-colors"
-                >
-                  Blog
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <Link
-            href="/contact"
-            className={`text-[14.5px] font-medium tracking-wide transition-colors ${
-              isActive("/contact")
-                ? "text-white font-semibold"
-                : "text-white/75 hover:text-white"
-            }`}
-          >
-            Contact
-          </Link>
-        </div>
-
-        {/* Right Utility Cluster: Free Consultation */}
-        <div className="hidden lg:flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={openContactModal}
-            className="group inline-flex items-center gap-2 rounded-full bg-white hover:bg-white/92 text-[#050203] px-5 py-2.5 text-xs font-bold tracking-[0.06em] uppercase transition-all duration-200 cursor-pointer shadow-[0_6px_22px_rgba(0,0,0,0.4)]"
-          >
-            Free Consultation
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
-        </div>
-
-        {/* Mobile Actions: Hamburger */}
-        <div className="flex lg:hidden items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setMobileOpenForPath(mobileOpen ? null : pathname)}
-            className="h-9 w-9 rounded-lg border border-white/15 bg-white/[0.06] flex items-center justify-center text-white"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMenuOpenForPath(menuOpen ? null : pathname)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          className="relative h-11 w-11 rounded-full border border-white/25 hover:border-[#FF2E55] bg-white/[0.04] hover:bg-[#EB0F38]/15 flex items-center justify-center text-white transition-all duration-200 cursor-pointer"
+        >
+          {/* Subtle crimson arc highlight on ring */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-[1px] rounded-full border border-transparent border-t-[#EB0F38]/80 border-r-[#FF2E55]/45"
+          />
+          {menuOpen ? (
+            <X className="h-4 w-4 text-white" />
+          ) : (
+            <StaggeredMenuIcon className="h-4 w-4 text-white" />
+          )}
+        </button>
       </nav>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Slide-Down Navigation Drawer (Desktop & Mobile) */}
       <AnimatePresence>
-        {mobileOpen && (
+        {menuOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="kd-mobile-drawer lg:hidden overflow-hidden bg-[#060000]/98 border-t border-white/10 max-h-[calc(100svh-64px)] overflow-y-auto"
+            className="overflow-hidden bg-[#040102]/98 backdrop-blur-2xl border-t border-white/10 max-h-[calc(100svh-64px)] overflow-y-auto"
           >
-            <div className="px-5 sm:px-6 py-6 flex flex-col gap-3">
-              <Link
-                href="/"
-                onClick={() => setMobileOpenForPath(null)}
-                className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
-              >
-                Home
-              </Link>
-
-              {/* Expandable Services Accordion */}
-              <div className="border-b border-white/[0.08] pb-2">
-                <button
-                  type="button"
-                  onClick={() => setMobileServicesOpen((v) => !v)}
-                  className="w-full py-2 flex items-center justify-between text-lg font-display font-semibold text-white"
-                >
-                  <span>Services</span>
-                  <ChevronDown
-                    className={`h-5 w-5 text-[#C71F42] transition-transform ${
-                      mobileServicesOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                <AnimatePresence>
-                  {mobileServicesOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="overflow-hidden pl-2 pt-2 space-y-4 pb-3"
-                    >
-                      <Link
-                        href="/services"
-                        onClick={() => setMobileOpenForPath(null)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FF4D73]"
-                      >
-                        All Services <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                      {serviceMegaMenu.map((group) => (
-                        <div key={group.title}>
-                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 mb-2">
-                            {group.title}
-                          </p>
-                          <ul className="space-y-1.5">
-                            {group.items.map((item) => (
-                              <li key={`${item.href}-${item.label}`}>
-                                <Link
-                                  href={item.href}
-                                  onClick={() => setMobileOpenForPath(null)}
-                                  className="block py-1 text-sm text-white/80 hover:text-white"
-                                >
-                                  {item.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <Link
-                href="/packages"
-                onClick={() => setMobileOpenForPath(null)}
-                className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
-              >
-                Package
-              </Link>
-
-              <div className="border-b border-white/[0.08] py-2 space-y-2">
-                <p className="text-lg font-display font-semibold text-white">
-                  Company
-                </p>
-                <div className="pl-3 flex flex-col gap-1.5">
+            <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 py-6 sm:py-8">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div className="md:col-span-7 flex flex-col gap-2">
                   <Link
-                    href="/about"
-                    onClick={() => setMobileOpenForPath(null)}
-                    className="py-1 text-sm text-white/80 hover:text-white"
+                    href="/"
+                    onClick={() => setMenuOpenForPath(null)}
+                    className="py-2.5 text-xl sm:text-2xl font-display font-bold text-white hover:text-[#FF2E55] border-b border-white/[0.08] transition-colors"
                   >
-                    About Us
+                    Home
                   </Link>
+
+                  {/* Expandable Services */}
+                  <div className="border-b border-white/[0.08] pb-2">
+                    <button
+                      type="button"
+                      onClick={() => setServicesOpen((v) => !v)}
+                      className="w-full py-2.5 flex items-center justify-between text-xl sm:text-2xl font-display font-bold text-white hover:text-[#FF2E55] transition-colors cursor-pointer"
+                    >
+                      <span>Services</span>
+                      <ChevronDown
+                        className={`h-5 w-5 text-[#EB0F38] transition-transform ${
+                          servicesOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence>
+                      {servicesOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden pl-2 pt-2 space-y-3 pb-3"
+                        >
+                          <Link
+                            href="/services"
+                            onClick={() => setMenuOpenForPath(null)}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FF4D73]"
+                          >
+                            All Services <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                          {serviceMegaMenu.map((group) => (
+                            <ul
+                              key={group.title}
+                              className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+                            >
+                              {group.items.map((item) => (
+                                <li key={`${item.href}-${item.label}`}>
+                                  <Link
+                                    href={item.href}
+                                    onClick={() => setMenuOpenForPath(null)}
+                                    className="block rounded-xl border border-white/10 bg-white/[0.03] hover:border-[#FF2E55]/45 px-3.5 py-2.5 text-sm text-white/85 hover:text-white transition-colors"
+                                  >
+                                    {item.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
                   <Link
-                    href="/blog"
-                    onClick={() => setMobileOpenForPath(null)}
-                    className="py-1 text-sm text-white/80 hover:text-white"
+                    href="/packages"
+                    onClick={() => setMenuOpenForPath(null)}
+                    className="py-2.5 text-xl sm:text-2xl font-display font-bold text-white hover:text-[#FF2E55] border-b border-white/[0.08] transition-colors"
                   >
-                    Blog
+                    Package
+                  </Link>
+
+                  <div className="border-b border-white/[0.08] py-2.5 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xl sm:text-2xl font-display font-bold text-white">
+                      Company
+                    </span>
+                    <div className="flex items-center gap-4">
+                      <Link
+                        href="/about"
+                        onClick={() => setMenuOpenForPath(null)}
+                        className="text-sm font-medium text-white/75 hover:text-white"
+                      >
+                        About Us
+                      </Link>
+                      <Link
+                        href="/blog"
+                        onClick={() => setMenuOpenForPath(null)}
+                        className="text-sm font-medium text-white/75 hover:text-white"
+                      >
+                        Blog
+                      </Link>
+                    </div>
+                  </div>
+
+                  <Link
+                    href="/contact"
+                    onClick={() => setMenuOpenForPath(null)}
+                    className="py-2.5 text-xl sm:text-2xl font-display font-bold text-white hover:text-[#FF2E55] border-b border-white/[0.08] transition-colors"
+                  >
+                    Contact
                   </Link>
                 </div>
-              </div>
 
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpenForPath(null)}
-                className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
-              >
-                Contact
-              </Link>
-
-              <div className="mt-3">
-                <button
-                  type="button"
-                  onClick={openContactModal}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#050203] px-5 py-3.5 text-sm font-bold tracking-[0.04em] uppercase"
-                >
-                  Free Consultation
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                <div className="md:col-span-5 md:pl-6 flex flex-col justify-between gap-5 pt-2 md:pt-0">
+                  <div className="rounded-2xl border border-white/12 bg-white/[0.03] p-5 space-y-3">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF6B8A]">
+                      Free Strategy Audit
+                    </p>
+                    <p className="text-sm text-white/75 leading-relaxed">
+                      Get a 30-minute growth roadmap tailored for your home
+                      remodeling or trade business.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={openContactModal}
+                      className="kd-cta-glow w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white cursor-pointer"
+                    >
+                      <span>Free Consultation</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>

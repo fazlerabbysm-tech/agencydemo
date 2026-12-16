@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Hammer, Sparkles } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 const trustedBrands = [
   "AURORA",
@@ -22,187 +22,212 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-end overflow-hidden pt-24 sm:pt-28 pb-8 sm:pb-10"
+      className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden pt-24 sm:pt-28 pb-8"
     >
-      {/* Full-Bleed Target Industry Background Image */}
-      <div aria-hidden="true" className="absolute inset-0 z-0">
-        <img
-          src="/images/hero-remodeling-bg.jpg"
-          alt="Luxury modern home remodeling project"
-          className="h-full w-full object-cover object-center scale-[1.01]"
-        />
-        {/* Deep Obsidian & Vivid Red Atmospheric Grading Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#020001] via-[#020001]/45 to-[#020001]/65" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#020001]/85 via-[#020001]/25 to-[#020001]/50" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_80%_22%,rgba(235,15,56,0.22),transparent_70%)]" />
-      </div>
-
-      {/* Subtle Oversized Editorial Watermark Behind Subject */}
+      {/* Architectural Grid Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[24%] sm:top-[20%] z-[1] text-center select-none overflow-hidden"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:76px_76px]"
+      />
+
+      {/* Subtle Floating Geometric Grid Markers (o / x) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden sm:block font-mono text-xs text-white/25 select-none"
       >
-        <p className="font-display font-extrabold tracking-[-0.04em] leading-none whitespace-nowrap text-[14vw] sm:text-[13vw] text-white/[0.06]">
-          KATELLA
-        </p>
+        <span className="absolute left-[14%] top-[53%] h-2.5 w-2.5 rounded-full border border-white/30" />
+        <span className="absolute left-[14.5%] top-[67%]">×</span>
+        <span className="absolute left-[24%] top-[71%] h-2.5 w-2.5 rounded-full border border-white/30" />
+        <span className="absolute left-[33.5%] top-[78%] h-2.5 w-2.5 rounded-full border border-white/30" />
+        <span className="absolute left-[63%] top-[79%] h-2.5 w-2.5 rounded-full border border-white/30" />
+        <span className="absolute left-[73.5%] top-[68%]">×</span>
+        <span className="absolute right-[17%] top-[56%]">×</span>
+        <span className="absolute right-[8%] top-[56%] h-2.5 w-2.5 rounded-full border border-white/30" />
       </div>
 
-      {/* Foreground Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-12 mt-auto pt-24 sm:pt-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-          {/* Bottom Left — Editorial Headline & Pill CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 space-y-5"
+      {/* Main Center Composition */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-12 my-auto pt-8 sm:pt-10 pb-8">
+        <div className="relative flex flex-col items-center text-center">
+          {/* Flowing Crimson Ribbon SVG Weaving Through Typography */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 420 520"
+            fill="none"
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[52%] w-[260px] sm:w-[340px] md:w-[380px] h-auto z-0 opacity-90"
           >
-            <p className="inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/80">
-              <span className="h-[2px] w-6 bg-[#EB0F38] inline-block" />
-              Home Remodeling Growth Partner
-            </p>
+            <path
+              d="M 105 40 C 175 110, 260 185, 225 255 C 195 315, 165 340, 210 410 C 235 450, 175 485, 130 505"
+              stroke="url(#kdRibbonGrad)"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <defs>
+              <linearGradient id="kdRibbonGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FF2E55" />
+                <stop offset="55%" stopColor="#EB0F38" />
+                <stop offset="100%" stopColor="#6b0417" stopOpacity="0.25" />
+              </linearGradient>
+            </defs>
+          </svg>
 
-            <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-4xl sm:text-5xl lg:text-[58px] text-white">
-              More Remodeling Jobs.
-              <br />
-              <span className="text-[#FF2E55]">One</span> Growth Partner.
-            </h1>
-
-            <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-md">
-              Websites, SEO, Social Media &amp; Ads for roofers, plumbers, HVAC
-              &amp; remodeling contractors — backed by{" "}
-              <strong className="text-white font-semibold">
-                30+ remodeling campaigns
-              </strong>
-              .
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() =>
-                  openModalWithService("Free 30-Min Strategy Consultation")
-                }
-                className="kd-cta-glow group inline-flex items-center gap-3 rounded-full px-5 py-3 text-sm font-bold text-white cursor-pointer"
-              >
-                <span>Book Free Call</span>
-                <span className="h-7 w-7 rounded-full bg-white text-[#EB0F38] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                  <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
-                </span>
-              </button>
-
-              <Link
-                href="/packages"
-                className="inline-flex items-center justify-center rounded-full bg-white hover:bg-white/92 text-[#050203] px-6 py-3.5 text-sm font-bold tracking-tight transition-all duration-200 shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
-              >
-                View Packages
-              </Link>
-            </div>
+          {/* Tilted Red Accent Badge at Top of Ribbon */}
+          <motion.div
+            initial={{ opacity: 0, y: -10, rotate: -18 }}
+            animate={{ opacity: 1, y: 0, rotate: -12 }}
+            transition={{ duration: 0.5 }}
+            aria-hidden="true"
+            className="mb-1 sm:-mb-2 -translate-x-16 sm:-translate-x-24 z-20 inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-md bg-gradient-to-br from-[#FF2E55] to-[#B80929] text-white font-display font-extrabold text-sm sm:text-base shadow-[0_8px_24px_rgba(235,15,56,0.55)]"
+          >
+            K
           </motion.div>
 
-          {/* Bottom Right — 3 Frosted Glass Industry & Proof Cards */}
-          <motion.div
+          {/* Giant Stacked 3-Line Typography */}
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-stretch"
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 font-display font-extrabold tracking-[-0.045em] leading-[0.9] text-[13vw] sm:text-[10.5vw] md:text-[8.5vw] lg:text-[116px] text-white select-none"
           >
-            {/* Card 1: Built for Trades */}
-            <Link
-              href="/industries/roofing"
-              className="group relative rounded-2xl border border-white/18 bg-[#050102]/55 backdrop-blur-xl p-5 flex flex-col justify-between gap-4 hover:border-[#FF2E55]/60 transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <span className="h-9 w-9 rounded-xl bg-[#EB0F38]/20 border border-[#FF2E55]/40 text-[#FF2E55] flex items-center justify-center">
-                  <Hammer className="h-4 w-4" />
+            {/* Line 1 + Circular Strategist Avatar */}
+            <span className="relative inline-flex items-center justify-center">
+              <span className="bg-gradient-to-b from-white via-white to-white/75 bg-clip-text text-transparent">
+                we grow
+              </span>
+              <span className="relative ml-2 sm:ml-4 inline-flex flex-col items-center">
+                <span className="relative h-11 w-11 sm:h-16 sm:w-16 md:h-20 md:w-20 rounded-full p-[3px] border border-white/25 bg-[#050102]/70 shadow-[0_0_24px_rgba(235,15,56,0.35)]">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-[1px] rounded-full border-2 border-transparent border-t-[#FF2E55] border-r-[#EB0F38]"
+                  />
+                  <img
+                    src="/images/team-1.webp"
+                    alt="Lead Strategist"
+                    className="h-full w-full rounded-full object-cover"
+                  />
                 </span>
-                <span className="h-7 w-7 rounded-full border border-white/20 bg-white/[0.06] text-white/75 group-hover:bg-white group-hover:text-[#050203] flex items-center justify-center transition-colors">
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FF8CA4] mb-1">
-                  Target Trades
-                </p>
-                <p className="font-display font-bold text-base text-white leading-snug">
-                  Roofing, Plumbing, HVAC &amp; Remodelers
-                </p>
-              </div>
-            </Link>
+                <ArrowDown className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-white/80 mt-1" />
+              </span>
+            </span>
 
-            {/* Card 2: Highlighted Pilot Card */}
-            <Link
-              href="/packages"
-              className="group relative rounded-2xl border border-[#FF2E55]/45 bg-gradient-to-b from-[#2b030c]/85 to-[#070103]/90 backdrop-blur-xl p-5 flex flex-col justify-between gap-4 shadow-[0_18px_45px_rgba(235,15,56,0.22)] hover:border-[#FF2E55] transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <span className="h-9 w-9 rounded-xl bg-[#EB0F38] text-white flex items-center justify-center shadow-[0_6px_18px_rgba(235,15,56,0.5)]">
-                  <Sparkles className="h-4 w-4" />
-                </span>
-                <span className="h-7 w-7 rounded-full border border-white/25 bg-white/10 text-white group-hover:bg-white group-hover:text-[#050203] flex items-center justify-center transition-colors">
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-              <div>
-                <p className="font-display font-extrabold text-xl text-white leading-tight">
-                  $1,000 Pilot
-                </p>
-                <p className="text-xs text-white/70 mt-1 leading-relaxed">
-                  Test our growth engine with zero long-term lock-in.
-                </p>
-              </div>
-            </Link>
+            <br />
 
-            {/* Card 3: 30+ Stat Card */}
-            <Link
-              href="/services"
-              className="group relative rounded-2xl border border-white/18 bg-[#050102]/55 backdrop-blur-xl p-5 flex flex-col justify-between gap-3 hover:border-[#FF2E55]/60 transition-all"
+            {/* Line 2 */}
+            <span className="bg-gradient-to-r from-white/40 via-white to-white bg-clip-text text-transparent">
+              remodeling
+            </span>
+
+            <br />
+
+            {/* Line 3 + Tilted Red Geometric Mark */}
+            <span className="relative inline-block">
+              <span className="bg-gradient-to-b from-white via-white/95 to-white/55 bg-clip-text text-transparent">
+                brands
+              </span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-6 sm:-right-10 -bottom-2 sm:-bottom-3 rotate-12 font-display font-black text-[0.55em] bg-gradient-to-br from-[#FF2E55] via-[#EB0F38] to-[#9c0723] bg-clip-text text-transparent drop-shadow-[0_10px_25px_rgba(235,15,56,0.5)]"
+              >
+                +
+              </span>
+            </span>
+          </motion.h1>
+
+          {/* Tagline Quote */}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12 }}
+            className="relative z-10 mt-6 sm:mt-8 text-sm sm:text-lg text-white/80 font-medium tracking-tight max-w-xl"
+          >
+            &ldquo;websites, SEO, social media &amp; ads for home contractors&rdquo;
+          </motion.p>
+
+          {/* Asymmetric Glowing Red CTA Button */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.18 }}
+            className="relative z-10 mt-6 sm:mt-7"
+          >
+            <button
+              type="button"
+              onClick={() =>
+                openModalWithService("Free 30-Min Strategy Consultation")
+              }
+              className="kd-cta-glow rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm px-8 sm:px-10 py-3.5 sm:py-4 text-sm font-bold text-white cursor-pointer tracking-wide"
             >
-              <div className="flex items-start justify-between">
-                <span className="font-display font-extrabold text-4xl sm:text-[42px] tracking-tight text-white leading-none tabular-nums">
-                  30<span className="text-[#FF2E55]">+</span>
-                </span>
-                <span className="h-7 w-7 rounded-full border border-white/20 bg-white/[0.06] text-white/75 group-hover:bg-white group-hover:text-[#050203] flex items-center justify-center transition-colors">
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-              <p className="text-xs text-white/70 leading-relaxed">
-                Remodeling SEO, web &amp; lead generation campaigns led.
-              </p>
-            </Link>
+              Contact us
+            </button>
           </motion.div>
         </div>
 
-        {/* Inline Moving Trusted By Growing Brands Marquee */}
-        <div className="mt-10 sm:mt-12 pt-5 border-t border-white/12">
-          <p className="text-center font-mono text-[11px] uppercase tracking-[0.26em] text-white/50 mb-4">
-            Trusted by growing brands
-          </p>
-          <div className="relative overflow-hidden marquee-pause">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 kd-marquee-fade-left z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 kd-marquee-fade-right z-10" />
+        {/* Bottom Corner Callouts (Left: Pilot News | Right: Hello! Strategist) */}
+        <div className="mt-10 lg:mt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
+          {/* Bottom Left: Pilot Callout */}
+          <Link
+            href="/packages"
+            className="group inline-flex flex-col items-start max-w-[230px]"
+          >
+            <span className="font-mono text-xs font-semibold text-[#FF2E55] border-b border-[#FF2E55]/70 pb-0.5 mb-2">
+              Pilot
+            </span>
+            <span className="text-sm sm:text-[15px] font-medium text-white/85 group-hover:text-white leading-snug transition-colors">
+              Our $1,000/mo Growth Pilot for contractors is live.
+            </span>
+          </Link>
 
-            <div className="flex w-max marquee-track-left-slow">
-              {[
-                ...trustedBrands,
-                ...trustedBrands,
-                ...trustedBrands,
-                ...trustedBrands,
-              ].map((brand, idx) => (
-                <div
-                  key={`${brand}-${idx}`}
-                  className="flex items-center px-7 sm:px-10"
-                >
-                  <span className="font-display font-semibold text-sm sm:text-base tracking-[0.2em] text-white/65 hover:text-white transition-colors whitespace-nowrap">
-                    {brand}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="ml-7 sm:ml-10 h-1.5 w-1.5 rounded-full bg-[#EB0F38]/80"
-                  />
-                </div>
-              ))}
+          {/* Bottom Right: Hello! Strategist Card */}
+          <button
+            type="button"
+            onClick={() =>
+              openModalWithService("Free 30-Min Strategy Consultation")
+            }
+            className="group relative self-end inline-flex items-center cursor-pointer"
+            aria-label="Say hello and book a free consultation"
+          >
+            <span className="relative z-10 -mr-3 -mt-6 rounded-sm bg-[#EB0F38] px-3 py-1 text-xs font-bold text-white shadow-[0_8px_20px_rgba(235,15,56,0.5)] transition-transform group-hover:-translate-y-0.5">
+              Hello!
+            </span>
+            <div className="h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-lg border border-white/20 bg-white/10 shadow-[0_14px_34px_rgba(0,0,0,0.65)] transition-transform group-hover:scale-105">
+              <img
+                src="/images/team-2.webp"
+                alt="Katella Digital Strategist"
+                className="h-full w-full object-cover"
+              />
             </div>
+          </button>
+        </div>
+      </div>
+
+      {/* Trusted By Growing Brands Marquee */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-12 pt-5 border-t border-white/10">
+        <p className="text-center font-mono text-[11px] uppercase tracking-[0.26em] text-white/45 mb-4">
+          Trusted by growing brands
+        </p>
+        <div className="relative overflow-hidden marquee-pause">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 kd-marquee-fade-left z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 kd-marquee-fade-right z-10" />
+
+          <div className="flex w-max marquee-track-left-slow">
+            {[
+              ...trustedBrands,
+              ...trustedBrands,
+              ...trustedBrands,
+              ...trustedBrands,
+            ].map((brand, idx) => (
+              <div
+                key={`${brand}-${idx}`}
+                className="flex items-center px-7 sm:px-10"
+              >
+                <span className="font-display font-semibold text-sm sm:text-base tracking-[0.2em] text-white/65 hover:text-white transition-colors whitespace-nowrap">
+                  {brand}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="ml-7 sm:ml-10 h-1.5 w-1.5 rounded-full bg-[#EB0F38]/80"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>
