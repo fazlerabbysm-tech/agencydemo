@@ -569,27 +569,6 @@ export default function Navbar() {
                   WhatsApp Chat
                 </a>
               </div>
-
-              <div className="pt-4 mt-2 border-t border-white/10 space-y-2 text-xs text-white/60">
-                <a
-                  href={siteConfig.phoneHref}
-                  className="flex items-center gap-2 hover:text-white"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#C71F42]" />
-                  {siteConfig.phone}
-                </a>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="flex items-center gap-2 hover:text-white"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#C71F42]" />
-                  {siteConfig.email}
-                </a>
-                <p className="flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 text-[#C71F42]" />
-                  {siteConfig.address.short}
-                </p>
-              </div>
             </div>
           </motion.div>
         )}
