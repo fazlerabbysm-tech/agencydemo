@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -103,10 +103,12 @@ export default function PackagesPageClient() {
     name: "",
     phone: "",
     email: "",
-    website: "",
     details: "",
   });
   const [mathQ, setMathQ] = useState({ a: 4, b: 3, answer: "" });
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -118,6 +120,72 @@ export default function PackagesPageClient() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathQ({ a, b, answer: "" });
   }, []);
+
+  useEffect(() => {
+    if (status === "success") return;
+
+    type TurnstileWindow = Window & {
+      turnstile?: {
+        render: (
+          container: HTMLElement,
+          options: {
+            sitekey: string;
+            callback: (token: string) => void;
+            "expired-callback"?: () => void;
+            "error-callback"?: () => void;
+            theme?: "light" | "dark" | "auto";
+          }
+        ) => string;
+        remove?: (widgetId: string) => void;
+      };
+    };
+
+    const renderWidget = () => {
+      const w = window as TurnstileWindow;
+      if (!w.turnstile || !turnstileRef.current) return;
+      if (widgetIdRef.current && w.turnstile.remove) {
+        w.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+      widgetIdRef.current = w.turnstile.render(turnstileRef.current, {
+        sitekey:
+          process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+          "0x4AAAAAAGA9ybOPDfkQVn6e",
+        callback: (token: string) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(null),
+        "error-callback": () => setTurnstileToken(null),
+        theme: "dark",
+      });
+    };
+
+    const w = window as TurnstileWindow;
+    let scriptEl = document.getElementById(
+      "cf-turnstile-script"
+    ) as HTMLScriptElement | null;
+
+    if (w.turnstile) {
+      renderWidget();
+    } else if (scriptEl) {
+      scriptEl.addEventListener("load", renderWidget);
+    } else {
+      scriptEl = document.createElement("script");
+      scriptEl.id = "cf-turnstile-script";
+      scriptEl.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      scriptEl.async = true;
+      scriptEl.defer = true;
+      scriptEl.addEventListener("load", renderWidget);
+      document.head.appendChild(scriptEl);
+    }
+
+    return () => {
+      scriptEl?.removeEventListener("load", renderWidget);
+      const win = window as TurnstileWindow;
+      if (widgetIdRef.current && win.turnstile?.remove) {
+        win.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+    };
+  }, [status]);
 
   const activeChoice =
     PACKAGE_CHOICES.find((c) => c.id === selectedPlanId) || PACKAGE_CHOICES[1];
@@ -140,29 +208,26 @@ export default function PackagesPageClient() {
     setErrorMsg("");
 
     try {
-      const combinedDetails = [
-        form.website.trim() ? `Website / Social: ${form.website.trim()}` : "",
-        form.details.trim(),
-      ]
-        .filter(Boolean)
-        .join("\n\n");
-
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
-          phone: form.phone.trim(),
+          phone: form.phone.trim() || "Not provided",
           service: activeChoice.serviceValue,
-          details: combinedDetails,
+          details: form.details.trim(),
+          mathAnswer: mathQ.answer,
+          mathExpected: mathQ.a + mathQ.b,
+          ...(turnstileToken ? { turnstileToken } : {}),
         }),
       });
 
       const data = (await res.json()) as { success?: boolean; error?: string };
       if (res.ok && data.success) {
         setStatus("success");
-        setForm({ name: "", phone: "", email: "", website: "", details: "" });
+        setTurnstileToken(null);
+        setForm({ name: "", phone: "", email: "", details: "" });
         const a = Math.floor(Math.random() * 7) + 2;
         const b = Math.floor(Math.random() * 7) + 2;
         setMathQ({ a, b, answer: "" });
@@ -408,94 +473,78 @@ export default function PackagesPageClient() {
             </div>
           </div>
 
-          {/* 04 — Interactive 4-Card Package Selector + Free Consultation Quote Form */}
-          <div id="package-quote-form" className="mt-16 md:mt-24 scroll-mt-28">
-            <div className="kd-obsidian-card rounded-3xl p-6 sm:p-10 lg:p-12">
-              <div className="max-w-2xl mb-8">
-                <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] uppercase text-emerald-300 mb-3">
+          {/* 04 — Minimal Package Consultation Form */}
+          <div
+            id="package-quote-form"
+            className="mt-16 md:mt-24 scroll-mt-28 max-w-3xl mx-auto"
+          >
+            <div className="kd-obsidian-card rounded-3xl p-6 sm:p-9">
+              <div className="mb-6">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] uppercase text-emerald-300 mb-2">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  100% Free Consultation Included
+                  100% Free Consultation
                 </span>
-                <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-                  Want a custom quote or free consultation?
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+                  Start with a package
                 </h2>
-                <p className="mt-2.5 text-sm sm:text-base text-white/65">
-                  Select your preferred monthly plan (or Custom Plan) below and
-                  we&apos;ll reply within 24 hours with a free strategy audit.
+                <p className="mt-1.5 text-sm text-white/60">
+                  Pick a plan and share your goals — we&apos;ll reply within 24
+                  hours.
                 </p>
               </div>
 
               {status === "success" ? (
-                <div className="rounded-2xl border border-emerald-400/40 bg-emerald-500/12 p-7 text-center space-y-3">
-                  <CheckCircle2 className="h-10 w-10 text-emerald-400 mx-auto" />
-                  <h3 className="font-display font-bold text-xl text-white">
+                <div className="rounded-2xl border border-emerald-400/40 bg-emerald-500/12 p-6 text-center space-y-3">
+                  <CheckCircle2 className="h-9 w-9 text-emerald-400 mx-auto" />
+                  <h3 className="font-display font-bold text-lg text-white">
                     Request Received!
                   </h3>
                   <p className="text-sm text-white/75 max-w-md mx-auto">
                     Thank you! We&apos;ve received your inquiry for{" "}
                     <strong className="text-white">{activeChoice.label}</strong>{" "}
-                    and sent a confirmation email. Our strategist will get back
-                    to you within 24 hours.
+                    and sent a confirmation email.
                   </p>
                   <button
                     type="button"
-                    onClick={() => setStatus("idle")}
+                    onClick={() => {
+                      setStatus("idle");
+                      setTurnstileToken(null);
+                    }}
                     className="mt-2 inline-flex items-center rounded-full border border-white/20 bg-white/[0.06] px-5 py-2 text-xs font-semibold text-white hover:bg-white/[0.14] cursor-pointer"
                   >
                     Send Another Inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Step 1: 4 Interactive Package Cards */}
-                  <div>
-                    <label className="text-xs font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-3 block">
-                      1. Select Package *
-                    </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      {PACKAGE_CHOICES.map((choice) => {
-                        const active = selectedPlanId === choice.id;
-                        return (
-                          <button
-                            key={choice.id}
-                            type="button"
-                            onClick={() => setSelectedPlanId(choice.id)}
-                            className={`text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
-                              active
-                                ? "bg-[#D61B44]/18 border-[#FF5C7F] shadow-[0_0_24px_rgba(214,27,68,0.22)]"
-                                : "bg-[#050203]/70 border-white/14 hover:border-white/30"
-                            }`}
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-display font-bold text-base text-white">
-                                {choice.label}
-                              </span>
-                              <span
-                                className={`h-5 w-5 rounded-full border flex items-center justify-center ${
-                                  active
-                                    ? "bg-[#D61B44] border-[#FF6B8A] text-white"
-                                    : "border-white/25"
-                                }`}
-                              >
-                                {active && (
-                                  <Check className="h-3 w-3 stroke-[3]" />
-                                )}
-                              </span>
-                            </div>
-                            <p className="mt-1.5 font-mono text-xs text-[#FF8CA4]">
-                              {choice.price}
-                            </p>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Step 2: Contact Inputs */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-2 block">
-                        2. Full Name *
+                      <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
+                        Package *
+                      </label>
+                      <select
+                        required
+                        value={selectedPlanId}
+                        onChange={(e) =>
+                          setSelectedPlanId(e.target.value as PackageChoiceId)
+                        }
+                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm focus:border-[#FF5C7F] focus:outline-none transition-colors cursor-pointer"
+                      >
+                        {PACKAGE_CHOICES.map((choice) => (
+                          <option
+                            key={choice.id}
+                            value={choice.id}
+                            className="bg-[#0b0406] text-white"
+                          >
+                            {choice.label} ({choice.price})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
+                        Full Name *
                       </label>
                       <input
                         type="text"
@@ -505,29 +554,14 @@ export default function PackagesPageClient() {
                           setForm({ ...form, name: e.target.value })
                         }
                         placeholder="Your full name"
-                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-2 block">
-                        Phone / WhatsApp Number *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={form.phone}
-                        onChange={(e) =>
-                          setForm({ ...form, phone: e.target.value })
-                        }
-                        placeholder="+1 (555) 123-4567"
-                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
+                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-2 block">
+                      <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
                         Email Address *
                       </label>
                       <input
@@ -538,43 +572,46 @@ export default function PackagesPageClient() {
                           setForm({ ...form, email: e.target.value })
                         }
                         placeholder="you@yourbusiness.com"
-                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
+                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
                       />
                     </div>
+
                     <div>
-                      <label className="text-xs font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-2 block">
-                        Current Website / Social Page{" "}
+                      <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
+                        Phone{" "}
                         <span className="text-white/35 normal-case">
                           (optional)
                         </span>
                       </label>
                       <input
-                        type="text"
-                        value={form.website}
+                        type="tel"
+                        value={form.phone}
                         onChange={(e) =>
-                          setForm({ ...form, website: e.target.value })
+                          setForm({ ...form, phone: e.target.value })
                         }
-                        placeholder="https://yourbusiness.com or Instagram/FB link"
-                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
+                        placeholder="+1 (555) 123-4567"
+                        className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-2 block">
-                      Tell Us About Your Business &amp; Goals *
+                    <label className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#FF6B8A] mb-1.5 block">
+                      Project Details *
                     </label>
                     <textarea
                       required
-                      rows={4}
+                      rows={3}
                       value={form.details}
                       onChange={(e) =>
                         setForm({ ...form, details: e.target.value })
                       }
-                      placeholder={`Share your goals for ${activeChoice.label}, your remodeling specialty or industry, and preferred timeline...`}
-                      className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors resize-none"
+                      placeholder={`Tell us about your business and goals for ${activeChoice.label}...`}
+                      className="w-full bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-3 text-white text-sm placeholder:text-white/35 focus:border-[#FF5C7F] focus:outline-none transition-colors resize-none"
                     />
                   </div>
+
+                  <div ref={turnstileRef} className="min-h-[20px]" />
 
                   {status === "error" && errorMsg && (
                     <p className="text-xs text-[#FF8CA4] font-medium">
@@ -582,10 +619,10 @@ export default function PackagesPageClient() {
                     </p>
                   )}
 
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-2 bg-[#050203]/85 border border-white/15 rounded-xl px-4 py-3">
-                        <span className="text-white text-sm font-mono">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-2 bg-[#050203]/85 border border-white/15 rounded-xl px-3.5 py-2.5">
+                        <span className="text-white text-xs font-mono">
                           {mathQ.a} + {mathQ.b} =
                         </span>
                         <input
@@ -596,18 +633,19 @@ export default function PackagesPageClient() {
                             setMathQ({ ...mathQ, answer: e.target.value })
                           }
                           placeholder="?"
-                          className="w-14 bg-transparent border-b border-white/30 text-white text-sm text-center focus:border-[#FF5C7F] focus:outline-none"
+                          aria-label="Math verification answer"
+                          className="w-12 bg-transparent border-b border-white/30 text-white text-sm text-center focus:border-[#FF5C7F] focus:outline-none"
                         />
                       </div>
-                      <span className="text-xs font-mono tracking-[0.12em] uppercase text-white/45">
-                        Quick verification
+                      <span className="text-[11px] font-mono tracking-[0.12em] uppercase text-white/45">
+                        Verify
                       </span>
                     </div>
 
                     <button
                       type="submit"
                       disabled={!mathValid || status === "submitting"}
-                      className={`inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-200 ${
+                      className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-200 ${
                         mathValid && status !== "submitting"
                           ? "bg-white hover:bg-white/92 text-[#050203] cursor-pointer shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
                           : "bg-white/10 text-white/35 border border-white/10 cursor-not-allowed"
@@ -620,7 +658,7 @@ export default function PackagesPageClient() {
                         </>
                       ) : (
                         <>
-                          Request Quote for {activeChoice.label}
+                          Request Quote
                           <Send className="h-3.5 w-3.5" />
                         </>
                       )}
