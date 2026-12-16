@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Home } from "lucide-react";
 
 type ShapeName =
   | "growth-arrow"
@@ -410,8 +409,10 @@ export default function CursorGlow() {
       y: -9999,
       active: false,
       hoveringInteractive: false,
+      clicking: false,
     };
     let homeRafId = 0;
+    let clickGlowTimer: ReturnType<typeof setTimeout> | null = null;
 
     const onPointerMove = (e: PointerEvent) => {
       pointer.x = e.clientX;
@@ -430,6 +431,14 @@ export default function CursorGlow() {
       }
     };
 
+    const onPointerDown = () => {
+      pointer.clicking = true;
+      if (clickGlowTimer) clearTimeout(clickGlowTimer);
+      clickGlowTimer = setTimeout(() => {
+        pointer.clicking = false;
+      }, 200);
+    };
+
     const onPointerLeave = () => {
       pointer.active = false;
     };
@@ -437,9 +446,21 @@ export default function CursorGlow() {
     const updateHomeCursor = () => {
       if (homeCursorRef.current) {
         if (pointer.active) {
-          const scale = pointer.hoveringInteractive ? 1.2 : 1;
+          const scale = pointer.clicking
+            ? 1.32
+            : pointer.hoveringInteractive
+              ? 1.18
+              : 1;
           homeCursorRef.current.style.opacity = "1";
           homeCursorRef.current.style.transform = `translate3d(${Math.round(pointer.x - 14)}px, ${Math.round(pointer.y - 14)}px, 0) scale(${scale})`;
+          homeCursorRef.current.style.boxShadow = pointer.clicking
+            ? "0 0 28px rgba(255, 46, 85, 0.95), 0 0 12px rgba(255, 255, 255, 0.65)"
+            : "0 0 16px rgba(235, 15, 56, 0.5)";
+          homeCursorRef.current.style.borderColor = pointer.clicking
+            ? "rgba(255, 255, 255, 0.92)"
+            : pointer.hoveringInteractive
+              ? "rgba(255, 46, 85, 0.95)"
+              : "rgba(255, 46, 85, 0.7)";
         } else {
           homeCursorRef.current.style.opacity = "0";
         }
@@ -448,12 +469,15 @@ export default function CursorGlow() {
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("pointerleave", onPointerLeave);
     homeRafId = requestAnimationFrame(updateHomeCursor);
 
     return () => {
       cancelAnimationFrame(homeRafId);
+      if (clickGlowTimer) clearTimeout(clickGlowTimer);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("pointerleave", onPointerLeave);
     };
   }, [isAboutPage]);
@@ -922,13 +946,17 @@ export default function CursorGlow() {
       )}
 
       {!isAboutPage && (
-        /* Desktop Home-icon cursor replacing OS pointer — all pages except /about */
+        /* Desktop favicon cursor replacing OS pointer — all pages except /about */
         <div
           ref={homeCursorRef}
           aria-hidden="true"
-          className="hidden lg:flex fixed top-0 left-0 h-7 w-7 rounded-full border border-[#FF2E55]/75 bg-[#070103]/90 backdrop-blur-md items-center justify-center shadow-[0_0_16px_rgba(235,15,56,0.55)] pointer-events-none z-[70] opacity-0 transition-opacity duration-150 will-change-transform"
+          className="hidden lg:flex fixed top-0 left-0 h-7 w-7 rounded-full border border-[#FF2E55]/75 bg-[#070103]/90 backdrop-blur-md items-center justify-center shadow-[0_0_16px_rgba(235,15,56,0.5)] pointer-events-none z-[70] opacity-0 transition-[opacity,box-shadow,border-color] duration-150 will-change-transform"
         >
-          <Home className="h-3.5 w-3.5 text-[#FF2E55]" />
+          <img
+            src="/icon.png"
+            alt=""
+            className="h-4 w-4 rounded-sm object-contain"
+          />
         </div>
       )}
 
