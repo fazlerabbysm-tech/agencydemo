@@ -3,7 +3,7 @@ import Hero from "@/components/site/hero";
 import Services from "@/components/site/services";
 import PackagesSection from "@/components/site/packages-section";
 import HomeProcess from "@/components/site/home-process";
-import StatsValues from "@/components/site/stats-values";
+import HomeFaq from "@/components/site/home-faq";
 import FinalCTA from "@/components/site/final-cta";
 import Footer from "@/components/site/footer";
 import CursorGlow from "@/components/site/cursor-glow";
@@ -15,22 +15,22 @@ export default function Home() {
       <CursorGlow />
       <Navbar />
       <main className="flex-1 relative z-10">
-        {/* 01 — Editorial Hero + Visual Frame + Trusted Brands */}
+        {/* 01 — Editorial Hero + Interactive Industry Orbit */}
         <Hero />
 
-        {/* 02 — What We Do: 2x2 Visual Core Services */}
+        {/* 02 — What We Do: Scroll-Driven Core Services */}
         <Services />
 
-        {/* 03 — Interactive Monthly Packages Pricing Tabs */}
+        {/* 03 — Side-by-Side Monthly Packages */}
         <PackagesSection />
 
         {/* 04 — Our Process: From Idea to Impact (4 Connected Circles) */}
         <HomeProcess />
 
-        {/* 06 — Unified 4-Metric Horizontal Ribbon */}
-        <StatsValues />
+        {/* 05 — Contractor & Service FAQs */}
+        <HomeFaq />
 
-        {/* 07 — Compact Visual CTA Card */}
+        {/* 06 — Compact Visual CTA Card */}
         <FinalCTA />
       </main>
       <Footer className="relative z-10" />
