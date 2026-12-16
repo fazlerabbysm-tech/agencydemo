@@ -69,7 +69,7 @@ export default function PackagesSection({
         </div>
 
         {/* 3 Side-by-Side Comparison Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch pt-3">
           {GROWTH_PACKAGES.map((pkg, idx) => {
             const isPopular = Boolean(pkg.featured);
             return (
@@ -81,17 +81,24 @@ export default function PackagesSection({
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className={`relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-7 transition-all ${
                   isPopular
-                    ? "kd-obsidian-card border-[#FF5C7F]/65 bg-gradient-to-b from-[#4f0818]/45 via-[#180308]/85 to-[#060204]/95 shadow-[0_24px_76px_rgba(214,27,68,0.28)] lg:-translate-y-2"
-                    : "kd-obsidian-card border-white/15 hover:border-white/30"
+                    ? "border-2 border-[#FF5C7F] bg-gradient-to-b from-[#6e0c24] via-[#2b040e] to-[#0a0204] shadow-[0_0_65px_rgba(232,28,73,0.38)] lg:-translate-y-3 lg:scale-[1.03] z-10"
+                    : "kd-obsidian-card border-white/14 hover:border-white/28"
                 }`}
               >
+                {isPopular && (
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF4D73] to-[#D61B44] px-4 py-1 font-mono text-[10.5px] uppercase tracking-[0.16em] font-bold text-white shadow-[0_6px_20px_rgba(214,27,68,0.55)] whitespace-nowrap">
+                    <Sparkles className="h-3 w-3" />
+                    Most Popular · Pilot
+                  </span>
+                )}
+
                 <div className="space-y-6">
                   {/* Top Badge + Icon */}
                   <div className="flex items-center justify-between gap-3">
                     <div
                       className={`h-11 w-11 rounded-2xl flex items-center justify-center shrink-0 ${
                         isPopular
-                          ? "bg-gradient-to-br from-[#FF4D73] to-[#B01235] shadow-[0_8px_24px_rgba(214,27,68,0.45)]"
+                          ? "bg-white/15 border border-white/30 shadow-[0_8px_24px_rgba(214,27,68,0.45)]"
                           : "bg-white/[0.08] border border-white/15"
                       }`}
                     >
@@ -101,71 +108,59 @@ export default function PackagesSection({
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] font-semibold ${
                         isPopular
-                          ? "bg-[#D61B44]/28 border border-[#FF5C7F]/55 text-[#FFD4DE]"
+                          ? "bg-white/15 border border-white/25 text-white"
                           : "bg-white/[0.06] border border-white/14 text-white/70"
                       }`}
                     >
-                      {isPopular && <Sparkles className="h-3 w-3" />}
-                      {pkg.badge}
+                      {pkg.audienceTag}
                     </span>
                   </div>
 
-                  {/* Plan Name & Audience */}
+                  {/* Plan Name */}
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF8CA4] mb-1">
-                      {pkg.audienceTag}
-                    </p>
                     <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
                       {pkg.name}
                     </h3>
-                    <p className="text-sm text-white/65 mt-2 leading-relaxed line-clamp-2">
-                      {pkg.tagline}
-                    </p>
-                  </div>
-
-                  {/* Pricing */}
-                  <div className="pb-5 border-b border-white/10">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-display font-extrabold text-4xl sm:text-5xl text-white tabular-nums">
-                        {pkg.startingPrice}
-                      </span>
-                      <span className="font-mono text-xs uppercase text-[#FF6B8A] font-semibold">
-                        / month
-                      </span>
-                    </div>
-                    <p className="text-xs text-white/55 mt-1.5">
+                    <p className="text-xs sm:text-sm text-white/65 mt-1.5">
                       {pkg.priceSublabel}
                     </p>
                   </div>
 
-                  {/* Included Items Checklist */}
+                  {/* Pricing */}
+                  <div className="pb-5 border-b border-white/12">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-display font-extrabold text-4xl sm:text-5xl text-white tabular-nums">
+                        {pkg.startingPrice}
+                      </span>
+                      <span className="font-mono text-xs uppercase text-[#FF8CA4] font-semibold">
+                        / month
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Clean Title-Only Checklist */}
                   <ul className="space-y-3.5">
                     {pkg.visualItems.map((item) => (
-                      <li key={item.title} className="flex items-start gap-3">
+                      <li key={item.title} className="flex items-center gap-3">
                         <span
-                          className={`mt-0.5 h-5 w-5 shrink-0 rounded-full flex items-center justify-center border ${
+                          className={`h-5 w-5 shrink-0 rounded-full flex items-center justify-center border ${
                             isPopular
-                              ? "bg-emerald-400/20 border-emerald-400/55 text-emerald-300"
+                              ? "bg-emerald-400/25 border-emerald-400/65 text-emerald-300"
                               : "bg-white/[0.06] border-white/20 text-[#FF5C7F]"
                           }`}
                         >
                           <Check className="h-3 w-3 stroke-[2.8]" />
                         </span>
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-white leading-snug">
-                            {item.title}
-                          </p>
-                          <p className="text-xs text-white/55 mt-0.5 leading-snug">
-                            {item.meta}
-                          </p>
-                        </div>
+                        <span className="text-sm sm:text-[15px] font-medium text-white/90 leading-snug">
+                          {item.title}
+                        </span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Card Footer CTA */}
-                <div className="pt-2 space-y-2.5">
+                <div className="pt-2">
                   <button
                     type="button"
                     onClick={() => openModalWithService(pkg.contactOptionValue)}
@@ -178,9 +173,6 @@ export default function PackagesSection({
                     <span>{pkg.ctaLabel}</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
-                  <p className="text-center text-[11px] text-white/45">
-                    {pkg.commitmentNote}
-                  </p>
                 </div>
               </motion.div>
             );
