@@ -218,52 +218,65 @@ export default function Services() {
         </div>
       </div>
 
-      {/* Mobile: Continuously Moving Horizontal Service Cards */}
-      <div className="md:hidden py-10 overflow-hidden">
-        <div className="px-5 flex items-end justify-between gap-4 mb-6">
+      {/* Mobile: Taller, Editorial Moving Service Cards */}
+      <div className="md:hidden py-12 overflow-hidden">
+        <div className="px-5 flex items-end justify-between gap-4 mb-7">
           <div>
-            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-white/70 mb-2">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-white/70 mb-2">
               <span className="h-[2px] w-5 bg-[#D61B44] inline-block" />
               What we do
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-3xl text-white">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-[32px] text-white">
               Our Core Services
             </h2>
           </div>
 
           <Link
             href="/services"
-            className="text-xs font-semibold text-[#FF5C7F] shrink-0"
+            className="text-xs font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0 pb-1"
           >
             All Details →
           </Link>
         </div>
 
-        <div className="relative overflow-hidden marquee-pause">
-          <div className="flex w-max gap-4 marquee-track-left-slow px-2">
+        <div className="relative overflow-hidden marquee-pause py-2">
+          <div className="flex w-max gap-4 marquee-track-left-slow px-3">
             {[...CORE_SERVICES, ...CORE_SERVICES].map((svc, idx) => {
               const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
               return (
                 <Link
                   key={`${svc.slug}-${idx}`}
                   href={svc.path}
-                  className="group relative shrink-0 w-[78vw] max-w-[320px] rounded-3xl overflow-hidden border border-white/16 bg-[#070204] aspect-[16/10]"
+                  className="group relative shrink-0 w-[82vw] max-w-[340px] rounded-3xl overflow-hidden border border-white/15 bg-[#0a0205] flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
                 >
-                  <ServiceCardMedia svc={svc} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/94 via-[#1c0309]/40 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="font-display font-extrabold text-lg leading-[1.1] text-white">
-                        <span className="block">{line1}</span>
-                        {line2 && <span className="block">{line2}</span>}
+                  {/* Top Visual Media */}
+                  <div className="relative h-48 w-full overflow-hidden">
+                    <ServiceCardMedia svc={svc} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0205] via-transparent to-black/25" />
+                    <span className="absolute top-3.5 left-3.5 rounded-full border border-white/20 bg-[#050203]/80 backdrop-blur-md px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FF8CA4]">
+                      {svc.no} · {svc.shortTitle}
+                    </span>
+                  </div>
+
+                  {/* Spacious Card Body */}
+                  <div className="p-5 pt-3 flex-1 flex flex-col justify-between gap-4">
+                    <div>
+                      <h3 className="font-display font-extrabold text-2xl leading-[1.12] tracking-tight text-white">
+                        {line1} {line2}
                       </h3>
-                      <p className="text-xs text-white/70 mt-1 line-clamp-1">
+                      <p className="text-sm text-white/70 mt-2 leading-relaxed line-clamp-2">
                         {svc.shortDesc}
                       </p>
                     </div>
-                    <span className="h-9 w-9 shrink-0 rounded-full bg-[#D61B44] text-white flex items-center justify-center">
-                      <ArrowRight className="h-4 w-4" />
-                    </span>
+
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF8CA4] font-semibold">
+                        Explore Service
+                      </span>
+                      <span className="h-9 w-9 shrink-0 rounded-full bg-[#D61B44] group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors shadow-[0_4px_14px_rgba(214,27,68,0.45)]">
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </div>
                   </div>
                 </Link>
               );
