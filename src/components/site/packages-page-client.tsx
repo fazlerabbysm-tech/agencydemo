@@ -378,7 +378,7 @@ export default function PackagesPageClient() {
                 </div>
 
                 {/* Price Block with explicit "/ month" */}
-                <div className="relative z-10 mt-7 pb-7 border-b border-white/12">
+                <div className="relative z-10 mt-6 pb-6 border-b border-white/12">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span className="font-display font-extrabold text-5xl sm:text-[52px] tracking-tight text-white leading-none tabular-nums">
                       {pkg.startingPrice}
@@ -387,48 +387,29 @@ export default function PackagesPageClient() {
                       {pkg.priceUnit}
                     </span>
                   </div>
-                  <p className="mt-2.5 text-xs sm:text-sm text-white/55">
+                  <p className="mt-2 text-xs sm:text-sm text-white/55">
                     {pkg.priceSublabel}
                   </p>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {pkg.pillTags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs font-semibold px-3 py-1 rounded-full border bg-white/[0.04] border-white/15 text-white/85"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                {/* What's Included — Glowing Emerald Check Circles */}
-                <div className="relative z-10 mt-7 flex-1">
-                  <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-white/45 mb-5">
-                    What&apos;s Included
-                  </p>
-                  <ul className="space-y-4">
+                {/* Clean Title-Only Checklist */}
+                <div className="relative z-10 mt-6 flex-1">
+                  <ul className="space-y-3.5">
                     {pkg.visualItems.map((item) => (
-                      <li key={item.title} className="flex items-start gap-3.5">
-                        <span className="mt-0.5 h-6 w-6 rounded-full flex items-center justify-center shrink-0 bg-emerald-400/15 border border-emerald-400/45 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.28)]">
-                          <Check className="h-3.5 w-3.5 stroke-[3]" />
+                      <li key={item.title} className="flex items-center gap-3">
+                        <span className="h-5 w-5 rounded-full flex items-center justify-center shrink-0 bg-emerald-400/15 border border-emerald-400/45 text-emerald-300">
+                          <Check className="h-3 w-3 stroke-[3]" />
                         </span>
-                        <div className="leading-snug">
-                          <span className="block text-[15px] font-semibold text-white">
-                            {item.title}
-                          </span>
-                          <span className="block text-xs sm:text-sm text-white/60 mt-0.5">
-                            {item.meta}
-                          </span>
-                        </div>
+                        <span className="text-sm sm:text-[15px] font-medium text-white/90 leading-snug">
+                          {item.title}
+                        </span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Card Bottom CTA */}
-                <div className="relative z-10 mt-9 pt-2">
+                <div className="relative z-10 mt-8 pt-2">
                   <button
                     type="button"
                     onClick={() => selectAndScrollToForm(pkg.id)}
@@ -444,6 +425,22 @@ export default function PackagesPageClient() {
                 </div>
               </motion.div>
             ))}
+          </div>
+
+          {/* Compare Packages Scroll Button */}
+          <div className="mt-9 flex justify-center">
+            <button
+              type="button"
+              onClick={() => {
+                document
+                  .getElementById("package-comparison-table")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.05] hover:bg-white hover:text-[#050203] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-all cursor-pointer"
+            >
+              <span>Compare Packages</span>
+              <ChevronDown className="h-4 w-4" />
+            </button>
           </div>
 
           {/* Custom Plan + 100% Free Consultation Callout */}
@@ -515,7 +512,10 @@ export default function PackagesPageClient() {
           </div>
 
           {/* 03 — Compare All 3 Plans at a Glance Table */}
-          <div className="mt-16 md:mt-24">
+          <div
+            id="package-comparison-table"
+            className="mt-16 md:mt-24 scroll-mt-24"
+          >
             <div className="text-center mb-10">
               <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#FF5C7F]">
                 Quick Comparison
