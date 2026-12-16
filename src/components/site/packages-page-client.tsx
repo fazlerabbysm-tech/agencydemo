@@ -6,10 +6,13 @@ import {
   ArrowUpRight,
   Check,
   CheckCircle2,
+  ChevronDown,
   Loader2,
   Minus,
   Rocket,
   Send,
+  ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   TrendingUp,
   Zap,
@@ -51,6 +54,70 @@ const PACKAGE_CHOICES: {
     label: "Custom Plan",
     price: "Custom · Free Consult",
     serviceValue: "Custom Plan — Pick Individual Services",
+  },
+];
+
+const QUICK_FIT_OPTIONS: {
+  id: PackageChoiceId;
+  situation: string;
+  recommendation: string;
+}[] = [
+  {
+    id: "launch-plan",
+    situation: "No website yet",
+    recommendation: "Launch Plan · $1,250/mo",
+  },
+  {
+    id: "growth-plan",
+    situation: "Have a site, want steady leads",
+    recommendation: "Growth Pilot · $1,000/mo",
+  },
+  {
+    id: "scale-plan",
+    situation: "Want fast leads + Paid Ads",
+    recommendation: "Scale Plan · $2,500/mo",
+  },
+  {
+    id: "custom-plan",
+    situation: "Need only specific services",
+    recommendation: "Custom Plan · Free Consult",
+  },
+];
+
+const PILOT_STEPS = [
+  {
+    step: "01",
+    title: "Free 30-Min Audit",
+    desc: "We review your current website, Google Maps rankings, and local competitors — zero cost or pressure.",
+  },
+  {
+    step: "02",
+    title: "$1,000 Pilot Month",
+    desc: "Experience our execution, communication, and lead quality first before making any long-term commitment.",
+  },
+  {
+    step: "03",
+    title: "1-Year Brand Partnership",
+    desc: "Once you love the results, we take full ownership of your marketing with clear monthly & 3-month reporting.",
+  },
+];
+
+const PACKAGE_FAQS = [
+  {
+    q: "How does the $1,000/mo Growth Pilot Program work?",
+    a: "If you already have a website, you can start with our $1,000/mo Pilot to test our SEO, website care, and social media execution first. Once you see the quality and results, we transition into a 1-Year Full Brand Partnership.",
+  },
+  {
+    q: "What is the difference between Launch Plan and Growth Plan?",
+    a: "Launch Plan ($1,250/mo) is built for contractors who don't have a website yet — it includes a custom contractor website build plus ongoing maintenance, local SEO, and social setup. Growth Plan ($1,000/mo Pilot) is for contractors who already have a website and want to grow rankings and leads.",
+  },
+  {
+    q: "Does Scale Plan ($2,500/mo) include Google & Meta ad spend?",
+    a: "The $2,500/mo fee covers full-service management of SEO, website care, social media, Google Search Ads, and Facebook/Instagram Lead Ads. Your ad budget is paid directly to Google and Meta so you have 100% transparency.",
+  },
+  {
+    q: "Can I pick just one or two services instead of a full package?",
+    a: "Yes! Select the Custom Plan in the form below (or book a free consultation) and we'll put together a tailored scope for only the services you need.",
   },
 ];
 
@@ -99,6 +166,7 @@ function ComparisonCell({
 export default function PackagesPageClient() {
   const [selectedPlanId, setSelectedPlanId] =
     useState<PackageChoiceId>("growth-plan");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -270,6 +338,36 @@ export default function PackagesPageClient() {
             &amp; Social Ads — every plan starts with a{" "}
             <strong className="text-white">100% Free Consultation</strong>.
           </p>
+
+          {/* Interactive Quick Plan Finder */}
+          <div className="mt-8 sm:mt-10">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 mb-3">
+              Not sure where to start? Pick your current stage:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {QUICK_FIT_OPTIONS.map((opt) => {
+                const active = selectedPlanId === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => selectAndScrollToForm(opt.id)}
+                    className={`text-left rounded-2xl border p-4 transition-all cursor-pointer ${
+                      active
+                        ? "border-[#FF2E55] bg-[#EB0F38]/18 shadow-[0_0_24px_rgba(235,15,56,0.22)]"
+                        : "border-white/15 bg-white/[0.03] hover:border-white/35"
+                    }`}
+                  >
+                    <p className="text-xs text-white/65">{opt.situation}</p>
+                    <p className="mt-1 font-display font-bold text-sm text-white flex items-center justify-between gap-2">
+                      <span>{opt.recommendation}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#FF2E55] shrink-0" />
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -291,8 +389,8 @@ export default function PackagesPageClient() {
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 className={`group relative flex flex-col rounded-3xl p-7 sm:p-9 transition-all duration-300 kd-obsidian-card kd-obsidian-card-hover ${
                   pkg.featured
-                    ? "border-[#FF5C7F]/55 shadow-[0_28px_84px_rgba(176,22,58,0.28)] lg:-translate-y-2"
-                    : ""
+                    ? "border-2 border-[#FF2E55] shadow-[0_28px_84px_rgba(235,15,56,0.28)] lg:-translate-y-2"
+                    : "border border-white/25 hover:border-[#FF2E55]/55"
                 }`}
               >
                 {pkg.featured && (
@@ -405,6 +503,74 @@ export default function PackagesPageClient() {
             ))}
           </div>
 
+          {/* Custom Plan + 100% Free Consultation Callout */}
+          <div className="mt-8 rounded-3xl border border-white/18 bg-gradient-to-r from-[#180308]/90 via-[#090204]/95 to-[#050102] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="flex items-start gap-4 max-w-2xl">
+              <span className="h-11 w-11 rounded-2xl bg-[#EB0F38]/18 border border-[#FF2E55]/40 text-[#FF2E55] flex items-center justify-center shrink-0">
+                <SlidersHorizontal className="h-5 w-5" />
+              </span>
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5 mb-1">
+                  <h3 className="font-display font-bold text-xl text-white">
+                    Need a Custom Plan?
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/12 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300">
+                    <ShieldCheck className="h-3 w-3" />
+                    100% Free Consultation Included
+                  </span>
+                </div>
+                <p className="text-sm text-white/70 leading-relaxed">
+                  Only need SEO, a new website, or paid ads by itself? Build a
+                  custom scope tailored to your trade and budget — starting with
+                  a free 30-minute strategy call.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => selectAndScrollToForm("custom-plan")}
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white hover:text-[#050203] px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-all cursor-pointer"
+            >
+              <span>Request Custom Plan</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* 02B — How Our $1,000 Pilot → 1-Year Partnership Works */}
+          <div className="mt-16 md:mt-20">
+            <div className="text-center mb-10">
+              <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#FF2E55]">
+                How It Works
+              </span>
+              <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl text-white">
+                Start with a Pilot.{" "}
+                <span className="italic font-light text-[#FF6B8A]">
+                  Scale for the year.
+                </span>
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {PILOT_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="kd-obsidian-card rounded-2xl p-6 sm:p-7 space-y-3"
+                >
+                  <span className="inline-flex font-mono text-xs font-bold tracking-[0.18em] text-[#FF2E55]">
+                    STEP {item.step}
+                  </span>
+                  <h3 className="font-display font-bold text-xl text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-white/70 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* 03 — Compare All 3 Plans at a Glance Table */}
           <div className="mt-16 md:mt-24">
             <div className="text-center mb-10">
@@ -470,6 +636,51 @@ export default function PackagesPageClient() {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+
+          {/* 03B — Package FAQs */}
+          <div className="mt-16 md:mt-20 max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+              <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#FF2E55]">
+                Common Questions
+              </span>
+              <h2 className="mt-2 font-display font-bold text-2xl sm:text-3xl text-white">
+                Package &amp; Pilot FAQs
+              </h2>
+            </div>
+
+            <div className="space-y-3">
+              {PACKAGE_FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="kd-obsidian-card rounded-2xl overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    >
+                      <span className="font-display font-semibold text-sm sm:text-base text-white">
+                        {faq.q}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#FF2E55] transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-4 text-sm text-white/70 leading-relaxed border-t border-white/[0.08] pt-3">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
