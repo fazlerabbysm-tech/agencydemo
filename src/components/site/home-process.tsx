@@ -41,7 +41,7 @@ export default function HomeProcess() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pb-16 border-b border-[#F7F3F4]/12 items-end">
           <div className="lg:col-span-7 space-y-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF5C7F]">
-              04 / Reporting &amp; Pedigree
+              03 / Reporting &amp; Pedigree
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-5xl lg:text-[56px] tracking-[-0.035em] leading-[1.03] text-[#F7F3F4]">
               Transparent 1 &amp; 3-Month{" "}

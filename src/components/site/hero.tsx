@@ -67,7 +67,7 @@ const TRADE_SPOTLIGHTS: TradeSpotlight[] = [
     image: "/images/editorial/kitchen-remodel.jpg",
     imageAlt: "Bespoke dark walnut and Calacatta marble kitchen remodel",
     caption: "Kitchen, Bath & Whole-Home Remodeling",
-    focus: "Portfolio Web Dev + Local SEO + Before/After Social",
+    focus: "Remodeling Web Dev + Local SEO + Before/After Social",
     outcome: "30+ Remodeling Projects Led",
     reporting: "99Creatives (MO) Proven Playbook",
   },

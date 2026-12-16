@@ -16,8 +16,10 @@ const nextConfig: NextConfig = {
       { source: "/web-development/:path*", destination: "/services", permanent: false },
       { source: "/campaigns", destination: "/services", permanent: false },
       { source: "/campaigns/:path*", destination: "/services", permanent: false },
-      { source: "/case-studies", destination: "/portfolio", permanent: false },
-      { source: "/case-studies/:path*", destination: "/portfolio", permanent: false },
+      { source: "/portfolio", destination: "/packages", permanent: false },
+      { source: "/portfolio/:path*", destination: "/packages", permanent: false },
+      { source: "/case-studies", destination: "/packages", permanent: false },
+      { source: "/case-studies/:path*", destination: "/packages", permanent: false },
     ];
   },
 };

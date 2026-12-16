@@ -118,7 +118,6 @@ export const serviceMegaMenu: NavServiceGroup[] = [
 export const footerAgencyLinks = [
   { label: "Packages & Pricing", href: "/packages" },
   { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
   { label: "About us", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Free Consultation", href: "/contact" },

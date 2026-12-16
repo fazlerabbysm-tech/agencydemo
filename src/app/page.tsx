@@ -3,7 +3,6 @@ import Hero from "@/components/site/hero";
 import StatsValues from "@/components/site/stats-values";
 import Services from "@/components/site/services";
 import PackagesSection from "@/components/site/packages-section";
-import WorkShowcase from "@/components/site/work-showcase";
 import HomeProcess from "@/components/site/home-process";
 import FinalCTA from "@/components/site/final-cta";
 import Footer from "@/components/site/footer";
@@ -17,7 +16,6 @@ export default function Home() {
         <StatsValues />
         <Services />
         <PackagesSection />
-        <WorkShowcase />
         <HomeProcess />
         <FinalCTA />
       </main>

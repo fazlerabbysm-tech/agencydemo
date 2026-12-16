@@ -10,7 +10,6 @@ import BrandLogo from "@/components/site/brand-logo";
 
 const NAV_LINKS = [
   { label: "Packages", href: "/packages" },
-  { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
