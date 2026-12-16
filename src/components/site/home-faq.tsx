@@ -31,9 +31,9 @@ const homeFaqs: ContactFaqItem[] = [
 
 export default function HomeFaq() {
   return (
-    <section id="faq" className="py-16 sm:py-22 lg:py-26">
+    <section id="faq" className="py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1060px] px-5 sm:px-8 md:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
           <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
             <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
             Common Questions

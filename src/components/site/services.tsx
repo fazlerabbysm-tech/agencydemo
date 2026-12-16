@@ -161,11 +161,11 @@ export default function Services() {
       {/* Desktop: Sticky Right-to-Left Scroll Showcase with Center Focus Zoom */}
       <div
         ref={scrollSectionRef}
-        className="hidden md:block relative h-[240vh]"
+        className="hidden md:block relative h-[195vh]"
       >
-        <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden py-12">
+        <div className="sticky top-14 min-h-[calc(100vh-3.5rem)] flex flex-col justify-center overflow-hidden py-8">
           {/* Header */}
-          <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12 mb-10 flex items-end justify-between gap-4">
+          <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12 mb-7 flex items-end justify-between gap-4">
             <div>
               <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
                 <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />

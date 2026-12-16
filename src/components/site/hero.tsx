@@ -23,10 +23,10 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative pt-28 sm:pt-36 lg:pt-42 pb-14 sm:pb-20"
+      className="relative pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-10"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Side — Crisp Editorial Copy & Primary CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -89,7 +89,7 @@ export default function Hero() {
         </div>
 
         {/* Inline Moving Trusted By Growing Brands Marquee */}
-        <div className="mt-14 sm:mt-20 pt-8 border-t border-white/10">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-white/10">
           <p className="text-center font-mono text-xs uppercase tracking-[0.26em] text-white/50 mb-5">
             Trusted by growing brands
           </p>

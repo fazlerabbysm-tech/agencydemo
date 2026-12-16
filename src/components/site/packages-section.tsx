@@ -38,11 +38,11 @@ export default function PackagesSection({
       data-shape="prism"
       data-ax="0.80"
       data-ay="0.50"
-      className="py-16 sm:py-22 lg:py-26"
+      className="py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
         {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-9">
           <div>
             <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
               <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />

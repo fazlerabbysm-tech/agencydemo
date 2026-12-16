@@ -19,7 +19,7 @@ export default function FinalCTA() {
       data-shape="rocket"
       data-ax="0.76"
       data-ay="0.52"
-      className="py-16 sm:py-22 lg:py-26"
+      className="py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
         <motion.div

@@ -33,11 +33,11 @@ export default function HomeProcess() {
       data-shape="orbit"
       data-ax="0.22"
       data-ay="0.50"
-      className="py-16 sm:py-22 lg:py-26"
+      className="py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
         {/* Header */}
-        <div className="mb-10 sm:mb-14">
+        <div className="mb-8 sm:mb-10">
           <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
             <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
             Our process
