@@ -339,33 +339,32 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 06 — The People: Leadership & Specialists Team Section (matching ltsthink.com/about/#team) */}
+        {/* 06 — Management Section (4 side-by-side image + designation cards) */}
         <section
-          id="team"
+          id="management"
           data-shape="network"
           data-ax="0.50"
           data-ay="0.50"
           className="py-14 sm:py-20"
         >
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div className="max-w-2xl">
                 <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
-                  The people
+                  Management
                 </p>
                 <h2 className="font-display font-bold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[44px] text-white">
-                  One team, every discipline.
+                  Leadership &amp; Management.
                 </h2>
               </div>
               <p className="text-sm text-white/65 max-w-md">
-                Senior strategists, designers, SEO engineers, and media buyers
-                working directly on your account — never handed off to junior
-                interns.
+                Experienced agency directors overseeing strategy, creative, SEO,
+                and performance directly on every account.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {teamMembers.map((member) => (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+              {teamMembers.slice(0, 4).map((member) => (
                 <article
                   key={member.name}
                   className="group kd-obsidian-card kd-obsidian-card-hover rounded-2xl overflow-hidden flex flex-col"
@@ -377,8 +376,8 @@ export default function AboutPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#040102] via-[#040102]/25 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-3.5">
-                      <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                      <p className="text-sm sm:text-base font-semibold text-white leading-snug">
                         {member.role}
                       </p>
                     </div>
