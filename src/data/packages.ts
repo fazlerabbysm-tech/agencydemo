@@ -267,7 +267,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     name: "SEO & Local Search",
     shortTitle: "SEO",
     path: "/services/seo",
-    heroImage: "/images/service-seo.webp",
+    heroImage: "/images/services/svc-seo.png",
     eyebrow: "Organic Visibility · Google Maps · AI Search",
     headline: "Show up first when homeowners search for a trusted remodeler.",
     summary:
@@ -353,7 +353,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     name: "Website Design & Maintenance",
     shortTitle: "Website & Maintenance",
     path: "/services/website-maintenance",
-    heroImage: "/images/service-web-app-dev.webp",
+    heroImage: "/images/services/svc-web-design.png",
     eyebrow: "New Contractor Builds · Ongoing Care · Conversion UX",
     headline: "A fast, trustworthy website that turns visitors into booked jobs.",
     summary:
@@ -439,7 +439,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     name: "Social Media Management",
     shortTitle: "Social Media",
     path: "/services/social-media-management",
-    heroImage: "/images/service-social-media.webp",
+    heroImage: "/images/services/svc-social-media.png",
     eyebrow: "Brand Authority · Project Showcases · Consistency",
     headline: "Turn your completed builds into a brand homeowners trust.",
     summary:
@@ -525,7 +525,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     name: "Google & Social Media Ads",
     shortTitle: "Google & Social Ads",
     path: "/services/paid-ads",
-    heroImage: "/images/service-google-ads.webp",
+    heroImage: "/images/services/svc-google-ads.png",
     eyebrow: "Google Search Ads · Meta Lead Ads · Fast Pipeline",
     headline: "Fill your estimate calendar fast with targeted paid campaigns.",
     summary:

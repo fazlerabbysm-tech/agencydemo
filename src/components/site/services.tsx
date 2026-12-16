@@ -13,6 +13,32 @@ const CARD_TITLES: Record<string, [string, string]> = {
   "paid-ads": ["Google &", "Social Ads"],
 };
 
+function ServiceCardMedia({ svc }: { svc: CoreServiceDetail }) {
+  if (svc.slug === "paid-ads") {
+    return (
+      <div className="grid grid-cols-2 h-full w-full">
+        <img
+          src="/images/services/svc-google-ads.png"
+          alt="Google Ads — Katella Digital"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <img
+          src="/images/services/svc-meta-ads.png"
+          alt="Meta Ads — Katella Digital"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 border-l border-white/10"
+        />
+      </div>
+    );
+  }
+  return (
+    <img
+      src={svc.heroImage}
+      alt={`${svc.name} — Katella Digital`}
+      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+  );
+}
+
 function ServiceFocusCard({
   svc,
   idx,
@@ -62,11 +88,7 @@ function ServiceFocusCard({
         href={svc.path}
         className="group relative block rounded-3xl overflow-hidden border border-white/18 bg-[#070204] aspect-[16/10] shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
       >
-        <img
-          src={svc.heroImage}
-          alt={`${svc.name} — Katella Digital`}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+        <ServiceCardMedia svc={svc} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/95 via-[#1c0309]/45 to-transparent" />
 
         {/* Top Badge */}
@@ -226,11 +248,7 @@ export default function Services() {
                 href={svc.path}
                 className="group relative shrink-0 w-[85vw] snap-center rounded-3xl overflow-hidden border border-white/16 bg-[#070204] aspect-[16/10]"
               >
-                <img
-                  src={svc.heroImage}
-                  alt={`${svc.name} — Katella Digital`}
-                  className="h-full w-full object-cover"
-                />
+                <ServiceCardMedia svc={svc} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/94 via-[#1c0309]/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
                   <div className="min-w-0">
