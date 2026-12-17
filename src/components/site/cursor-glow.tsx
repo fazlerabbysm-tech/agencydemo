@@ -375,11 +375,24 @@ export default function CursorGlow() {
   // Mobile-only gentle water-wave ("dhew") tap ripple across ALL pages
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
+    let startX = 0;
+    let startY = 0;
+    let trackingTap = false;
 
-    const onTap = (e: PointerEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       const isMobileOrTouch =
         e.pointerType === "touch" || window.innerWidth < 1024;
       if (!isMobileOrTouch) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      trackingTap = true;
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (!trackingTap) return;
+      trackingTap = false;
+      const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+      if (dist > 12) return;
 
       const id = Date.now() + Math.random();
       setRipples((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY }]);
@@ -390,9 +403,17 @@ export default function CursorGlow() {
       timers.push(t);
     };
 
-    window.addEventListener("pointerdown", onTap, { passive: true });
+    const onPointerCancel = () => {
+      trackingTap = false;
+    };
+
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerCancel, { passive: true });
     return () => {
-      window.removeEventListener("pointerdown", onTap);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerCancel);
       timers.forEach(clearTimeout);
     };
   }, []);
