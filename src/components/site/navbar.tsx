@@ -43,33 +43,33 @@ export default function Navbar() {
   };
 
   const navLinkClass = (active: boolean) =>
-    `text-sm font-medium transition-colors ${
-      active ? "text-white font-semibold" : "text-white/75 hover:text-white"
+    `px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+      active
+        ? "bg-[#EB0F38]/22 text-white font-semibold border border-[#FF5C7F]/45 shadow-[0_0_16px_rgba(235,15,56,0.22)]"
+        : "text-white/75 hover:text-white hover:bg-white/[0.07] border border-transparent"
     }`;
 
   return (
-    <header
-      className={`kd-site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || mobileOpen
-          ? "bg-[#040102]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
-          : "bg-[#040102]/40 backdrop-blur-md border-b border-white/[0.06]"
-      }`}
-    >
+    <header className="kd-site-header fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 md:px-10 pointer-events-none">
       <nav
         aria-label="Main navigation"
-        className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 h-16 md:h-20 flex items-center justify-between gap-6"
+        className={`pointer-events-auto mx-auto max-w-[1380px] rounded-full px-4 sm:px-6 h-14 md:h-[66px] flex items-center justify-between gap-4 backdrop-blur-2xl transition-all duration-300 ${
+          scrolled || mobileOpen
+            ? "border border-[#FF5C7F]/45 bg-[#0a0205]/92 shadow-[0_18px_54px_rgba(160,10,40,0.28),inset_0_1px_0_rgba(255,255,255,0.22)]"
+            : "border border-[#FF5C7F]/28 bg-[#080204]/72 shadow-[0_14px_45px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.18)]"
+        }`}
       >
         {/* Left: Brand Logo */}
         <Link
           href="/"
-          className="inline-flex items-center shrink-0"
+          className="inline-flex items-center shrink-0 pl-1"
           onClick={() => setMobileOpenForPath(null)}
         >
           <BrandLogo size="md" />
         </Link>
 
-        {/* Center: Clean Horizontal Links (Desktop) */}
-        <div className="hidden lg:flex items-center gap-8">
+        {/* Center: Modern Rounded Pill Navigation Track (Desktop) */}
+        <div className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-1.5 py-1">
           <Link href="/" className={navLinkClass(pathname === "/")}>
             Home
           </Link>
@@ -112,7 +112,7 @@ export default function Navbar() {
                   transition={{ duration: 0.16 }}
                   className="absolute left-0 top-full pt-3 w-max min-w-[260px]"
                 >
-                  <div className="rounded-2xl border border-white/15 bg-[#080204]/95 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+                  <div className="rounded-2xl border border-[#FF5C7F]/30 bg-[#080204]/95 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
                     {serviceMegaMenu.map((group) => (
                       <div key={group.title} className="space-y-1">
                         {group.items.map((item) => (
@@ -120,7 +120,7 @@ export default function Navbar() {
                             key={item.href}
                             href={item.href}
                             onClick={() => setServicesDropdownOpen(false)}
-                            className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] whitespace-nowrap transition-colors"
+                            className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 whitespace-nowrap transition-colors"
                           >
                             {item.label}
                           </Link>
@@ -178,18 +178,18 @@ export default function Navbar() {
                   transition={{ duration: 0.16 }}
                   className="absolute left-0 top-full pt-3 w-[200px]"
                 >
-                  <div className="rounded-2xl border border-white/15 bg-[#080204]/95 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)] space-y-1">
+                  <div className="rounded-2xl border border-[#FF5C7F]/30 bg-[#080204]/95 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)] space-y-1">
                     <Link
                       href="/about"
                       onClick={() => setCompanyDropdownOpen(false)}
-                      className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] transition-colors"
+                      className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 transition-colors"
                     >
                       About Us
                     </Link>
                     <Link
                       href="/blog"
                       onClick={() => setCompanyDropdownOpen(false)}
-                      className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-white/[0.06] transition-colors"
+                      className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 transition-colors"
                     >
                       Blog
                     </Link>
@@ -207,7 +207,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Right: Pill CTA ("Let's Talk ↗") + Mobile Hamburger */}
+        {/* Right: Pill CTA ("Let's Talk ↗") + Mobile Circular Menu Button */}
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -221,7 +221,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpenForPath(mobileOpen ? null : pathname)}
-            className="lg:hidden h-10 w-10 rounded-xl border border-white/15 bg-white/[0.06] flex items-center justify-center text-white"
+            className="lg:hidden h-10 w-10 rounded-full border border-[#FF5C7F]/35 bg-white/[0.06] flex items-center justify-center text-white"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -238,7 +238,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden bg-[#040102]/98 backdrop-blur-2xl border-t border-white/10 max-h-[calc(100svh-64px)] overflow-y-auto"
+            className="pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-[1380px] rounded-3xl overflow-hidden bg-[#080204]/95 backdrop-blur-2xl border border-[#FF5C7F]/30 shadow-[0_24px_64px_rgba(0,0,0,0.8)] max-h-[calc(100svh-88px)] overflow-y-auto"
           >
             <div className="px-5 sm:px-6 py-6 flex flex-col gap-3">
               <Link
