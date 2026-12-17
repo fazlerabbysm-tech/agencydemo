@@ -349,7 +349,7 @@ export default function AboutPage() {
           className="py-14 sm:py-20"
         >
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="mb-10">
               <div className="max-w-2xl">
                 <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
                   Management
@@ -358,10 +358,6 @@ export default function AboutPage() {
                   Leadership &amp; Management.
                 </h2>
               </div>
-              <p className="text-sm text-white/65 max-w-md">
-                Experienced agency directors overseeing strategy, creative, SEO,
-                and performance directly on every account.
-              </p>
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
