@@ -43,10 +43,10 @@ export default function Navbar() {
   };
 
   const navLinkClass = (active: boolean) =>
-    `px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+    `text-sm font-medium transition-colors duration-200 ${
       active
-        ? "bg-[#EB0F38]/22 text-white font-semibold border border-[#FF5C7F]/45 shadow-[0_0_16px_rgba(235,15,56,0.22)]"
-        : "text-white/75 hover:text-white hover:bg-white/[0.07] border border-transparent"
+        ? "text-white font-semibold"
+        : "text-white/70 hover:text-white"
     }`;
 
   return (
@@ -68,8 +68,8 @@ export default function Navbar() {
           <BrandLogo size="md" />
         </Link>
 
-        {/* Center: Modern Rounded Pill Navigation Track (Desktop) */}
-        <div className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-1.5 py-1">
+        {/* Center: Clean Horizontal Navigation Links (Desktop) */}
+        <div className="hidden lg:flex items-center gap-7">
           <Link href="/" className={navLinkClass(pathname === "/")}>
             Home
           </Link>

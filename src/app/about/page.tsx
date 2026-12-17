@@ -64,9 +64,9 @@ const values = [
 
 const teamMembers = [
   {
-    name: "Daniel Reyes",
-    role: "Managing Director & Growth Strategy",
-    image: "/images/team-1.webp",
+    name: "Fazz R.",
+    role: "Founder",
+    image: "/images/founder-fazz.png",
     bio: "Leads client growth architecture and revenue alignment across paid search, SEO, and conversion funnels. Relentless about turning complex market data into decisive action.",
     motto: "Clarity beats volume.",
   },
@@ -372,12 +372,15 @@ export default function AboutPage() {
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#070204]">
                     <img
                       src={member.image}
-                      alt={member.role}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      alt={`${member.name} — ${member.role}`}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#040102] via-[#040102]/25 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                      <p className="text-sm sm:text-base font-semibold text-white leading-snug">
+                      <p className="font-display text-base sm:text-lg font-bold text-white leading-tight">
+                        {member.name}
+                      </p>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF8CA4] mt-1">
                         {member.role}
                       </p>
                     </div>
