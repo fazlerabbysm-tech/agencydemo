@@ -52,9 +52,16 @@ export default function Navbar() {
 
   return (
     <header className="kd-site-header fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 md:px-10 pointer-events-none">
+      {mobileOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileOpenForPath(null)}
+          className="fixed inset-0 z-0 pointer-events-auto lg:hidden bg-black/30"
+        />
+      )}
       <nav
         aria-label="Main navigation"
-        className={`pointer-events-auto mx-auto max-w-[1380px] rounded-full px-4 sm:px-6 h-14 md:h-[66px] flex items-center justify-between gap-4 backdrop-blur-md lg:backdrop-blur-2xl transition-all duration-300 ${
+        className={`relative z-10 pointer-events-auto mx-auto max-w-[1380px] rounded-full px-4 sm:px-6 h-14 md:h-[66px] flex items-center justify-between gap-4 backdrop-blur-md lg:backdrop-blur-2xl transition-all duration-300 ${
           scrolled || mobileOpen
             ? "border border-[#FF5C7F]/55 bg-gradient-to-r from-[#280510]/90 via-[#47091b]/88 to-[#22040d]/90 shadow-[0_18px_54px_rgba(235,15,56,0.28),inset_0_1px_0_rgba(255,255,255,0.24)]"
             : "border border-[#FF5C7F]/40 bg-gradient-to-r from-[#24040e]/78 via-[#400818]/72 to-[#1d030b]/78 shadow-[0_14px_45px_rgba(180,12,44,0.22),inset_0_1px_0_rgba(255,255,255,0.2)]"
@@ -241,7 +248,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.985 }}
             transition={{ duration: 0.14, ease: "easeOut" }}
-            className="pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-[1380px] rounded-3xl overflow-hidden bg-gradient-to-b from-[#2c0511]/98 via-[#1a030a]/98 to-[#110207]/99 border border-[#FF5C7F]/40 shadow-[0_24px_64px_rgba(180,12,44,0.3)] max-h-[calc(100svh-88px)] overflow-y-auto will-change-transform"
+            className="relative z-10 pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-[1380px] rounded-3xl overflow-hidden bg-gradient-to-b from-[#2c0511]/98 via-[#1a030a]/98 to-[#110207]/99 border border-[#FF5C7F]/40 shadow-[0_24px_64px_rgba(180,12,44,0.3)] max-h-[calc(100svh-88px)] overflow-y-auto will-change-transform"
           >
             <div className="px-5 sm:px-6 py-5 flex flex-col gap-2.5">
               <Link
