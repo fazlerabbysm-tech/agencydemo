@@ -65,7 +65,7 @@ const values = [
 const teamMembers = [
   {
     name: "MD. Fazle Rabby",
-    role: "Founder",
+    role: "Founder & CMO",
     image: "/images/founder-fazz.png",
     linkedin: "https://www.linkedin.com/in/fazle-rabby-dm",
     bio: "Leads client growth architecture and revenue alignment across paid search, SEO, and conversion funnels. Relentless about turning complex market data into decisive action.",
@@ -86,9 +86,9 @@ const teamMembers = [
     motto: "Test fast, scale what converts.",
   },
   {
-    name: "Claire Bennett",
-    role: "Director of SEO & AI Search (GEO)",
-    image: "/images/team-4.webp",
+    name: "SM Sabib",
+    role: "Co-Founder & Operation",
+    image: "/images/cofounder-sm-sabib.png",
     bio: "Spearheads technical SEO, Local Map Pack dominance, and Generative Engine Optimization so ambitious brands are cited across Google, ChatGPT, and Perplexity.",
     motto: "Own the answer, not just the click.",
   },
