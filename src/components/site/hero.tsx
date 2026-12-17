@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, LayoutGrid, Zap } from "lucide-react";
+import { ArrowUpRight, LayoutGrid } from "lucide-react";
+import HeroProfessionalsCarousel from "@/components/site/hero-professionals-carousel";
 
 const trustedBrands = [
   "AURORA",
@@ -66,139 +67,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column — Glowing Circle + Interactive Laptop Showcase + Floating Cards */}
-          <div className="hidden lg:block lg:col-span-6 relative py-6">
-            {/* Large Deep Crimson Circle Backdrop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-6 top-0 h-[360px] w-[360px] rounded-full bg-gradient-to-br from-[#EB0F38]/55 via-[#7d051c]/70 to-[#060103] blur-[1px] shadow-[0_0_90px_rgba(235,15,56,0.28)]"
-            />
-
-            {/* Curved Doodle Arrow SVG */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 80 90"
-              fill="none"
-              className="pointer-events-none absolute left-8 top-16 w-14 h-16 text-white/45 z-20"
-            >
-              <path
-                d="M 55 10 C 30 14, 18 32, 34 42 C 44 48, 52 38, 42 32 C 30 26, 20 46, 36 74"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 28 69 L 36 75 L 40 65"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-
-            {/* Sleek Laptop / Browser Mockup */}
-            <div className="relative z-10 ml-10 mr-2 mt-8">
-              {/* Screen Frame */}
-              <div className="rounded-t-2xl border-2 border-white/20 bg-[#070204] p-2.5 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
-                {/* Browser Top Bar */}
-                <div className="flex items-center justify-between px-3 py-2 border-b border-white/10">
-                  <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-white/80">
-                    KATELLA
-                  </span>
-                  <div className="flex items-center gap-3 text-[9px] text-white/45">
-                    <span>Home</span>
-                    <span>Services</span>
-                    <span>Packages</span>
-                    <span>Contact</span>
-                  </div>
-                </div>
-
-                {/* Inside Laptop Screen Preview */}
-                <div className="grid grid-cols-12 gap-3 p-4 sm:p-5 items-center bg-gradient-to-br from-[#0e0306] to-[#040102] rounded-b-lg">
-                  <div className="col-span-6 space-y-2.5">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#FF5C7F]">
-                      Contractor Growth
-                    </p>
-                    <h2 className="font-display font-bold text-xl leading-[1.1] text-white">
-                      Digital Solutions for Modern Remodelers
-                    </h2>
-                    <p className="text-[10px] text-white/60 leading-relaxed">
-                      We build, rank and scale contractor brands that win
-                      high-ticket projects.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openModalWithService("Free 30-Min Strategy Consultation")
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#EB0F38] px-3.5 py-1.5 text-[10px] font-bold text-white cursor-pointer"
-                    >
-                      Get Started
-                      <ArrowUpRight className="h-3 w-3" />
-                    </button>
-                  </div>
-
-                  <div className="col-span-6">
-                    <div className="aspect-[4/3] rounded-xl overflow-hidden border border-white/15">
-                      <img
-                        src="/images/hero-remodeling-bg.jpg"
-                        alt="Remodeling contractor digital showcase"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Laptop Base Lip */}
-              <div className="mx-auto h-3 w-[104%] -ml-[2%] rounded-b-xl bg-gradient-to-b from-white/25 to-white/5 border-t border-white/20 shadow-[0_14px_30px_rgba(0,0,0,0.8)]" />
-            </div>
-
-            {/* Floating Top-Right Card: Modern Design + Mini Bar Chart */}
-            <div className="absolute right-0 top-4 z-20 rounded-2xl border border-white/20 bg-[#0b0306]/90 backdrop-blur-xl px-4 py-3 shadow-[0_18px_45px_rgba(0,0,0,0.65)] flex items-center gap-3.5">
-              <span className="h-9 w-9 rounded-xl bg-white/[0.08] border border-white/15 flex items-center justify-center text-[#FF2E55]">
-                <LayoutGrid className="h-4 w-4" />
-              </span>
-              <div className="pr-1">
-                <p className="text-xs font-bold text-white leading-tight">
-                  Modern
-                </p>
-                <p className="text-[11px] text-white/60">Design &amp; SEO</p>
-              </div>
-              <div className="flex items-end gap-1 h-7 pt-1">
-                <span className="w-1.5 h-3 rounded-sm bg-white/30" />
-                <span className="w-1.5 h-4 rounded-sm bg-white/55" />
-                <span className="w-1.5 h-6 rounded-sm bg-[#EB0F38]" />
-                <span className="w-1.5 h-7 rounded-sm bg-[#FF2E55]" />
-              </div>
-            </div>
-
-            {/* Floating Bottom-Left Card: Better Performance + Sparkline */}
-            <div className="absolute left-0 bottom-8 z-20 rounded-2xl border border-white/20 bg-[#0b0306]/92 backdrop-blur-xl p-4 w-48 shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
-              <div className="flex items-center gap-2.5 mb-2.5">
-                <span className="h-7 w-7 rounded-full bg-[#EB0F38]/20 border border-[#FF2E55]/45 text-[#FF2E55] flex items-center justify-center">
-                  <Zap className="h-3.5 w-3.5 fill-current" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-white leading-tight">
-                    Better
-                  </p>
-                  <p className="text-[11px] text-white/60 leading-tight">
-                    Performance
-                  </p>
-                </div>
-              </div>
-              <svg viewBox="0 0 140 36" fill="none" className="w-full h-7">
-                <path
-                  d="M 4 28 Q 28 10, 56 22 T 106 20 T 136 6"
-                  stroke="#FF2E55"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
+          {/* Right Column — Interactive 3D Rotating Trade Professionals Carousel */}
+          <div className="hidden lg:block lg:col-span-6">
+            <HeroProfessionalsCarousel />
           </div>
         </div>
 
