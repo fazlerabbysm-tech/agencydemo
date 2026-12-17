@@ -43,7 +43,7 @@ export default function Navbar() {
   };
 
   const navLinkClass = (active: boolean) =>
-    `text-sm font-medium transition-colors duration-200 ${
+    `text-base font-medium transition-colors duration-200 ${
       active
         ? "text-white font-semibold"
         : "text-white/70 hover:text-white"
@@ -158,7 +158,9 @@ export default function Navbar() {
             <button
               type="button"
               className={`inline-flex items-center gap-1 cursor-pointer ${navLinkClass(
-                pathname.startsWith("/about") || pathname.startsWith("/blog")
+                pathname.startsWith("/about") ||
+                  pathname.startsWith("/blog") ||
+                  pathname.startsWith("/contact")
               )}`}
             >
               <span>Company</span>
@@ -193,18 +195,18 @@ export default function Navbar() {
                     >
                       Blog
                     </Link>
+                    <Link
+                      href="/contact"
+                      onClick={() => setCompanyDropdownOpen(false)}
+                      className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 transition-colors"
+                    >
+                      Contact
+                    </Link>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
-
-          <Link
-            href="/contact"
-            className={navLinkClass(pathname.startsWith("/contact"))}
-          >
-            Contact
-          </Link>
         </div>
 
         {/* Right: Pill CTA ("Let's Talk ↗") + Mobile Circular Menu Button */}
@@ -324,16 +326,15 @@ export default function Navbar() {
                   >
                     Blog
                   </Link>
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileOpenForPath(null)}
+                    className="py-1 text-sm text-white/80 hover:text-white"
+                  >
+                    Contact
+                  </Link>
                 </div>
               </div>
-
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpenForPath(null)}
-                className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
-              >
-                Contact
-              </Link>
 
               <div className="mt-3">
                 <button
