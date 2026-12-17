@@ -266,6 +266,74 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Management Section (4 side-by-side image + designation cards) */}
+        <section
+          id="management"
+          data-shape="network"
+          data-ax="0.50"
+          data-ay="0.50"
+          className="py-14 sm:py-20"
+        >
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
+            <div className="mb-10">
+              <div className="max-w-2xl">
+                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
+                  Management
+                </p>
+                <h2 className="font-display font-bold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[44px] text-white">
+                  Leadership &amp; Management.
+                </h2>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+              {teamMembers.slice(0, 4).map((member) => (
+                <article
+                  key={member.name}
+                  className="group kd-obsidian-card kd-obsidian-card-hover rounded-2xl overflow-hidden flex flex-col"
+                >
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#070204]">
+                    <img
+                      src={member.image}
+                      alt={`${member.name} — ${member.role}`}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#040102] via-[#040102]/25 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-center justify-between gap-2 text-left">
+                      <div className="min-w-0">
+                        <p className="font-display text-base sm:text-lg font-bold text-white leading-tight truncate">
+                          {member.name}
+                        </p>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF8CA4] mt-1">
+                          {member.role}
+                        </p>
+                      </div>
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${member.name} on LinkedIn`}
+                          className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#FF5C7F]/35 bg-[#080204]/75 backdrop-blur-md text-white/85 hover:text-white hover:bg-[#EB0F38] hover:border-[#FF5C7F] hover:scale-105 transition-all duration-200"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                          >
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                          </svg>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 04 — 6 Core Values with Luminous Hover Spotlight & Lit Icon Boxes */}
         <section
           id="values"
@@ -336,74 +404,6 @@ export default function AboutPage() {
                 stronger creative velocity, we build marketing systems that stay
                 fast, resilient, and compounding for years to come.
               </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 06 — Management Section (4 side-by-side image + designation cards) */}
-        <section
-          id="management"
-          data-shape="network"
-          data-ax="0.50"
-          data-ay="0.50"
-          className="py-14 sm:py-20"
-        >
-          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
-            <div className="mb-10">
-              <div className="max-w-2xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
-                  Management
-                </p>
-                <h2 className="font-display font-bold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[44px] text-white">
-                  Leadership &amp; Management.
-                </h2>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-              {teamMembers.slice(0, 4).map((member) => (
-                <article
-                  key={member.name}
-                  className="group kd-obsidian-card kd-obsidian-card-hover rounded-2xl overflow-hidden flex flex-col"
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#070204]">
-                    <img
-                      src={member.image}
-                      alt={`${member.name} — ${member.role}`}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#040102] via-[#040102]/25 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-center justify-between gap-2 text-left">
-                      <div className="min-w-0">
-                        <p className="font-display text-base sm:text-lg font-bold text-white leading-tight truncate">
-                          {member.name}
-                        </p>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF8CA4] mt-1">
-                          {member.role}
-                        </p>
-                      </div>
-                      {member.linkedin && (
-                        <a
-                          href={member.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${member.name} on LinkedIn`}
-                          className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#FF5C7F]/35 bg-[#080204]/75 backdrop-blur-md text-white/85 hover:text-white hover:bg-[#EB0F38] hover:border-[#FF5C7F] hover:scale-105 transition-all duration-200"
-                        >
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                            className="h-4 w-4"
-                            aria-hidden="true"
-                          >
-                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                          </svg>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              ))}
             </div>
           </div>
         </section>
