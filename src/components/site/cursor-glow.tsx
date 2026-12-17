@@ -475,13 +475,13 @@ export default function CursorGlow() {
           homeCursorRef.current.style.opacity = "1";
           homeCursorRef.current.style.transform = `translate3d(${Math.round(pointer.x - 14)}px, ${Math.round(pointer.y - 14)}px, 0) scale(${scale})`;
           homeCursorRef.current.style.boxShadow = pointer.clicking
-            ? "0 0 28px rgba(255, 46, 85, 0.95), 0 0 12px rgba(255, 255, 255, 0.65)"
-            : "0 0 16px rgba(235, 15, 56, 0.5)";
+            ? "0 0 28px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 255, 255, 0.7)"
+            : "0 0 16px rgba(255, 255, 255, 0.45)";
           homeCursorRef.current.style.borderColor = pointer.clicking
-            ? "rgba(255, 255, 255, 0.92)"
+            ? "rgba(255, 255, 255, 1)"
             : pointer.hoveringInteractive
-              ? "rgba(255, 46, 85, 0.95)"
-              : "rgba(255, 46, 85, 0.7)";
+              ? "rgba(255, 255, 255, 0.98)"
+              : "rgba(255, 255, 255, 0.8)";
         } else {
           homeCursorRef.current.style.opacity = "0";
         }
@@ -961,7 +961,7 @@ export default function CursorGlow() {
           <div
             ref={dotRef}
             aria-hidden="true"
-            className="hidden lg:block fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF4D73] shadow-[0_0_10px_#E81C49] pointer-events-none z-[9999] opacity-0 transition-opacity duration-150 will-change-transform"
+            className="hidden lg:block fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)] pointer-events-none z-[9999] opacity-0 transition-opacity duration-150 will-change-transform"
           />
         </>
       )}
@@ -971,7 +971,7 @@ export default function CursorGlow() {
         <div
           ref={homeCursorRef}
           aria-hidden="true"
-          className="hidden lg:flex fixed top-0 left-0 h-7 w-7 rounded-full border border-[#FF2E55]/75 bg-[#070103]/90 backdrop-blur-md items-center justify-center shadow-[0_0_16px_rgba(235,15,56,0.5)] pointer-events-none z-[9999] opacity-0 transition-[opacity,box-shadow,border-color] duration-150 will-change-transform"
+          className="hidden lg:flex fixed top-0 left-0 h-7 w-7 rounded-full border border-white/80 bg-[#070103]/85 backdrop-blur-md items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.45)] pointer-events-none z-[9999] opacity-0 transition-[opacity,box-shadow,border-color] duration-150 will-change-transform"
         >
           <img
             src="/icon.png"
@@ -992,8 +992,8 @@ export default function CursorGlow() {
             style={{ left: r.x, top: r.y }}
             className="absolute pointer-events-none"
           >
-            <span className="block h-7 w-7 rounded-full border border-[#FF2E55]/65 bg-[radial-gradient(circle,rgba(255,46,85,0.22)_0%,transparent_70%)] animate-[kd-water-ripple_800ms_cubic-bezier(0.22,1,0.36,1)_forwards]" />
-            <span className="absolute inset-0 block h-7 w-7 rounded-full border border-white/40 animate-[kd-water-ripple_900ms_cubic-bezier(0.22,1,0.36,1)_120ms_forwards] opacity-0" />
+            <span className="block h-7 w-7 rounded-full border border-white/75 bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,transparent_70%)] animate-[kd-water-ripple_800ms_cubic-bezier(0.22,1,0.36,1)_forwards]" />
+            <span className="absolute inset-0 block h-7 w-7 rounded-full border border-white/45 animate-[kd-water-ripple_900ms_cubic-bezier(0.22,1,0.36,1)_120ms_forwards] opacity-0" />
           </div>
         ))}
       </div>
