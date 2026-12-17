@@ -21,6 +21,7 @@ export default function Navbar() {
     null
   );
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileCompanyOpen, setMobileCompanyOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [companyDropdownOpen, setCompanyDropdownOpen] = useState(false);
   const servicesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -307,33 +308,51 @@ export default function Navbar() {
                 Package
               </Link>
 
-              <div className="border-b border-white/[0.08] py-2 space-y-2">
-                <p className="text-lg font-display font-semibold text-white">
-                  Company
-                </p>
-                <div className="pl-3 flex flex-col gap-1.5">
-                  <Link
-                    href="/about"
-                    onClick={() => setMobileOpenForPath(null)}
-                    className="py-1 text-sm text-white/80 hover:text-white"
-                  >
-                    About Us
-                  </Link>
-                  <Link
-                    href="/blog"
-                    onClick={() => setMobileOpenForPath(null)}
-                    className="py-1 text-sm text-white/80 hover:text-white"
-                  >
-                    Blog
-                  </Link>
-                  <Link
-                    href="/contact"
-                    onClick={() => setMobileOpenForPath(null)}
-                    className="py-1 text-sm text-white/80 hover:text-white"
-                  >
-                    Contact
-                  </Link>
-                </div>
+              <div className="border-b border-white/[0.08] pb-2">
+                <button
+                  type="button"
+                  onClick={() => setMobileCompanyOpen((v) => !v)}
+                  className="w-full py-2 flex items-center justify-between text-lg font-display font-semibold text-white"
+                >
+                  <span>Company</span>
+                  <ChevronDown
+                    className={`h-5 w-5 text-[#EB0F38] transition-transform ${
+                      mobileCompanyOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                <AnimatePresence>
+                  {mobileCompanyOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="overflow-hidden pl-3 pt-1 flex flex-col gap-1.5 pb-2"
+                    >
+                      <Link
+                        href="/about"
+                        onClick={() => setMobileOpenForPath(null)}
+                        className="py-1 text-sm text-white/80 hover:text-white"
+                      >
+                        About Us
+                      </Link>
+                      <Link
+                        href="/blog"
+                        onClick={() => setMobileOpenForPath(null)}
+                        className="py-1 text-sm text-white/80 hover:text-white"
+                      >
+                        Blog
+                      </Link>
+                      <Link
+                        href="/contact"
+                        onClick={() => setMobileOpenForPath(null)}
+                        className="py-1 text-sm text-white/80 hover:text-white"
+                      >
+                        Contact
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               <div className="mt-3">
