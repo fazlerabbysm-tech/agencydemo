@@ -55,8 +55,8 @@ export default function Navbar() {
         aria-label="Main navigation"
         className={`pointer-events-auto mx-auto max-w-[1380px] rounded-full px-4 sm:px-6 h-14 md:h-[66px] flex items-center justify-between gap-4 backdrop-blur-2xl transition-all duration-300 ${
           scrolled || mobileOpen
-            ? "border border-[#FF5C7F]/45 bg-[#0a0205]/92 shadow-[0_18px_54px_rgba(160,10,40,0.28),inset_0_1px_0_rgba(255,255,255,0.22)]"
-            : "border border-[#FF5C7F]/28 bg-[#080204]/72 shadow-[0_14px_45px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.18)]"
+            ? "border border-[#FF5C7F]/55 bg-gradient-to-r from-[#280510]/90 via-[#47091b]/88 to-[#22040d]/90 shadow-[0_18px_54px_rgba(235,15,56,0.28),inset_0_1px_0_rgba(255,255,255,0.24)]"
+            : "border border-[#FF5C7F]/40 bg-gradient-to-r from-[#24040e]/78 via-[#400818]/72 to-[#1d030b]/78 shadow-[0_14px_45px_rgba(180,12,44,0.22),inset_0_1px_0_rgba(255,255,255,0.2)]"
         }`}
       >
         {/* Left: Brand Logo */}
@@ -112,7 +112,7 @@ export default function Navbar() {
                   transition={{ duration: 0.16 }}
                   className="absolute left-0 top-full pt-3 w-max min-w-[260px]"
                 >
-                  <div className="rounded-2xl border border-[#FF5C7F]/30 bg-[#080204]/95 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+                  <div className="rounded-2xl border border-[#FF5C7F]/40 bg-gradient-to-b from-[#2c0511]/95 via-[#1a030a]/96 to-[#110207]/96 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(180,12,44,0.3)]">
                     {serviceMegaMenu.map((group) => (
                       <div key={group.title} className="space-y-1">
                         {group.items.map((item) => (
@@ -180,7 +180,7 @@ export default function Navbar() {
                   transition={{ duration: 0.16 }}
                   className="absolute left-0 top-full pt-3 w-[200px]"
                 >
-                  <div className="rounded-2xl border border-[#FF5C7F]/30 bg-[#080204]/95 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)] space-y-1">
+                  <div className="rounded-2xl border border-[#FF5C7F]/40 bg-gradient-to-b from-[#2c0511]/95 via-[#1a030a]/96 to-[#110207]/96 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(180,12,44,0.3)] space-y-1">
                     <Link
                       href="/about"
                       onClick={() => setCompanyDropdownOpen(false)}
@@ -240,7 +240,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-[1380px] rounded-3xl overflow-hidden bg-[#080204]/95 backdrop-blur-2xl border border-[#FF5C7F]/30 shadow-[0_24px_64px_rgba(0,0,0,0.8)] max-h-[calc(100svh-88px)] overflow-y-auto"
+            className="pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-[1380px] rounded-3xl overflow-hidden bg-gradient-to-b from-[#2c0511]/95 via-[#1a030a]/96 to-[#110207]/96 backdrop-blur-2xl border border-[#FF5C7F]/40 shadow-[0_24px_64px_rgba(180,12,44,0.3)] max-h-[calc(100svh-88px)] overflow-y-auto"
           >
             <div className="px-5 sm:px-6 py-6 flex flex-col gap-3">
               <Link
