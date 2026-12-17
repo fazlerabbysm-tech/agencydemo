@@ -82,7 +82,7 @@ const teamMembers = [
     name: "Derek Goneke",
     role: "Advisor",
     image: "/images/advisor-derek-goneke.png",
-    linkedin: "https://www.linkedin.com/in/derek-goneke-m-b-a-51617a13",
+    linkedin: "https://www.linkedin.com/in/derek-go-9b4981428/",
     bio: "Architects multi-channel Google, Meta, and YouTube acquisition engines backed by weekly creative testing sprints and strict contribution-margin discipline.",
     motto: "Test fast, scale what converts.",
   },
