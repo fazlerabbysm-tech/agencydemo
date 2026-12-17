@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { SERVICE_ROUTES } from "@/lib/service-routes";
+import { INDUSTRY_NODES } from "@/data/industries";
 import { blogPosts } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -22,6 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: r.isPillar ? 0.95 : 0.9,
   }));
 
+  const industryRoutes: MetadataRoute.Sitemap = INDUSTRY_NODES.map((n) => ({
+    url: `${siteConfig.url}/industries/${n.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.82,
+  }));
+
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((b) => ({
     url: `${siteConfig.url}/blog/${b.slug}`,
     lastModified: now,
@@ -29,5 +37,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.78,
   }));
 
-  return [...coreRoutes, ...serviceRoutes, ...blogRoutes];
+  return [...coreRoutes, ...serviceRoutes, ...industryRoutes, ...blogRoutes];
 }
