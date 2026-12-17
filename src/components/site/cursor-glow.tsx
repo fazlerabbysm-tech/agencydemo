@@ -935,12 +935,12 @@ export default function CursorGlow() {
           <div
             ref={ringRef}
             aria-hidden="true"
-            className="hidden lg:block fixed top-0 left-0 h-9 w-9 rounded-full border border-white/45 bg-transparent backdrop-brightness-[1.06] backdrop-contrast-[1.05] pointer-events-none z-[70] opacity-0 transition-[opacity,width,height,border-color] duration-200 will-change-transform"
+            className="hidden lg:block fixed top-0 left-0 h-9 w-9 rounded-full border border-white/45 bg-transparent backdrop-brightness-[1.06] backdrop-contrast-[1.05] pointer-events-none z-[9999] opacity-0 transition-[opacity,width,height,border-color] duration-200 will-change-transform"
           />
           <div
             ref={dotRef}
             aria-hidden="true"
-            className="hidden lg:block fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF4D73] shadow-[0_0_10px_#E81C49] pointer-events-none z-[70] opacity-0 transition-opacity duration-150 will-change-transform"
+            className="hidden lg:block fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF4D73] shadow-[0_0_10px_#E81C49] pointer-events-none z-[9999] opacity-0 transition-opacity duration-150 will-change-transform"
           />
         </>
       )}
@@ -950,7 +950,7 @@ export default function CursorGlow() {
         <div
           ref={homeCursorRef}
           aria-hidden="true"
-          className="hidden lg:flex fixed top-0 left-0 h-7 w-7 rounded-full border border-[#FF2E55]/75 bg-[#070103]/90 backdrop-blur-md items-center justify-center shadow-[0_0_16px_rgba(235,15,56,0.5)] pointer-events-none z-[70] opacity-0 transition-[opacity,box-shadow,border-color] duration-150 will-change-transform"
+          className="hidden lg:flex fixed top-0 left-0 h-7 w-7 rounded-full border border-[#FF2E55]/75 bg-[#070103]/90 backdrop-blur-md items-center justify-center shadow-[0_0_16px_rgba(235,15,56,0.5)] pointer-events-none z-[9999] opacity-0 transition-[opacity,box-shadow,border-color] duration-150 will-change-transform"
         >
           <img
             src="/icon.png"
@@ -963,7 +963,7 @@ export default function CursorGlow() {
       {/* Mobile-only compact water-wave ("dhew") tap ripple across all pages */}
       <div
         aria-hidden="true"
-        className="lg:hidden fixed inset-0 pointer-events-none z-[75] overflow-hidden"
+        className="lg:hidden fixed inset-0 pointer-events-none z-[9999] overflow-hidden"
       >
         {ripples.map((r) => (
           <div
