@@ -72,9 +72,9 @@ const teamMembers = [
     motto: "Clarity beats volume.",
   },
   {
-    name: "Elena Morales",
-    role: "Creative & Brand Director",
-    image: "/images/team-2.webp",
+    name: "SM Awal",
+    role: "Managing Director",
+    image: "/images/md-sm-awal.png",
     bio: "Directs brand identity systems, art direction, and high-converting visual campaigns. Obsessed with crafting unmistakable digital identities that earn instant buyer trust.",
     motto: "Make every pixel earn its keep.",
   },
