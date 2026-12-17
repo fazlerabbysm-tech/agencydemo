@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
-  ArrowUpRight,
   CheckCircle2,
   Droplets,
   Hammer,
@@ -105,14 +103,10 @@ export default function IndustriesTradesGrid({
               {trade.headline}
             </p>
 
-            {/* Reveal Details on Hover (Desktop) or Tap (Mobile) */}
+            {/* Reveal Bullet Points on Hover (Desktop) or Tap (Mobile) */}
             {isOpen && (
-              <div className="mt-5 pt-5 border-t border-white/12 space-y-4">
-                <p className="text-sm text-white/75 leading-relaxed">
-                  {trade.desc}
-                </p>
-
-                <ul className="space-y-2">
+              <div className="mt-5 pt-5 border-t border-white/12">
+                <ul className="space-y-2.5">
                   {trade.points.map((pt) => (
                     <li
                       key={pt}
@@ -123,17 +117,6 @@ export default function IndustriesTradesGrid({
                     </li>
                   ))}
                 </ul>
-
-                <div className="pt-1">
-                  <Link
-                    href="/packages"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#FF8CA4] hover:text-white transition-colors"
-                  >
-                    <span>See {trade.shortLabel} Growth Plans</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
               </div>
             )}
           </article>
