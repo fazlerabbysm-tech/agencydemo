@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   ChevronRight,
   MapPin,
   PhoneCall,
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import FinalCTA from "@/components/site/final-cta";
+import IndustriesTradesGrid from "@/components/site/industries-trades-grid";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
@@ -247,70 +247,21 @@ export default function IndustriesPage() {
       {/* 5 Core Trade Industries */}
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
-          <div className="max-w-2xl mb-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
-              Core Contractor Trades
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FF4D73] mb-3">
+                Core Contractor Trades
+              </p>
+              <h2 className="font-display font-bold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[44px] text-white leading-tight">
+                Industries we help grow every month.
+              </h2>
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
+              Hover or tap a trade for details
             </p>
-            <h2 className="font-display font-bold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[44px] text-white leading-tight">
-              Industries we help grow every month.
-            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CORE_TRADES.map((trade) => (
-              <article
-                key={trade.slug}
-                className="group kd-obsidian-card kd-obsidian-card-hover rounded-3xl overflow-hidden flex flex-col"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#070204]">
-                  <img
-                    src={trade.image}
-                    alt={`${trade.name} — Katella Digital`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080204] via-[#080204]/30 to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full border border-[#FF5C7F]/45 bg-[#080204]/80 backdrop-blur-md px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8CA4]">
-                    {trade.shortLabel}
-                  </span>
-                </div>
-
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
-                  <div className="space-y-3">
-                    <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
-                      {trade.name}
-                    </h3>
-                    <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#FF8CA4]">
-                      {trade.headline}
-                    </p>
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      {trade.desc}
-                    </p>
-                    <ul className="space-y-2 pt-2">
-                      {trade.points.map((pt) => (
-                        <li
-                          key={pt}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-white/80"
-                        >
-                          <CheckCircle2 className="h-4 w-4 text-[#FF4D73] shrink-0 mt-0.5" />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link
-                    href="/packages"
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#FF8CA4] hover:text-white transition-colors pt-2"
-                  >
-                    <span>See {trade.shortLabel} Growth Plans</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <IndustriesTradesGrid trades={CORE_TRADES} />
         </div>
       </section>
 
