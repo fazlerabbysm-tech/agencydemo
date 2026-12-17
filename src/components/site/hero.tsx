@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight, LayoutGrid, Zap } from "lucide-react";
 
 const trustedBrands = [
@@ -26,13 +25,8 @@ export default function Hero() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column — Editorial Headline, CTAs & 3 Metrics */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-6"
-          >
+          {/* Left Column — Editorial Headline, CTAs */}
+          <div className="lg:col-span-6 space-y-6">
             {/* 3-Line Bold Display Headline */}
             <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-[42px] sm:text-6xl lg:text-[66px] text-white">
               Websites &amp; SEO
@@ -70,15 +64,10 @@ export default function Hero() {
                 <ArrowUpRight className="h-4 w-4 text-white/65 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </Link>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column — Glowing Circle + Interactive Laptop Showcase + Floating Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:block lg:col-span-6 relative py-6"
-          >
+          <div className="hidden lg:block lg:col-span-6 relative py-6">
             {/* Large Deep Crimson Circle Backdrop */}
             <div
               aria-hidden="true"
@@ -154,6 +143,8 @@ export default function Hero() {
                       <img
                         src="/images/hero-remodeling-bg.jpg"
                         alt="Remodeling contractor digital showcase"
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     </div>
@@ -208,7 +199,7 @@ export default function Hero() {
                 />
               </svg>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Inline Moving Trusted By Growing Brands Marquee */}

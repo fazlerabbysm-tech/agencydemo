@@ -238,10 +238,8 @@ export default function Footer({ className = "" }: { className?: string }) {
 
       {/* Full-Width Brand Wordmark — each character pops on hover */}
       <div className="relative w-full px-2 sm:px-4 pt-6 sm:pt-8 pb-4 sm:pb-6 text-center select-none overflow-visible">
-        <p
-          aria-label={`${siteConfig.name}.`}
-          className="font-display font-extrabold tracking-[-0.045em] leading-[1.3] whitespace-nowrap text-[11.8vw]"
-        >
+        <p className="font-display font-extrabold tracking-[-0.045em] leading-[1.3] whitespace-nowrap text-[11.8vw]">
+          <span className="sr-only">{siteConfig.name}.</span>
           {"Katella Digital".split("").map((char, i) =>
             char === " " ? (
               <span key={i} aria-hidden="true" className="inline-block w-[0.22em]" />
