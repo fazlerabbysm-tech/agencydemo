@@ -79,9 +79,9 @@ const teamMembers = [
     motto: "Make every pixel earn its keep.",
   },
   {
-    name: "Marcus Vance",
-    role: "Head of Performance & Paid Media",
-    image: "/images/team-3.webp",
+    name: "Derek Goneke",
+    role: "Advisor",
+    image: "/images/advisor-derek-goneke.png",
     bio: "Architects multi-channel Google, Meta, and YouTube acquisition engines backed by weekly creative testing sprints and strict contribution-margin discipline.",
     motto: "Test fast, scale what converts.",
   },
