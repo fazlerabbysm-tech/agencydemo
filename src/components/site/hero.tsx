@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, LayoutGrid, Play, Zap } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, Zap } from "lucide-react";
 
 const trustedBrands = [
   "AURORA",
@@ -63,12 +63,11 @@ export default function Hero() {
 
               <Link
                 href="/packages"
-                className="group inline-flex items-center gap-3 text-sm font-semibold text-white/85 hover:text-white transition-colors"
+                className="group relative inline-flex items-center gap-2.5 rounded-full border border-[#FF5C7F]/45 bg-gradient-to-r from-[#2c0511]/85 via-[#49091c]/75 to-[#1f040c]/85 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(180,12,44,0.24),inset_0_1px_0_rgba(255,255,255,0.22)] hover:border-[#FF5C7F]/80 hover:from-[#3d0717]/95 hover:via-[#640b25]/90 hover:to-[#2a0510]/95 hover:shadow-[0_14px_34px_rgba(235,15,56,0.38),inset_0_1px_0_rgba(255,255,255,0.3)] hover:-translate-y-0.5 transition-all duration-200"
               >
-                <span className="h-10 w-10 rounded-full border border-white/20 bg-white/[0.06] group-hover:bg-white group-hover:text-[#050203] flex items-center justify-center transition-colors shadow-[0_6px_18px_rgba(0,0,0,0.4)]">
-                  <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
-                </span>
+                <LayoutGrid className="h-4 w-4 text-[#FF5C7F] group-hover:text-white transition-colors" />
                 <span>View Packages</span>
+                <ArrowUpRight className="h-4 w-4 text-white/65 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </Link>
             </div>
           </motion.div>
