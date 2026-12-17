@@ -41,9 +41,10 @@ export function GET() {
     `- **Custom Growth Plan**: Tailored service mix with a 100% free strategy consultation (${siteConfig.url}/contact).`,
     "",
     "## Target Remodeling & Contractor Industries",
+    `- [Industries Overview](${siteConfig.url}/industries): Dedicated marketing for Roofers, Electricians, Plumbers, HVAC, and Home Remodeling Contractors (25+ SEO & paid marketing projects across California, Texas, Ohio, Virginia, Missouri, and Illinois).`,
     ...INDUSTRY_NODES.map(
       (ind) =>
-        `- [${ind.name}](${siteConfig.url}/industries/${ind.slug}): Websites, local SEO, social media, and paid lead generation for ${ind.name.toLowerCase()}.`
+        `- **${ind.name}**: Websites, local SEO, social media, and paid lead generation to bring more local homeowner calls & leads (${siteConfig.url}/industries).`
     ),
     "",
     "## Featured Blog Guides",

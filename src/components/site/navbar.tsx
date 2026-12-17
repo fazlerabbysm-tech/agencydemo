@@ -148,6 +148,13 @@ export default function Navbar() {
             Package
           </Link>
 
+          <Link
+            href="/industries"
+            className={navLinkClass(pathname.startsWith("/industries"))}
+          >
+            Industry
+          </Link>
+
           {/* Company Dropdown */}
           <div
             className="relative"
@@ -306,6 +313,14 @@ export default function Navbar() {
                 className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
               >
                 Package
+              </Link>
+
+              <Link
+                href="/industries"
+                onClick={() => setMobileOpenForPath(null)}
+                className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
+              >
+                Industry
               </Link>
 
               <div className="border-b border-white/[0.08] pb-2">

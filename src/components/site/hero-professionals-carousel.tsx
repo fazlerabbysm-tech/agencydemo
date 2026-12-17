@@ -47,8 +47,15 @@ const PROFESSIONALS: TradeProfessional[] = [
 export default function HeroProfessionalsCarousel() {
   const [angleOffset, setAngleOffset] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const targetOffsetRef = useRef<number | null>(null);
   const angleRef = useRef(0);
+  const dragRef = useRef<{
+    active: boolean;
+    startX: number;
+    startAngle: number;
+    moved: boolean;
+  }>({ active: false, startX: 0, startAngle: 0, moved: false });
 
   useEffect(() => {
     let rafId = 0;
@@ -58,7 +65,9 @@ export default function HeroProfessionalsCarousel() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      if (targetOffsetRef.current !== null) {
+      if (dragRef.current.active) {
+        // Controlled directly by pointer drag
+      } else if (targetOffsetRef.current !== null) {
         const diff = targetOffsetRef.current - angleRef.current;
         if (Math.abs(diff) < 0.002) {
           angleRef.current = targetOffsetRef.current;
@@ -68,7 +77,7 @@ export default function HeroProfessionalsCarousel() {
         }
         setAngleOffset(angleRef.current);
       } else if (!paused) {
-        // Slow, smooth continuous rotation (~14 seconds per full loop)
+        // Slow, smooth continuous rotation (~16 seconds per full loop)
         angleRef.current += dt * ((Math.PI * 2) / 16);
         setAngleOffset(angleRef.current);
       }
@@ -79,6 +88,46 @@ export default function HeroProfessionalsCarousel() {
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
   }, [paused]);
+
+  useEffect(() => {
+    const onPointerMove = (e: PointerEvent) => {
+      if (!dragRef.current.active) return;
+      const dx = e.clientX - dragRef.current.startX;
+      if (Math.abs(dx) > 5) {
+        dragRef.current.moved = true;
+      }
+      // Dragging left/right rotates the 3D orbit smoothly
+      const nextAngle = dragRef.current.startAngle - dx * 0.0085;
+      angleRef.current = nextAngle;
+      setAngleOffset(nextAngle);
+    };
+
+    const onPointerUp = () => {
+      if (!dragRef.current.active) return;
+      dragRef.current.active = false;
+      setIsDragging(false);
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerUp, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+    };
+  }, []);
+
+  const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    targetOffsetRef.current = null;
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startAngle: angleRef.current,
+      moved: false,
+    };
+    setIsDragging(true);
+  };
 
   const total = PROFESSIONALS.length;
   const stepAngle = (Math.PI * 2) / total;
@@ -116,8 +165,13 @@ export default function HeroProfessionalsCarousel() {
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(235,15,56,0.34)_0%,rgba(130,8,30,0.16)_48%,transparent_72%)] blur-2xl"
       />
 
-      {/* 3D Depth Orbit Stage */}
-      <div className="relative w-full h-[430px] xl:h-[470px] flex items-center justify-center overflow-visible">
+      {/* 3D Depth Orbit Stage — Drag with mouse to rotate */}
+      <div
+        onPointerDown={handleStagePointerDown}
+        className={`relative w-full h-[430px] xl:h-[470px] flex items-center justify-center overflow-visible touch-pan-y ${
+          isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
+      >
         {PROFESSIONALS.map((pro, idx) => {
           const theta = idx * stepAngle - angleOffset;
           const sinT = Math.sin(theta);
@@ -145,15 +199,20 @@ export default function HeroProfessionalsCarousel() {
             >
               {isFront ? (
                 <Link
-                  href={`/industries/${pro.slug}`}
+                  href="/industries"
+                  draggable={false}
+                  onClick={(e) => {
+                    if (dragRef.current.moved) e.preventDefault();
+                  }}
                   className="group relative block w-[235px] xl:w-[260px] aspect-[3/4] rounded-3xl overflow-hidden border border-[#FF5C7F]/55 bg-[#070204] shadow-[0_28px_70px_rgba(0,0,0,0.85),0_0_45px_rgba(235,15,56,0.32)] transition-[border-color,box-shadow] duration-300 hover:border-[#FF8CA4]"
                 >
                   <img
                     src={pro.image}
                     alt={`${pro.role} — Katella Digital`}
+                    draggable={false}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-top pointer-events-none"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040102] via-transparent to-transparent opacity-90" />
                   <div className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between gap-2">
@@ -173,16 +232,19 @@ export default function HeroProfessionalsCarousel() {
               ) : (
                 <button
                   type="button"
-                  onClick={() => focusIndex(idx)}
+                  onClick={() => {
+                    if (!dragRef.current.moved) focusIndex(idx);
+                  }}
                   aria-label={`Focus ${pro.name}`}
                   className="block w-[235px] xl:w-[260px] aspect-[3/4] rounded-3xl overflow-hidden border border-white/15 bg-[#070204] shadow-[0_20px_50px_rgba(0,0,0,0.7)] cursor-pointer"
                 >
                   <img
                     src={pro.image}
                     alt={pro.role}
+                    draggable={false}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-top pointer-events-none"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040102]/90 via-transparent to-transparent" />
                 </button>
