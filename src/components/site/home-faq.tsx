@@ -1,8 +1,8 @@
 "use client";
 
-import ContactFaq, { type ContactFaqItem } from "@/components/site/contact-faq";
+import EditorialFaq, { type EditorialFaqItem } from "@/components/site/editorial-faq";
 
-const homeFaqs: ContactFaqItem[] = [
+const homeFaqs: EditorialFaqItem[] = [
   {
     q: "Which home remodeling & trade contractors do you work with?",
     a: "We specialize in roofers, plumbers, electricians, HVAC teams, kitchen & bath remodelers, and general contractors — helping local trades turn online searches into booked estimates.",
@@ -31,24 +31,11 @@ const homeFaqs: ContactFaqItem[] = [
 
 export default function HomeFaq() {
   return (
-    <section id="faq" className="py-10 sm:py-12 lg:py-14">
-      <div className="mx-auto max-w-[1060px] px-5 sm:px-8 md:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-          <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
-            <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
-            Common Questions
-          </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl lg:text-[48px] text-white">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-sm sm:text-base text-white/65 mt-3">
-            Clear answers about our contractor services, $1,000/mo Pilot, and
-            how we help remodeling &amp; trade businesses grow.
-          </p>
-        </div>
-
-        <ContactFaq faqs={homeFaqs} />
-      </div>
-    </section>
+    <EditorialFaq
+      id="faq"
+      eyebrow="( 05 ) — QUESTIONS"
+      rightNote="STILL CURIOUS? REACH OUT ANYTIME."
+      faqs={homeFaqs}
+    />
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -19,6 +18,7 @@ import {
   PACKAGE_COMPARISON_ROWS,
   type GrowthPackage,
 } from "@/data/packages";
+import EditorialFaq from "@/components/site/editorial-faq";
 
 const PILOT_STEPS = [
   {
@@ -100,8 +100,6 @@ function ComparisonCell({
 }
 
 export default function PackagesPageClient() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
   const openModalWithService = (service: string) => {
     window.dispatchEvent(
       new CustomEvent("open-contact-modal", { detail: { service } })
@@ -420,54 +418,15 @@ export default function PackagesPageClient() {
               </button>
             </div>
           </div>
-
-          {/* 03B — Package FAQs */}
-          <div className="mt-16 md:mt-20 max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#FF2E55]">
-                Common Questions
-              </span>
-              <h2 className="mt-2 font-display font-bold text-2xl sm:text-3xl text-white">
-                Package &amp; Pilot FAQs
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {PACKAGE_FAQS.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={faq.q}
-                    className="kd-obsidian-card rounded-2xl overflow-hidden"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
-                    >
-                      <span className="font-display font-semibold text-sm sm:text-base text-white">
-                        {faq.q}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#FF2E55] transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="px-5 sm:px-6 pb-4 text-sm text-white/70 leading-relaxed border-t border-white/[0.08] pt-3">
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
         </div>
       </section>
+
+      {/* 03B — Package FAQs */}
+      <EditorialFaq
+        eyebrow="( FAQ ) — PACKAGE QUESTIONS"
+        rightNote="STILL CURIOUS? REACH OUT ANYTIME."
+        faqs={PACKAGE_FAQS}
+      />
     </div>
   );
 }

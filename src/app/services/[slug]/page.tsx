@@ -6,11 +6,11 @@ import {
   ArrowUpRight,
   Calendar,
   Check,
-  ChevronDown,
   ChevronRight,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import FinalCTA from "@/components/site/final-cta";
+import EditorialFaq from "@/components/site/editorial-faq";
 import {
   CORE_SERVICES,
   getCoreServiceBySlug,
@@ -281,38 +281,12 @@ export default async function CoreServiceDetailPage({
           </div>
         </section>
 
-        {/* FAQ Accordion (Centered) */}
-        <section className="py-10 sm:py-12">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-            <div className="max-w-3xl mx-auto space-y-4">
-              <div className="text-center space-y-2 pb-4">
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF2E55]">
-                  Common Questions
-                </p>
-                <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-                  Frequently Asked Questions
-                </h2>
-              </div>
-
-              <div className="space-y-3">
-                {service.faqs.map((item) => (
-                  <details
-                    key={item.q}
-                    className="group kd-brand-glass rounded-2xl p-5 sm:p-6 cursor-pointer transition-all hover:border-[#FF5C7F]/50"
-                  >
-                    <summary className="flex items-center justify-between gap-4 font-display font-semibold text-base text-white list-none">
-                      <span>{item.q}</span>
-                      <ChevronDown className="h-4 w-4 text-[#FF5C7F] shrink-0 transition-transform group-open:rotate-180" />
-                    </summary>
-                    <p className="text-sm text-white/75 leading-relaxed pt-3 mt-3 border-t border-white/15">
-                      {item.a}
-                    </p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* FAQ Accordion */}
+        <EditorialFaq
+          eyebrow="( FAQ ) — SERVICE QUESTIONS"
+          rightNote="STILL CURIOUS? REACH OUT ANYTIME."
+          faqs={service.faqs}
+        />
 
         {/* Other Core Services (With Images + Brand Glass) */}
         <section className="py-8 sm:py-10">

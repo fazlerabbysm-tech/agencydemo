@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import InlineContactForm from "@/components/site/inline-contact-form";
+import EditorialFaq from "@/components/site/editorial-faq";
 import { blogPosts } from "@/data/blog";
 import { SERVICE_ROUTES } from "@/lib/service-routes";
 import {
@@ -322,34 +323,12 @@ export default async function BlogDetailPage({
 
               {/* Article FAQ Section */}
               {post.faqs.length > 0 && (
-                <div
+                <EditorialFaq
                   id="article-faqs"
-                  className="scroll-mt-28 pt-8 border-t border-white/10 space-y-5"
-                >
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D73]">
-                      Quick Answers
-                    </p>
-                    <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight mt-1.5">
-                      Frequently Asked Questions
-                    </h2>
-                  </div>
-                  <div className="space-y-3.5">
-                    {post.faqs.map((faq) => (
-                      <div
-                        key={faq.q}
-                        className="kd-glass-tile rounded-2xl p-5 sm:p-6 space-y-2"
-                      >
-                        <h3 className="font-display font-bold text-base sm:text-lg text-white leading-snug">
-                          {faq.q}
-                        </h3>
-                        <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                          {faq.a}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                  eyebrow="( FAQ ) — QUICK ANSWERS"
+                  faqs={post.faqs}
+                  compact
+                />
               )}
 
               {/* Bidirectional SEO Silo Internal Links to Related Services */}
