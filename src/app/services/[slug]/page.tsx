@@ -175,10 +175,10 @@ export default async function CoreServiceDetailPage({
               </div>
 
               <div className="lg:col-span-5">
-                <div className="kd-obsidian-card rounded-3xl overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="kd-brand-glass rounded-3xl overflow-hidden p-1.5 shadow-[0_24px_70px_rgba(150,8,36,0.28)]">
+                  <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden">
                     <ServiceDetailHeroMedia service={service} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050102] via-transparent to-transparent opacity-75" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#160206]/80 via-transparent to-transparent" />
                   </div>
                 </div>
               </div>
@@ -193,12 +193,16 @@ export default async function CoreServiceDetailPage({
               {service.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-6 sm:p-7"
+                  className="kd-brand-glass kd-obsidian-card-hover relative rounded-2xl p-6 sm:p-7"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-[#FF2E55]/80 via-[#FF8CA4]/40 to-transparent"
+                  />
                   <p className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
                     {m.value}
                   </p>
-                  <p className="text-xs sm:text-sm text-white/65 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-white/75 mt-2 leading-relaxed">
                     {m.label}
                   </p>
                 </div>
@@ -223,17 +227,17 @@ export default async function CoreServiceDetailPage({
               {service.deliverables.map((del) => (
                 <div
                   key={del.title}
-                  className="kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-6 sm:p-7"
+                  className="kd-brand-glass kd-obsidian-card-hover rounded-2xl p-6 sm:p-7"
                 >
-                  <div className="flex items-start gap-3">
-                    <span className="mt-1 h-5 w-5 shrink-0 rounded-full bg-[#EB0F38]/20 border border-[#FF2E55]/45 flex items-center justify-center text-[#FF2E55]">
-                      <Check className="h-3 w-3 stroke-[3]" />
+                  <div className="flex items-start gap-3.5">
+                    <span className="mt-0.5 h-6 w-6 shrink-0 rounded-full bg-[#EB0F38]/25 border border-[#FF5C7F]/60 flex items-center justify-center text-white shadow-[0_0_14px_rgba(235,15,56,0.35)]">
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
                     </span>
                     <div>
                       <h3 className="font-display font-bold text-lg text-white">
                         {del.title}
                       </h3>
-                      <p className="text-sm text-white/68 leading-relaxed mt-1.5">
+                      <p className="text-sm text-white/75 leading-relaxed mt-1.5">
                         {del.desc}
                       </p>
                     </div>
@@ -260,15 +264,15 @@ export default async function CoreServiceDetailPage({
               {service.process.map((st) => (
                 <div
                   key={st.step}
-                  className="kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-6 space-y-3"
+                  className="kd-brand-glass kd-obsidian-card-hover rounded-2xl p-6 space-y-3"
                 >
-                  <span className="font-mono text-xs font-bold text-[#FF2E55]">
-                    {st.step}
+                  <span className="inline-flex items-center rounded-full border border-[#FF5C7F]/40 bg-[#EB0F38]/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#FF8CA4]">
+                    STEP {st.step}
                   </span>
                   <h3 className="font-display font-bold text-lg text-white">
                     {st.title}
                   </h3>
-                  <p className="text-sm text-white/65 leading-relaxed">
+                  <p className="text-sm text-white/72 leading-relaxed">
                     {st.desc}
                   </p>
                 </div>
@@ -294,13 +298,13 @@ export default async function CoreServiceDetailPage({
                 {service.faqs.map((item) => (
                   <details
                     key={item.q}
-                    className="group kd-obsidian-card rounded-2xl p-5 sm:p-6 cursor-pointer"
+                    className="group kd-brand-glass rounded-2xl p-5 sm:p-6 cursor-pointer transition-all hover:border-[#FF5C7F]/50"
                   >
                     <summary className="flex items-center justify-between gap-4 font-display font-semibold text-base text-white list-none">
                       <span>{item.q}</span>
-                      <ChevronDown className="h-4 w-4 text-[#FF2E55] shrink-0 transition-transform group-open:rotate-180" />
+                      <ChevronDown className="h-4 w-4 text-[#FF5C7F] shrink-0 transition-transform group-open:rotate-180" />
                     </summary>
-                    <p className="text-sm text-white/70 leading-relaxed pt-3 mt-3 border-t border-white/10">
+                    <p className="text-sm text-white/75 leading-relaxed pt-3 mt-3 border-t border-white/15">
                       {item.a}
                     </p>
                   </details>
@@ -310,16 +314,16 @@ export default async function CoreServiceDetailPage({
           </div>
         </section>
 
-        {/* Other Core Services */}
+        {/* Other Core Services (With Images + Brand Glass) */}
         <section className="py-8 sm:py-10">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
             <div className="flex items-center justify-between gap-4 mb-6">
-              <h2 className="font-display font-bold text-2xl text-white">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
                 Explore Our Other Core Services
               </h2>
               <Link
                 href="/packages"
-                className="text-xs font-mono uppercase tracking-[0.16em] text-[#FF2E55] hover:text-white transition-colors"
+                className="text-xs font-mono uppercase tracking-[0.16em] text-[#FF5C7F] hover:text-white transition-colors shrink-0"
               >
                 See All Packages →
               </Link>
@@ -329,21 +333,28 @@ export default async function CoreServiceDetailPage({
                 <Link
                   key={other.slug}
                   href={other.path}
-                  className="group kd-obsidian-card kd-obsidian-card-hover rounded-2xl p-6 flex flex-col justify-between gap-4"
+                  className="group kd-brand-glass kd-obsidian-card-hover rounded-3xl overflow-hidden flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-mono text-xs text-[#FF2E55]">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#120206]">
+                      <ServiceDetailHeroMedia service={other} />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#190309] via-transparent to-black/25" />
+                      <span className="absolute top-3.5 left-3.5 rounded-full border border-white/20 bg-[#050102]/75 backdrop-blur-md px-2.5 py-0.5 font-mono text-[10px] text-[#FF8CA4]">
                         {other.no}
                       </span>
-                      <ArrowUpRight className="h-4 w-4 text-white/45 group-hover:text-white transition-colors" />
+                      <span className="absolute top-3.5 right-3.5 h-8 w-8 rounded-full bg-white/15 group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
                     </div>
-                    <h3 className="font-display font-bold text-lg text-white group-hover:text-[#FF2E55] transition-colors">
-                      {other.name}
-                    </h3>
-                    <p className="text-xs text-white/65 leading-relaxed mt-2 line-clamp-2">
-                      {other.shortDesc}
-                    </p>
+
+                    <div className="p-5 sm:p-6">
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-white group-hover:text-[#FF8CA4] transition-colors">
+                        {other.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-white/70 leading-relaxed mt-2 line-clamp-2">
+                        {other.shortDesc}
+                      </p>
+                    </div>
                   </div>
                 </Link>
               ))}

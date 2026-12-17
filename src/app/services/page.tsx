@@ -78,7 +78,7 @@ export default function ServicesHubPage() {
                 <Link
                   key={svc.slug}
                   href={svc.path}
-                  className="group kd-obsidian-card kd-obsidian-card-hover rounded-3xl overflow-hidden flex flex-col justify-between"
+                  className="group kd-brand-glass kd-obsidian-card-hover rounded-3xl overflow-hidden flex flex-col justify-between"
                 >
                   <div>
                     <div className="relative aspect-[16/9] overflow-hidden bg-[#050102]">
