@@ -67,6 +67,7 @@ const teamMembers = [
     name: "MD. Fazle Rabby",
     role: "Founder",
     image: "/images/founder-fazz.png",
+    linkedin: "https://www.linkedin.com/in/fazle-rabby-dm",
     bio: "Leads client growth architecture and revenue alignment across paid search, SEO, and conversion funnels. Relentless about turning complex market data into decisive action.",
     motto: "Clarity beats volume.",
   },
@@ -74,6 +75,7 @@ const teamMembers = [
     name: "Elena Morales",
     role: "Creative & Brand Director",
     image: "/images/team-2.webp",
+    linkedin: "https://www.linkedin.com/in/fazle-rabby-dm",
     bio: "Directs brand identity systems, art direction, and high-converting visual campaigns. Obsessed with crafting unmistakable digital identities that earn instant buyer trust.",
     motto: "Make every pixel earn its keep.",
   },
@@ -81,6 +83,7 @@ const teamMembers = [
     name: "Marcus Vance",
     role: "Head of Performance & Paid Media",
     image: "/images/team-3.webp",
+    linkedin: "https://www.linkedin.com/in/fazle-rabby-dm",
     bio: "Architects multi-channel Google, Meta, and YouTube acquisition engines backed by weekly creative testing sprints and strict contribution-margin discipline.",
     motto: "Test fast, scale what converts.",
   },
@@ -88,6 +91,7 @@ const teamMembers = [
     name: "Claire Bennett",
     role: "Director of SEO & AI Search (GEO)",
     image: "/images/team-4.webp",
+    linkedin: "https://www.linkedin.com/in/fazle-rabby-dm",
     bio: "Spearheads technical SEO, Local Map Pack dominance, and Generative Engine Optimization so ambitious brands are cited across Google, ChatGPT, and Perplexity.",
     motto: "Own the answer, not just the click.",
   },
@@ -95,6 +99,7 @@ const teamMembers = [
     name: "Devon Brooks",
     role: "Lead Web & Conversion Engineer",
     image: "/images/team-5.webp",
+    linkedin: "https://www.linkedin.com/in/fazle-rabby-dm",
     bio: "Builds sub-second static Next.js websites, interactive funnels, and CRM integrations engineered for 98+ Core Web Vitals and frictionless lead capture.",
     motto: "Speed is a conversion feature.",
   },
@@ -102,6 +107,7 @@ const teamMembers = [
     name: "Hannah Kim",
     role: "Social Strategy & Client Partnerships",
     image: "/images/team-6.webp",
+    linkedin: "https://www.linkedin.com/in/fazle-rabby-dm",
     bio: "Guides brand storytelling, short-form content engines, and executive communication — keeping every client sprint transparent, calm, and ahead of schedule.",
     motto: "Show up sharp, deliver early.",
   },
@@ -376,6 +382,22 @@ export default function AboutPage() {
                       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#040102] via-[#040102]/25 to-transparent" />
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${member.name} on LinkedIn`}
+                      className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#FF5C7F]/35 bg-[#080204]/75 backdrop-blur-md text-white/85 hover:text-white hover:bg-[#EB0F38] hover:border-[#FF5C7F] hover:scale-105 transition-all duration-200"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="h-4 w-4"
+                        aria-hidden="true"
+                      >
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                      </svg>
+                    </a>
                     <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-center">
                       <p className="font-display text-base sm:text-lg font-bold text-white leading-tight">
                         {member.name}
