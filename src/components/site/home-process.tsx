@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { BarChart3, Layers, Lightbulb, Search } from "lucide-react";
 
@@ -27,6 +28,17 @@ const steps = [
 ];
 
 export default function HomeProcess() {
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, 1800);
+    return () => clearInterval(interval);
+  }, []);
+
+  const progressPct = (activeStep / (steps.length - 1)) * 100;
+
   return (
     <section
       id="process"
@@ -49,34 +61,83 @@ export default function HomeProcess() {
 
         {/* 4 Large Connected Glowing Circular Icon Nodes */}
         <div className="relative">
-          {/* Connecting Crimson Hairline */}
+          {/* Base Connecting Line */}
           <div
             aria-hidden="true"
-            className="absolute top-8 sm:top-11 lg:top-12 left-[12.5%] right-[12.5%] h-[2px] bg-gradient-to-r from-[#D61B44]/40 via-[#FF5C7F]/75 to-[#D61B44]/40"
-          />
+            className="absolute top-8 sm:top-11 lg:top-12 left-[12.5%] right-[12.5%] h-[2px] bg-white/15"
+          >
+            {/* Active Crimson Progress Beam */}
+            <motion.div
+              animate={{ width: `${progressPct}%` }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full bg-gradient-to-r from-[#D61B44] via-[#FF2E55] to-[#FF8CA4] shadow-[0_0_12px_rgba(255,46,85,0.75)]"
+            />
+
+            {/* Moving Glowing Orb traveling Left -> Right */}
+            <motion.span
+              animate={{ left: `${progressPct}%` }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_16px_4px_rgba(255,46,85,0.95),0_0_34px_8px_rgba(235,15,56,0.75)]"
+            />
+          </div>
 
           <div className="relative z-10 grid grid-cols-4 gap-3 sm:gap-8">
             {steps.map((step, idx) => {
               const Icon = step.icon;
+              const isActive = idx === activeStep;
               return (
-                <motion.div
+                <div
                   key={step.title}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.4, delay: idx * 0.07 }}
-                  className="flex flex-col items-center text-center"
+                  onMouseEnter={() => setActiveStep(idx)}
+                  onClick={() => setActiveStep(idx)}
+                  className="flex flex-col items-center text-center cursor-pointer"
                 >
-                  <div className="h-16 w-16 sm:h-22 sm:w-22 lg:h-24 lg:w-24 rounded-full bg-gradient-to-b from-[#6b0d22] via-[#2b050f] to-[#0a0205] border border-[#FF5C7F]/65 flex items-center justify-center text-white shadow-[0_0_32px_rgba(214,27,68,0.4)]">
-                    <Icon className="h-6 w-6 sm:h-8 sm:w-8 lg:h-9 lg:w-9" />
-                  </div>
-                  <p className="font-display font-bold text-sm sm:text-xl lg:text-2xl text-white mt-4">
-                    {step.title}
-                  </p>
-                  <p className="font-mono text-[11px] sm:text-sm text-white/60 mt-1">
-                    {step.sub}
-                  </p>
-                </motion.div>
+                  <motion.div
+                    animate={{
+                      scale: isActive ? 1.14 : 1,
+                    }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className={`relative h-16 w-16 sm:h-22 sm:w-22 lg:h-24 lg:w-24 rounded-full flex items-center justify-center text-white transition-all duration-500 ${
+                      isActive
+                        ? "bg-gradient-to-b from-[#a81133] via-[#4a0819] to-[#120308] border-2 border-[#FF8CA4] shadow-[0_0_48px_rgba(235,15,56,0.75),inset_0_0_18px_rgba(255,92,127,0.35)]"
+                        : "bg-gradient-to-b from-[#6b0d22] via-[#2b050f] to-[#0a0205] border border-[#FF5C7F]/45 shadow-[0_0_24px_rgba(214,27,68,0.28)] opacity-80"
+                    }`}
+                  >
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -inset-2 rounded-full border border-[#FF2E55]/45 animate-ping [animation-duration:1.8s]"
+                      />
+                    )}
+                    <motion.div
+                      animate={{ scale: isActive ? 1.22 : 1 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <Icon className="h-6 w-6 sm:h-8 sm:w-8 lg:h-9 lg:w-9" />
+                    </motion.div>
+                  </motion.div>
+
+                  <motion.div
+                    animate={{ scale: isActive ? 1.12 : 1 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="mt-4 origin-top"
+                  >
+                    <p
+                      className={`font-display font-bold text-sm sm:text-xl lg:text-2xl transition-colors duration-300 ${
+                        isActive ? "text-white" : "text-white/75"
+                      }`}
+                    >
+                      {step.title}
+                    </p>
+                    <p
+                      className={`font-mono text-[11px] sm:text-sm mt-1 transition-colors duration-300 ${
+                        isActive ? "text-[#FF8CA4]" : "text-white/50"
+                      }`}
+                    >
+                      {step.sub}
+                    </p>
+                  </motion.div>
+                </div>
               );
             })}
           </div>
