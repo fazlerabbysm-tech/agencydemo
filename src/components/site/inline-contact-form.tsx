@@ -431,7 +431,7 @@ export default function InlineContactForm({
               </div>
             </div>
 
-            <div ref={turnstileRef} className="min-h-[20px]" />
+            <div ref={turnstileRef} className="min-h-[20px] max-w-full overflow-x-auto" />
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
               <div

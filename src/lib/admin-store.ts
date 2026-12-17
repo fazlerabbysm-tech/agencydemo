@@ -63,18 +63,18 @@ export interface EmailTemplateStep {
 export type SendProviderMode = "auto" | "brevo" | "resend";
 
 export const DEFAULT_CAMPAIGN_SENDERS = [
-  "fazz@katella.digital",
-  "sabib@katella.digital",
-  "connect@katella.digital",
-  "team@katella.digital",
+  "fazz@katelladigital.com",
+  "sabib@katelladigital.com",
+  "connect@katelladigital.com",
+  "team@katelladigital.com",
 ] as const;
 
 export const SENDER_DISPLAY_NAMES: Record<string, string> = {
-  "fazz@katella.digital": "Fazz | Katella Digital",
-  "sabib@katella.digital": "Sabib | Katella Digital",
-  "team@katella.digital": "Team | Katella Digital",
-  "connect@katella.digital": "Katella Digital",
-  "info@katella.digital": "Katella Digital",
+  "fazz@katelladigital.com": "Fazz | Katella Digital",
+  "sabib@katelladigital.com": "Sabib | Katella Digital",
+  "team@katelladigital.com": "Team | Katella Digital",
+  "connect@katelladigital.com": "Katella Digital",
+  "info@katelladigital.com": "Katella Digital",
 };
 
 export interface OutreachSettings {
@@ -150,65 +150,71 @@ export function getDefaultTemplates(): EmailTemplateStep[] {
   return [
     {
       step: 1,
-      label: "Email 1 — Business Growth & Visibility (Day 0 · Manual)",
+      label: "Email 1 — $1,000 Growth Pilot Intro (Day 0 · Manual)",
       delayDays: 0,
-      subject: "Quick question for {{business_name}}",
-      headline: "A quick growth idea for {{business_name}}",
+      subject: "Quick idea for {{business_name}} in {{city}}",
+      headline: "A practical growth pilot for {{business_name}}",
       body: `Hi {{first_name}},
 
-I came across {{business_name}} and wanted to reach out directly.
+I was looking at {{business_name}} and wanted to share a quick note.
 
-We help businesses like {{business_name}} bring in more consistent customer inquiries by strengthening how they show up on Google Search, Google Maps, and AI tools like ChatGPT and Gemini.
+At Katella Digital, we work specifically with home remodeling and trade contractors. Instead of locking you into a long-term agreement right away, we built a $1,000/month Growth Pilot so you can test our work firsthand.
 
-I put together a few straightforward observations on where {{business_name}} has room to grow — would you be open to a brief 10-minute conversation this week so I can share the numbers with you?`,
+The pilot covers Local SEO & Google Maps visibility, ongoing website maintenance, and social media management — with clear monthly reporting before we ever discuss a 1-year brand partnership.
+
+Would you be open to a brief 15-minute strategy call this week to see how it could fit {{business_name}}?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 2,
-      label: "Follow-up #1 — Data-Backed Consultation (Day 3 · Auto)",
+      label: "Follow-up #1 — Pilot Visibility & Local Leads (Day 3 · Auto)",
       delayDays: 3,
-      subject: "Re: Quick question for {{business_name}}",
-      headline: "Following up on {{business_name}}",
+      subject: "Re: Quick idea for {{business_name}} in {{city}}",
+      headline: "How our $1,000 Pilot works for {{business_name}}",
       body: `Hi {{first_name}},
 
-Just following up on my note from a few days ago in case it got buried during a busy week.
+Following up briefly in case my last message was buried during a busy week on job sites.
 
-Most business owners we speak with are surprised once they see the actual search data behind how customers are finding companies like {{business_name}} on Google and AI search — and how a few focused adjustments can turn that into steady inquiries.
+Most contractors we speak with in {{city}} already have a website, yet still lose estimate requests because their Google Business Profile, local search pages, and social channels are not working together.
 
-Happy to walk you through the data for {{business_name}} on a quick, no-pressure consultation so you can see exactly where things stand today. Would a short chat this week work?`,
+Our $1,000/month Growth Pilot puts all three under one roof with transparent call and lead tracking, so you can evaluate real results after month one.
+
+Happy to walk through a quick visibility review for {{business_name}} at no cost — would a short call this week work?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 3,
-      label: "Follow-up #2 — Google Ads & Faster Growth (Day 7 · Auto)",
+      label: "Follow-up #2 — Pilot + Paid Ads or Launch Option (Day 7 · Auto)",
       delayDays: 4,
-      subject: "Another growth angle for {{business_name}}",
-      headline: "Another growth angle for {{business_name}}",
+      subject: "Another option for {{business_name}}",
+      headline: "Flexible growth paths for {{business_name}}",
       body: `Hi {{first_name}},
 
-If long-term SEO isn't a priority for {{business_name}} right now and you'd rather bring in qualified customer inquiries sooner, we also manage targeted Google Ads and conversion-focused pages (we recently helped a service company generate 3.8x more booked jobs this way).
+Depending on where {{business_name}} is focused right now, we keep things simple:
 
-On a brief consultation, I can walk through real search demand and rough cost-per-inquiry numbers so you can see whether search visibility, Google Ads, or a mix makes the most sense for {{business_name}}.
+1. Growth Pilot ($1,000/mo) — SEO, website maintenance, and social media management for contractors with an existing site.
+2. Scale Plan ($2,500/mo) — Adds Google Search Ads and Meta lead campaigns for faster booked estimates.
+3. Launch Plan ($1,250/mo) — A full conversion-ready website build plus local SEO if you are starting fresh.
 
-Open to a quick conversation next week?`,
+Every month includes clear performance reporting and a 3-month growth review. Open to a quick chat next week to see which path fits {{business_name}} best?`,
       ctaText: "",
       ctaUrl: "",
     },
     {
       step: 4,
-      label: "Follow-up #3 — Final Note & Visibility Audit (Day 15 · Auto)",
+      label: "Follow-up #3 — Closing the Loop (Day 15 · Auto)",
       delayDays: 8,
       subject: "Closing the loop for {{business_name}}",
       headline: "Leaving the door open for {{business_name}}",
       body: `Hi {{first_name}},
 
-I haven't heard back, so I won't keep filling up your inbox — I'll assume now isn't the right time.
+I have not heard back, so I will keep this brief and avoid filling up your inbox.
 
-Whenever growing {{business_name}} through Google Search, Google Maps, AI tools like ChatGPT and Gemini, Google Ads, or a stronger website moves up your list, feel free to reply here anytime. I'd be glad to put together a complimentary data-backed audit and consultation for {{business_name}}.
+Whenever strengthening {{business_name}} on Google Search, Google Maps, social media, or paid ads becomes a priority, feel free to reply here or visit katelladigital.com anytime. We would be glad to share a complimentary visibility review and discuss the $1,000 Growth Pilot whenever the timing is right.
 
-Wishing you and the team at {{business_name}} a great rest of the month.`,
+Wishing you and the {{business_name}} team a productive month ahead.`,
       ctaText: "",
       ctaUrl: "",
     },
@@ -224,7 +230,7 @@ export function getDefaultSettings(): OutreachSettings {
     senderName: process.env.SENDER_NAME || "Katella Digital",
     senderEmail: DEFAULT_CAMPAIGN_SENDERS[0],
     campaignSenderEmails: [...DEFAULT_CAMPAIGN_SENDERS],
-    replyToEmail: process.env.CONTACT_EMAIL || "info@katella.digital",
+    replyToEmail: process.env.CONTACT_EMAIL || "info@katelladigital.com",
     autoFollowUpEnabled: true,
   };
 }
@@ -290,6 +296,7 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
       : [...DEFAULT_CAMPAIGN_SENDERS];
 
   const isDeprecatedPool =
+    rawPool.some((e) => e.endsWith("@katella.digital")) ||
     rawPool.includes("promotion@katella.digital") ||
     rawPool.includes("welcome@katella.digital") ||
     rawPool.includes("hello@katella.digital");
@@ -303,10 +310,17 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
     raw.templates.some(
       (t) =>
         typeof t?.subject === "string" &&
-        (t.subject.includes("Quick idea for {{business_name}}") ||
+        (t.subject === "Quick question for {{business_name}}" ||
           (typeof t?.headline === "string" &&
-            t.headline.includes("Spotted a quick growth opportunity")))
+            (t.headline.includes("Spotted a quick growth opportunity") ||
+              t.headline.includes("A quick growth idea for"))))
     );
+
+  const rawReplyTo = rawSettings?.replyToEmail?.trim().toLowerCase();
+  const migratedReplyTo =
+    rawReplyTo && rawReplyTo.endsWith("@katella.digital")
+      ? rawReplyTo.replace(/@katella\.digital$/, "@katelladigital.com")
+      : rawSettings?.replyToEmail;
 
   return {
     leads: Array.isArray(raw.leads) ? raw.leads : base.leads,
@@ -327,6 +341,7 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
         ? hydratedPool[0]
         : rawSettings?.senderEmail || hydratedPool[0],
       campaignSenderEmails: hydratedPool,
+      replyToEmail: migratedReplyTo || base.settings.replyToEmail,
       sendProvider: validProvider,
     },
     dailyCounts:

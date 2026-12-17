@@ -57,11 +57,11 @@ export function resolveSenderSignOff(
   fallbackName?: string
 ): string {
   const key = (fromEmail || "").trim().toLowerCase();
-  if (key === "fazz@katella.digital") return "Fazz";
-  if (key === "sabib@katella.digital") return "Sabib";
-  if (key === "team@katella.digital") return "Katella Team";
-  if (key === "connect@katella.digital") return "Katella Digital";
-  if (key === "info@katella.digital") return "Katella Digital";
+  if (key === "fazz@katelladigital.com") return "Fazz";
+  if (key === "sabib@katelladigital.com") return "Sabib";
+  if (key === "team@katelladigital.com") return "Katella Team";
+  if (key === "connect@katelladigital.com") return "Katella Digital";
+  if (key === "info@katelladigital.com") return "Katella Digital";
   return fallbackName?.trim() || "Katella Digital";
 }
 
@@ -230,7 +230,7 @@ export async function sendViaResendApi(params: {
 
 /**
  * Picks the next campaign sender email in round-robin rotation across
- * fazz@katella.digital, sabib@katella.digital, connect@katella.digital, and team@katella.digital.
+ * fazz@katelladigital.com, sabib@katelladigital.com, connect@katelladigital.com, and team@katelladigital.com.
  */
 export function resolveCampaignSenderEmail(
   settings: OutreachSettings,
@@ -250,7 +250,7 @@ export function resolveCampaignSenderEmail(
   return (
     settings.senderEmail ||
     process.env.SENDER_EMAIL ||
-    "fazz@katella.digital"
+    "fazz@katelladigital.com"
   );
 }
 
@@ -263,11 +263,11 @@ export function resolveSenderDisplayName(
   fallbackName: string
 ): string {
   const key = fromEmail.trim().toLowerCase();
-  if (key === "fazz@katella.digital") return "Fazz";
-  if (key === "sabib@katella.digital") return "Sabib";
-  if (key === "team@katella.digital") return "Katella Team";
-  if (key === "connect@katella.digital") return "Katella Digital";
-  if (key === "info@katella.digital") return "Katella Digital";
+  if (key === "fazz@katelladigital.com") return "Fazz";
+  if (key === "sabib@katelladigital.com") return "Sabib";
+  if (key === "team@katelladigital.com") return "Katella Team";
+  if (key === "connect@katelladigital.com") return "Katella Digital";
+  if (key === "info@katelladigital.com") return "Katella Digital";
   return fallbackName;
 }
 
@@ -315,7 +315,7 @@ export async function sendOutreachEmail(params: {
     settings.senderName || process.env.SENDER_NAME || "Katella Digital"
   );
   const replyToEmail =
-    settings.replyToEmail || process.env.CONTACT_EMAIL || "info@katella.digital";
+    settings.replyToEmail || process.env.CONTACT_EMAIL || "info@katelladigital.com";
 
   if (!hasBrevo && !hasResend) {
     console.log(
@@ -408,7 +408,7 @@ export async function sendOutreachEmail(params: {
 
 /**
  * Shared transactional helper for website Contact Form notifications & visitor Thank-You emails.
- * Strictly sends from info@katella.digital (never marketing campaign addresses),
+ * Strictly sends from info@katelladigital.com (never marketing campaign addresses),
  * preferring Brevo/Resend with automatic failover.
  */
 export async function sendTransactionalEmail(params: {
@@ -430,15 +430,15 @@ export async function sendTransactionalEmail(params: {
   const fromEmail =
     process.env.TRANSACTIONAL_SENDER_EMAIL ||
     process.env.CONTACT_EMAIL ||
-    "info@katella.digital";
+    "info@katelladigital.com";
   const replyToEmail =
-    params.replyToEmail || process.env.CONTACT_EMAIL || "info@katella.digital";
+    params.replyToEmail || process.env.CONTACT_EMAIL || "info@katelladigital.com";
 
   if (!hasResend && !hasBrevo) {
     return { ok: true, provider: "dry-run" };
   }
 
-  // Try Brevo first (katella.digital is verified & authenticated), fail over to Resend if needed
+  // Try Brevo first (katelladigital.com is verified & authenticated), fail over to Resend if needed
   if (hasBrevo) {
     const b = await sendViaBrevoApi({
       to: params.to,

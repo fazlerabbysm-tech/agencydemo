@@ -1582,7 +1582,7 @@ export default function AdminDashboard() {
               href="/"
               className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white transition-colors"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to katella.digital
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to katelladigital.com
             </Link>
           </div>
         </div>
@@ -1689,7 +1689,7 @@ export default function AdminDashboard() {
       >
         {/* Sidebar Brand Logo Header */}
         <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between gap-2">
-          <Link href="/" className="block" title="Back to katella.digital">
+          <Link href="/" className="block" title="Back to katelladigital.com">
             <BrandLogo size="md" forceDarkSurface />
             <p className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#FF8CA4] mt-2">
               Command Center
@@ -2017,7 +2017,7 @@ export default function AdminDashboard() {
                 </h2>
                 <p className="text-sm text-white/60 max-w-md mx-auto">
                   Whenever a visitor submits the Contact Form or Service Inquiry
-                  form on katella.digital, their full lead details will
+                  form on katelladigital.com, their full lead details will
                   appear right here automatically.
                 </p>
               </div>
@@ -2809,18 +2809,18 @@ export default function AdminDashboard() {
                       {(settings?.campaignSenderEmails?.length
                         ? settings.campaignSenderEmails
                         : [
-                            "fazz@katella.digital",
-                            "sabib@katella.digital",
-                            "connect@katella.digital",
-                            "team@katella.digital",
+                            "fazz@katelladigital.com",
+                            "sabib@katelladigital.com",
+                            "connect@katelladigital.com",
+                            "team@katelladigital.com",
                           ]
                       ).map((addr) => (
                         <option key={addr} value={addr}>
                           {addr}
                         </option>
                       ))}
-                      <option value="info@katella.digital">
-                        info@katella.digital (Thank-You / Support)
+                      <option value="info@katelladigital.com">
+                        info@katelladigital.com (Thank-You / Support)
                       </option>
                     </select>
                   </div>
@@ -2973,7 +2973,7 @@ export default function AdminDashboard() {
                     Sending as{" "}
                     <code className="text-[#FF8CA4]">
                       {manualEmail.fromEmail.trim() ||
-                        "Auto Rotate (promotion / hello / welcome @katella.digital)"}
+                        "Auto Rotate (promotion / hello / welcome @katelladigital.com)"}
                     </code>{" "}
                     · Logged automatically in Send Logs
                   </p>
@@ -4182,7 +4182,7 @@ export default function AdminDashboard() {
                     onChange={(e) =>
                       setSettings({ ...settings, replyToEmail: e.target.value })
                     }
-                    placeholder="info@katella.digital"
+                    placeholder="info@katelladigital.com"
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 text-sm text-white"
                   />
                 </div>
@@ -4205,12 +4205,12 @@ export default function AdminDashboard() {
                         senderEmail: list[0] || settings.senderEmail,
                       });
                     }}
-                    placeholder={"fazz@katella.digital\nsabib@katella.digital\nconnect@katella.digital\nteam@katella.digital"}
+                    placeholder={"fazz@katelladigital.com\nsabib@katelladigital.com\nconnect@katelladigital.com\nteam@katelladigital.com"}
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 font-mono text-xs text-white leading-relaxed"
                   />
                   <p className="text-[11px] text-white/50 mt-1.5">
                     Website Contact Form Thank-You auto-replies &amp; lead alerts always send separately from{" "}
-                    <code className="text-[#FF8CA4]">info@katella.digital</code>.
+                    <code className="text-[#FF8CA4]">info@katelladigital.com</code>.
                   </p>
                 </div>
               </div>

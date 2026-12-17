@@ -17,8 +17,8 @@ export const siteConfig = {
   tagline: "Growth Marketing Partner for Home Remodeling Contractors & Service Brands",
   description:
     "Katella Digital helps home remodeling contractors and growth-minded service businesses win consistent leads through SEO, Website Design & Maintenance, Social Media Management, and Google & Social Ads — starting with a $1,000 Pilot Program and a 100% Free Strategy Consultation.",
-  url: "https://katella.digital",
-  email: "info@katella.digital",
+  url: "https://katelladigital.com",
+  email: "info@katelladigital.com",
   phone: "+1 657-659-1056",
   phoneHref: "tel:+16576591056",
   whatsappUrl:

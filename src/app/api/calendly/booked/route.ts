@@ -18,7 +18,30 @@ export async function POST(req: NextRequest) {
       notes?: string;
       eventUri?: string;
       inviteeUri?: string;
+      turnstileToken?: string;
     };
+
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+    if (turnstileSecret && body.turnstileToken) {
+      const verifyRes = await fetch(
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            secret: turnstileSecret,
+            response: body.turnstileToken,
+          }),
+        }
+      );
+      const verifyJson = (await verifyRes.json()) as { success?: boolean };
+      if (!verifyJson.success) {
+        return NextResponse.json(
+          { error: "Security verification failed. Please try again." },
+          { status: 400 }
+        );
+      }
+    }
 
     const cleanName = String(body.name || "").trim() || "Calendly Invitee";
     const cleanEmail = String(body.email || "").trim().toLowerCase();
@@ -28,7 +51,7 @@ export async function POST(req: NextRequest) {
     const extraNotes = String(body.notes || "").trim();
 
     const detailLines = [
-      "Booked a 30-Minute Consultation via Calendly on katella.digital/contact.",
+      "Booked a 30-Minute Consultation via Calendly on katelladigital.com/contact.",
       extraNotes ? `Notes: ${extraNotes}` : "",
       body.eventUri ? `Calendly Event: ${body.eventUri}` : "",
       body.inviteeUri ? `Calendly Invitee: ${body.inviteeUri}` : "",
@@ -39,7 +62,7 @@ export async function POST(req: NextRequest) {
     // 1. Record as a new lead in the private Admin Dashboard Leads Inbox
     const lead = await recordContactLead({
       name: cleanName,
-      email: cleanEmail || "booked-via-calendly@katella.digital",
+      email: cleanEmail || "booked-via-calendly@katelladigital.com",
       phone: cleanPhone,
       service: `Calendly · ${cleanService}`,
       details: detailLines,
@@ -86,12 +109,12 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 3. Send instant lead alert to info@katella.digital
+    // 3. Send instant lead alert to info@katelladigital.com
     try {
       const companyEmail =
         process.env.CONTACT_EMAIL ||
         process.env.SENDER_EMAIL ||
-        "info@katella.digital";
+        "info@katelladigital.com";
       const leadAlert = buildContactLeadAlertEmail({
         name: cleanName,
         email: cleanEmail || companyEmail,

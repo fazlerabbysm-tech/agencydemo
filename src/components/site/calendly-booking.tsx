@@ -30,6 +30,10 @@ export default function CalendlyBooking() {
   const [booked, setBooked] = useState(false);
   const [savingBooking, setSavingBooking] = useState(false);
   const [isLightTheme, setIsLightTheme] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileError, setTurnstileError] = useState("");
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
   const recordedRef = useRef(false);
 
   // Sync Calendly widget theme with site dark/light mode
@@ -47,6 +51,76 @@ export default function CalendlyBooking() {
     });
     return () => observer.disconnect();
   }, []);
+
+  // Load Cloudflare Turnstile widget on details step
+  useEffect(() => {
+    if (step !== "details") return;
+
+    type TurnstileWindow = Window & {
+      turnstile?: {
+        render: (
+          el: HTMLElement,
+          opts: {
+            sitekey: string;
+            callback: (token: string) => void;
+            "expired-callback"?: () => void;
+            "error-callback"?: () => void;
+            theme?: string;
+          }
+        ) => string;
+        remove?: (widgetId: string) => void;
+      };
+    };
+
+    const renderWidget = () => {
+      const w = window as TurnstileWindow;
+      if (!w.turnstile || !turnstileRef.current) return;
+      if (widgetIdRef.current && w.turnstile.remove) {
+        w.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+      widgetIdRef.current = w.turnstile.render(turnstileRef.current, {
+        sitekey:
+          process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+          "0x4AAAAAAGA9ybOPDfkQVn6e",
+        callback: (token: string) => {
+          setTurnstileToken(token);
+          setTurnstileError("");
+        },
+        "expired-callback": () => setTurnstileToken(null),
+        "error-callback": () => setTurnstileToken(null),
+        theme: "dark",
+      });
+    };
+
+    const w = window as TurnstileWindow;
+    let scriptEl = document.getElementById(
+      "cf-turnstile-script"
+    ) as HTMLScriptElement | null;
+
+    if (w.turnstile) {
+      renderWidget();
+    } else if (scriptEl) {
+      scriptEl.addEventListener("load", renderWidget);
+    } else {
+      scriptEl = document.createElement("script");
+      scriptEl.id = "cf-turnstile-script";
+      scriptEl.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      scriptEl.async = true;
+      scriptEl.defer = true;
+      scriptEl.addEventListener("load", renderWidget);
+      document.head.appendChild(scriptEl);
+    }
+
+    return () => {
+      scriptEl?.removeEventListener("load", renderWidget);
+      const win = window as TurnstileWindow;
+      if (widgetIdRef.current && win.turnstile?.remove) {
+        win.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+    };
+  }, [step]);
 
   // Listen for official Calendly postMessage scheduling event
   useEffect(() => {
@@ -83,6 +157,7 @@ export default function CalendlyBooking() {
             notes: notes.trim(),
             eventUri: data.payload?.event?.uri,
             inviteeUri: data.payload?.invitee?.uri,
+            ...(turnstileToken ? { turnstileToken } : {}),
           }),
         }).finally(() => {
           setSavingBooking(false);
@@ -92,11 +167,11 @@ export default function CalendlyBooking() {
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [name, email, phone, service, notes]);
+  }, [name, email, phone, service, notes, turnstileToken]);
 
   const calendlyIframeSrc = useMemo(() => {
     const url = new URL(siteConfig.calendlyUrl);
-    url.searchParams.set("embed_domain", "katella.digital");
+    url.searchParams.set("embed_domain", "katelladigital.com");
     url.searchParams.set("embed_type", "Inline");
     url.searchParams.set("hide_gdpr_banner", "1");
     url.searchParams.set("primary_color", "c71f42");
@@ -117,6 +192,11 @@ export default function CalendlyBooking() {
   const handleOpenCalendar = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
+    if (widgetIdRef.current && !turnstileToken) {
+      setTurnstileError("Please complete the security check before continuing.");
+      return;
+    }
+    setTurnstileError("");
     recordedRef.current = false;
     setBooked(false);
     setStep("calendar");
@@ -264,6 +344,13 @@ export default function CalendlyBooking() {
               placeholder="e.g. yourwebsite.com — looking to grow local calls in Orange County"
               className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
             />
+          </div>
+
+          <div className="space-y-2 max-w-full overflow-x-auto">
+            <div ref={turnstileRef} className="min-h-[20px]" />
+            {turnstileError && (
+              <p className="text-xs text-[#FF8CA4]">{turnstileError}</p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-1">

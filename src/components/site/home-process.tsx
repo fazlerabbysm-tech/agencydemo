@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { BarChart3, Layers, Lightbulb, Search } from "lucide-react";
 
 const steps = [
@@ -28,19 +28,24 @@ const steps = [
 ];
 
 export default function HomeProcess() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
   const [activeStep, setActiveStep] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    if (!isInView) return;
+    const delayMs = activeStep === 0 ? 3000 : 2000;
+    const timer = setTimeout(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
-    }, 1800);
-    return () => clearInterval(interval);
-  }, []);
+    }, delayMs);
+    return () => clearTimeout(timer);
+  }, [isInView, activeStep]);
 
   const progressPct = (activeStep / (steps.length - 1)) * 100;
 
   return (
     <section
+      ref={sectionRef}
       id="process"
       data-shape="orbit"
       data-ax="0.22"

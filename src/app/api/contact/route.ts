@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
         phone: cleanPhone,
         service: cleanService,
         details: cleanDetails,
-        source: "katella.digital",
+        source: "katelladigital.com",
       });
     } catch (storageErr) {
       console.error("Lead storage warning:", storageErr);
@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
     const companyEmail =
       process.env.CONTACT_EMAIL ||
       process.env.SENDER_EMAIL ||
-      "info@katella.digital";
+      "info@katelladigital.com";
 
     const templateData = {
       name: cleanName,
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
     const leadEmail = buildContactLeadAlertEmail(templateData);
     const thankYouEmail = buildContactThankYouEmail(templateData);
 
-    // 5. Send via Brevo / Resend (from info@katella.digital)
+    // 5. Send via Brevo / Resend (from info@katelladigital.com)
     const leadSend = await sendTransactionalEmail({
       to: companyEmail,
       toName: "Katella Digital Leads",

@@ -236,8 +236,8 @@ export function buildBrandedOutreachEmailHtml(params: {
 }
 
 /**
- * Branded Thank-You confirmation email sent from info@katella.digital
- * whenever a visitor submits any contact/inquiry form on katella.digital.
+ * Branded Thank-You confirmation email sent from info@katelladigital.com
+ * whenever a visitor submits any contact/inquiry form on katelladigital.com.
  */
 export function buildContactThankYouEmail(data: ContactTemplateData): {
   subject: string;
@@ -361,7 +361,7 @@ export function buildContactThankYouEmail(data: ContactTemplateData): {
 
               <!-- Clean Form-Context Footer Note (avoids '2026 Katella' Gmail Maps auto-link) -->
               <p style="margin:18px 0 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:11.5px;line-height:1.55;color:rgba(255,220,228,0.62);">
-                You received this confirmation because you submitted an inquiry on <a href="${escapeHtml(siteBaseUrl)}" target="_blank" rel="noopener noreferrer" style="color:#ff9ab0;text-decoration:none;font-weight:600;">katella.digital</a>. Reply directly anytime to reach our team.
+                You received this confirmation because you submitted an inquiry on <a href="${escapeHtml(siteBaseUrl)}" target="_blank" rel="noopener noreferrer" style="color:#ff9ab0;text-decoration:none;font-weight:600;">katelladigital.com</a>. Reply directly anytime to reach our team.
               </p>
             </td>
           </tr>
@@ -399,7 +399,7 @@ ${companyEmail}
 }
 
 /**
- * Internal Lead Notification email sent to info@katella.digital when a visitor submits a form.
+ * Internal Lead Notification email sent to info@katelladigital.com when a visitor submits a form.
  */
 export function buildContactLeadAlertEmail(data: ContactTemplateData): {
   subject: string;

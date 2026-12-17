@@ -169,7 +169,7 @@ export default function ContactModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-[200] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto overscroll-contain"
           style={{
             background: "rgba(6, 0, 0, 0.78)",
             backdropFilter: "blur(12px)",
@@ -181,7 +181,7 @@ export default function ContactModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 12 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="kd-keep-dark relative w-full max-w-xl rounded-3xl overflow-visible border border-white/18 shadow-[0_32px_90px_rgba(0,0,0,0.85),0_0_60px_rgba(199,31,66,0.22)]"
+            className="kd-keep-dark relative my-auto w-full max-w-xl max-h-[calc(100svh-24px)] sm:max-h-[90vh] overflow-y-auto overflow-x-hidden rounded-3xl border border-white/18 shadow-[0_32px_90px_rgba(0,0,0,0.85),0_0_60px_rgba(199,31,66,0.22)]"
             style={{
               background:
                 "linear-gradient(145deg, rgba(24, 4, 10, 0.94) 0%, rgba(8, 1, 3, 0.96) 100%)",
@@ -351,7 +351,7 @@ export default function ContactModal({
                       <ShieldCheck className="h-4 w-4 text-[#FF4D73]" />
                     )}
                   </div>
-                  <div id="cf-turnstile-container" className="min-h-[20px]" />
+                  <div id="cf-turnstile-container" className="min-h-[20px] max-w-full overflow-x-auto" />
                 </div>
 
                 {status === "error" && (
