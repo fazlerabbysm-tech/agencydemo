@@ -64,7 +64,7 @@ const values = [
 
 const teamMembers = [
   {
-    name: "Fazz R.",
+    name: "MD. Fazle Rabby",
     role: "Founder",
     image: "/images/founder-fazz.png",
     bio: "Leads client growth architecture and revenue alignment across paid search, SEO, and conversion funnels. Relentless about turning complex market data into decisive action.",
