@@ -2,6 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
 import zlib from "zlib";
+import mysql, { type Pool, type RowDataPacket } from "mysql2/promise";
 import { siteConfig } from "@/lib/site-config";
 
 export type LeadStatus = "new" | "contacted" | "qualified" | "won" | "archived";
@@ -137,7 +138,7 @@ export interface AdminDatabase {
 }
 
 export interface IntegrationStatus {
-  storageMode: "upstash-redis" | "local-file";
+  storageMode: "mysql" | "upstash-redis" | "local-file";
   brevoConfigured: boolean;
   resendConfigured: boolean;
   cronSecretConfigured: boolean;
@@ -248,6 +249,10 @@ export function createEmptyDb(): AdminDatabase {
   };
 }
 
+function getMysqlDatabaseUrl(): string {
+  return (process.env.DATABASE_URL || "").trim();
+}
+
 function getRedisCredentials(): { url: string; token: string } | null {
   const url =
     process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
@@ -258,8 +263,13 @@ function getRedisCredentials(): { url: string; token: string } | null {
 }
 
 export function getIntegrationStatus(): IntegrationStatus {
+  const storageMode = getMysqlDatabaseUrl()
+    ? "mysql"
+    : getRedisCredentials()
+      ? "upstash-redis"
+      : "local-file";
   return {
-    storageMode: getRedisCredentials() ? "upstash-redis" : "local-file",
+    storageMode,
     brevoConfigured: Boolean(process.env.BREVO_API_KEY),
     resendConfigured: Boolean(process.env.RESEND_API_KEY),
     cronSecretConfigured: Boolean(process.env.CRON_SECRET),
@@ -356,11 +366,11 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
   };
 }
 
-function encodeRedisPayload(json: string): string {
+function encodeCompressedPayload(json: string): string {
   return "gz:" + zlib.gzipSync(Buffer.from(json, "utf8")).toString("base64");
 }
 
-function decodeRedisPayload(raw: string): string {
+function decodeCompressedPayload(raw: string): string {
   if (raw.startsWith("gz:")) {
     return zlib
       .gunzipSync(Buffer.from(raw.slice(3), "base64"))
@@ -369,29 +379,112 @@ function decodeRedisPayload(raw: string): string {
   return raw;
 }
 
+const globalForMysql = globalThis as typeof globalThis & {
+  __katellaMysqlPool?: Pool;
+  __katellaMysqlPoolUrl?: string;
+  __katellaMysqlTableReady?: boolean;
+};
+
+function getMysqlPool(databaseUrl: string): Pool {
+  if (
+    !globalForMysql.__katellaMysqlPool ||
+    globalForMysql.__katellaMysqlPoolUrl !== databaseUrl
+  ) {
+    globalForMysql.__katellaMysqlPool = mysql.createPool(databaseUrl);
+    globalForMysql.__katellaMysqlPoolUrl = databaseUrl;
+    globalForMysql.__katellaMysqlTableReady = false;
+  }
+  return globalForMysql.__katellaMysqlPool;
+}
+
+async function ensureMysqlTable(pool: Pool): Promise<void> {
+  if (globalForMysql.__katellaMysqlTableReady) return;
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS katella_admin_store (
+      id VARCHAR(64) NOT NULL PRIMARY KEY,
+      payload MEDIUMTEXT NOT NULL,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+  globalForMysql.__katellaMysqlTableReady = true;
+}
+
+async function writeToMysql(pool: Pool, serialized: string): Promise<void> {
+  await ensureMysqlTable(pool);
+  const compressed = encodeCompressedPayload(serialized);
+  await pool.query(
+    `INSERT INTO katella_admin_store (id, payload)
+     VALUES (?, ?)
+     ON DUPLICATE KEY UPDATE payload = VALUES(payload), updated_at = CURRENT_TIMESTAMP`,
+    [REDIS_DB_KEY, compressed]
+  );
+}
+
+async function readFromRedis(redis: {
+  url: string;
+  token: string;
+}): Promise<AdminDatabase | null> {
+  try {
+    const res = await fetch(
+      `${redis.url}/get/${encodeURIComponent(REDIS_DB_KEY)}`,
+      {
+        headers: { Authorization: `Bearer ${redis.token}` },
+        cache: "no-store",
+      }
+    );
+    if (res.ok) {
+      const json = (await res.json()) as { result?: string | null };
+      if (json.result) {
+        const decoded = decodeCompressedPayload(json.result);
+        return hydrateDb(JSON.parse(decoded) as Partial<AdminDatabase>);
+      }
+    }
+    return null;
+  } catch (err) {
+    console.error("Upstash Redis read error:", err);
+    return null;
+  }
+}
+
 export async function readAdminDb(): Promise<AdminDatabase> {
-  const redis = getRedisCredentials();
-  if (redis) {
+  const databaseUrl = getMysqlDatabaseUrl();
+  if (databaseUrl) {
     try {
-      const res = await fetch(
-        `${redis.url}/get/${encodeURIComponent(REDIS_DB_KEY)}`,
-        {
-          headers: { Authorization: `Bearer ${redis.token}` },
-          cache: "no-store",
-        }
+      const pool = getMysqlPool(databaseUrl);
+      await ensureMysqlTable(pool);
+      const [rows] = await pool.query<RowDataPacket[]>(
+        "SELECT payload FROM katella_admin_store WHERE id = ? LIMIT 1",
+        [REDIS_DB_KEY]
       );
-      if (res.ok) {
-        const json = (await res.json()) as { result?: string | null };
-        if (json.result) {
-          const decoded = decodeRedisPayload(json.result);
-          return hydrateDb(JSON.parse(decoded) as Partial<AdminDatabase>);
+      if (rows.length > 0 && typeof rows[0]?.payload === "string") {
+        const decoded = decodeCompressedPayload(rows[0].payload);
+        return hydrateDb(JSON.parse(decoded) as Partial<AdminDatabase>);
+      }
+
+      // First-time auto-migration: if MySQL is empty and Upstash Redis has existing data, copy it over once.
+      const redis = getRedisCredentials();
+      if (redis) {
+        const existingFromRedis = await readFromRedis(redis);
+        if (existingFromRedis) {
+          await writeToMysql(pool, JSON.stringify(existingFromRedis));
+          return existingFromRedis;
         }
       }
       return createEmptyDb();
     } catch (err) {
-      console.error("Upstash Redis read error:", err);
+      console.error("MySQL read error:", err);
+      const redis = getRedisCredentials();
+      if (redis) {
+        const fallback = await readFromRedis(redis);
+        if (fallback) return fallback;
+      }
       return createEmptyDb();
     }
+  }
+
+  const redis = getRedisCredentials();
+  if (redis) {
+    return (await readFromRedis(redis)) ?? createEmptyDb();
   }
 
   const filePath = getLocalDbPath();
@@ -410,9 +503,16 @@ export async function writeAdminDb(db: AdminDatabase): Promise<void> {
   };
   const serialized = JSON.stringify(compactDb);
 
+  const databaseUrl = getMysqlDatabaseUrl();
+  if (databaseUrl) {
+    const pool = getMysqlPool(databaseUrl);
+    await writeToMysql(pool, serialized);
+    return;
+  }
+
   const redis = getRedisCredentials();
   if (redis) {
-    const compressed = encodeRedisPayload(serialized);
+    const compressed = encodeCompressedPayload(serialized);
     const res = await fetch(
       `${redis.url}/set/${encodeURIComponent(REDIS_DB_KEY)}`,
       {

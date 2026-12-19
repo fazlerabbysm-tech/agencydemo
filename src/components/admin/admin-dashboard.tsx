@@ -1787,15 +1787,21 @@ export default function AdminDashboard() {
                 </span>
               </div>
               <div className="flex items-center justify-between text-white/65">
-                <span>Upstash Redis</span>
+                <span>
+                  {integrations.storageMode === "mysql"
+                    ? "Hostinger MySQL"
+                    : "Upstash Redis"}
+                </span>
                 <span
                   className={
+                    integrations.storageMode === "mysql" ||
                     integrations.storageMode === "upstash-redis"
                       ? "text-emerald-300 font-semibold"
                       : "text-amber-300 font-semibold"
                   }
                 >
-                  {integrations.storageMode === "upstash-redis"
+                  {integrations.storageMode === "mysql" ||
+                  integrations.storageMode === "upstash-redis"
                     ? "Persistent"
                     : "Local"}
                 </span>
@@ -4276,9 +4282,17 @@ export default function AdminDashboard() {
                     env: "RESEND_API_KEY",
                   },
                   {
-                    label: "Persistent Database (Upstash Redis)",
-                    ok: integrations?.storageMode === "upstash-redis",
-                    env: "UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN",
+                    label:
+                      integrations?.storageMode === "mysql"
+                        ? "Persistent Database (Hostinger MySQL)"
+                        : "Persistent Database (Upstash Redis)",
+                    ok:
+                      integrations?.storageMode === "mysql" ||
+                      integrations?.storageMode === "upstash-redis",
+                    env:
+                      integrations?.storageMode === "mysql"
+                        ? "DATABASE_URL"
+                        : "DATABASE_URL or UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN",
                   },
                   {
                     label: "Daily Auto Follow-up Cron",
