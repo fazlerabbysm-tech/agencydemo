@@ -45,11 +45,14 @@ const PROFESSIONALS: TradeProfessional[] = [
 ];
 
 export default function HeroProfessionalsCarousel() {
-  const [angleOffset, setAngleOffset] = useState(0);
+  const [frontIdx, setFrontIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const targetOffsetRef = useRef<number | null>(null);
   const angleRef = useRef(0);
+  const frontIdxRef = useRef(0);
   const dragRef = useRef<{
     active: boolean;
     startX: number;
@@ -57,7 +60,47 @@ export default function HeroProfessionalsCarousel() {
     moved: boolean;
   }>({ active: false, startX: 0, startAngle: 0, moved: false });
 
+  const applyPositions = (angleOffset: number) => {
+    const total = PROFESSIONALS.length;
+    const stepAngle = (Math.PI * 2) / total;
+
+    let bestIdx = 0;
+    let bestDepth = -Infinity;
+
+    for (let i = 0; i < total; i++) {
+      const theta = i * stepAngle - angleOffset;
+      const sinT = Math.sin(theta);
+      const cosT = Math.cos(theta);
+      const normDepth = (cosT + 1) / 2;
+
+      if (cosT > bestDepth) {
+        bestDepth = cosT;
+        bestIdx = i;
+      }
+
+      const el = cardRefs.current[i];
+      if (el) {
+        const translateX = sinT * 175;
+        const translateY = (1 - normDepth) * 18;
+        const scale = 0.58 + normDepth * 0.46;
+        const opacity = 0.32 + Math.pow(normDepth, 1.35) * 0.68;
+        const zIndex = Math.round(normDepth * 40) + 10;
+
+        el.style.transform = `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = String(zIndex);
+      }
+    }
+
+    if (bestIdx !== frontIdxRef.current) {
+      frontIdxRef.current = bestIdx;
+      setFrontIdx(bestIdx);
+    }
+  };
+
   useEffect(() => {
+    applyPositions(angleRef.current);
+
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -75,11 +118,11 @@ export default function HeroProfessionalsCarousel() {
         } else {
           angleRef.current += diff * Math.min(1, dt * 7);
         }
-        setAngleOffset(angleRef.current);
+        applyPositions(angleRef.current);
       } else if (!paused) {
         // Slow, smooth continuous rotation (~16 seconds per full loop)
         angleRef.current += dt * ((Math.PI * 2) / 16);
-        setAngleOffset(angleRef.current);
+        applyPositions(angleRef.current);
       }
 
       rafId = requestAnimationFrame(tick);
@@ -96,10 +139,9 @@ export default function HeroProfessionalsCarousel() {
       if (Math.abs(dx) > 5) {
         dragRef.current.moved = true;
       }
-      // Dragging left/right rotates the 3D orbit smoothly
       const nextAngle = dragRef.current.startAngle - dx * 0.0085;
       angleRef.current = nextAngle;
-      setAngleOffset(nextAngle);
+      applyPositions(nextAngle);
     };
 
     const onPointerUp = () => {
@@ -129,22 +171,8 @@ export default function HeroProfessionalsCarousel() {
     setIsDragging(true);
   };
 
-  const total = PROFESSIONALS.length;
-  const stepAngle = (Math.PI * 2) / total;
-
-  // Determine which index is currently closest to front (cos(theta) maximal)
-  let frontIdx = 0;
-  let bestDepth = -Infinity;
-  for (let i = 0; i < total; i++) {
-    const theta = i * stepAngle - angleOffset;
-    const depth = Math.cos(theta);
-    if (depth > bestDepth) {
-      bestDepth = depth;
-      frontIdx = i;
-    }
-  }
-
   const focusIndex = (idx: number) => {
+    const stepAngle = (Math.PI * 2) / PROFESSIONALS.length;
     const desired = idx * stepAngle;
     const current = angleRef.current;
     const twoPi = Math.PI * 2;
@@ -162,7 +190,7 @@ export default function HeroProfessionalsCarousel() {
       {/* Ambient Deep Crimson Spotlight Behind Center Professional */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(235,15,56,0.34)_0%,rgba(130,8,30,0.16)_48%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(235,15,56,0.34)_0%,rgba(130,8,30,0.16)_48%,transparent_72%)]"
       />
 
       {/* 3D Depth Orbit Stage — Drag with mouse to rotate */}
@@ -173,27 +201,13 @@ export default function HeroProfessionalsCarousel() {
         }`}
       >
         {PROFESSIONALS.map((pro, idx) => {
-          const theta = idx * stepAngle - angleOffset;
-          const sinT = Math.sin(theta);
-          const cosT = Math.cos(theta); // 1 = front, -1 = back
-          const normDepth = (cosT + 1) / 2; // 0 (back) -> 1 (front)
-
-          const translateX = sinT * 175;
-          const translateY = (1 - normDepth) * 18;
-          const scale = 0.56 + normDepth * 0.48; // 0.56 -> 1.04
-          const opacity = 0.28 + Math.pow(normDepth, 1.35) * 0.72;
-          const blurPx = normDepth > 0.88 ? 0 : (1 - normDepth) * 4.5;
-          const zIndex = Math.round(normDepth * 40) + 10;
           const isFront = idx === frontIdx;
 
           return (
             <div
               key={pro.slug}
-              style={{
-                transform: `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
-                opacity: Number(opacity.toFixed(3)),
-                filter: blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : "none",
-                zIndex,
+              ref={(el) => {
+                cardRefs.current[idx] = el;
               }}
               className="absolute will-change-transform"
             >
