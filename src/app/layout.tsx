@@ -31,23 +31,26 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const HOME_META_TITLE =
+  "Top Contractor Digital Marketing Agency in Orange County, California";
+const HOME_META_DESC =
+  "Best digital marketing agency in Orange County, California for contractors. Proven SEO, web design, social media & ads to win local homeowner leads.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
+    default: HOME_META_TITLE,
+    template: "%s",
   },
-  description: siteConfig.description,
+  description: HOME_META_DESC,
   keywords: [
-    "digital marketing agency Anaheim",
-    "marketing agency Orange County",
-    "full-service marketing agency California",
-    "Katella Digital",
-    "SEO agency Anaheim",
-    "AI search optimization GEO",
-    "brand strategy and identity",
-    "web and app development Orange County",
-    "performance marketing California",
+    "best contractor digital marketing agency Orange County",
+    "top contractor marketing agency California",
+    "proven contractor SEO Orange County CA",
+    "home remodeling contractor marketing California",
+    "roofer plumber HVAC marketing Orange County",
+    "contractor Google Ads California",
+    "contractor web design Orange County",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -56,8 +59,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: HOME_META_TITLE,
+    description: HOME_META_DESC,
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "en_US",
@@ -65,8 +68,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: HOME_META_TITLE,
+    description: HOME_META_DESC,
   },
   robots: {
     index: true,

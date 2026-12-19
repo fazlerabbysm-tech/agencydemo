@@ -7,9 +7,9 @@ import { CORE_SERVICES, type CoreServiceDetail } from "@/data/packages";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "4 Core Marketing Services for Remodeling Contractors",
+  title: "Best Contractor Marketing Services in Orange County, California",
   description:
-    "Explore our 4 core services for home remodeling contractors and service brands: SEO & Local Search, Website Design & Maintenance, Social Media Management, and Google & Social Media Ads.",
+    "Top proven marketing services for contractors in Orange County, California: local SEO, website design, social media & paid ads built to book more jobs.",
   alternates: { canonical: "/services" },
 };
 

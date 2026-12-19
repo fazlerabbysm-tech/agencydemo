@@ -8,9 +8,9 @@ import { blogPosts } from "@/data/blog";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Blog — Digital Marketing, SEO & AI Search (GEO) Insights",
+  title: "Top Contractor Marketing & SEO Blog | Orange County, California",
   description:
-    "Practical notes on SEO, AI Search (GEO), Google Ads, brand identity, and conversion web engineering from the Katella Digital team in Anaheim, California.",
+    "Proven SEO, Google Ads, AI search & lead generation strategies for contractors from a top Orange County, California digital marketing agency.",
   alternates: { canonical: "/blog" },
 };
 

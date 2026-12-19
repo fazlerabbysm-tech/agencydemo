@@ -14,10 +14,9 @@ import IndustriesTradesGrid from "@/components/site/industries-trades-grid";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title:
-    "Industries We Serve — Marketing for Roofers, Electricians, Plumbers, HVAC & Remodelers",
+  title: "Top Contractor Trades Marketing Agency in Orange County, California",
   description:
-    "Katella Digital helps roofers, electricians, plumbers, HVAC, and home remodeling contractors get more calls and leads from local homeowners. Backed by 25+ SEO and paid marketing projects across California, Texas, Ohio, Virginia, Missouri, and Illinois.",
+    "Best digital marketing in Orange County, California for roofers, plumbers, HVAC, electricians & remodelers. Proven SEO & ads generating local homeowner calls.",
   alternates: { canonical: "/industries" },
 };
 

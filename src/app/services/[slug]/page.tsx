@@ -27,6 +27,29 @@ export function generateStaticParams() {
   return CORE_SERVICES.map((svc) => ({ slug: svc.slug }));
 }
 
+const SERVICE_SEO: Record<string, { title: string; description: string }> = {
+  seo: {
+    title: "Best Contractor SEO & Local Search in Orange County, California",
+    description:
+      "Top proven SEO & Google Maps agency for contractors in Orange County, California. Rank #1 locally and capture high-intent homeowner calls every week.",
+  },
+  "website-maintenance": {
+    title: "Best Contractor Web Design & Maintenance in Orange County, CA",
+    description:
+      "Top conversion-focused contractor websites & maintenance in Orange County, California. Fast, proven sites built to turn local homeowners into booked calls.",
+  },
+  "social-media-management": {
+    title: "Best Contractor Social Media Marketing in Orange County, CA",
+    description:
+      "Top social media management for contractors in Orange County, California. Proven project showcases & reels that build trust and win local homeowner leads.",
+  },
+  "paid-ads": {
+    title: "Best Contractor Google & Social Ads in Orange County, California",
+    description:
+      "Top proven Google & Meta Ads for contractors in Orange County, California. High-intent campaigns engineered to deliver qualified local homeowner leads.",
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -36,13 +59,18 @@ export async function generateMetadata({
   const service = getCoreServiceBySlug(slug);
   if (!service) return {};
 
+  const seo = SERVICE_SEO[slug] ?? {
+    title: `Best Contractor ${service.name} in Orange County, CA`.slice(0, 75),
+    description: service.summary.slice(0, 165),
+  };
+
   return {
-    title: `${service.name} for Home Remodeling Contractors & Service Brands`,
-    description: service.summary,
+    title: seo.title,
+    description: seo.description,
     alternates: { canonical: service.path },
     openGraph: {
-      title: `${service.name} | ${siteConfig.name}`,
-      description: service.summary,
+      title: seo.title,
+      description: seo.description,
       url: `${siteConfig.url}${service.path}`,
       type: "website",
     },

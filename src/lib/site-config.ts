@@ -14,9 +14,9 @@ export interface NavServiceGroup {
 export const siteConfig = {
   name: "Katella Digital",
   legalName: "Katella Digital Marketing Agency",
-  tagline: "Growth Marketing Partner for Home Remodeling Contractors & Service Brands",
+  tagline: "Top Contractor Digital Marketing Agency in Orange County, California",
   description:
-    "Katella Digital helps home remodeling contractors and growth-minded service businesses win consistent leads through SEO, Website Design & Maintenance, Social Media Management, and Google & Social Ads — starting with a $1,000 Pilot Program and a 100% Free Strategy Consultation.",
+    "Best digital marketing agency in Orange County, California for contractors. Proven SEO, web design, social media & ads to win local homeowner leads.",
   url: "https://katelladigital.com",
   email: "info@katelladigital.com",
   phone: "+1 657-659-1056",

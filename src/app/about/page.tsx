@@ -16,9 +16,9 @@ import FinalCTA from "@/components/site/final-cta";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "About Us — Digital Marketing Agency in Anaheim, CA",
+  title: "Top Contractor Digital Marketing Agency in Orange County, CA",
   description:
-    "Meet the Katella Digital leadership team — a full-service digital marketing, SEO, AI Search (GEO), branding, and web engineering agency in Anaheim, Orange County, California.",
+    "Meet the proven team behind Orange County, California's best contractor digital marketing agency. Specialists in SEO, Google Ads, web design & lead growth.",
   alternates: { canonical: "/about" },
 };
 

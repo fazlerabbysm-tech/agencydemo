@@ -4,9 +4,9 @@ import PackagesPageClient from "@/components/site/packages-page-client";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Monthly Growth Packages — Launch ($1,250/mo), Growth Pilot ($1,000/mo), Scale ($2,500/mo)",
+  title: "Best Contractor Marketing Packages in Orange County, California",
   description:
-    "Clear monthly marketing packages for home remodeling contractors and service brands. Launch Plan ($1,250/mo), Growth Plan Pilot ($1,000/mo), Scale Plan ($2,500/mo), Custom Plan, and a 100% Free Strategy Consultation.",
+    "Proven contractor marketing packages in Orange County, California starting at $1,000/mo. Top SEO, web design & ads with a 100% free strategy consultation.",
   alternates: { canonical: "/packages" },
 };
 

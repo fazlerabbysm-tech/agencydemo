@@ -29,6 +29,14 @@ export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
+function clampMetaText(text: string, max: number): string {
+  const clean = text.trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 3);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > max * 0.6 ? sliced.slice(0, lastSpace) : sliced).trimEnd() + "...";
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -36,14 +44,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
-  if (!post) return { title: "Article not found" };
+  if (!post) return { title: "Article Not Found | Orange County, California" };
+  const safeTitle = clampMetaText(post.title, 75);
+  const safeDesc = clampMetaText(post.excerpt, 165);
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: safeTitle,
+    description: safeDesc,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: safeTitle,
+      description: safeDesc,
       type: "article",
       url: `/blog/${post.slug}`,
       images: [post.image],

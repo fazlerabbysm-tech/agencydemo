@@ -14,9 +14,9 @@ import { siteConfig } from "@/lib/site-config";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Contact & Free Strategy Consultation — Katella Digital",
+  title: "Free Contractor Marketing Consultation | Orange County, California",
   description:
-    "Get in touch with Katella Digital or book a free 30-minute consultation. Growth packages starting at $1,000/mo Pilot for home remodeling and trade contractors.",
+    "Book a free consultation with a top contractor digital marketing agency in Orange County, California. Proven SEO & ad plans starting with a $1,000 pilot.",
   alternates: { canonical: "/contact" },
 };
 
