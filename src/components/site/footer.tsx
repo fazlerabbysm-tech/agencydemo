@@ -133,6 +133,7 @@ export default function Footer({ className = "" }: { className?: string }) {
               {footerServiceLinks.slice(0, 4).map((item) => (
                 <li key={item.href}>
                   <Link
+                    prefetch={false}
                     href={item.href}
                     className="text-sm text-white/75 hover:text-white transition-colors"
                   >
@@ -152,6 +153,7 @@ export default function Footer({ className = "" }: { className?: string }) {
             <ul className="space-y-3">
               <li>
                 <Link
+                    prefetch={false}
                   href="/packages"
                   className="text-sm text-white/75 hover:text-white transition-colors"
                 >
@@ -160,6 +162,7 @@ export default function Footer({ className = "" }: { className?: string }) {
               </li>
               <li>
                 <Link
+                    prefetch={false}
                   href="/services"
                   className="text-sm text-white/75 hover:text-white transition-colors"
                 >
@@ -168,6 +171,7 @@ export default function Footer({ className = "" }: { className?: string }) {
               </li>
               <li>
                 <Link
+                    prefetch={false}
                   href="/about"
                   className="text-sm text-white/75 hover:text-white transition-colors"
                 >
@@ -176,6 +180,7 @@ export default function Footer({ className = "" }: { className?: string }) {
               </li>
               <li>
                 <Link
+                    prefetch={false}
                   href="/blog"
                   className="text-sm text-white/75 hover:text-white transition-colors"
                 >
@@ -184,6 +189,7 @@ export default function Footer({ className = "" }: { className?: string }) {
               </li>
               <li>
                 <Link
+                    prefetch={false}
                   href="/contact"
                   className="text-sm text-white/75 hover:text-white transition-colors"
                 >

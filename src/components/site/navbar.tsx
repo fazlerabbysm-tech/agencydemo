@@ -69,6 +69,7 @@ export default function Navbar() {
       >
         {/* Left: Brand Logo */}
         <Link
+          prefetch={false}
           href="/"
           className="inline-flex items-center shrink-0 pl-1"
           onClick={() => setMobileOpenForPath(null)}
@@ -78,7 +79,8 @@ export default function Navbar() {
 
         {/* Center: Clean Horizontal Navigation Links (Desktop) */}
         <div className="hidden lg:flex items-center gap-7">
-          <Link href="/" className={navLinkClass(pathname === "/")}>
+          <Link
+          prefetch={false} href="/" className={navLinkClass(pathname === "/")}>
             Home
           </Link>
 
@@ -98,6 +100,7 @@ export default function Navbar() {
             }}
           >
             <Link
+          prefetch={false}
               href="/services"
               className={`inline-flex items-center gap-1 ${navLinkClass(
                 pathname.startsWith("/services")
@@ -125,6 +128,7 @@ export default function Navbar() {
                       <div key={group.title} className="space-y-1">
                         {group.items.map((item) => (
                           <Link
+          prefetch={false}
                             key={item.href}
                             href={item.href}
                             onClick={() => setServicesDropdownOpen(false)}
@@ -142,6 +146,7 @@ export default function Navbar() {
           </div>
 
           <Link
+          prefetch={false}
             href="/packages"
             className={navLinkClass(pathname.startsWith("/packages"))}
           >
@@ -149,6 +154,7 @@ export default function Navbar() {
           </Link>
 
           <Link
+          prefetch={false}
             href="/industries"
             className={`whitespace-nowrap ${navLinkClass(
               pathname.startsWith("/industries")
@@ -199,6 +205,7 @@ export default function Navbar() {
                 >
                   <div className="rounded-2xl border border-[#FF5C7F]/40 bg-gradient-to-b from-[#2c0511]/95 via-[#1a030a]/96 to-[#110207]/96 backdrop-blur-2xl p-2 shadow-[0_24px_60px_rgba(180,12,44,0.3)] space-y-1">
                     <Link
+          prefetch={false}
                       href="/about"
                       onClick={() => setCompanyDropdownOpen(false)}
                       className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 transition-colors"
@@ -206,6 +213,7 @@ export default function Navbar() {
                       About Us
                     </Link>
                     <Link
+          prefetch={false}
                       href="/blog"
                       onClick={() => setCompanyDropdownOpen(false)}
                       className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 transition-colors"
@@ -213,6 +221,7 @@ export default function Navbar() {
                       Blog
                     </Link>
                     <Link
+          prefetch={false}
                       href="/contact"
                       onClick={() => setCompanyDropdownOpen(false)}
                       className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 transition-colors"
@@ -261,6 +270,7 @@ export default function Navbar() {
           >
             <div className="px-5 sm:px-6 py-5 flex flex-col gap-2.5">
               <Link
+          prefetch={false}
                 href="/"
                 onClick={() => setMobileOpenForPath(null)}
                 className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
@@ -284,6 +294,7 @@ export default function Navbar() {
                 {mobileServicesOpen && (
                   <div className="pl-2 pt-1.5 space-y-2.5 pb-2">
                     <Link
+          prefetch={false}
                       href="/services"
                       onClick={() => setMobileOpenForPath(null)}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FF4D73]"
@@ -295,6 +306,7 @@ export default function Navbar() {
                         {group.items.map((item) => (
                           <li key={`${item.href}-${item.label}`}>
                             <Link
+          prefetch={false}
                               href={item.href}
                               onClick={() => setMobileOpenForPath(null)}
                               className="block py-1 text-sm text-white/80 hover:text-white"
@@ -310,6 +322,7 @@ export default function Navbar() {
               </div>
 
               <Link
+          prefetch={false}
                 href="/packages"
                 onClick={() => setMobileOpenForPath(null)}
                 className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
@@ -318,6 +331,7 @@ export default function Navbar() {
               </Link>
 
               <Link
+          prefetch={false}
                 href="/industries"
                 onClick={() => setMobileOpenForPath(null)}
                 className="py-2 text-lg font-display font-semibold text-white border-b border-white/[0.08]"
@@ -341,6 +355,7 @@ export default function Navbar() {
                 {mobileCompanyOpen && (
                   <div className="pl-3 pt-1 flex flex-col gap-1.5 pb-2">
                     <Link
+          prefetch={false}
                       href="/about"
                       onClick={() => setMobileOpenForPath(null)}
                       className="py-1 text-sm text-white/80 hover:text-white"
@@ -348,6 +363,7 @@ export default function Navbar() {
                       About Us
                     </Link>
                     <Link
+          prefetch={false}
                       href="/blog"
                       onClick={() => setMobileOpenForPath(null)}
                       className="py-1 text-sm text-white/80 hover:text-white"
@@ -355,6 +371,7 @@ export default function Navbar() {
                       Blog
                     </Link>
                     <Link
+          prefetch={false}
                       href="/contact"
                       onClick={() => setMobileOpenForPath(null)}
                       className="py-1 text-sm text-white/80 hover:text-white"
