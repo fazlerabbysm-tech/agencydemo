@@ -240,23 +240,25 @@ export default function Services() {
             </Link>
           </div>
 
-          {/* Horizontal Moving Track */}
-          <div ref={viewportRef} className="w-full overflow-hidden py-4">
-            <motion.div
-              ref={trackRef}
-              style={{ x: trackX }}
-              className="flex items-center gap-6 lg:gap-8 w-max px-[max(2rem,calc((100vw-1440px)/2+3rem))] will-change-transform"
-            >
-              {CORE_SERVICES.map((svc, idx) => (
-                <ServiceFocusCard
-                  key={svc.slug}
-                  svc={svc}
-                  idx={idx}
-                  total={CORE_SERVICES.length}
-                  scrollYProgress={scrollYProgress}
-                />
-              ))}
-            </motion.div>
+          {/* Horizontal Moving Track (Contained inside section bounds) */}
+          <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12">
+            <div ref={viewportRef} className="w-full overflow-hidden py-4">
+              <motion.div
+                ref={trackRef}
+                style={{ x: trackX }}
+                className="flex items-center gap-6 lg:gap-8 w-max px-2 will-change-transform"
+              >
+                {CORE_SERVICES.map((svc, idx) => (
+                  <ServiceFocusCard
+                    key={svc.slug}
+                    svc={svc}
+                    idx={idx}
+                    total={CORE_SERVICES.length}
+                    scrollYProgress={scrollYProgress}
+                  />
+                ))}
+              </motion.div>
+            </div>
           </div>
 
           {/* Bottom Scroll Progress Track */}
