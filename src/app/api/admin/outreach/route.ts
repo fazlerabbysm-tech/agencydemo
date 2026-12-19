@@ -21,6 +21,7 @@ import {
   sendOutreachEmail,
 } from "@/lib/email-engine";
 import {
+  computeUsBusinessFollowUpAt,
   countOutreachStats,
   runOutreachBatch,
   type BatchMode,
@@ -674,9 +675,7 @@ export async function POST(req: NextRequest) {
             (t) => t.step === ((nextStep + 1) as 2 | 3 | 4)
           );
           const delayDays = Math.max(1, followingTemplate?.delayDays ?? 3);
-          prospect.nextFollowUpAt = new Date(
-            Date.now() + delayDays * 24 * 60 * 60 * 1000
-          ).toISOString();
+          prospect.nextFollowUpAt = computeUsBusinessFollowUpAt(delayDays);
         }
       } else {
         prospect.lastError = sendRes.error;
@@ -840,9 +839,7 @@ export async function POST(req: NextRequest) {
               (t) => t.step === ((nextStep + 1) as 2 | 3 | 4)
             );
             const delayDays = Math.max(1, followingTemplate?.delayDays ?? 3);
-            prospect.nextFollowUpAt = new Date(
-              Date.now() + delayDays * 24 * 60 * 60 * 1000
-            ).toISOString();
+            prospect.nextFollowUpAt = computeUsBusinessFollowUpAt(delayDays);
           }
         } else {
           failed++;

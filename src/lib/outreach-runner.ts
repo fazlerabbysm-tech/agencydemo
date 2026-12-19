@@ -136,6 +136,51 @@ export async function syncBrevoListIntoDb(
   };
 }
 
+/**
+ * Schedules the next follow-up for a US business weekday morning:
+ * 14:30 UTC = 9:30 AM EST / 8:30 AM CST / 6:30 AM PST (Mon–Fri).
+ */
+export function computeUsBusinessFollowUpAt(
+  delayDays: number,
+  fromMs = Date.now()
+): string {
+  const target = new Date(fromMs + Math.max(1, delayDays) * 24 * 60 * 60 * 1000);
+  target.setUTCHours(14, 30, 0, 0);
+  const day = target.getUTCDay();
+  if (day === 6) {
+    target.setUTCDate(target.getUTCDate() + 2);
+  } else if (day === 0) {
+    target.setUTCDate(target.getUTCDate() + 1);
+  }
+  return target.toISOString();
+}
+
+/**
+ * US Business Owner Inbox Window: Monday–Friday, 13:00–18:59 UTC
+ * (8:00 AM–2:00 PM EST / 7:00 AM–1:00 PM CST / 5:00 AM–11:00 AM PST).
+ */
+export function isUsBusinessOutreachWindow(now = new Date()): {
+  allowed: boolean;
+  reason?: string;
+} {
+  const day = now.getUTCDay();
+  if (day === 0 || day === 6) {
+    return {
+      allowed: false,
+      reason: "Weekend paused (US business outreach runs Mon–Fri only).",
+    };
+  }
+  const hour = now.getUTCHours();
+  if (hour < 13 || hour >= 19) {
+    return {
+      allowed: false,
+      reason:
+        "Outside US business morning window (runs Mon–Fri 13:00–18:59 UTC / 8 AM–2 PM EST).",
+    };
+  }
+  return { allowed: true };
+}
+
 export function isFollowUpDue(prospect: OutreachProspect, nowMs: number): boolean {
   if (prospect.status !== "active") return false;
   if (prospect.stage < 1 || prospect.stage >= 4) return false;
@@ -426,9 +471,7 @@ export async function runOutreachBatch(options?: {
           (t) => t.step === ((nextStep + 1) as 2 | 3 | 4)
         );
         const delayDays = Math.max(1, followingTemplate?.delayDays ?? 3);
-        prospect.nextFollowUpAt = new Date(
-          Date.now() + delayDays * 24 * 60 * 60 * 1000
-        ).toISOString();
+        prospect.nextFollowUpAt = computeUsBusinessFollowUpAt(delayDays);
       }
     } else {
       failed++;

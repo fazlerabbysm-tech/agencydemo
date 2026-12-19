@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readAdminDb } from "@/lib/admin-store";
-import { runOutreachBatch } from "@/lib/outreach-runner";
+import {
+  isUsBusinessOutreachWindow,
+  runOutreachBatch,
+} from "@/lib/outreach-runner";
 
 export const maxDuration = 60;
 
@@ -10,6 +13,19 @@ export async function GET(req: NextRequest) {
 
   if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const forceRun = req.nextUrl.searchParams.get("force") === "1";
+  if (!forceRun) {
+    const windowCheck = isUsBusinessOutreachWindow();
+    if (!windowCheck.allowed) {
+      return NextResponse.json({
+        ok: true,
+        skipped: true,
+        reason: windowCheck.reason,
+        ranAt: new Date().toISOString(),
+      });
+    }
   }
 
   // Strictly respect the dashboard Auto-Send toggle — never send automatically while paused
