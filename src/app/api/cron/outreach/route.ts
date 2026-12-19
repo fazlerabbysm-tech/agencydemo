@@ -23,8 +23,7 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  // Strictly send ONLY automated Follow-ups #1 (Day 3), #2 (Day 7), and #3 (Day 15).
-  // Email 1 (Initial Outreach) is always sent manually by the Admin from the dashboard.
+  // Send automated Follow-ups #1/#2/#3 (up to dailyFollowUpLimit) + New Email 1 (up to dailyNewLimit).
   const startedAt = Date.now();
   const MAX_RUN_MS = 45_000;
   let totalSent = 0;
@@ -32,7 +31,7 @@ export async function GET(req: NextRequest) {
   let totalDryRun = 0;
   let chunks = 0;
   let lastResult = await runOutreachBatch({
-    mode: "followups",
+    mode: "auto",
     batchSize: 15,
     autoSyncBrevo: false,
   });
@@ -48,7 +47,7 @@ export async function GET(req: NextRequest) {
     Date.now() - startedAt < MAX_RUN_MS
   ) {
     lastResult = await runOutreachBatch({
-      mode: "followups",
+      mode: "auto",
       batchSize: 15,
       autoSyncBrevo: false,
     });

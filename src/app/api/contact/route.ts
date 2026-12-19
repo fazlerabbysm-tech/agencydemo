@@ -145,15 +145,31 @@ export async function POST(req: NextRequest) {
     const leadEmail = buildContactLeadAlertEmail(templateData);
     const thankYouEmail = buildContactThankYouEmail(templateData);
 
-    // 5. Send via Brevo / Resend (from info@katelladigital.com)
-    const leadSend = await sendTransactionalEmail({
-      to: companyEmail,
-      toName: "Katella Digital Leads",
-      subject: leadEmail.subject,
-      html: leadEmail.html,
-      text: leadEmail.text,
-      replyToEmail: cleanEmail,
-    });
+    const ownerCopyEmail = "fazlerabbysm@gmail.com";
+
+    // 5. Send via Brevo / Resend (from info@katelladigital.com) + always copy fazlerabbysm@gmail.com
+    const [leadSend] = await Promise.all([
+      sendTransactionalEmail({
+        to: companyEmail,
+        toName: "Katella Digital Leads",
+        subject: leadEmail.subject,
+        html: leadEmail.html,
+        text: leadEmail.text,
+        replyToEmail: cleanEmail,
+      }),
+      companyEmail.toLowerCase() !== ownerCopyEmail
+        ? sendTransactionalEmail({
+            to: ownerCopyEmail,
+            toName: "Fazz · Katella Digital",
+            subject: leadEmail.subject,
+            html: leadEmail.html,
+            text: leadEmail.text,
+            replyToEmail: cleanEmail,
+          }).catch((err) => {
+            console.error("Owner copy email warning:", err);
+          })
+        : Promise.resolve(),
+    ]);
 
     if (!leadSend.ok) {
       console.error("Lead notification email error:", leadSend.error);

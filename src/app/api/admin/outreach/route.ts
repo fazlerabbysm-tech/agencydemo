@@ -41,7 +41,7 @@ export async function GET() {
     prospects: db.prospects,
     templates: db.templates,
     settings: db.settings,
-    logs: db.logs.slice(0, 120),
+    logs: db.logs.slice(0, 200),
     integrations: getIntegrationStatus(),
   });
 }
@@ -320,10 +320,21 @@ export async function POST(req: NextRequest) {
             .filter((e) => e.includes("@"))
         : db.settings.campaignSenderEmails;
 
+      const dailyNewLimit =
+        typeof s.dailyNewLimit === "number"
+          ? Math.min(Math.max(0, Math.round(s.dailyNewLimit)), 5000)
+          : db.settings.dailyNewLimit ?? 250;
+      const dailyFollowUpLimit =
+        typeof s.dailyFollowUpLimit === "number"
+          ? Math.min(Math.max(0, Math.round(s.dailyFollowUpLimit)), 5000)
+          : db.settings.dailyFollowUpLimit ?? 150;
+
       db.settings = {
         ...db.settings,
         brevoDailyLimit: brevoLimit,
         resendDailyLimit: resendLimit,
+        dailyNewLimit,
+        dailyFollowUpLimit,
         dailyLimit:
           nextProvider === "auto"
             ? Math.max(1, brevoLimit + resendLimit)

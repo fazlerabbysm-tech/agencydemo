@@ -82,6 +82,10 @@ export interface OutreachSettings {
   dailyLimit: number;
   brevoDailyLimit: number;
   resendDailyLimit: number;
+  /** Daily cap for Stage 0 -> Email 1 (new outreach). Default 250. */
+  dailyNewLimit: number;
+  /** Daily cap for Stage 1..3 -> Follow-ups. Default 150. */
+  dailyFollowUpLimit: number;
   sendProvider: SendProviderMode;
   senderName: string;
   senderEmail: string;
@@ -96,6 +100,11 @@ export interface OutreachSettings {
 export interface DailyProviderUsage {
   brevo: number;
   resend: number;
+}
+
+export interface DailySplitUsage {
+  newSent: number;
+  followUpSent: number;
 }
 
 export interface OutreachSendLog {
@@ -134,6 +143,7 @@ export interface AdminDatabase {
   settings: OutreachSettings;
   dailyCounts: Record<string, number>;
   dailyProviderCounts: Record<string, DailyProviderUsage>;
+  dailySplitCounts: Record<string, DailySplitUsage>;
   logs: OutreachSendLog[];
 }
 
@@ -227,6 +237,8 @@ export function getDefaultSettings(): OutreachSettings {
     dailyLimit: 400,
     brevoDailyLimit: 300,
     resendDailyLimit: 100,
+    dailyNewLimit: 250,
+    dailyFollowUpLimit: 150,
     sendProvider: "auto",
     senderName: process.env.SENDER_NAME || "Katella Digital",
     senderEmail: DEFAULT_CAMPAIGN_SENDERS[0],
@@ -245,6 +257,7 @@ export function createEmptyDb(): AdminDatabase {
     settings: getDefaultSettings(),
     dailyCounts: {},
     dailyProviderCounts: {},
+    dailySplitCounts: {},
     logs: [],
   };
 }
@@ -361,6 +374,10 @@ function hydrateDb(raw: Partial<AdminDatabase> | null): AdminDatabase {
     dailyProviderCounts:
       raw.dailyProviderCounts && typeof raw.dailyProviderCounts === "object"
         ? raw.dailyProviderCounts
+        : {},
+    dailySplitCounts:
+      raw.dailySplitCounts && typeof raw.dailySplitCounts === "object"
+        ? raw.dailySplitCounts
         : {},
     logs: Array.isArray(raw.logs) ? raw.logs : [],
   };

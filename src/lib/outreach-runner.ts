@@ -150,8 +150,14 @@ export function countOutreachStats(db: AdminDatabase, nowMs = Date.now()) {
     brevo: 0,
     resend: 0,
   };
+  const splitUsage = db.dailySplitCounts?.[todayKey] || {
+    newSent: 0,
+    followUpSent: 0,
+  };
   const brevoDailyLimit = Math.max(0, db.settings.brevoDailyLimit ?? 300);
   const resendDailyLimit = Math.max(0, db.settings.resendDailyLimit ?? 100);
+  const dailyNewLimit = Math.max(0, db.settings.dailyNewLimit ?? 250);
+  const dailyFollowUpLimit = Math.max(0, db.settings.dailyFollowUpLimit ?? 150);
   const dailyLimit = Math.max(
     1,
     db.settings.sendProvider === "auto"
@@ -190,8 +196,12 @@ export function countOutreachStats(db: AdminDatabase, nowMs = Date.now()) {
     sentToday,
     brevoSentToday: providerUsage.brevo,
     resendSentToday: providerUsage.resend,
+    newSentToday: splitUsage.newSent,
+    followUpSentToday: splitUsage.followUpSent,
     brevoDailyLimit,
     resendDailyLimit,
+    dailyNewLimit,
+    dailyFollowUpLimit,
     dailyLimit,
     remainingToday: Math.max(0, dailyLimit - sentToday),
     queuedNew,
@@ -248,6 +258,21 @@ export async function runOutreachBatch(options?: {
   };
   db.dailyProviderCounts[todayKey] = todayUsage;
 
+  if (!db.dailySplitCounts) db.dailySplitCounts = {};
+  const todaySplit = db.dailySplitCounts[todayKey] || {
+    newSent: 0,
+    followUpSent: 0,
+  };
+  db.dailySplitCounts[todayKey] = todaySplit;
+
+  const dailyNewCap = Math.max(0, db.settings.dailyNewLimit ?? 250);
+  const dailyFollowUpCap = Math.max(0, db.settings.dailyFollowUpLimit ?? 150);
+  const remainingNewQuota = Math.max(0, dailyNewCap - todaySplit.newSent);
+  const remainingFollowUpQuota = Math.max(
+    0,
+    dailyFollowUpCap - todaySplit.followUpSent
+  );
+
   const remainingQuota = Math.max(0, dailyLimit - sentToday);
 
   if (remainingQuota === 0) {
@@ -275,13 +300,15 @@ export async function runOutreachBatch(options?: {
 
   let eligible: OutreachProspect[] = [];
   if (mode === "followups") {
-    eligible = dueFollowUps;
+    eligible = dueFollowUps.slice(0, remainingFollowUpQuota);
   } else if (mode === "new") {
-    eligible = queuedNew;
+    eligible = queuedNew.slice(0, remainingNewQuota);
   } else {
-    eligible = db.settings.autoFollowUpEnabled
-      ? [...dueFollowUps, ...queuedNew]
-      : [...queuedNew];
+    const allowedFollowUps = db.settings.autoFollowUpEnabled
+      ? dueFollowUps.slice(0, remainingFollowUpQuota)
+      : [];
+    const allowedNew = queuedNew.slice(0, remainingNewQuota);
+    eligible = [...allowedFollowUps, ...allowedNew];
   }
 
   const countToSend = Math.min(requestedBatch, remainingQuota, eligible.length);
@@ -350,6 +377,11 @@ export async function runOutreachBatch(options?: {
         todayUsage.brevo++;
       } else if (result.provider === "resend") {
         todayUsage.resend++;
+      }
+      if (nextStep === 1) {
+        todaySplit.newSent++;
+      } else {
+        todaySplit.followUpSent++;
       }
       sentToday++;
       db.dailyCounts[todayKey] = sentToday;

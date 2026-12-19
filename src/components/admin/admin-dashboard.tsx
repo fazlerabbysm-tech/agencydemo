@@ -54,8 +54,12 @@ interface OutreachStats {
   sentToday: number;
   brevoSentToday: number;
   resendSentToday: number;
+  newSentToday?: number;
+  followUpSentToday?: number;
   brevoDailyLimit: number;
   resendDailyLimit: number;
+  dailyNewLimit?: number;
+  dailyFollowUpLimit?: number;
   dailyLimit: number;
   remainingToday: number;
   queuedNew: number;
@@ -251,6 +255,10 @@ export default function AdminDashboard() {
   const [brevoError, setBrevoError] = useState("");
   const [selectedBrevoListId, setSelectedBrevoListId] = useState<string>("");
   const [syncingBrevo, setSyncingBrevo] = useState(false);
+  const [outreachSection, setOutreachSection] = useState<
+    "campaign" | "new_queue" | "followups"
+  >("campaign");
+  const [logPage, setLogPage] = useState<number>(1);
 
   const [prospectQuery, setProspectQuery] = useState("");
   const [prospectStageFilter, setProspectStageFilter] = useState<
@@ -2398,9 +2406,80 @@ export default function AdminDashboard() {
 
         {/* ==================== TAB 2: EMAIL OUTREACH & BREVO SYNC ==================== */}
         {activeTab === "outreach" && (
-          <div className="space-y-6">
-            {/* Top Dual Control Panels: Brevo List Sync + Daily 400/Day Campaign Runner */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div className="space-y-5">
+            {/* Minimal 3-Section Switcher for Clean Outreach Workflow */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-[#060000]/60 p-1.5">
+              <div className="grid grid-cols-3 w-full sm:w-auto gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setOutreachSection("campaign")}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    outreachSection === "campaign"
+                      ? "bg-gradient-to-r from-[#E81C49] to-[#C71F42] text-white shadow-[0_6px_18px_rgba(232,28,73,0.35)]"
+                      : "text-white/65 hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  Campaign &amp; Sync
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOutreachSection("new_queue");
+                    switchProspectQueue("stage0");
+                  }}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    outreachSection === "new_queue"
+                      ? "bg-gradient-to-r from-[#E81C49] to-[#C71F42] text-white shadow-[0_6px_18px_rgba(232,28,73,0.35)]"
+                      : "text-white/65 hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  New Queue ({stageCounts.stage0.toLocaleString()})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOutreachSection("followups");
+                    switchProspectQueue("followup_queue");
+                  }}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    outreachSection === "followups"
+                      ? "bg-gradient-to-r from-[#E81C49] to-[#C71F42] text-white shadow-[0_6px_18px_rgba(232,28,73,0.35)]"
+                      : "text-white/65 hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  Follow-ups ({stageCounts.inFollowUp.toLocaleString()})
+                </button>
+              </div>
+
+              <div className="hidden lg:flex items-center gap-3 px-3 text-[11px] font-mono text-white/65">
+                <span>
+                  New:{" "}
+                  <strong className="text-white">
+                    {stats?.newSentToday ?? 0}/{stats?.dailyNewLimit ?? 250}
+                  </strong>
+                </span>
+                <span className="text-white/25">·</span>
+                <span>
+                  Follow-up:{" "}
+                  <strong className="text-white">
+                    {stats?.followUpSentToday ?? 0}/
+                    {stats?.dailyFollowUpLimit ?? 150}
+                  </strong>
+                </span>
+                <span className="text-white/25">·</span>
+                <span>
+                  Due:{" "}
+                  <strong className="text-[#FF4D73]">
+                    {stats?.dueFollowUps ?? 0}
+                  </strong>
+                </span>
+              </div>
+            </div>
+
+            {outreachSection === "campaign" && (
+              <>
+                {/* Top Dual Control Panels: Brevo List Sync + Daily 400/Day Campaign Runner */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
               {/* Brevo Sync Card */}
               <div className="lg:col-span-5 kd-obsidian-card rounded-3xl p-6 space-y-4">
                 <div className="flex items-center justify-between gap-2">
@@ -3002,9 +3081,13 @@ export default function AdminDashboard() {
                 </div>
               </form>
             )}
+              </>
+            )}
 
-            {/* Prospects Table & Live 2-Queue Pipeline (New Outreach vs Auto Follow-up) */}
-            <div className="kd-obsidian-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
+            {(outreachSection === "new_queue" || outreachSection === "followups") && (
+              <>
+                {/* Prospects Table & Live 2-Queue Pipeline (New Outreach vs Auto Follow-up) */}
+                <div className="kd-obsidian-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="font-display font-bold text-base text-white flex items-center gap-2">
@@ -3946,15 +4029,30 @@ export default function AdminDashboard() {
                 </>
               )}
             </div>
+              </>
+            )}
           </div>
         )}
 
         {/* ==================== TAB 4: ACTIVITY & SEND LOGS ==================== */}
-        {activeTab === "logs" && (
+        {activeTab === "logs" && (() => {
+          const LOGS_PER_PAGE = 20;
+          const totalLogPages = Math.max(1, Math.ceil(logs.length / LOGS_PER_PAGE));
+          const safeLogPage = Math.min(Math.max(1, logPage), totalLogPages);
+          const logStartIdx = (safeLogPage - 1) * LOGS_PER_PAGE;
+          const paginatedLogs = logs.slice(logStartIdx, logStartIdx + LOGS_PER_PAGE);
+          return (
           <div className="kd-obsidian-card rounded-3xl p-6 space-y-4">
-            <h2 className="font-display font-bold text-lg text-white">
-              Outreach Dispatch Logs
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display font-bold text-lg text-white">
+                Outreach Dispatch Logs
+              </h2>
+              {logs.length > 0 && (
+                <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-white/65">
+                  Showing {logStartIdx + 1}–{Math.min(logStartIdx + LOGS_PER_PAGE, logs.length)} of {logs.length} · 20/page
+                </span>
+              )}
+            </div>
             {logs.length === 0 ? (
               <p className="text-sm text-white/55 py-10 text-center">
                 No outreach emails dispatched yet.
@@ -3963,7 +4061,7 @@ export default function AdminDashboard() {
               <>
                 {/* Mobile Card View */}
                 <div className="md:hidden space-y-2.5">
-                  {logs.map((log) => (
+                  {paginatedLogs.map((log) => (
                     <div
                       key={log.id}
                       className="rounded-2xl border border-white/12 bg-white/[0.03] p-3.5 space-y-2 text-xs"
@@ -4021,7 +4119,7 @@ export default function AdminDashboard() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-white/8">
-                      {logs.map((log) => (
+                      {paginatedLogs.map((log) => (
                         <tr key={log.id} className="hover:bg-white/[0.03]">
                           <td className="py-3 pr-4 text-white/55 whitespace-nowrap">
                             {formatDateShort(log.sentAt)}
@@ -4075,10 +4173,39 @@ export default function AdminDashboard() {
                     </tbody>
                   </table>
                 </div>
+
+                {totalLogPages > 1 && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                    <span className="font-mono text-[11px] text-white/55">
+                      Page {safeLogPage} of {totalLogPages}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setLogPage((p) => Math.max(1, p - 1))}
+                        disabled={safeLogPage <= 1}
+                        className="rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-35"
+                      >
+                        Prev
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLogPage((p) => Math.min(totalLogPages, p + 1))
+                        }
+                        disabled={safeLogPage >= totalLogPages}
+                        className="rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-35"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                )}
               </>
             )}
           </div>
-        )}
+          );
+        })()}
 
         {/* ==================== TAB 5: API & DOMAIN MAIL SETTINGS ==================== */}
         {activeTab === "settings" && settings && (
@@ -4162,6 +4289,78 @@ export default function AdminDashboard() {
                     }}
                     className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 text-sm text-white"
                   />
+                </div>
+
+                <div>
+                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                    Daily New Email 1 Limit
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={5000}
+                    value={settings.dailyNewLimit ?? 250}
+                    onChange={(e) => {
+                      const v = Math.max(0, Number(e.target.value) || 0);
+                      setSettings({
+                        ...settings,
+                        dailyNewLimit: v,
+                      });
+                    }}
+                    className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 text-sm text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                    Daily Follow-up Limit
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={5000}
+                    value={settings.dailyFollowUpLimit ?? 150}
+                    onChange={(e) => {
+                      const v = Math.max(0, Number(e.target.value) || 0);
+                      setSettings({
+                        ...settings,
+                        dailyFollowUpLimit: v,
+                      });
+                    }}
+                    className="w-full rounded-xl border border-white/15 bg-[#060000]/65 px-4 py-2.5 text-sm text-white"
+                  />
+                </div>
+
+                <div className="sm:col-span-2 flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 mr-1">
+                    Quick Split Presets:
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSettings({
+                        ...settings,
+                        dailyNewLimit: 250,
+                        dailyFollowUpLimit: 150,
+                      })
+                    }
+                    className="rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white cursor-pointer"
+                  >
+                    250 New + 150 Follow-up
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSettings({
+                        ...settings,
+                        dailyNewLimit: 300,
+                        dailyFollowUpLimit: 100,
+                      })
+                    }
+                    className="rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white cursor-pointer"
+                  >
+                    300 New + 100 Follow-up
+                  </button>
                 </div>
 
                 <div>
