@@ -1490,7 +1490,7 @@ export default function AdminDashboard() {
   // Loading state
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="kd-admin-page min-h-screen flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-[#FF4D73]" />
       </div>
     );
@@ -1499,7 +1499,7 @@ export default function AdminDashboard() {
   // Login Screen
   if (!authenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-5 py-16">
+      <div className="kd-admin-page min-h-screen flex items-center justify-center px-5 py-16">
         <div className="kd-obsidian-card kd-keep-dark w-full max-w-md rounded-3xl p-8 sm:p-10 space-y-6">
           <div className="space-y-3 text-center">
             <div className="flex justify-center">
@@ -1641,7 +1641,7 @@ export default function AdminDashboard() {
     sidebarItems.find((item) => item.id === activeTab) || sidebarItems[0];
 
   return (
-    <div className="kd-keep-dark min-h-screen w-full overflow-x-hidden flex flex-col lg:flex-row">
+    <div className="kd-admin-page kd-keep-dark min-h-screen w-full overflow-x-hidden flex flex-col lg:flex-row">
       {/* Mobile Header Bar */}
       <header className="lg:hidden sticky top-0 z-40 border-b border-white/12 bg-[#080103]/92 backdrop-blur-2xl px-4 h-16 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
