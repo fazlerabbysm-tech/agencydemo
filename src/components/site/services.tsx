@@ -51,26 +51,47 @@ function ServiceFocusCard({
   scrollYProgress: MotionValue<number>;
 }) {
   const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
-  const center = idx / (total - 1);
+  const center = total > 1 ? idx / (total - 1) : 0.5;
   const spread = 0.36;
+  const glowSpread = 0.2;
 
-  const scale = useTransform(
-    scrollYProgress,
-    [center - spread, center, center + spread],
-    [0.92, 1.04, 0.92]
-  );
+  const scaleInput =
+    idx === 0
+      ? [0, Math.min(1, spread)]
+      : idx === total - 1
+        ? [Math.max(0, 1 - spread), 1]
+        : [Math.max(0, center - spread), center, Math.min(1, center + spread)];
+  const scaleOutput =
+    idx === 0
+      ? [1.04, 0.92]
+      : idx === total - 1
+        ? [0.92, 1.04]
+        : [0.92, 1.04, 0.92];
+  const opacityOutput =
+    idx === 0
+      ? [1, 0.65]
+      : idx === total - 1
+        ? [0.65, 1]
+        : [0.65, 1, 0.65];
 
-  const opacity = useTransform(
-    scrollYProgress,
-    [center - spread, center, center + spread],
-    [0.65, 1, 0.65]
-  );
+  const glowInput =
+    idx === 0
+      ? [0, Math.min(1, glowSpread)]
+      : idx === total - 1
+        ? [Math.max(0, 1 - glowSpread), 1]
+        : [
+            Math.max(0, center - glowSpread),
+            center,
+            Math.min(1, center + glowSpread),
+          ];
+  const glowOutput =
+    idx === 0 ? [1, 0] : idx === total - 1 ? [0, 1] : [0, 1, 0];
 
-  const glowOpacity = useTransform(
-    scrollYProgress,
-    [center - 0.2, center, center + 0.2],
-    [0, 1, 0]
-  );
+  const scale = useTransform(scrollYProgress, scaleInput, scaleOutput);
+
+  const opacity = useTransform(scrollYProgress, scaleInput, opacityOutput);
+
+  const glowOpacity = useTransform(scrollYProgress, glowInput, glowOutput);
 
   return (
     <motion.div
