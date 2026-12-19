@@ -82,7 +82,7 @@ export default function CalendlyBooking() {
       widgetIdRef.current = w.turnstile.render(turnstileRef.current, {
         sitekey:
           process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
-          "0x4AAAAAAGA9ybOPDfkQVn6e",
+          "0x4AAAAAAG3hIkYzptR-m1Vx",
         callback: (token: string) => {
           setTurnstileToken(token);
           setTurnstileError("");

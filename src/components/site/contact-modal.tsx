@@ -54,7 +54,17 @@ export default function ContactModal({
         setForm((prev) => ({ ...prev, service: initialService }));
       }
 
-      if (!document.getElementById("cf-turnstile-script")) {
+      const existingScript = document.getElementById(
+        "cf-turnstile-script"
+      ) as HTMLScriptElement | null;
+      // @ts-ignore
+      if (window.turnstile) {
+        setTurnstileLoaded(true);
+      } else if (existingScript) {
+        existingScript.addEventListener("load", () => setTurnstileLoaded(true), {
+          once: true,
+        });
+      } else {
         const script = document.createElement("script");
         script.id = "cf-turnstile-script";
         script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
@@ -62,8 +72,6 @@ export default function ContactModal({
         script.defer = true;
         script.onload = () => setTurnstileLoaded(true);
         document.head.appendChild(script);
-      } else {
-        setTurnstileLoaded(true);
       }
     } else {
       setStatus("idle");
@@ -92,7 +100,7 @@ export default function ContactModal({
             window.turnstile.render(container, {
               sitekey:
                 process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
-                "0x4AAAAAAGA9ybOPDfkQVn6e",
+                "0x4AAAAAAG3hIkYzptR-m1Vx",
               callback: (token: string) => setTurnstileToken(token),
               "expired-callback": () => setTurnstileToken(null),
               "error-callback": () => setTurnstileToken(null),
