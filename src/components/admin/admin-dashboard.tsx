@@ -2455,7 +2455,7 @@ export default function AdminDashboard() {
                 <span>
                   New:{" "}
                   <strong className="text-white">
-                    {stats?.newSentToday ?? 0}/{stats?.dailyNewLimit ?? 250}
+                    {stats?.newSentToday ?? 0}/{stats?.dailyNewLimit ?? 200}
                   </strong>
                 </span>
                 <span className="text-white/25">·</span>
@@ -4299,7 +4299,7 @@ export default function AdminDashboard() {
                     type="number"
                     min={0}
                     max={5000}
-                    value={settings.dailyNewLimit ?? 250}
+                    value={settings.dailyNewLimit ?? 200}
                     onChange={(e) => {
                       const v = Math.max(0, Number(e.target.value) || 0);
                       setSettings({
@@ -4340,6 +4340,19 @@ export default function AdminDashboard() {
                     onClick={() =>
                       setSettings({
                         ...settings,
+                        dailyNewLimit: 200,
+                        dailyFollowUpLimit: 150,
+                      })
+                    }
+                    className="rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white cursor-pointer"
+                  >
+                    200 New + 150 Follow-up (50 Form Reserve)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSettings({
+                        ...settings,
                         dailyNewLimit: 250,
                         dailyFollowUpLimit: 150,
                       })
@@ -4347,19 +4360,6 @@ export default function AdminDashboard() {
                     className="rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white cursor-pointer"
                   >
                     250 New + 150 Follow-up
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSettings({
-                        ...settings,
-                        dailyNewLimit: 300,
-                        dailyFollowUpLimit: 100,
-                      })
-                    }
-                    className="rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white cursor-pointer"
-                  >
-                    300 New + 100 Follow-up
                   </button>
                 </div>
 

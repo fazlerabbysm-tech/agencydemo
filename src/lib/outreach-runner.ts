@@ -156,13 +156,17 @@ export function countOutreachStats(db: AdminDatabase, nowMs = Date.now()) {
   };
   const brevoDailyLimit = Math.max(0, db.settings.brevoDailyLimit ?? 300);
   const resendDailyLimit = Math.max(0, db.settings.resendDailyLimit ?? 100);
-  const dailyNewLimit = Math.max(0, db.settings.dailyNewLimit ?? 250);
+  const dailyNewLimit = Math.max(0, db.settings.dailyNewLimit ?? 200);
   const dailyFollowUpLimit = Math.max(0, db.settings.dailyFollowUpLimit ?? 150);
-  const dailyLimit = Math.max(
+  const providerLimit = Math.max(
     1,
     db.settings.sendProvider === "auto"
       ? brevoDailyLimit + resendDailyLimit
       : db.settings.dailyLimit || 400
+  );
+  const dailyLimit = Math.max(
+    1,
+    Math.min(providerLimit, dailyNewLimit + dailyFollowUpLimit)
   );
 
   let queuedNew = 0;
@@ -244,11 +248,18 @@ export async function runOutreachBatch(options?: {
   const todayKey = getTodayKey();
   const brevoCap = Math.max(0, db.settings.brevoDailyLimit ?? 300);
   const resendCap = Math.max(0, db.settings.resendDailyLimit ?? 100);
-  const dailyLimit = Math.max(
+  const dailyNewCap = Math.max(0, db.settings.dailyNewLimit ?? 200);
+  const dailyFollowUpCap = Math.max(0, db.settings.dailyFollowUpLimit ?? 150);
+  const providerLimit = Math.max(
     1,
     db.settings.sendProvider === "auto"
       ? brevoCap + resendCap
       : db.settings.dailyLimit || 400
+  );
+  // Reserve headroom (e.g. 50/day out of 400) for transactional Contact Form & booking emails
+  const dailyLimit = Math.max(
+    1,
+    Math.min(providerLimit, dailyNewCap + dailyFollowUpCap)
   );
 
   let sentToday = db.dailyCounts[todayKey] || 0;
@@ -265,8 +276,6 @@ export async function runOutreachBatch(options?: {
   };
   db.dailySplitCounts[todayKey] = todaySplit;
 
-  const dailyNewCap = Math.max(0, db.settings.dailyNewLimit ?? 250);
-  const dailyFollowUpCap = Math.max(0, db.settings.dailyFollowUpLimit ?? 150);
   const remainingNewQuota = Math.max(0, dailyNewCap - todaySplit.newSent);
   const remainingFollowUpQuota = Math.max(
     0,
@@ -293,10 +302,26 @@ export async function runOutreachBatch(options?: {
   }
 
   const nowMs = Date.now();
-  const dueFollowUps = db.prospects.filter((p) => isFollowUpDue(p, nowMs));
-  const queuedNew = db.prospects.filter(
-    (p) => p.status === "active" && p.stage === 0
-  );
+  // Strict FIFO serial ordering: whoever became due earliest (and was contacted earliest) goes first.
+  // If daily quota runs out, remaining due follow-ups stay queued and are picked up first next day.
+  const dueFollowUps = db.prospects
+    .filter((p) => isFollowUpDue(p, nowMs))
+    .sort((a, b) => {
+      const aDue = a.nextFollowUpAt ? new Date(a.nextFollowUpAt).getTime() : 0;
+      const bDue = b.nextFollowUpAt ? new Date(b.nextFollowUpAt).getTime() : 0;
+      if (aDue !== bDue) return aDue - bDue;
+      const aLast = a.lastSentAt ? new Date(a.lastSentAt).getTime() : 0;
+      const bLast = b.lastSentAt ? new Date(b.lastSentAt).getTime() : 0;
+      if (aLast !== bLast) return aLast - bLast;
+      return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+    });
+
+  const queuedNew = db.prospects
+    .filter((p) => p.status === "active" && p.stage === 0)
+    .sort(
+      (a, b) =>
+        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
 
   let eligible: OutreachProspect[] = [];
   if (mode === "followups") {

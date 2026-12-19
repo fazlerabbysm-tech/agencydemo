@@ -237,7 +237,7 @@ export function getDefaultSettings(): OutreachSettings {
     dailyLimit: 400,
     brevoDailyLimit: 300,
     resendDailyLimit: 100,
-    dailyNewLimit: 250,
+    dailyNewLimit: 200,
     dailyFollowUpLimit: 150,
     sendProvider: "auto",
     senderName: process.env.SENDER_NAME || "Katella Digital",
