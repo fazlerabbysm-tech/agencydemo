@@ -16,6 +16,7 @@ import {
   EyeOff,
   Inbox,
   KeyRound,
+  ListChecks,
   Loader2,
   LogOut,
   Mail,
@@ -77,7 +78,7 @@ interface BrevoListItem {
   totalSubscribers: number;
 }
 
-type AdminTab = "leads" | "newsletter" | "outreach" | "logs" | "settings";
+type AdminTab = "leads" | "newsletter" | "outreach" | "sequence" | "logs" | "settings";
 
 const LEAD_STATUS_OPTIONS: { value: LeadStatus; label: string; badge: string }[] = [
   { value: "new", label: "New", badge: "bg-[#E81C49]/25 text-[#FF8CA4] border-[#E81C49]/50" },
@@ -259,6 +260,18 @@ export default function AdminDashboard() {
     "campaign" | "new_queue" | "followups"
   >("campaign");
   const [logPage, setLogPage] = useState<number>(1);
+  const [sequenceFilter, setSequenceFilter] = useState<
+    | "sent_all"
+    | "pending_queue"
+    | "due_now"
+    | "stage1"
+    | "stage2"
+    | "stage3"
+    | "completed"
+    | "replied"
+  >("sent_all");
+  const [sequenceQuery, setSequenceQuery] = useState<string>("");
+  const [sequencePage, setSequencePage] = useState<number>(1);
 
   const [prospectQuery, setProspectQuery] = useState("");
   const [prospectStageFilter, setProspectStageFilter] = useState<
@@ -1629,6 +1642,13 @@ export default function AdminDashboard() {
       subtitle: "Brevo sync & pipeline",
       badge: prospects.length,
       icon: Send,
+    },
+    {
+      id: "sequence",
+      label: "Sequence Tracker",
+      subtitle: "Sent, queued & follow-ups",
+      badge: stageCounts.inFollowUp,
+      icon: ListChecks,
     },
     {
       id: "logs",
@@ -4034,6 +4054,438 @@ export default function AdminDashboard() {
           </div>
         )}
 
+        {/* ==================== TAB 3B: SEQUENCE TRACKER (SENT, QUEUED & FOLLOW-UP STAGES) ==================== */}
+        {activeTab === "sequence" && (() => {
+          const SEQ_PER_PAGE = 20;
+          const nowMs = new Date().getTime();
+          const isDueNow = (p: OutreachProspect) =>
+            p.status === "active" &&
+            p.stage >= 1 &&
+            p.stage < 4 &&
+            Boolean(p.nextFollowUpAt) &&
+            new Date(p.nextFollowUpAt as string).getTime() <= nowMs;
+
+          const sentAllCount = prospects.filter((p) => p.stage >= 1).length;
+          const pendingQueueCount = prospects.filter(
+            (p) => p.status === "active" && p.stage === 0
+          ).length;
+          const dueNowCount = prospects.filter(isDueNow).length;
+          const stage1Count = prospects.filter(
+            (p) => p.status === "active" && p.stage === 1
+          ).length;
+          const stage2Count = prospects.filter(
+            (p) => p.status === "active" && p.stage === 2
+          ).length;
+          const stage3Count = prospects.filter(
+            (p) => p.status === "active" && p.stage === 3
+          ).length;
+          const completedCount = prospects.filter(
+            (p) => p.status === "completed" || p.stage >= 4
+          ).length;
+          const repliedCount = prospects.filter(
+            (p) => p.status === "replied"
+          ).length;
+
+          const q = sequenceQuery.trim().toLowerCase();
+          const filteredSeq = prospects
+            .filter((p) => {
+              if (sequenceFilter === "sent_all") return p.stage >= 1;
+              if (sequenceFilter === "pending_queue")
+                return p.status === "active" && p.stage === 0;
+              if (sequenceFilter === "due_now") return isDueNow(p);
+              if (sequenceFilter === "stage1")
+                return p.status === "active" && p.stage === 1;
+              if (sequenceFilter === "stage2")
+                return p.status === "active" && p.stage === 2;
+              if (sequenceFilter === "stage3")
+                return p.status === "active" && p.stage === 3;
+              if (sequenceFilter === "completed")
+                return p.status === "completed" || p.stage >= 4;
+              if (sequenceFilter === "replied") return p.status === "replied";
+              return true;
+            })
+            .filter((p) => {
+              if (!q) return true;
+              return (
+                p.email.toLowerCase().includes(q) ||
+                p.businessName.toLowerCase().includes(q) ||
+                p.firstName.toLowerCase().includes(q) ||
+                (p.assignedSenderEmail || "").toLowerCase().includes(q) ||
+                p.city.toLowerCase().includes(q)
+              );
+            })
+            .sort((a, b) => {
+              const aTime = a.lastSentAt
+                ? new Date(a.lastSentAt).getTime()
+                : new Date(a.createdAt).getTime();
+              const bTime = b.lastSentAt
+                ? new Date(b.lastSentAt).getTime()
+                : new Date(b.createdAt).getTime();
+              return bTime - aTime;
+            });
+
+          const totalSeqPages = Math.max(
+            1,
+            Math.ceil(filteredSeq.length / SEQ_PER_PAGE)
+          );
+          const safeSeqPage = Math.min(Math.max(1, sequencePage), totalSeqPages);
+          const seqStartIdx = (safeSeqPage - 1) * SEQ_PER_PAGE;
+          const paginatedSeq = filteredSeq.slice(
+            seqStartIdx,
+            seqStartIdx + SEQ_PER_PAGE
+          );
+
+          const summaryCards: Array<{
+            id: typeof sequenceFilter;
+            label: string;
+            count: number;
+            sub: string;
+            accent?: string;
+          }> = [
+            {
+              id: "sent_all",
+              label: "Already Sent (E1+)",
+              count: sentAllCount,
+              sub: "Received at least 1 email",
+              accent: "text-emerald-300",
+            },
+            {
+              id: "pending_queue",
+              label: "Pending Queue",
+              count: pendingQueueCount,
+              sub: "Waiting for Email 1",
+              accent: "text-white",
+            },
+            {
+              id: "due_now",
+              label: "Due Follow-up Now",
+              count: dueNowCount,
+              sub: "Ready for next auto-send",
+              accent: "text-[#FF4D73]",
+            },
+            {
+              id: "stage1",
+              label: "Waiting FU #1",
+              count: stage1Count,
+              sub: "Got E1 · Day 3 pending",
+            },
+            {
+              id: "stage2",
+              label: "Waiting FU #2",
+              count: stage2Count,
+              sub: "Got FU #1 · Day 7 pending",
+            },
+            {
+              id: "stage3",
+              label: "Waiting FU #3",
+              count: stage3Count,
+              sub: "Got FU #2 · Day 15 pending",
+            },
+          ];
+
+          const renderStepTimeline = (p: OutreachProspect) => {
+            const steps = [
+              { num: 1, short: "E1" },
+              { num: 2, short: "FU1" },
+              { num: 3, short: "FU2" },
+              { num: 4, short: "FU3" },
+            ];
+            return (
+              <div className="flex items-center gap-1 flex-wrap">
+                {steps.map((s) => {
+                  const done = p.stage >= s.num;
+                  const isNext =
+                    p.status === "active" && p.stage + 1 === s.num;
+                  const due = isNext && isDueNow(p);
+                  return (
+                    <span
+                      key={s.num}
+                      className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold border ${
+                        done
+                          ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-300"
+                          : due
+                            ? "border-[#E81C49]/60 bg-[#E81C49]/20 text-[#FF8CA4]"
+                            : isNext
+                              ? "border-amber-400/35 bg-amber-500/12 text-amber-200"
+                              : "border-white/10 bg-white/[0.03] text-white/35"
+                      }`}
+                    >
+                      {done ? "✓" : isNext ? "⏳" : "○"} {s.short}
+                    </span>
+                  );
+                })}
+              </div>
+            );
+          };
+
+          return (
+            <div className="space-y-5">
+              {/* Clickable 6-Stage Summary Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                {summaryCards.map((card) => {
+                  const active = sequenceFilter === card.id;
+                  return (
+                    <button
+                      key={card.id}
+                      type="button"
+                      onClick={() => {
+                        setSequenceFilter(card.id);
+                        setSequencePage(1);
+                      }}
+                      className={`rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                        active
+                          ? "border-[#E81C49] bg-[#E81C49]/15 shadow-[0_6px_20px_rgba(232,28,73,0.25)]"
+                          : "border-white/12 bg-white/[0.03] hover:bg-white/[0.07]"
+                      }`}
+                    >
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55 truncate">
+                        {card.label}
+                      </p>
+                      <p
+                        className={`font-display text-2xl font-extrabold mt-1 ${
+                          card.accent || "text-white"
+                        }`}
+                      >
+                        {card.count.toLocaleString()}
+                      </p>
+                      <p className="text-[10px] text-white/45 mt-0.5 truncate">
+                        {card.sub}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Main Sequence Table Card */}
+              <div className="kd-obsidian-card rounded-3xl p-4 sm:p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 className="font-display font-bold text-lg text-white flex items-center gap-2">
+                      <ListChecks className="h-4 w-4 text-[#FF4D73]" />
+                      Email Sequence &amp; Follow-up Status
+                    </h2>
+                    <p className="text-[11px] text-white/55 mt-0.5">
+                      Track who already received Email 1 / Follow-ups #1–#3, who
+                      is due next, and who is still waiting in queue.
+                    </p>
+                  </div>
+
+                  <div className="relative w-full sm:w-72">
+                    <Search className="h-3.5 w-3.5 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={sequenceQuery}
+                      onChange={(e) => {
+                        setSequenceQuery(e.target.value);
+                        setSequencePage(1);
+                      }}
+                      placeholder="Search email, business, sender..."
+                      className="w-full rounded-xl border border-white/15 bg-[#060000]/60 pl-9 pr-3 py-2 text-xs text-white placeholder:text-white/35 focus:border-[#E81C49] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Extra Status Filter Pills */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {[
+                    { id: "sent_all" as const, label: `All Sent (${sentAllCount})` },
+                    { id: "pending_queue" as const, label: `Pending Queue (${pendingQueueCount})` },
+                    { id: "due_now" as const, label: `Due Now (${dueNowCount})` },
+                    { id: "stage1" as const, label: `Stage 1→2 (${stage1Count})` },
+                    { id: "stage2" as const, label: `Stage 2→3 (${stage2Count})` },
+                    { id: "stage3" as const, label: `Stage 3→4 (${stage3Count})` },
+                    { id: "completed" as const, label: `Completed (${completedCount})` },
+                    { id: "replied" as const, label: `Replied (${repliedCount})` },
+                  ].map((pill) => (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => {
+                        setSequenceFilter(pill.id);
+                        setSequencePage(1);
+                      }}
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold border transition-colors cursor-pointer ${
+                        sequenceFilter === pill.id
+                          ? "border-[#FF6B8A] bg-[#E81C49] text-white"
+                          : "border-white/12 bg-white/[0.04] text-white/65 hover:text-white hover:bg-white/[0.1]"
+                      }`}
+                    >
+                      {pill.label}
+                    </button>
+                  ))}
+                </div>
+
+                {filteredSeq.length === 0 ? (
+                  <p className="text-sm text-white/55 py-10 text-center">
+                    No contacts in this sequence filter yet.
+                  </p>
+                ) : (
+                  <>
+                    {/* Mobile Cards */}
+                    <div className="md:hidden space-y-2.5">
+                      {paginatedSeq.map((p) => (
+                        <div
+                          key={p.id}
+                          className="rounded-2xl border border-white/12 bg-white/[0.03] p-3.5 space-y-2 text-xs"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="font-semibold text-white truncate">
+                                {p.businessName || p.firstName || p.email}
+                              </p>
+                              <p className="text-[11px] text-white/55 break-all">
+                                {p.email}
+                              </p>
+                            </div>
+                            <span
+                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                p.status === "replied"
+                                  ? "bg-emerald-500/20 text-emerald-300"
+                                  : p.stage >= 4 || p.status === "completed"
+                                    ? "bg-sky-500/20 text-sky-300"
+                                    : isDueNow(p)
+                                      ? "bg-[#E81C49]/25 text-[#FF8CA4]"
+                                      : "bg-white/10 text-white/75"
+                              }`}
+                            >
+                              {p.status === "replied"
+                                ? "Replied"
+                                : p.stage >= 4 || p.status === "completed"
+                                  ? "Completed"
+                                  : p.stage === 0
+                                    ? "In Queue"
+                                    : isDueNow(p)
+                                      ? "Due Now"
+                                      : `Step ${p.stage}/4`}
+                            </span>
+                          </div>
+                          {renderStepTimeline(p)}
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-white/50">
+                            <span>
+                              {p.assignedSenderEmail
+                                ? `From: ${p.assignedSenderEmail}`
+                                : "Not sent yet"}
+                            </span>
+                            <span>
+                              {p.lastSentAt
+                                ? `Last: ${formatDateShort(p.lastSentAt)}`
+                                : `Added: ${formatDateShort(p.createdAt)}`}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Desktop Table */}
+                    <div className="hidden md:block overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr className="border-b border-white/12 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                            <th className="py-2.5 pr-4">Contact</th>
+                            <th className="py-2.5 pr-4">4-Step Progress</th>
+                            <th className="py-2.5 pr-4">Sender</th>
+                            <th className="py-2.5 pr-4">Last Sent</th>
+                            <th className="py-2.5">Next Follow-up / Status</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/8">
+                          {paginatedSeq.map((p) => (
+                            <tr key={p.id} className="hover:bg-white/[0.03]">
+                              <td className="py-3 pr-4">
+                                <p className="font-semibold text-white">
+                                  {p.businessName || p.firstName || p.email}
+                                </p>
+                                <p className="text-white/50">{p.email}</p>
+                              </td>
+                              <td className="py-3 pr-4">
+                                {renderStepTimeline(p)}
+                              </td>
+                              <td className="py-3 pr-4 font-mono text-[11px] text-white/65">
+                                {p.assignedSenderEmail || "—"}
+                              </td>
+                              <td className="py-3 pr-4 text-white/60 whitespace-nowrap">
+                                {p.lastSentAt
+                                  ? formatDateShort(p.lastSentAt)
+                                  : "Not sent"}
+                              </td>
+                              <td className="py-3 whitespace-nowrap">
+                                {p.status === "replied" ? (
+                                  <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                                    Replied (Stopped)
+                                  </span>
+                                ) : p.status === "unsubscribed" ? (
+                                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase text-white/50">
+                                    Unsubscribed
+                                  </span>
+                                ) : p.stage >= 4 || p.status === "completed" ? (
+                                  <span className="rounded-full bg-sky-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-sky-300">
+                                    All 4 Sent
+                                  </span>
+                                ) : p.stage === 0 ? (
+                                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase text-white/75">
+                                    Waiting Email 1
+                                  </span>
+                                ) : isDueNow(p) ? (
+                                  <span className="rounded-full bg-[#E81C49]/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#FF8CA4]">
+                                    FU #{p.stage} Due Now
+                                  </span>
+                                ) : (
+                                  <span className="font-mono text-[11px] text-amber-200">
+                                    FU #{p.stage}:{" "}
+                                    {p.nextFollowUpAt
+                                      ? formatDateShort(p.nextFollowUpAt)
+                                      : "Scheduled"}
+                                  </span>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* 20/page Pagination */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                      <span className="font-mono text-[11px] text-white/55">
+                        Showing {seqStartIdx + 1}–
+                        {Math.min(seqStartIdx + SEQ_PER_PAGE, filteredSeq.length)}{" "}
+                        of {filteredSeq.length.toLocaleString()} · Page{" "}
+                        {safeSeqPage} of {totalSeqPages}
+                      </span>
+                      {totalSeqPages > 1 && (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSequencePage((p) => Math.max(1, p - 1))
+                            }
+                            disabled={safeSeqPage <= 1}
+                            className="rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-35"
+                          >
+                            Prev
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSequencePage((p) =>
+                                Math.min(totalSeqPages, p + 1)
+                              )
+                            }
+                            disabled={safeSeqPage >= totalSeqPages}
+                            className="rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-35"
+                          >
+                            Next
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          );
+        })()}
+
         {/* ==================== TAB 4: ACTIVITY & SEND LOGS ==================== */}
         {activeTab === "logs" && (() => {
           const LOGS_PER_PAGE = 20;
@@ -4608,7 +5060,7 @@ export default function AdminDashboard() {
         aria-label="Mobile dashboard navigation"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/12 bg-[#080103]/95 backdrop-blur-2xl px-2 py-1.5"
       >
-        <div className="grid grid-cols-5 gap-1 max-w-lg mx-auto">
+        <div className="grid grid-cols-6 gap-1 max-w-lg mx-auto">
           {sidebarItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -4619,9 +5071,11 @@ export default function AdminDashboard() {
                   ? "News"
                   : item.id === "outreach"
                     ? "Outreach"
-                    : item.id === "logs"
-                      ? "Logs"
-                      : "Settings";
+                    : item.id === "sequence"
+                      ? "Sequence"
+                      : item.id === "logs"
+                        ? "Logs"
+                        : "Settings";
             return (
               <button
                 key={item.id}
