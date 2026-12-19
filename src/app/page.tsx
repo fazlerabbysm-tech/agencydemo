@@ -6,13 +6,11 @@ import HomeProcess from "@/components/site/home-process";
 import HomeFaq from "@/components/site/home-faq";
 import FinalCTA from "@/components/site/final-cta";
 import Footer from "@/components/site/footer";
-import CursorGlow from "@/components/site/cursor-glow";
 
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col text-white relative">
       <div aria-hidden="true" className="h-0 w-0" />
-      <CursorGlow />
       <Navbar />
       <main className="flex-1 relative z-10">
         {/* 01 — Editorial Hero + Interactive Industry Orbit */}

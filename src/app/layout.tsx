@@ -5,6 +5,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import GlobalContactModal from "@/components/site/global-contact-modal";
 import ScrollToTop from "@/components/site/scroll-to-top";
+import CursorGlow from "@/components/site/cursor-glow";
 import { siteConfig } from "@/lib/site-config";
 import {
   JsonLd,
@@ -106,6 +107,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         <ScrollToTop />
+        <CursorGlow />
         {children}
         <GlobalContactModal />
         <Toaster />

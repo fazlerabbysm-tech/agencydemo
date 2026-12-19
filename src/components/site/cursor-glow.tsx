@@ -369,7 +369,6 @@ export default function CursorGlow() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
-  const homeCursorRef = useRef<HTMLDivElement>(null);
   const [ripples, setRipples] = useState<WaterRipple[]>([]);
 
   // Mobile-only gentle water-wave ("dhew") tap ripple across ALL pages
@@ -418,10 +417,8 @@ export default function CursorGlow() {
     };
   }, []);
 
-  // Desktop Home-icon mouse follower — active on all pages EXCEPT /about
+  // Global tactile desktop cursor ring + dot (zooms on text & interactive elements, yields to native I-beam inside text inputs)
   useEffect(() => {
-    if (isAboutPage) return;
-
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
     if (!isFinePointer) return;
 
@@ -429,19 +426,35 @@ export default function CursorGlow() {
       x: -9999,
       y: -9999,
       active: false,
+      hoveringTextInput: false,
       hoveringInteractive: false,
+      hoveringText: false,
       clicking: false,
     };
-    let homeRafId = 0;
-    let clickGlowTimer: ReturnType<typeof setTimeout> | null = null;
+    const ringPos = { x: -100, y: -100 };
+    let ringRafId = 0;
+    let clickTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const TEXT_INPUT_SELECTOR =
+      'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="file"]):not([type="color"]), textarea, [contenteditable="true"]';
 
     const onPointerMove = (e: PointerEvent) => {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
       pointer.active = true;
       const target = e.target as HTMLElement | null;
+
+      pointer.hoveringTextInput = Boolean(target?.closest(TEXT_INPUT_SELECTOR));
       pointer.hoveringInteractive = Boolean(
-        target?.closest("a, button, input, textarea, select, [role='button']")
+        !pointer.hoveringTextInput &&
+          target?.closest(
+            "a, button, select, label, summary, [role='button'], input[type='checkbox'], input[type='radio']"
+          )
+      );
+      pointer.hoveringText = Boolean(
+        !pointer.hoveringTextInput &&
+          !pointer.hoveringInteractive &&
+          target?.closest("h1, h2, h3, h4, h5, h6, p, span, li, strong, em, blockquote, code, td, th")
       );
 
       const hoverCard = target?.closest<HTMLElement>(".kd-obsidian-card-hover");
@@ -454,84 +467,10 @@ export default function CursorGlow() {
 
     const onPointerDown = () => {
       pointer.clicking = true;
-      if (clickGlowTimer) clearTimeout(clickGlowTimer);
-      clickGlowTimer = setTimeout(() => {
+      if (clickTimer) clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => {
         pointer.clicking = false;
-      }, 200);
-    };
-
-    const onPointerLeave = () => {
-      pointer.active = false;
-    };
-
-    const updateHomeCursor = () => {
-      if (homeCursorRef.current) {
-        if (pointer.active) {
-          const scale = pointer.clicking
-            ? 1.32
-            : pointer.hoveringInteractive
-              ? 1.18
-              : 1;
-          homeCursorRef.current.style.opacity = "1";
-          homeCursorRef.current.style.transform = `translate3d(${Math.round(pointer.x - 14)}px, ${Math.round(pointer.y - 14)}px, 0) scale(${scale})`;
-          homeCursorRef.current.style.boxShadow = pointer.clicking
-            ? "0 0 28px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 255, 255, 0.7)"
-            : "0 0 16px rgba(255, 255, 255, 0.45)";
-          homeCursorRef.current.style.borderColor = pointer.clicking
-            ? "rgba(255, 255, 255, 1)"
-            : pointer.hoveringInteractive
-              ? "rgba(255, 255, 255, 0.98)"
-              : "rgba(255, 255, 255, 0.8)";
-        } else {
-          homeCursorRef.current.style.opacity = "0";
-        }
-      }
-      homeRafId = requestAnimationFrame(updateHomeCursor);
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
-    document.addEventListener("pointerleave", onPointerLeave);
-    homeRafId = requestAnimationFrame(updateHomeCursor);
-
-    return () => {
-      cancelAnimationFrame(homeRafId);
-      if (clickGlowTimer) clearTimeout(clickGlowTimer);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("pointerleave", onPointerLeave);
-    };
-  }, [isAboutPage]);
-
-  // Tactile desktop cursor ring + card spotlight — active ONLY on /about
-  useEffect(() => {
-    if (!isAboutPage) return;
-
-    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-    const pointer = {
-      x: -9999,
-      y: -9999,
-      active: false,
-      hoveringInteractive: false,
-    };
-    const ringPos = { x: -100, y: -100 };
-    let ringRafId = 0;
-
-    const onPointerMove = (e: PointerEvent) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
-      const target = e.target as HTMLElement | null;
-      pointer.hoveringInteractive = Boolean(
-        target?.closest("a, button, input, textarea, select, [role='button']")
-      );
-
-      const hoverCard = target?.closest<HTMLElement>(".kd-obsidian-card-hover");
-      if (hoverCard) {
-        const rect = hoverCard.getBoundingClientRect();
-        hoverCard.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        hoverCard.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      }
+      }, 160);
     };
 
     const onPointerLeave = () => {
@@ -539,19 +478,26 @@ export default function CursorGlow() {
     };
 
     const updateCursorRing = () => {
-      if (isFinePointer && ringRef.current && dotRef.current) {
-        if (pointer.active) {
-          ringPos.x += (pointer.x - ringPos.x) * 0.18;
-          ringPos.y += (pointer.y - ringPos.y) * 0.18;
-          const size = pointer.hoveringInteractive ? 54 : 36;
+      if (ringRef.current && dotRef.current) {
+        if (pointer.active && !pointer.hoveringTextInput) {
+          ringPos.x += (pointer.x - ringPos.x) * 0.2;
+          ringPos.y += (pointer.y - ringPos.y) * 0.2;
+          const baseSize = pointer.hoveringInteractive
+            ? 54
+            : pointer.hoveringText
+              ? 48
+              : 36;
+          const size = pointer.clicking ? Math.max(30, baseSize - 6) : baseSize;
           const half = size / 2;
           ringRef.current.style.opacity = "1";
           ringRef.current.style.width = `${size}px`;
           ringRef.current.style.height = `${size}px`;
           ringRef.current.style.transform = `translate3d(${Math.round(ringPos.x - half)}px, ${Math.round(ringPos.y - half)}px, 0)`;
-          ringRef.current.style.borderColor = pointer.hoveringInteractive
-            ? "rgba(255, 255, 255, 0.72)"
-            : "rgba(255, 255, 255, 0.42)";
+          ringRef.current.style.borderColor = pointer.clicking
+            ? "rgba(255, 255, 255, 0.92)"
+            : pointer.hoveringInteractive || pointer.hoveringText
+              ? "rgba(255, 255, 255, 0.72)"
+              : "rgba(255, 255, 255, 0.44)";
           dotRef.current.style.opacity = "1";
           dotRef.current.style.transform = `translate3d(${Math.round(pointer.x - 3)}px, ${Math.round(pointer.y - 3)}px, 0)`;
         } else {
@@ -563,17 +509,18 @@ export default function CursorGlow() {
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("pointerleave", onPointerLeave);
-    if (isFinePointer) {
-      ringRafId = requestAnimationFrame(updateCursorRing);
-    }
+    ringRafId = requestAnimationFrame(updateCursorRing);
 
     return () => {
       cancelAnimationFrame(ringRafId);
+      if (clickTimer) clearTimeout(clickTimer);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [isAboutPage]);
+  }, []);
 
   // Morphing particle canvas animation: active ONLY on /about
   useEffect(() => {
@@ -944,42 +891,25 @@ export default function CursorGlow() {
   return (
     <>
       {isAboutPage && (
-        <>
-          {/* Morphing particle sculpture — desktop /about only (hidden on mobile) */}
-          <canvas
-            ref={canvasRef}
-            aria-hidden="true"
-            className="hidden md:block fixed inset-0 h-full w-full pointer-events-none z-[2] opacity-90"
-          />
-
-          {/* Tactile desktop cursor ring + crimson core dot — /about only */}
-          <div
-            ref={ringRef}
-            aria-hidden="true"
-            className="hidden lg:block fixed top-0 left-0 h-9 w-9 rounded-full border border-white/45 bg-transparent backdrop-brightness-[1.06] backdrop-contrast-[1.05] pointer-events-none z-[9999] opacity-0 transition-[opacity,width,height,border-color] duration-200 will-change-transform"
-          />
-          <div
-            ref={dotRef}
-            aria-hidden="true"
-            className="hidden lg:block fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)] pointer-events-none z-[9999] opacity-0 transition-opacity duration-150 will-change-transform"
-          />
-        </>
-      )}
-
-      {!isAboutPage && (
-        /* Desktop favicon cursor replacing OS pointer — all pages except /about */
-        <div
-          ref={homeCursorRef}
+        /* Morphing particle sculpture — desktop /about only (hidden on mobile) */
+        <canvas
+          ref={canvasRef}
           aria-hidden="true"
-          className="hidden lg:flex fixed top-0 left-0 h-7 w-7 rounded-full border border-white/80 bg-[#070103]/85 backdrop-blur-md items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.45)] pointer-events-none z-[9999] opacity-0 transition-[opacity,box-shadow,border-color] duration-150 will-change-transform"
-        >
-          <img
-            src="/icon.png"
-            alt=""
-            className="h-4 w-4 rounded-sm object-contain"
-          />
-        </div>
+          className="hidden md:block fixed inset-0 h-full w-full pointer-events-none z-[2] opacity-90"
+        />
       )}
+
+      {/* Tactile desktop cursor ring + core dot — active globally across all pages & Admin Dashboard */}
+      <div
+        ref={ringRef}
+        aria-hidden="true"
+        className="hidden lg:block fixed top-0 left-0 h-9 w-9 rounded-full border border-white/45 bg-transparent backdrop-brightness-[1.08] backdrop-contrast-[1.06] pointer-events-none z-[9999] opacity-0 transition-[opacity,width,height,border-color] duration-200 will-change-transform"
+      />
+      <div
+        ref={dotRef}
+        aria-hidden="true"
+        className="hidden lg:block fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)] pointer-events-none z-[9999] opacity-0 transition-opacity duration-150 will-change-transform"
+      />
 
       {/* Mobile-only compact water-wave ("dhew") tap ripple across all pages */}
       <div
