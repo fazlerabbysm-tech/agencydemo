@@ -286,7 +286,7 @@ export default function AdminDashboard() {
     | "all"
   >("stage0");
   const [prospectPage, setProspectPage] = useState<number>(1);
-  const [prospectsPerPage, setProspectsPerPage] = useState<number>(50);
+  const [prospectsPerPage, setProspectsPerPage] = useState<number>(20);
   const [pageJumpInput, setPageJumpInput] = useState<string>("");
   const [selectedProspectIds, setSelectedProspectIds] = useState<string[]>([]);
   const [sendingSelected, setSendingSelected] = useState(false);
@@ -4449,11 +4449,11 @@ export default function AdminDashboard() {
                       <span className="font-mono text-[11px] text-white/55">
                         Showing {seqStartIdx + 1}–
                         {Math.min(seqStartIdx + SEQ_PER_PAGE, filteredSeq.length)}{" "}
-                        of {filteredSeq.length.toLocaleString()} · Page{" "}
+                        of {filteredSeq.length.toLocaleString()} · 20/page · Page{" "}
                         {safeSeqPage} of {totalSeqPages}
                       </span>
                       {totalSeqPages > 1 && (
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() =>
@@ -4464,6 +4464,43 @@ export default function AdminDashboard() {
                           >
                             Prev
                           </button>
+                          {Array.from(
+                            { length: totalSeqPages },
+                            (_, idx) => idx + 1
+                          )
+                            .filter(
+                              (n) =>
+                                n === 1 ||
+                                n === totalSeqPages ||
+                                Math.abs(n - safeSeqPage) <= 1
+                            )
+                            .map((n, i, arr) => {
+                              const prev = arr[i - 1];
+                              const showGap = prev !== undefined && n - prev > 1;
+                              return (
+                                <span
+                                  key={n}
+                                  className="inline-flex items-center gap-1.5"
+                                >
+                                  {showGap && (
+                                    <span className="px-1 text-xs text-white/40">
+                                      …
+                                    </span>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => setSequencePage(n)}
+                                    className={`min-w-[32px] rounded-xl border px-2.5 py-1.5 font-mono text-xs font-bold transition-colors cursor-pointer ${
+                                      n === safeSeqPage
+                                        ? "border-[#FF6B8A] bg-[#E81C49] text-white"
+                                        : "border-white/15 bg-white/[0.05] text-white/75 hover:bg-white/[0.12] hover:text-white"
+                                    }`}
+                                  >
+                                    {n}
+                                  </button>
+                                </span>
+                              );
+                            })}
                           <button
                             type="button"
                             onClick={() =>
