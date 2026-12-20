@@ -47,11 +47,10 @@ export const siteConfig = {
     "San Diego",
   ],
   socials: [
-    { label: "Facebook", href: "#" },
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "X", href: "#" },
-    { label: "YouTube", href: "#" },
+    { label: "Facebook", href: "https://www.facebook.com/Itskatelladigital/" },
+    { label: "Instagram", href: "https://www.instagram.com/itskatelladigital" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/katella-digital/" },
+    { label: "X", href: "https://x.com/KatellaDigital" },
   ] as readonly { label: string; href: string }[],
 } as const;
 

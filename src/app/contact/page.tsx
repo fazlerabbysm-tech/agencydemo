@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Clock,
   Mail,
+  MapPin,
   MessageCircle,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
@@ -146,6 +147,20 @@ export default function ContactPage() {
 
                     <div className="kd-glass-tile rounded-2xl p-4 flex items-center gap-3.5">
                       <span className="kd-icon-box h-10 w-10 rounded-xl flex items-center justify-center shrink-0">
+                        <MapPin className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                          Office address
+                        </p>
+                        <p className="text-sm font-semibold text-white">
+                          1660 W Palm Ln, Anaheim, CA, United States
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="kd-glass-tile rounded-2xl p-4 flex items-center gap-3.5">
+                      <span className="kd-icon-box h-10 w-10 rounded-xl flex items-center justify-center shrink-0">
                         <Clock className="h-4 w-4" />
                       </span>
                       <div>
@@ -155,6 +170,26 @@ export default function ContactPage() {
                         <p className="text-sm font-semibold text-white">
                           {siteConfig.hours}
                         </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-2">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mb-2.5">
+                        Follow us
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {siteConfig.socials.map((social) => (
+                          <a
+                            key={social.label}
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#FF5C7F]/60 hover:bg-[#EB0F38]/15 px-3.5 py-1.5 text-xs font-semibold text-white/85 hover:text-white transition-colors"
+                          >
+                            <span>{social.label}</span>
+                            <ArrowUpRight className="h-3 w-3 text-[#FF4D73]" />
+                          </a>
+                        ))}
                       </div>
                     </div>
                   </div>
