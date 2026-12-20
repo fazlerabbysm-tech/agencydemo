@@ -97,7 +97,7 @@ export default function RootLayout({
       <body
         className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} kd-canvas-bg antialiased text-white font-sans selection:bg-[#C71F42] selection:text-white`}
       >
-        {/* Google Tag Manager */}
+        {/* Google Tag Manager (GTM-WNZ7HZKC) */}
         <Script
           id="gtm-script"
           strategy="afterInteractive"
@@ -107,6 +107,21 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-WNZ7HZKC');`,
+          }}
+        />
+        {/* Google Analytics / Tag Verification (GTM-NKTGZ7MM) */}
+        <Script
+          id="gtm-nktgz7mm-src"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NKTGZ7MM"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtm-nktgz7mm-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
           }}
         />
         <ScrollToTop />

@@ -5,6 +5,9 @@ import {
   Calendar,
   ChevronRight,
   Clock,
+  Facebook,
+  Instagram,
+  Linkedin,
   Mail,
   MapPin,
   MessageCircle,
@@ -13,6 +16,19 @@ import PageShell from "@/components/site/page-shell";
 import InlineContactForm from "@/components/site/inline-contact-form";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd, getBreadcrumbSchema } from "@/components/seo/json-ld";
+
+function XIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Free Contractor Marketing Consultation | Orange County, California",
@@ -177,17 +193,49 @@ export default function ContactPage() {
                       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mb-2.5">
                         Follow us
                       </p>
-                      <div className="flex flex-wrap gap-2">
-                        {siteConfig.socials.map((social) => (
+                      <div className="flex items-center gap-2.5">
+                        {[
+                          {
+                            label: "Instagram",
+                            href:
+                              siteConfig.socials.find(
+                                (s) => s.label === "Instagram"
+                              )?.href || "#",
+                            icon: <Instagram className="h-4 w-4" />,
+                          },
+                          {
+                            label: "LinkedIn",
+                            href:
+                              siteConfig.socials.find(
+                                (s) => s.label === "LinkedIn"
+                              )?.href || "#",
+                            icon: <Linkedin className="h-4 w-4" />,
+                          },
+                          {
+                            label: "X",
+                            href:
+                              siteConfig.socials.find((s) => s.label === "X")
+                                ?.href || "#",
+                            icon: <XIcon className="h-3.5 w-3.5" />,
+                          },
+                          {
+                            label: "Facebook",
+                            href:
+                              siteConfig.socials.find(
+                                (s) => s.label === "Facebook"
+                              )?.href || "#",
+                            icon: <Facebook className="h-4 w-4" />,
+                          },
+                        ].map((item) => (
                           <a
-                            key={social.label}
-                            href={social.href}
+                            key={item.label}
+                            href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#FF5C7F]/60 hover:bg-[#EB0F38]/15 px-3.5 py-1.5 text-xs font-semibold text-white/85 hover:text-white transition-colors"
+                            aria-label={item.label}
+                            className="h-10 w-10 border border-white/15 bg-white/[0.02] hover:border-[#FF5C7F]/60 hover:bg-[#D61B44]/15 text-white/70 hover:text-white flex items-center justify-center transition-colors"
                           >
-                            <span>{social.label}</span>
-                            <ArrowUpRight className="h-3 w-3 text-[#FF4D73]" />
+                            {item.icon}
                           </a>
                         ))}
                       </div>
