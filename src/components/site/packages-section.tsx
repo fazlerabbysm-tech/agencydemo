@@ -79,8 +79,8 @@ export default function PackagesSection({
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className={`relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-7 transition-all ${
                   isPopular
-                    ? "border-2 border-[#FF5C7F] bg-gradient-to-b from-[#6e0c24] via-[#2b040e] to-[#0a0204] shadow-[0_0_65px_rgba(232,28,73,0.38)] lg:-translate-y-3 lg:scale-[1.03] z-10"
-                    : "border border-white/25 hover:border-[#FF5C7F]/55 bg-gradient-to-b from-[#160509] via-[#0d0306] to-[#070203] shadow-[0_18px_48px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)]"
+                    ? "kd-obsidian-card border-2 border-[#FF5C7F]/75 bg-gradient-to-b from-[#8c0f2e]/45 via-[#2e0510]/55 to-[#0d0205]/65 shadow-[0_0_65px_rgba(232,28,73,0.38),inset_0_1px_0_rgba(255,255,255,0.42)] lg:-translate-y-3 lg:scale-[1.03] z-10"
+                    : "kd-obsidian-card kd-obsidian-card-hover"
                 }`}
               >
                 {isPopular && (

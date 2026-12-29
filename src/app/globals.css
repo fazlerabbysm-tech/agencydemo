@@ -156,22 +156,16 @@
   }
 }
 
-/* Signature Deep Obsidian + Sweeping Diagonal Vivid Silk Red Backdrop */
+/* Signature Deep Obsidian + Sculpted Crimson Orbs Backdrop (Apple/Glassmorphic Canvas) */
 .kd-canvas-bg {
-  background-color: #020001;
+  background-color: #040001;
   background-image:
-    linear-gradient(
-      130deg,
-      rgba(2, 0, 1, 0.98) 0%,
-      rgba(3, 0, 1, 0.92) 26%,
-      rgba(128, 6, 28, 0.48) 46%,
-      rgba(220, 14, 52, 0.44) 56%,
-      rgba(62, 2, 13, 0.76) 72%,
-      rgba(3, 0, 1, 0.97) 100%
-    ),
-    radial-gradient(ellipse 62% 44% at 88% 12%, rgba(225, 14, 52, 0.52) 0%, rgba(128, 6, 28, 0.22) 44%, transparent 74%),
-    radial-gradient(ellipse 56% 48% at 88% 94%, rgba(215, 12, 48, 0.48) 0%, rgba(112, 5, 24, 0.2) 46%, transparent 76%),
-    radial-gradient(ellipse 52% 40% at 8% 86%, rgba(155, 8, 34, 0.34) 0%, rgba(45, 2, 10, 0.16) 50%, transparent 78%);
+    radial-gradient(ellipse 68% 50% at 82% 14%, rgba(220, 14, 48, 0.42) 0%, rgba(125, 6, 26, 0.2) 45%, transparent 74%),
+    radial-gradient(ellipse 58% 46% at 14% 36%, rgba(165, 8, 34, 0.28) 0%, rgba(65, 2, 14, 0.14) 48%, transparent 76%),
+    radial-gradient(ellipse 64% 52% at 62% 62%, rgba(235, 15, 56, 0.34) 0%, rgba(115, 6, 24, 0.18) 46%, transparent 75%),
+    radial-gradient(ellipse 56% 48% at 86% 90%, rgba(215, 12, 48, 0.48) 0%, rgba(112, 5, 24, 0.2) 46%, transparent 76%),
+    radial-gradient(ellipse 52% 40% at 10% 88%, rgba(155, 8, 34, 0.32) 0%, rgba(45, 2, 10, 0.16) 50%, transparent 78%),
+    linear-gradient(155deg, rgba(4, 0, 1, 0.96) 0%, rgba(18, 2, 6, 0.72) 50%, rgba(4, 0, 1, 0.96) 100%);
   background-attachment: scroll;
 }
 /* Desktop: promote fixed backdrop to a single GPU-composited layer instead of background-attachment: fixed repaints */
@@ -187,67 +181,67 @@
     z-index: 0;
     pointer-events: none;
     transform: translateZ(0);
-    background-color: #020001;
+    background-color: #040001;
     background-image:
-      linear-gradient(
-        130deg,
-        rgba(2, 0, 1, 0.98) 0%,
-        rgba(3, 0, 1, 0.92) 26%,
-        rgba(128, 6, 28, 0.48) 46%,
-        rgba(220, 14, 52, 0.44) 56%,
-        rgba(62, 2, 13, 0.76) 72%,
-        rgba(3, 0, 1, 0.97) 100%
-      ),
-      radial-gradient(ellipse 62% 44% at 88% 12%, rgba(225, 14, 52, 0.52) 0%, rgba(128, 6, 28, 0.22) 44%, transparent 74%),
-      radial-gradient(ellipse 56% 48% at 88% 94%, rgba(215, 12, 48, 0.48) 0%, rgba(112, 5, 24, 0.2) 46%, transparent 76%),
-      radial-gradient(ellipse 52% 40% at 8% 86%, rgba(155, 8, 34, 0.34) 0%, rgba(45, 2, 10, 0.16) 50%, transparent 78%);
+      radial-gradient(ellipse 68% 50% at 82% 14%, rgba(220, 14, 48, 0.42) 0%, rgba(125, 6, 26, 0.2) 45%, transparent 74%),
+      radial-gradient(ellipse 58% 46% at 14% 36%, rgba(165, 8, 34, 0.28) 0%, rgba(65, 2, 14, 0.14) 48%, transparent 76%),
+      radial-gradient(ellipse 64% 52% at 62% 62%, rgba(235, 15, 56, 0.34) 0%, rgba(115, 6, 24, 0.18) 46%, transparent 75%),
+      radial-gradient(ellipse 56% 48% at 86% 90%, rgba(215, 12, 48, 0.48) 0%, rgba(112, 5, 24, 0.2) 46%, transparent 76%),
+      radial-gradient(ellipse 52% 40% at 10% 88%, rgba(155, 8, 34, 0.32) 0%, rgba(45, 2, 10, 0.16) 50%, transparent 78%),
+      linear-gradient(155deg, rgba(4, 0, 1, 0.96) 0%, rgba(18, 2, 6, 0.72) 50%, rgba(4, 0, 1, 0.96) 100%);
   }
 }
 
-/* Brand-Colored Translucent Crimson Frosted Glass Card (Sitewide) */
+/* Smoky Translucent Frosted Glass Card with Crisp Specular Rim (Sitewide) */
 .kd-obsidian-card,
 .kd-brand-glass {
   background: linear-gradient(
-    145deg,
-    rgba(235, 15, 56, 0.16) 0%,
-    rgba(115, 8, 30, 0.24) 48%,
-    rgba(24, 3, 9, 0.48) 100%
+    155deg,
+    rgba(255, 255, 255, 0.105) 0%,
+    rgba(255, 255, 255, 0.038) 42%,
+    rgba(16, 3, 7, 0.32) 100%
   );
-  border: 1px solid rgba(255, 92, 127, 0.28);
-  backdrop-filter: blur(10px) saturate(135%);
-  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
   contain: layout style;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 18px 48px rgba(130, 8, 32, 0.24);
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.52);
 }
 
 /* Inner grid glass tile for nested grids inside sections */
 .kd-glass-tile {
   background: linear-gradient(
     155deg,
-    rgba(235, 15, 56, 0.12) 0%,
-    rgba(28, 3, 10, 0.52) 100%
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.025) 55%,
+    rgba(16, 3, 7, 0.34) 100%
   );
-  border: 1px solid rgba(255, 92, 127, 0.22);
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
   contain: layout style;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 28px rgba(0, 0, 0, 0.32);
 }
 
-/* Mobile & touch GPU optimization: eliminate heavy multi-layer backdrop-filter repaints during scroll */
+/* Mobile & touch GPU optimization: lightweight smoky-crimson glass gradient without heavy multi-layer blur repaints */
 @media (max-width: 1023px), (hover: none) {
   .kd-obsidian-card,
   .kd-brand-glass {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: linear-gradient(
-      145deg,
-      rgba(56, 6, 18, 0.86) 0%,
-      rgba(28, 3, 9, 0.92) 52%,
-      rgba(12, 2, 5, 0.95) 100%
+      155deg,
+      rgba(48, 22, 28, 0.78) 0%,
+      rgba(28, 8, 14, 0.86) 52%,
+      rgba(12, 2, 5, 0.92) 100%
     );
+    border-color: rgba(255, 255, 255, 0.2);
   }
   .kd-glass-tile,
   .kd-card {
@@ -255,8 +249,8 @@
     -webkit-backdrop-filter: none;
     background: linear-gradient(
       155deg,
-      rgba(48, 5, 15, 0.84) 0%,
-      rgba(14, 2, 6, 0.92) 100%
+      rgba(40, 18, 24, 0.78) 0%,
+      rgba(14, 3, 6, 0.9) 100%
     );
   }
   .kd-obsidian-card-hover {
@@ -267,7 +261,7 @@
   }
 }
 
-/* Soft velvet hover spotlight + bright luminous crimson glass elevation */
+/* Soft velvet hover spotlight + luminous frosted glass elevation */
 .kd-obsidian-card-hover {
   position: relative;
   overflow: hidden;
@@ -288,9 +282,9 @@
   transition: opacity 0.28s ease;
   background: radial-gradient(
     360px circle at var(--mx, 50%) var(--my, 18%),
-    rgba(255, 46, 85, 0.36) 0%,
-    rgba(210, 12, 48, 0.16) 46%,
-    transparent 78%
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(235, 15, 56, 0.18) 42%,
+    transparent 76%
   );
 }
 
@@ -302,17 +296,17 @@
 .kd-obsidian-card-hover:hover,
 .kd-obsidian-card-hover:focus-within {
   background: linear-gradient(
-    145deg,
-    rgba(255, 46, 85, 0.26) 0%,
-    rgba(156, 10, 40, 0.34) 48%,
-    rgba(38, 4, 14, 0.56) 100%
+    155deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(32, 4, 12, 0.42) 100%
   );
-  border-color: rgba(255, 110, 142, 0.72);
+  border-color: rgba(255, 255, 255, 0.38);
   box-shadow:
-    0 0 0 1px rgba(255, 46, 85, 0.45),
-    0 0 52px rgba(235, 15, 56, 0.38),
-    0 24px 60px rgba(0, 0, 0, 0.68),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 0 42px rgba(235, 15, 56, 0.28),
+    0 26px 64px rgba(0, 0, 0, 0.65);
   transform: translateY(-3px);
 }
 
