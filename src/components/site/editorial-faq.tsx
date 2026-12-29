@@ -19,8 +19,6 @@ interface EditorialFaqProps {
 export default function EditorialFaq({
   faqs,
   id = "faq",
-  eyebrow = "( FAQ ) — QUESTIONS",
-  rightNote = "STILL CURIOUS? REACH OUT ANYTIME.",
   compact = false,
 }: EditorialFaqProps) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -37,14 +35,9 @@ export default function EditorialFaq({
               aria-expanded={isOpen}
               className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
-              <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
-                <span className="font-mono text-xs text-[#FF5C7F]/75 shrink-0">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="font-display font-semibold text-base sm:text-lg text-white group-hover:text-[#FF8CA4] transition-colors leading-snug">
-                  {faq.q}
-                </span>
-              </div>
+              <span className="font-display font-semibold text-base sm:text-lg text-white group-hover:text-[#FF8CA4] transition-colors leading-snug min-w-0">
+                {faq.q}
+              </span>
               <span
                 className={`h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full border flex items-center justify-center transition-all duration-200 ${
                   isOpen
@@ -61,7 +54,7 @@ export default function EditorialFaq({
             </button>
 
             {isOpen && (
-              <div className="pl-8 sm:pl-11 pr-6 pt-3 text-sm sm:text-[15px] text-white/70 leading-relaxed">
+              <div className="pr-6 pt-3 text-sm sm:text-[15px] text-white/70 leading-relaxed">
                 {faq.a}
               </div>
             )}
@@ -74,11 +67,6 @@ export default function EditorialFaq({
   if (compact) {
     return (
       <div id={id} className="scroll-mt-28 pt-8 border-t border-white/10 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF5C7F]">
-            {eyebrow}
-          </p>
-        </div>
         <h2 className="font-display font-extrabold tracking-[-0.035em] leading-[1.0] text-3xl sm:text-4xl">
           <span className="text-white">Frequent </span>
           <span className="bg-gradient-to-b from-[#FFC2CF] via-[#FF4D73] to-[#EB0F38] bg-clip-text text-transparent">
@@ -93,17 +81,7 @@ export default function EditorialFaq({
   return (
     <section id={id} className="py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 md:px-12">
-        {/* Top Meta Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-12">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF5C7F]">
-            {eyebrow}
-          </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 hidden sm:block">
-            {rightNote}
-          </p>
-        </div>
-
-        {/* 2-Column Editorial Split: Giant Heading Left + Numbered Divider List Right */}
+        {/* 2-Column Editorial Split: Giant Heading Left + Divider List Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.96] text-5xl sm:text-6xl lg:text-[68px] xl:text-[78px]">

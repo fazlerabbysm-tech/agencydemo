@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { CORE_SERVICES, type CoreServiceDetail } from "@/data/packages";
 
@@ -39,75 +37,13 @@ function ServiceCardMedia({ svc }: { svc: CoreServiceDetail }) {
   );
 }
 
-function ServiceFocusCard({
-  svc,
-  idx,
-  total,
-  scrollYProgress,
-}: {
-  svc: CoreServiceDetail;
-  idx: number;
-  total: number;
-  scrollYProgress: MotionValue<number>;
-}) {
+function DesktopServiceCard({ svc }: { svc: CoreServiceDetail }) {
   const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
-  const center = total > 1 ? idx / (total - 1) : 0.5;
-  const spread = 0.36;
-  const glowSpread = 0.2;
-
-  const scaleInput =
-    idx === 0
-      ? [0, Math.min(1, spread)]
-      : idx === total - 1
-        ? [Math.max(0, 1 - spread), 1]
-        : [Math.max(0, center - spread), center, Math.min(1, center + spread)];
-  const scaleOutput =
-    idx === 0
-      ? [1.04, 0.92]
-      : idx === total - 1
-        ? [0.92, 1.04]
-        : [0.92, 1.04, 0.92];
-  const opacityOutput =
-    idx === 0
-      ? [1, 0.65]
-      : idx === total - 1
-        ? [0.65, 1]
-        : [0.65, 1, 0.65];
-
-  const glowInput =
-    idx === 0
-      ? [0, Math.min(1, glowSpread)]
-      : idx === total - 1
-        ? [Math.max(0, 1 - glowSpread), 1]
-        : [
-            Math.max(0, center - glowSpread),
-            center,
-            Math.min(1, center + glowSpread),
-          ];
-  const glowOutput =
-    idx === 0 ? [1, 0] : idx === total - 1 ? [0, 1] : [0, 1, 0];
-
-  const scale = useTransform(scrollYProgress, scaleInput, scaleOutput);
-
-  const opacity = useTransform(scrollYProgress, scaleInput, opacityOutput);
-
-  const glowOpacity = useTransform(scrollYProgress, glowInput, glowOutput);
-
   return (
-    <motion.div
-      style={{ scale, opacity }}
-      className="relative shrink-0 w-[480px] lg:w-[560px] will-change-transform"
-    >
-      {/* Active Crimson Focus Ring */}
-      <motion.div
-        aria-hidden="true"
-        style={{ opacity: glowOpacity }}
-        className="pointer-events-none absolute -inset-[2px] rounded-[26px] bg-gradient-to-r from-[#FF5C7F]/70 via-[#D61B44]/60 to-[#FF5C7F]/70 blur-[2px]"
-      />
-
+    <div className="relative shrink-0 w-[440px] lg:w-[500px] mr-6 lg:mr-8">
       <Link
         href={svc.path}
-        className="group relative block rounded-3xl overflow-hidden border border-white/18 bg-[#070204] aspect-[16/10] shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+        className="group relative block rounded-3xl overflow-hidden border border-white/18 hover:border-[#FF5C7F]/70 bg-[#070204] aspect-[16/10] shadow-[0_24px_70px_rgba(0,0,0,0.65)] hover:shadow-[0_24px_70px_rgba(214,27,68,0.28)] transition-all duration-300"
       >
         <ServiceCardMedia svc={svc} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/95 via-[#1c0309]/45 to-transparent" />
@@ -120,7 +56,7 @@ function ServiceFocusCard({
         {/* Bottom Content */}
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4">
           <div className="min-w-0">
-            <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[34px] leading-[1.08] text-white tracking-tight">
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl leading-[1.08] text-white tracking-tight">
               <span className="block">{line1}</span>
               {line2 && <span className="block">{line2}</span>}
             </h3>
@@ -134,43 +70,11 @@ function ServiceFocusCard({
           </span>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
 export default function Services() {
-  const scrollSectionRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [maxX, setMaxX] = useState(900);
-
-  useEffect(() => {
-    const measure = () => {
-      if (!viewportRef.current || !trackRef.current) return;
-      const overflow =
-        trackRef.current.scrollWidth - viewportRef.current.clientWidth;
-      setMaxX(Math.max(0, overflow));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (viewportRef.current) ro.observe(viewportRef.current);
-    if (trackRef.current) ro.observe(trackRef.current);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: scrollSectionRef,
-    offset: ["start start", "end end"],
-  });
-
-  // Move track smoothly from right to left and stop flush with right edge (zero empty gap)
-  const trackX = useTransform(scrollYProgress, [0, 1], [0, -maxX]);
-  const progressScaleX = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
-
   return (
     <section
       id="services"
@@ -179,64 +83,42 @@ export default function Services() {
       data-ay="0.52"
       className="relative"
     >
-      {/* Desktop: Sticky Right-to-Left Scroll Showcase with Center Focus Zoom */}
-      <div
-        ref={scrollSectionRef}
-        className="hidden md:block relative h-[195vh]"
-      >
-        <div className="sticky top-14 min-h-[calc(100vh-3.5rem)] flex flex-col justify-center overflow-hidden py-8">
-          {/* Header */}
-          <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12 mb-7 flex items-end justify-between gap-4">
-            <div>
-              <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
-                <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
-                What we do · Scroll to explore
-              </p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-4xl lg:text-[52px] text-white">
-                Our Core Services
-              </h2>
-            </div>
-
-            <Link
-              href="/services"
-              className="text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
-            >
-              All Details →
-            </Link>
-          </div>
-
-          {/* Horizontal Moving Track (Contained inside section bounds) */}
-          <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12">
-            <div ref={viewportRef} className="w-full overflow-hidden py-4">
-              <motion.div
-                ref={trackRef}
-                style={{ x: trackX }}
-                className="flex items-center gap-6 lg:gap-8 w-max px-2 will-change-transform"
-              >
-                {CORE_SERVICES.map((svc, idx) => (
-                  <ServiceFocusCard
-                    key={svc.slug}
-                    svc={svc}
-                    idx={idx}
-                    total={CORE_SERVICES.length}
-                    scrollYProgress={scrollYProgress}
-                  />
-                ))}
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Bottom Scroll Progress Track */}
-          <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12 mt-10 flex items-center justify-between gap-6">
-            <div className="h-1 flex-1 max-w-md rounded-full bg-white/10 overflow-hidden">
-              <motion.div
-                style={{ scaleX: progressScaleX, transformOrigin: "left" }}
-                className="h-full w-full bg-gradient-to-r from-[#D61B44] to-[#FF5C7F]"
-              />
-            </div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">
-              01 — 04 Core Services
+      {/* Desktop: Smooth Dynamic Auto-Moving Showcase (zero scroll-blocking, pauses on hover) */}
+      <div className="hidden md:block py-12 lg:py-16 overflow-hidden">
+        {/* Header */}
+        <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12 mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
+              <span className="h-[2px] w-6 bg-[#D61B44] inline-block" />
+              What we do
             </p>
+            <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-4xl lg:text-[52px] text-white">
+              Our Core Services
+            </h2>
+          </div>
+
+          <Link
+            href="/services"
+            className="text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
+          >
+            All Details →
+          </Link>
+        </div>
+
+        {/* Continuous Dynamic Horizontal Track (pauses on hover) */}
+        <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12">
+          <div className="relative overflow-hidden py-3 marquee-pause">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-14 kd-marquee-fade-left z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-14 kd-marquee-fade-right z-10" />
+
+            <div className="flex w-max marquee-track-left-slow">
+              {[...CORE_SERVICES, ...CORE_SERVICES].map((svc, idx) => (
+                <DesktopServiceCard
+                  key={`${svc.slug}-${idx}`}
+                  svc={svc}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
