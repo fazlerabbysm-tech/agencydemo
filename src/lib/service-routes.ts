@@ -24,7 +24,7 @@ export const SERVICE_ROUTES: ServiceRouteMeta[] = [
     shortTitle: "SEO & Local Search",
     isPillar: true,
     crossLinks: [
-      "/services/website-maintenance",
+      "/services/website-development",
       "/services/paid-ads",
       "/services/social-media-management",
     ],
@@ -35,13 +35,13 @@ export const SERVICE_ROUTES: ServiceRouteMeta[] = [
     ],
   },
   {
-    slug: "website-maintenance",
+    slug: "website-development",
     silo: "services",
     siloLabel: "Core Services",
     siloPath: "/services",
-    path: "/services/website-maintenance",
-    label: "Website Design & Maintenance",
-    shortTitle: "Website & Maintenance",
+    path: "/services/website-development",
+    label: "Website Development",
+    shortTitle: "Website Development",
     isPillar: true,
     crossLinks: [
       "/services/seo",
@@ -66,7 +66,7 @@ export const SERVICE_ROUTES: ServiceRouteMeta[] = [
     crossLinks: [
       "/services/paid-ads",
       "/services/seo",
-      "/services/website-maintenance",
+      "/services/website-development",
     ],
     guideSlugs: [
       "performance-creative-that-actually-converts",
@@ -85,7 +85,7 @@ export const SERVICE_ROUTES: ServiceRouteMeta[] = [
     isPillar: true,
     crossLinks: [
       "/services/seo",
-      "/services/website-maintenance",
+      "/services/website-development",
       "/services/social-media-management",
     ],
     guideSlugs: [
@@ -104,18 +104,19 @@ const LEGACY_SLUG_MAP: Record<string, string> = {
   "google-ads": "paid-ads",
   "performance-marketing": "paid-ads",
   "advertising-campaigns": "paid-ads",
-  "web-app-dev": "website-maintenance",
-  "ui-ux": "website-maintenance",
-  "ecommerce-development": "website-maintenance",
-  "web-applications": "website-maintenance",
-  "mobile-app-development": "website-maintenance",
+  "web-app-dev": "website-development",
+  "ui-ux": "website-development",
+  "ecommerce-development": "website-development",
+  "web-applications": "website-development",
+  "mobile-app-development": "website-development",
   "brand-strategy-identity": "social-media-management",
   "brand-strategy": "social-media-management",
   "brand-identity": "social-media-management",
   "logo-design": "social-media-management",
   "motion-graphics": "social-media-management",
   "video-production": "social-media-management",
-  "crm-automation": "website-maintenance",
+  "crm-automation": "website-development",
+  "website-maintenance": "website-development",
 };
 
 export function getRouteBySlug(slug: string): ServiceRouteMeta | undefined {

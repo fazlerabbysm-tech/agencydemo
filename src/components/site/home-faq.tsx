@@ -21,7 +21,7 @@ const homeFaqs: EditorialFaqItem[] = [
   },
   {
     q: "Can I pick a single service instead of a monthly package?",
-    a: "Yes. Through our Custom Plan you can choose any individual service — SEO & Local Search, Website & Maintenance, Social Media Management, or Google & Social Ads — tailored to your market.",
+    a: "Yes. Through our Custom Plan you can choose any individual service — SEO & Local Search, Website Development, Social Media Management, or Google & Social Ads — tailored to your market.",
   },
   {
     q: "Is the 30-minute strategy consultation really 100% free?",

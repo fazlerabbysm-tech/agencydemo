@@ -15,9 +15,9 @@ const SERVICE_NODES = [
     icon: Search,
   },
   {
-    slug: "website-maintenance",
-    href: "/services/website-maintenance",
-    label: "Website & Maintenance",
+    slug: "website-development",
+    href: "/services/website-development",
+    label: "Website Development",
     angleDeg: 45,
     icon: Code2,
   },

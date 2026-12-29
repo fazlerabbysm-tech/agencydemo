@@ -24,7 +24,7 @@ export const contactServiceGroups: ServiceOptionGroup[] = [
     group: "4 Core Individual Services",
     options: [
       "SEO & Local Search",
-      "Website Design & Maintenance",
+      "Website Development",
       "Social Media Management",
       "Google & Social Media Ads",
     ],

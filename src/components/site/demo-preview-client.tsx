@@ -30,7 +30,7 @@ export default function DemoPreviewClient({ demo }: { demo: WebDemoTemplate }) {
       <header className="sticky top-0 z-50 h-16 border-b border-white/15 bg-[#0a0205]/95 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <Link
-            href="/services/website-maintenance"
+            href="/services/website-development"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.14] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" />

@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
       { source: "/portfolio/:path*", destination: "/packages", permanent: false },
       { source: "/case-studies", destination: "/packages", permanent: false },
       { source: "/case-studies/:path*", destination: "/packages", permanent: false },
+      { source: "/services/website-maintenance", destination: "/services/website-development", permanent: true },
     ];
   },
   async headers() {

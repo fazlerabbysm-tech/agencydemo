@@ -6,7 +6,7 @@ import { CORE_SERVICES, type CoreServiceDetail } from "@/data/packages";
 
 const CARD_TITLES: Record<string, [string, string]> = {
   seo: ["SEO &", "Local Search"],
-  "website-maintenance": ["Website &", "Maintenance"],
+  "website-development": ["Website", "Development"],
   "social-media-management": ["Social Media", "Management"],
   "paid-ads": ["Google &", "Social Ads"],
 };
@@ -149,7 +149,7 @@ export default function Services() {
             const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
             const tagMap: Record<string, string> = {
               seo: "Google & Maps",
-              "website-maintenance": "Fast Websites",
+              "website-development": "Website Dev",
               "social-media-management": "Reels & Trust",
               "paid-ads": "Booked Calls",
             };

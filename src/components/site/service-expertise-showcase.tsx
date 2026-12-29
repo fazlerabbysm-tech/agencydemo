@@ -214,7 +214,7 @@ function MetaIcon() {
 }
 
 const SERVICE_EXPERTISE: Record<string, ServiceExpertiseData> = {
-  "website-maintenance": {
+  "website-development": {
     stackEyebrow: "Platforms & Engineering Stack",
     stackTitle: "Technologies We Build & Maintain",
     stackSubtitle:

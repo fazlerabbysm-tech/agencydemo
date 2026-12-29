@@ -33,7 +33,7 @@ export interface PackageComparisonRow {
 
 export type CoreServiceSlug =
   | "seo"
-  | "website-maintenance"
+  | "website-development"
   | "social-media-management"
   | "paid-ads";
 
@@ -87,7 +87,7 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     featured: false,
     pillTags: ["Website Build", "Local SEO", "Social Setup"],
     includedServiceSlugs: [
-      "website-maintenance",
+      "website-development",
       "seo",
       "social-media-management",
     ],
@@ -133,7 +133,7 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     pillTags: ["Local SEO", "Web Maintenance", "Social Media"],
     includedServiceSlugs: [
       "seo",
-      "website-maintenance",
+      "website-development",
       "social-media-management",
     ],
     visualItems: [
@@ -178,7 +178,7 @@ export const GROWTH_PACKAGES: GrowthPackage[] = [
     pillTags: ["All Growth Plan", "Google Ads", "Meta Lead Ads"],
     includedServiceSlugs: [
       "seo",
-      "website-maintenance",
+      "website-development",
       "social-media-management",
       "paid-ads",
     ],
@@ -356,11 +356,11 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     ],
   },
   {
-    slug: "website-maintenance",
+    slug: "website-development",
     no: "02",
-    name: "Website Design & Maintenance",
-    shortTitle: "Website & Maintenance",
-    path: "/services/website-maintenance",
+    name: "Website Development",
+    shortTitle: "Website Development",
+    path: "/services/website-development",
     heroImage: "/images/services/svc-web-design.png",
     eyebrow: "New Contractor Builds · Ongoing Care · Conversion UX",
     headline: "A fast, trustworthy website that turns visitors into booked jobs.",

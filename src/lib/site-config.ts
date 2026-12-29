@@ -64,8 +64,8 @@ export const serviceMegaMenu: NavServiceGroup[] = [
         description: "Google Search, Google Maps & AI Search visibility",
       },
       {
-        label: "Website Design & Maintenance",
-        href: "/services/website-maintenance",
+        label: "Website Development",
+        href: "/services/website-development",
         description: "New contractor websites + monthly care & speed updates",
       },
       {
@@ -92,7 +92,7 @@ export const footerAgencyLinks = [
 
 export const footerServiceLinks = [
   { label: "SEO & Local Search", href: "/services/seo" },
-  { label: "Website Design & Maintenance", href: "/services/website-maintenance" },
+  { label: "Website Development", href: "/services/website-development" },
   { label: "Social Media Management", href: "/services/social-media-management" },
   { label: "Google & Social Media Ads", href: "/services/paid-ads" },
   { label: "Compare All 3 Packages", href: "/packages" },

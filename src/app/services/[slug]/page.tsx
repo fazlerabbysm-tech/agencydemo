@@ -35,7 +35,7 @@ const SERVICE_SEO: Record<string, { title: string; description: string }> = {
     description:
       "Top proven SEO & Google Maps agency for contractors in Orange County, California. Rank #1 locally and capture high-intent homeowner calls every week.",
   },
-  "website-maintenance": {
+  "website-development": {
     title: "Best Contractor Web Design & Maintenance in Orange County, CA",
     description:
       "Top conversion-focused contractor websites & maintenance in Orange County, California. Fast, proven sites built to turn local homeowners into booked calls.",
@@ -281,7 +281,7 @@ export default async function CoreServiceDetailPage({
           </div>
         </section>
 
-        {service.slug === "website-maintenance" && <WebDemosShowcase />}
+        {service.slug === "website-development" && <WebDemosShowcase />}
 
         {/* 4-Step Execution Process */}
         <section className="py-10 sm:py-12">
