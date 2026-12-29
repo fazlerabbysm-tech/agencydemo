@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CORE_SERVICES, type CoreServiceDetail } from "@/data/packages";
 
 const CARD_TITLES: Record<string, [string, string]> = {
@@ -142,42 +142,7 @@ export default function Services() {
   const scrollSectionRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const mobileCarouselRef = useRef<HTMLDivElement>(null);
   const [maxX, setMaxX] = useState(900);
-  const [activeMobileIdx, setActiveMobileIdx] = useState(0);
-
-  const scrollToMobileCard = (idx: number) => {
-    const container = mobileCarouselRef.current;
-    if (!container) return;
-    const clamped = Math.max(0, Math.min(CORE_SERVICES.length - 1, idx));
-    const card = container.children[clamped] as HTMLElement | undefined;
-    if (card) {
-      card.scrollIntoView({
-        behavior: "smooth",
-        inline: "start",
-        block: "nearest",
-      });
-      setActiveMobileIdx(clamped);
-    }
-  };
-
-  const handleMobileScroll = () => {
-    const container = mobileCarouselRef.current;
-    if (!container) return;
-    const children = Array.from(container.children) as HTMLElement[];
-    if (!children.length) return;
-    const scrollLeft = container.scrollLeft;
-    let closestIdx = 0;
-    let minDiff = Infinity;
-    children.forEach((child, i) => {
-      const diff = Math.abs(child.offsetLeft - container.offsetLeft - scrollLeft);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closestIdx = i;
-      }
-    });
-    setActiveMobileIdx(closestIdx);
-  };
 
   useEffect(() => {
     const measure = () => {
@@ -276,16 +241,16 @@ export default function Services() {
         </div>
       </div>
 
-      {/* Mobile: Swipeable & Tap-Navigable Service Cards */}
-      <div className="md:hidden py-12 overflow-hidden">
-        <div className="px-5 flex items-end justify-between gap-4 mb-6">
+      {/* Mobile: Visual 2x2 Service Cards Grid (all 4 visible at a glance, minimal text) */}
+      <div className="md:hidden py-10 px-4">
+        <div className="flex items-end justify-between gap-3 mb-5">
           <div>
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-white/70 mb-2">
-              <span className="h-[2px] w-5 bg-[#D61B44] inline-block" />
+            <p className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/70 mb-1.5">
+              <span className="h-[2px] w-4 bg-[#D61B44] inline-block" />
               What we do
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-[32px] text-white">
-              Our Core Services
+            <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-[28px] text-white">
+              Core Services
             </h2>
           </div>
 
@@ -297,83 +262,43 @@ export default function Services() {
           </Link>
         </div>
 
-        <div
-          ref={mobileCarouselRef}
-          onScroll={handleMobileScroll}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-5 pb-3 scroll-px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
+        <div className="grid grid-cols-2 gap-3">
           {CORE_SERVICES.map((svc) => {
             const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
+            const tagMap: Record<string, string> = {
+              seo: "Google & Maps",
+              "website-maintenance": "Fast Websites",
+              "social-media-management": "Reels & Trust",
+              "paid-ads": "Booked Calls",
+            };
             return (
               <Link
                 key={svc.slug}
                 href={svc.path}
-                className="group relative shrink-0 w-[82vw] max-w-[340px] snap-start rounded-3xl overflow-hidden border border-white/15 bg-[#0a0205] flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
+                className="group relative rounded-2xl overflow-hidden border border-white/15 bg-[#0a0205] flex flex-col shadow-[0_14px_34px_rgba(0,0,0,0.6)] active:scale-[0.98] transition-transform"
               >
-                {/* Top Visual Media */}
-                <div className="relative h-48 w-full overflow-hidden">
+                {/* Visual Top Image */}
+                <div className="relative h-28 w-full overflow-hidden">
                   <ServiceCardMedia svc={svc} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0205] via-transparent to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0205] via-black/25 to-transparent" />
+                  <span className="absolute top-2 left-2 rounded-full border border-white/20 bg-[#050203]/80 backdrop-blur-md px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#FF8CA4]">
+                    {tagMap[svc.slug] || svc.shortTitle}
+                  </span>
                 </div>
 
-                {/* Clean Card Body (Title + Explore CTA) */}
-                <div className="p-5 pt-3 flex-1 flex flex-col justify-between gap-4">
-                  <h3 className="font-display font-extrabold text-2xl leading-[1.12] tracking-tight text-white">
-                    {line1} {line2}
+                {/* Compact Title + Arrow */}
+                <div className="p-3 pt-2 flex-1 flex items-end justify-between gap-2">
+                  <h3 className="font-display font-bold text-sm leading-tight text-white">
+                    <span className="block">{line1}</span>
+                    {line2 && <span className="block">{line2}</span>}
                   </h3>
-
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF8CA4] font-semibold">
-                      Explore Service
-                    </span>
-                    <span className="h-9 w-9 shrink-0 rounded-full bg-[#D61B44] group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors shadow-[0_4px_14px_rgba(214,27,68,0.45)]">
-                      <ArrowRight className="h-4 w-4" />
-                    </span>
-                  </div>
+                  <span className="h-7 w-7 shrink-0 rounded-full bg-[#D61B44] text-white flex items-center justify-center shadow-[0_4px_12px_rgba(214,27,68,0.45)]">
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
                 </div>
               </Link>
             );
           })}
-        </div>
-
-        {/* Tap Controls: Dots + Prev/Next Buttons */}
-        <div className="px-5 mt-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            {CORE_SERVICES.map((svc, idx) => (
-              <button
-                key={svc.slug}
-                type="button"
-                aria-label={`Go to ${svc.shortTitle}`}
-                onClick={() => scrollToMobileCard(idx)}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  activeMobileIdx === idx
-                    ? "w-7 bg-[#FF4D73]"
-                    : "w-2 bg-white/25 hover:bg-white/45"
-                }`}
-              />
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Previous service"
-              onClick={() => scrollToMobileCard(activeMobileIdx - 1)}
-              disabled={activeMobileIdx === 0}
-              className="h-10 w-10 rounded-full border border-white/15 bg-white/[0.06] text-white flex items-center justify-center disabled:opacity-30 active:scale-95 transition-all cursor-pointer disabled:cursor-not-allowed"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next service"
-              onClick={() => scrollToMobileCard(activeMobileIdx + 1)}
-              disabled={activeMobileIdx === CORE_SERVICES.length - 1}
-              className="h-10 w-10 rounded-full border border-white/15 bg-white/[0.06] text-white flex items-center justify-center disabled:opacity-30 active:scale-95 transition-all cursor-pointer disabled:cursor-not-allowed"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
       </div>
     </section>
