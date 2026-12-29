@@ -1,0 +1,46 @@
+/*** 
+
+====================================================================
+Section Title
+====================================================================
+
+***/
+
+.sec-title {
+  position: relative;
+  .sub-title {
+    position: relative;
+    display: inline-block;
+    border-radius: 50px;
+    border: 2px solid #2126211A;
+    font-family: var(--body-font-family);
+    padding: 6px 20px 6px 35px;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px; 
+    &:before {
+      position: absolute;
+      content: "";
+      background-color: var(--theme-color1);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      top: calc(50% - 4px);
+      left: 17px;
+    }
+  }
+  .title {
+    @include media-breakpoint-down(md){
+      font-size: 38px;
+      line-height: 46px;
+    }
+  }
+  &.light {
+    .sub-title,
+    .title {
+      color: var(--theme-color-white);
+    }
+    .sub-title {
+      border-color: rgba(var(--theme-color-white-rgb), .2);
+    }
+  }
+}

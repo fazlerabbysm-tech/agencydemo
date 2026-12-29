@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadiman</title>
+    <link rel="shortcut icon" href="./assets/images/fav.ico">
+    <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./assets/css/slick.css">
+    <link rel="stylesheet" href="./assets/css/icomoon/style.css">
+    <link rel="stylesheet" href="./dist/output-tailwind.css">
+    <link rel="stylesheet" href="./dist/output-scss.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header id="header" class="header relative z-[2]">
+        <div class="top_nav h-11 bg-dark text-white">
+            <div class="container h-full">
+                <div class="top_nav_inner flex items-center justify-between h-full">
+                    <ul class="top_nav_info flex items-center gap-6">
+                        <li class="info_item inline-flex items-center gap-2 max-md:hidden">
+                            <span class="ph ph-map-pin"></span>
+                            <span class="caption1">268 St, East Chicago, IN 46312, US</span>
+                        </li>
+                        <li class="info_item inline-flex items-center gap-2 max-[400px]:hidden">
+                            <span class="ph ph-alarm"></span>
+                            <span class="caption1">8:00am : 10:00pm Mon-Sun</span>
+                        </li>
+                    </ul>
+                    <ul class="top_nav_social flex items-center">
+                        <li class="social_item">
+                            <a href="https://www.facebook.com/"
+                                class="social_link flex items-center justify-center w-9 h-9" target="_blank">
+                                <span class="ph ph-facebook-logo text-xl"></span>
+                                <span class="blind">link facebook</span>
+                            </a>
+                        </li>
+                        <li class="social_item">
+                            <a href="https://www.x.com/" class="social_link flex items-center justify-center w-9 h-9"
+                                target="_blank">
+                                <span class="ph ph-x-logo text-xl"></span>
+                                <span class="blind">link x</span>
+                            </a>
+                        </li>
+                        <li class="social_item">
+                            <a href="https://www.instagram.com/"
+                                class="social_link flex items-center justify-center w-9 h-9" target="_blank">
+                                <span class="ph ph-instagram-logo text-xl"></span>
+                                <span class="blind">link instagram</span>
+                            </a>
+                        </li>
+                        <li class="social_item">
+                            <a href="https://www.skype.com/"
+                                class="social_link flex items-center justify-center w-9 h-9" target="_blank">
+                                <span class="ph ph-skype-logo text-xl"></span>
+                                <span class="blind">link skype</span>
+                            </a>
+                        </li>
+                        <li class="social_item">
+                            <a href="https://www.telegram.com/"
+                                class="social_link flex items-center justify-center w-9 h-9" target="_blank">
+                                <span class="ph ph-telegram-logo text-xl"></span>
+                                <span class="blind">link telegram</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="header_main sm:h-25 h-20 bg-white">
+            <div class="container flex items-center justify-between h-full">
+                <h1>
+                    <a href="index.html" class="logo flex items-center gap-3">
+                        <img src="./assets/images/logo_orange.png" class="flex-shrink-0 w-10" alt="logo">
+                        <strong class="heading4">Hadiman</strong>
+                    </a>
+                </h1>
+                <ul class="header_info flex items-center xl:gap-15 gap-5">
+                    <li>
+                        <a href="tel:+1555678888" class="flex items-center gap-3 group">
+                            <span
+                                class="flex items-center justify-center sm:w-14 w-12 sm:h-14 h-12 border-2 border-orange duration-400 group-hover:bg-orange group-hover:text-white">
+                                <span class="ph ph-phone-call sm:text-3xl text-2xl"></span>
+                            </span>
+                            <div class="max-lg:hidden">
+                                <span class="text-variant1">Call Us Now:</span>
+                                <strong class="heading6 block mt-0.5">1-555-678-888</strong>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <a href="mailto:hi.avitex@gmail.com" class="flex items-center gap-3 group">
+                            <span
+                                class="flex items-center justify-center sm:w-14 w-12 sm:h-14 h-12 border-2 border-orange duration-400 group-hover:bg-orange group-hover:text-white">
+                                <span class="ph ph-envelope sm:text-3xl text-2xl"></span>
+                            </span>
+                            <div class="max-lg:hidden">
+                                <span class="text-variant1">Email Address</span>
+                                <strong class="heading6 block mt-0.5">hi.avitex@gmail.com</strong>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="max-sm:hidden">
+                        <a href="book-appointment.html" class="btn">Request an estimate</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="menu_main h-15 border-t border-outline">
+            <div class="container flex items-center justify-between h-full bg-white">
+                <button class="menu_icons_btn js_btn_open_popup lg:hidden" data-popup="popup_menu_mobile">
+                    <span class="ph ph-list text-2xl"></span>
+                    <span class="blind">button menu mobile</span>
+                </button>
+                <ul class="menu flex items-center gap-10 h-full max-lg:hidden">
+                    <li class="menu_item h-full relative">
+                        <a href="#!" class="menu_link inline-flex items-center gap-1 h-full">
+                            <span class="has_line txt-button">Home</span>
+                            <span class="ph-bold ph-caret-down mt-0.5 text-xs"></span>
+                        </a>
+                        <ul
+                            class="menu_sub invisible absolute top-full -left-6 min-w-[13.75rem] p-3 border-t border-outline bg-white translate-y-5 opacity-0 pointer-events-none shadow duration-400">
+                            <li class="menu_sub_item">
+                                <a href="index.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Homepage
+                                    01</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="home2.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Homepage
+                                    02</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="home3.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Homepage
+                                    03</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="home4.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Homepage
+                                    04</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="rtl.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Homepage
+                                    RTL</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu_item h-full relative">
+                        <a href="#!" class="menu_link inline-flex items-center gap-1 h-full">
+                            <span class="has_line txt-button">Services</span>
+                            <span class="ph-bold ph-caret-down mt-0.5 text-xs"></span>
+                        </a>
+                        <div
+                            class="menu_sub menu_sub_mega invisible fixed top-[12.75rem] right-0 left-0 translate-y-5 opacity-0 pointer-events-none duration-400">
+                            <div class="container">
+                                <ul
+                                    class="services_list grid grid-cols-3 gap-4 w-full p-8 border-t border-outline bg-white">
+                                    <li class="services_item">
+                                        <a href="services-detail.html"
+                                            class="services_link flex gap-5 py-4 px-5 border border-outline hover:bg-orange hover:bg-opacity-10 hover:border-orange duration-300 group">
+                                            <span class="services_icon icon-wrench-house flex-shrink-0 text-5xl duration-300 group-hover:text-orange"></span>
+                                            <div class="services_info">
+                                                <strong
+                                                    class="services_tit heading6 group-hover:text-orange duration-300">Renovation
+                                                    Services</strong>
+                                                <p
+                                                    class="services_desc mt-1 caption1 text-variant1 text-ellipsis line-clamp-2">
+                                                    Transform your home with our professional renovation services. Whether
+                                                    it’s a kitchen remodel, a bathroom upgrade, or a complete home makeover,
+                                                    our team brings your vision to life with precision and care.</p>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="services_item">
+                                        <a href="services-detail.html"
+                                            class="services_link flex gap-5 py-4 px-5 border border-outline hover:bg-orange hover:bg-opacity-10 hover:border-orange duration-300 group">
+                                            <span class="services_icon icon-electrical flex-shrink-0 text-5xl duration-300 group-hover:text-orange"></span>
+                                            <div class="services_info">
+                                                <strong
+                                                    class="services_tit heading6 group-hover:text-orange duration-300">Electrical
+                                                    Services</strong>
+                                                <p
+                                                    class="services_desc mt-1 caption1 text-variant1 text-ellipsis line-clamp-2">
+                                                    Our licensed electricians provide safe, reliable electrical services,
+                                                    including installations, repairs, upgrades, and inspections to ensure
+                                                    your home’s electrical systems are efficient and up-to-code.</p>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="services_item">
+                                        <a href="services-detail.html"
+                                            class="services_link flex gap-5 py-4 px-5 border border-outline hover:bg-orange hover:bg-opacity-10 hover:border-orange duration-300 group">
+                                            <span class="services_icon icon-pipe flex-shrink-0 text-5xl duration-300 group-hover:text-orange"></span>
+                                            <div class="services_info">
+                                                <strong
+                                                    class="services_tit heading6 group-hover:text-orange duration-300">Plumbing
+                                                    Services</strong>
+                                                <p
+                                                    class="services_desc mt-1 caption1 text-variant1 text-ellipsis line-clamp-2">
+                                                    From fixing leaks to installing new fixtures, our experienced plumbers
+                                                    handle all types of plumbing projects, ensuring dependable solutions for
+                                                    both minor repairs and major installations.</p>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="services_item">
+                                        <a href="services-detail.html"
+                                            class="services_link flex gap-5 py-4 px-5 border border-outline hover:bg-orange hover:bg-opacity-10 hover:border-orange duration-300 group">
+                                            <span class="services_icon icon-air flex-shrink-0 text-5xl duration-300 group-hover:text-orange"></span>
+                                            <div class="services_info">
+                                                <strong
+                                                    class="services_tit heading6 group-hover:text-orange duration-300">HVAC
+                                                    Services</strong>
+                                                <p
+                                                    class="services_desc mt-1 caption1 text-variant1 text-ellipsis line-clamp-2">
+                                                    Stay comfortable year-round with our HVAC installation, repair, and
+                                                    maintenance. We provide energy-efficient solutions tailored to your
+                                                    home’s needs, keeping your family comfortable in every season.</p>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="services_item">
+                                        <a href="services-detail.html"
+                                            class="services_link flex gap-5 py-4 px-5 border border-outline hover:bg-orange hover:bg-opacity-10 hover:border-orange duration-300 group">
+                                            <span class="services_icon icon-paint flex-shrink-0 text-5xl duration-300 group-hover:text-orange"></span>
+                                            <div class="services_info">
+                                                <strong
+                                                    class="services_tit heading6 group-hover:text-orange duration-300">Painting
+                                                    and Drywall</strong>
+                                                <p
+                                                    class="services_desc mt-1 caption1 text-variant1 text-ellipsis line-clamp-2">
+                                                    Refresh your home with our professional painting and drywall services,
+                                                    delivering high-quality finishes that enhance your space’s aesthetic
+                                                    appeal and durability.</p>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="services_item">
+                                        <a href="services-detail.html"
+                                            class="services_link flex gap-5 py-4 px-5 border border-outline hover:bg-orange hover:bg-opacity-10 hover:border-orange duration-300 group">
+                                            <span class="services_icon icon-roof flex-shrink-0 text-5xl duration-300 group-hover:text-orange"></span>
+                                            <div class="services_info">
+                                                <strong
+                                                    class="services_tit heading6 group-hover:text-orange duration-300">Roofing
+                                                    Services</strong>
+                                                <p
+                                                    class="services_desc mt-1 caption1 text-variant1 text-ellipsis line-clamp-2">
+                                                    Enhance your home’s protection and curb appeal with our expert roofing
+                                                    services, including new installations, repairs, and inspections to
+                                                    ensure long-lasting protection and beauty for your property.</p>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="menu_item h-full relative">
+                        <a href="#!" class="menu_link inline-flex items-center gap-1 h-full active">
+                            <span class="has_line txt-button">Blog</span>
+                            <span class="ph-bold ph-caret-down mt-0.5 text-xs"></span>
+                        </a>
+                        <ul
+                            class="menu_sub invisible absolute top-full -left-6 min-w-[13.75rem] p-3 border-t border-outline bg-white translate-y-5 opacity-0 pointer-events-none shadow duration-400">
+                            <li class="menu_sub_item">
+                                <a href="blog-default.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Blog
+                                    Default</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="blog-list.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300 active">Blog
+                                    List</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="blog-grid.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Blog
+                                    Grid</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="blog-detail1.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Blog
+                                    Details 1</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="blog-detail2.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Blog
+                                    Details 2</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu_item h-full relative">
+                        <a href="#!" class="menu_link inline-flex items-center gap-1 h-full">
+                            <span class="has_line txt-button">Shop</span>
+                            <span class="ph-bold ph-caret-down mt-0.5 text-xs"></span>
+                        </a>
+                        <ul
+                            class="menu_sub invisible absolute top-full -left-6 min-w-[13.75rem] p-3 border-t border-outline bg-white translate-y-5 opacity-0 pointer-events-none shadow duration-400">
+                            <li class="menu_sub_item">
+                                <a href="our-products.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Our
+                                    Products</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="product-detail.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Product
+                                    Details</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="cart.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Shopping
+                                    Cart</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="checkout.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Check
+                                    Out</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu_item h-full relative">
+                        <a href="#!" class="menu_link inline-flex items-center gap-1 h-full">
+                            <span class="has_line txt-button">Pages</span>
+                            <span class="ph-bold ph-caret-down mt-0.5 text-xs"></span>
+                        </a>
+                        <ul
+                            class="menu_sub invisible absolute top-full -left-6 min-w-[13.75rem] p-3 border-t border-outline bg-white translate-y-5 opacity-0 pointer-events-none shadow duration-400">
+                            <li class="menu_sub_item">
+                                <a href="about-us.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">About
+                                    Us</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="our-services.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Our Services</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="our-projects1.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Our
+                                    Projects 1</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="our-projects2.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Our
+                                    Projects 2</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="projects-detail.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Projects
+                                    Detail</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="our-pricing.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Our
+                                    Pricing</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="our-testimonials.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Our
+                                    Testimonials</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="book-appointment.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Book
+                                    Appointment</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="404.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">404
+                                    Page</a>
+                            </li>
+                            <li class="menu_sub_item">
+                                <a href="faqs.html"
+                                    class="menu_sub_link block px-3 py-[0.875rem] txt-button hover:bg-orange hover:bg-opacity-10 hover:text-orange duration-300">Faqs</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu_item h-full relative">
+                        <a href="contact.html" class="menu_link inline-flex items-center gap-1 h-full">
+                            <span class="has_line txt-button">Contact</span>
+                        </a>
+                    </li>
+                </ul>
+                <ul class="menu_icons">
+                    <li class="menu_icons_item inline-block align-middle max-lg:hidden">
+                        <button class="menu_icons_btn js_btn_open_popup" data-popup="popup_search">
+                            <span class="ph ph-magnifying-glass text-2xl"></span>
+                            <span class="blind">button search</span>
+                        </button>
+                    </li>
+                    <li class="menu_icons_item inline-block align-middle relative ml-5">
+                        <button class="menu_icons_btn js_btn_open_popup" data-popup="popup_wishlist">
+                            <span class="ph ph-heart text-2xl"></span>
+                            <span class="blind">button wishlist</span>
+                        </button>
+                        <span class="wishlist_quantity flex items-center justify-center absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-black text-[10px] text-white pointer-events-none">2</span>
+                    </li>
+                    <li class="menu_icons_item inline-block align-middle relative ml-5">
+                        <button class="menu_icons_btn js_btn_open_popup" data-popup="popup_cart">
+                            <span class="ph ph-shopping-bag-open text-2xl"></span>
+                            <span class="blind">button cart</span>
+                        </button>
+                        <span
+                            class="cart_quantity flex items-center justify-center absolute -top-2 -right-2 w-4 h-4 rounded-full bg-black text-[10px] text-white pointer-events-none">2</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <!-- BREADCRUMB -->
+    <section class="section breadcrumb flex items-center h-[320px] relative">
+        <div class="breadcrumb_bg absolute top-0 left-0 w-full h-full pointer-events-none">
+            <img src="./assets/images/breadcrumb/blog.jpg" alt="Blog List" class="h-full object-cover">
+        </div>
+        <div class="container relative text-white">
+            <ul class="breadcrumb_nav flex items-center gap-1 animate">
+                <li class="flex items-center">
+                    <a href="index.html" class="breadcrumb_link caption1 duration-300 hover:underline">Home</a>
+                </li>
+                <li class="flex items-center">
+                    <span class="ph ph-caret-right text-xs opacity-50"></span>
+                    <a href="#!" class="breadcrumb_link pl-1 caption1 opacity-50">Blog</a>
+                </li>
+            </ul>
+            <h2 class="section_tit mt-3 heading2 animate" style="--i: 2">Blog List</h2>
+        </div>
+    </section>
+    <!-- BLOG -->
+    <section class="section blog sm:py-25 py-15">
+        <div class="container flex max-xl:flex-col gap-y-12">
+            <div class="list w-full xl:pr-25">
+                <ul class="list_blog grid lg:gap-10 gap-8">
+                    <li class="blog_item flex max-sm:flex-col items-center border border-outline">
+                        <a href="blog-detail1.html" class="blog_thumb block flex-shrink-0 overflow-hidden sm:w-[48%] sm:h-full group">
+                            <img src="./assets/images/blog/1.jpg" alt="Top 5 DIY Repairs That Every Homeowner Should Know" class="blog_img h-full object-cover duration-400 group-hover:scale-110" />
+                        </a>
+                        <div class="blog_info sm:p-10 p-6">
+                            <div class="flex flex-wrap items-center gap-3 txt-label text-variant1">
+                                <span class="blog_date">October 22, 2024</span>
+                                <span class="flex-shrink-0 w-px h-3 bg-outline"></span>
+                                <a href="blog-default.html" class="blog_cate duration-300 hover:underline hover:text-black">Plumbing</a>
+                            </div>
+                            <a href="blog-detail1.html" class="block">
+                                <strong class="blog_title heading5 mt-3 line-clamp-2 hover:underline">Top 5 DIY Repairs That Every Homeowner Should Know</strong>
+                                <p class="blog_desc mt-4 line-clamp-3 text-variant1">June is Pride Month, a time to celebrate and support the LGBTQ+ community. In this article, we explore how brands can develop authentic Pride Month marketing strategies that resonate with audiences and demonstrate genuine allyship.</p>
+                                <strong class="inline-block mt-4 underline duration-300 hover:text-orange">Read More</strong>
+                            </a>
+                        </div>
+                    </li>
+                    <li class="blog_item flex max-sm:flex-col items-center border border-outline">
+                        <a href="blog-detail1.html" class="blog_thumb block flex-shrink-0 overflow-hidden sm:w-[48%] sm:h-full group">
+                            <img src="./assets/images/blog/2.jpg" alt="How to Prevent Costly Water Damage in Your Home" class="blog_img h-full object-cover duration-400 group-hover:scale-110" />
+                        </a>
+                        <div class="blog_info sm:p-10 p-6">
+                            <div class="flex flex-wrap items-center gap-3 txt-label text-variant1">
+                                <span class="blog_date">October 22, 2024</span>
+                                <span class="flex-shrink-0 w-px h-3 bg-outline"></span>
+                                <a href="blog-default.html" class="blog_cate duration-300 hover:underline hover:text-black">Plumbing</a>
+                            </div>
+                            <a href="blog-detail1.html" class="block">
+                                <strong class="blog_title heading5 mt-3 line-clamp-2 hover:underline">How to Prevent Costly Water Damage in Your Home</strong>
+                                <p class="blog_desc mt-4 line-clamp-3 text-variant1">Discover the benefits of solar energy, including reduced utility costs, increased home value, and a positive environmental impact. Identify the most frequent air condition issues and find out how to support community.</p>
+                                <strong class="inline-block mt-4 underline duration-300 hover:text-orange">Read More</strong>
+                            </a>
+                        </div>
+                    </li>
+                    <li class="blog_item flex max-sm:flex-col items-center border border-outline">
+                        <a href="blog-detail1.html" class="blog_thumb block flex-shrink-0 overflow-hidden sm:w-[48%] sm:h-full group">
+                            <img src="./assets/images/blog/3.jpg" alt="How to Choose the Right Handyman for Your Home" class="blog_img h-full object-cover duration-400 group-hover:scale-110" />
+                        </a>
+                        <div class="blog_info sm:p-10 p-6">
+                            <div class="flex flex-wrap items-center gap-3 txt-label text-variant1">
+                                <span class="blog_date">October 22, 2024</span>
+                                <span class="flex-shrink-0 w-px h-3 bg-outline"></span>
+                                <a href="blog-default.html" class="blog_cate duration-300 hover:underline hover:text-black">Plumbing</a>
+                            </div>
+                            <a href="blog-detail1.html" class="block">
+                                <strong class="blog_title heading5 mt-3 line-clamp-2 hover:underline">How to Choose the Right Handyman for Your Home</strong>
+                                <p class="blog_desc mt-4 line-clamp-3 text-variant1">Selecting the right handyman can make all the difference in your project’s success. Learn how consistent maintenance of your air conditioning system can identify the most frequent air condition issues.</p>
+                                <strong class="inline-block mt-4 underline duration-300 hover:text-orange">Read More</strong>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <ul class="pagination_list menu_tab flex items-center gap-2 w-full md:mt-10 mt-7" role="tablist">
+                    <li role="presentation">
+                        <button class="tab_btn tab_btn_fill_orange flex items-center justify-center w-10 h-10 border border-outline txt-button duration-300 hover:border-orange active" role="tab" aria-selected="true">1</button>
+                    </li>
+                    <li role="presentation">
+                        <button class="tab_btn tab_btn_fill_orange flex items-center justify-center w-10 h-10 border border-outline txt-button duration-300 hover:border-orange" role="tab" aria-selected="false">2</button>
+                    </li>
+                    <li role="presentation">
+                        <button class="tab_btn tab_btn_fill_orange flex items-center justify-center w-10 h-10 border border-outline txt-button duration-300 hover:border-orange" role="tab" aria-selected="false">3</button>
+                    </li>
+                    <li role="presentation">
+                        <button class="tab_btn tab_btn_fill_orange flex items-center justify-center w-10 h-10 border border-outline txt-button duration-300 hover:border-orange" role="tab" aria-selected="false">></button>
+                    </li>
+                </ul>
+            </div>
+            <div class="blog_sidebar flex-shrink-0 xl:w-96 w-full h-fit">
+                <form class="form_search overflow-hidden relative w-full h-13">
+                    <input class="form_input py-3 pr-10 w-full h-full border-b border-outline" type="text" placeholder="Search" required />
+                    <button class="flex items-center justify-end absolute top-0 right-0 w-8 h-full aspect-square duration-300 hover:text-orange">
+                        <span class="ph ph-magnifying-glass text-2xl"></span>
+                    </button>
+                </form>
+                <div class="filter_category md:mt-10 mt-7">
+                    <h5 class="heading5">Categories</h5>
+                    <ul class="category_list flex flex-col gap-3 mt-5" role="tablist">
+                        <li role="presentation">
+                            <button class="tab_btn flex items-center justify-between w-full text-variant1 duration-300 hover:text-black" role="tab" aria-selected="false">
+                                <span class="txt">Plumbing Tips</span>
+                                <span class="quantity">(112)</span>
+                            </button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn flex items-center justify-between w-full text-variant1 duration-300 hover:text-black" role="tab" aria-selected="false">
+                                <span class="txt">Water Conservation</span>
+                                <span class="quantity">(32)</span>
+                            </button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn flex items-center justify-between w-full text-variant1 duration-300 hover:text-black" role="tab" aria-selected="false">
+                                <span class="txt">DIY Repairs</span>
+                                <span class="quantity">(42)</span>
+                            </button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn flex items-center justify-between w-full text-variant1 duration-300 hover:text-black" role="tab" aria-selected="false">
+                                <span class="txt">Common Issues</span>
+                                <span class="quantity">(65)</span>
+                            </button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn flex items-center justify-between w-full text-variant1 duration-300 hover:text-black" role="tab" aria-selected="false">
+                                <span class="txt">System Upgrades</span>
+                                <span class="quantity">(13)</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="recent md:mt-10 mt-7">
+                    <h5 class="heading5">Recent Posts</h5>
+                    <ul class="recent_list mt-4">
+                        <li class="blog_item flex items-center gap-6 mt-4 pb-4 border-b border-outline group">
+                            <a href="blog-detail1.html" class="blog_thumb block flex-shrink-0 w-[90px] h-[90px] overflow-hidden">
+                                <img src="./assets/images/blog/4.jpg" alt="How Regular HVAC Maintenance Can Save You Money" class="blog_img h-full object-cover" />
+                            </a>
+                            <div class="blog_info">
+                                <span class="blog_date caption1 text-variant1">October 21, 2024</span>
+                                <a href="blog-detail1.html" class="blog_name mt-1 txt-button line-clamp-3 duration-300 group-hover:text-orange">How Regular HVAC Maintenance Can Save You Money</a>
+                            </div>
+                        </li>
+                        <li class="blog_item flex items-center gap-6 mt-4 pb-4 border-b border-outline group">
+                            <a href="blog-detail1.html" class="blog_thumb block flex-shrink-0 w-[90px] h-[90px] overflow-hidden">
+                                <img src="./assets/images/blog/5.jpg" alt="Improving Energy Efficiency with Simple Home Upgrades" class="blog_img h-full object-cover" />
+                            </a>
+                            <div class="blog_info">
+                                <span class="blog_date caption1 text-variant1">October 22, 2024</span>
+                                <a href="blog-detail1.html" class="blog_name mt-1 txt-button line-clamp-3 duration-300 group-hover:text-orange">Improving Energy Efficiency with Simple Home Upgrades</a>
+                            </div>
+                        </li>
+                        <li class="blog_item flex items-center gap-6 mt-4 pb-4 border-b border-outline group">
+                            <a href="blog-detail1.html" class="blog_thumb block flex-shrink-0 w-[90px] h-[90px] overflow-hidden">
+                                <img src="./assets/images/blog/6.jpg" alt="Must-Have Tools Every Handyman Recommends for Homeowners" class="blog_img h-full object-cover" />
+                            </a>
+                            <div class="blog_info">
+                                <span class="blog_date caption1 text-variant1">October 24, 2024</span>
+                                <a href="blog-detail1.html" class="blog_name mt-1 txt-button line-clamp-3 duration-300 group-hover:text-orange">Must-Have Tools Every Handyman Recommends for Homeowners</a>
+                            </div>
+                        </li>
+                        <li class="blog_item flex items-center gap-6 mt-4 pb-4 border-b border-outline group">
+                            <a href="blog-detail1.html" class="blog_thumb block flex-shrink-0 w-[90px] h-[90px] overflow-hidden">
+                                <img src="./assets/images/blog/7.jpg" alt="Home Maintenance Checklist, Stay on Top of Repairs Year-Round" class="blog_img h-full object-cover" />
+                            </a>
+                            <div class="blog_info">
+                                <span class="blog_date caption1 text-variant1">October 25, 2024</span>
+                                <a href="blog-detail1.html" class="blog_name mt-1 txt-button line-clamp-3 duration-300 group-hover:text-orange">Home Maintenance Checklist, Stay on Top of Repairs Year-Round</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="filter_tag md:mt-10 mt-7">
+                    <h5 class="heading5">Popular Tag</h5>
+                    <ul class="tag_list menu_tab flex items-center flex-wrap gap-3 mt-5" role="tablist">
+                        <li role="presentation">
+                            <button class="tab_btn tab_btn_fill px-4 py-1.5 caption1 capitalize bg-surface border border-transparent duration-300 hover:border-black" role="tab" aria-selected="false">Tips</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn tab_btn_fill px-4 py-1.5 caption1 capitalize bg-surface border border-transparent duration-300 hover:border-black" role="tab" aria-selected="false">Renovations</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn tab_btn_fill px-4 py-1.5 caption1 capitalize bg-surface border border-transparent duration-300 hover:border-black" role="tab" aria-selected="false">Electrical</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn tab_btn_fill px-4 py-1.5 caption1 capitalize bg-surface border border-transparent duration-300 hover:border-black" role="tab" aria-selected="false">Plumbing</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn tab_btn_fill px-4 py-1.5 caption1 capitalize bg-surface border border-transparent duration-300 hover:border-black" role="tab" aria-selected="false">HVAC Services</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn tab_btn_fill px-4 py-1.5 caption1 capitalize bg-surface border border-transparent duration-300 hover:border-black" role="tab" aria-selected="false">Painting</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="tab_btn tab_btn_fill px-4 py-1.5 caption1 capitalize bg-surface border border-transparent duration-300 hover:border-black" role="tab" aria-selected="false">Home Repairs</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer sm:pt-20 pt-12 bg-dark text-white">
+        <div class="container flex flex-wrap justify-between gap-10">
+            <div class="footer_info md:w-1/4 w-full">
+                <h1>
+                    <a href="index.html" class="footer_logo flex items-center gap-3">
+                        <img src="./assets/images/logo_orange.png" class="flex-shrink-0 w-10" alt="logo">
+                        <strong class="heading4">Hadiman</strong>
+                    </a>
+                </h1>
+                <div class="footer_map mt-7">
+                    <div class="flex items-center gap-2 pb-2">
+                        <span class="ph ph-map-pin text-2xl"></span>
+                        <span>268 St, East Chicago, IN 46312, US</span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/Y6gQTTNuxhrqbrcX8" class="text-sm font-bold underline duration-300 hover:text-orange" target="_blank">Google map</a>
+                </div>
+                <div class="footer_mail flex flex-wrap items-center gap-2 mt-4">
+                    <span class="ph ph-envelope text-2xl"></span>
+                    <span>hi.avitex@gmail.com</span>
+                </div>
+                <div class="footer_time mt-4">
+                    <span class="block pb-1 text-variant2">Opening Times:</span>
+                    <span>Mon - Fri: 9am - 5pm</span>
+                    <span>Weekend: 10am - 4pm</span>
+                </div>
+                <ul class="footer_social flex flex-wrap items-center gap-3 mt-7">
+                    <li class="social_item">
+                        <a href="https://www.messenger.com/"
+                            class="social_link flex items-center justify-center w-10 h-10 border border-white border-opacity-10 rounded-full text-white duration-400 hover:bg-white hover:text-orange"
+                            target="_blank">
+                            <span class="ph ph-messenger-logo text-xl"></span>
+                            <span class="blind">link messenger</span>
+                        </a>
+                    </li>
+                    <li class="social_item">
+                        <a href="https://www.x.com/"
+                            class="social_link flex items-center justify-center w-10 h-10 border border-white border-opacity-10 rounded-full text-white duration-400 hover:bg-white hover:text-orange"
+                            target="_blank">
+                            <span class="ph ph-x-logo text-xl"></span>
+                            <span class="blind">link x</span>
+                        </a>
+                    </li>
+                    <li class="social_item">
+                        <a href="https://www.instagram.com/"
+                            class="social_link flex items-center justify-center w-10 h-10 border border-white border-opacity-10 rounded-full text-white duration-400 hover:bg-white hover:text-orange"
+                            target="_blank">
+                            <span class="ph ph-instagram-logo text-xl"></span>
+                            <span class="blind">link instagram</span>
+                        </a>
+                    </li>
+                    <li class="social_item">
+                        <a href="https://www.skype.com/"
+                            class="social_link flex items-center justify-center w-10 h-10 border border-white border-opacity-10 rounded-full text-white duration-400 hover:bg-white hover:text-orange"
+                            target="_blank">
+                            <span class="ph ph-skype-logo text-xl"></span>
+                            <span class="blind">link skype</span>
+                        </a>
+                    </li>
+                    <li class="social_item">
+                        <a href="https://www.telegram.com/"
+                            class="social_link flex items-center justify-center w-10 h-10 border border-white border-opacity-10 rounded-full text-white duration-400 hover:bg-white hover:text-orange"
+                            target="_blank">
+                            <span class="ph ph-telegram-logo text-xl"></span>
+                            <span class="blind">link telegram</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer_content md:w-2/3 w-full">
+                <div class="footer_newsletter flex max-lg:flex-col gap-15 gap-y-6 pb-10 border-b border-white border-opacity-10">
+                    <h4 class="heading4">Subscribe <br class="max-lg:hidden">Newsletter</h4>
+                    <div class="w-full">
+                        <form class='flex w-full'>
+                            <input type="email" placeholder='Enter your e-mail'
+                                class='caption1 w-full h-14 px-6 border border-white border-opacity-10 duration-300 focus:border-white'
+                                required />
+                            <button type="submit" class='btn flex-shrink-0 h-fit hover:bg-white'>Subscribe</button>
+                        </form>
+                        <p class="mt-4 text-variant2">Sign up to get the latest news and events—we promise no spam.</p>
+                    </div>
+                </div>
+                <div class="footer_nav flex max-xl:flex-wrap justify-between gap-10 gap-y-6 mt-10">
+                    <div class="footer_nav_area max-sm:w-full">
+                        <strong class="footer_nav_heading txt-label max-sm:hidden">About</strong>
+                        <button type="button" class="footer_nav_btn btn_toggle flex items-center justify-between relative w-full py-2 border-b border-variant1 text-lg font-bold uppercase sm:hidden">
+                            <span>About</span>
+                            <span class="ph ph-plus"></span>
+                            <span class="ph ph-minus absolute top-1/2 right-0 -translate-y-1/2"></span>
+                        </button>
+                        <ul class="footer_nav_list flex flex-col gap-2 mt-3">
+                            <li>
+                                <a href="about-us.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">About Us</a>
+                            </li>
+                            <li>
+                                <a href="our-services.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Services</a>
+                            </li>
+                            <li>
+                                <a href="contact.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Contact Us</a>
+                            </li>
+                            <li>
+                                <a href="#!" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Privacy Policy</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer_nav_area max-sm:w-full">
+                        <strong class="footer_nav_heading txt-label max-sm:hidden">Categories</strong>
+                        <button type="button" class="footer_nav_btn btn_toggle flex items-center justify-between relative w-full py-2 border-b border-variant1 text-lg font-bold uppercase sm:hidden">
+                            <span>Categories</span>
+                            <span class="ph ph-plus"></span>
+                            <span class="ph ph-minus absolute top-1/2 right-0 -translate-y-1/2"></span>
+                        </button>
+                        <ul class="footer_nav_list flex flex-col gap-2 mt-3">
+                            <li>
+                                <a href="services-detail.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Renovation Services</a>
+                            </li>
+                            <li>
+                                <a href="services-detail.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Electrical Services</a>
+                            </li>
+                            <li>
+                                <a href="services-detail.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Plumbing Services</a>
+                            </li>
+                            <li>
+                                <a href="services-detail.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">HVAC Services</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer_nav_area max-sm:w-full">
+                        <strong class="footer_nav_heading txt-label max-sm:hidden">Quick Links</strong>
+                        <button type="button" class="footer_nav_btn btn_toggle flex items-center justify-between relative w-full py-2 border-b border-variant1 text-lg font-bold uppercase sm:hidden">
+                            <span>Quick Links</span>
+                            <span class="ph ph-plus"></span>
+                            <span class="ph ph-minus absolute top-1/2 right-0 -translate-y-1/2"></span>
+                        </button>
+                        <ul class="footer_nav_list flex flex-col gap-2 mt-3">
+                            <li>
+                                <a href="our-services.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Our Services</a>
+                            </li>
+                            <li>
+                                <a href="our-pricing.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Pricing Plans</a>
+                            </li>
+                            <li>
+                                <a href="our-products.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Shop</a>
+                            </li>
+                            <li>
+                                <a href="contact.html" class="footer_nav_link has_line line_white capitalize text-variant2 hover:text-white duration-300">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer_nav_area max-md:w-full">
+                        <strong class="footer_nav_heading txt-label">Get a Free Estimate Today!</strong>
+                        <p class="footer_nav_desc mt-3 text-variant2">Call us for a cost estimate over the phone</p>
+                        <h5 class="footer_nav_contact heading5 mt-4">1-555-678-8888</h5>
+                        <a href="book-appointment.html" class="btn mt-4">Request an estimate</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer_bottom flex items-center justify-between max-sm:flex-col gap-2 w-full mt-5 py-4 border-t border-white border-opacity-10">
+                <p class="copyright text-variant2 text-center">Copyright © 2024 Hadiman By <a href="" class="text-white hover:underline" target="_blank">Avitex</a>. <br class="xs:hidden">All rights reserved</p>
+                <div class="footer_bottom_link flex items-center gap-2.5">
+                    <a class="text-variant2 hover:underline hover:text-white" href="#!">Terms Of Services</a>
+                    <span class="text-white opacity-10">|</span>
+                    <a class="text-variant2 hover:underline hover:text-white" href="#!">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Scroll to top -->
+    <a class="scroll_to_top_btn" href="#header"><span class="ph-bold ph-caret-up"></span></a>
+    
+    <!-- Popup -->
+    <div id="popup" class="popup">
+        <!-- Menu mobile -->
+        <div id="popup_menu_mobile" class="popup_item popup_menu_mobile absolute top-0 left-0 w-full h-full bg-white -translate-x-full duration-500">
+            <div class="menu menu_mobile_inner p-6 overflow-x-hidden max-h-full">
+                <div class="heading flex justify-between">
+                    <a href="index.html" class="logo flex items-center gap-3">
+                        <img src="./assets/images/logo_orange.png" class="flex-shrink-0 w-12" alt="logo">
+                        <strong class="heading3">Hadiman</strong>
+                    </a>
+                    <button class="btn_close_popup js_btn_close_popup flex items-center justify-center w-7 h-7 rounded-full bg-black text-white">
+                        <span class="ph ph-x text-lg"></span>
+                        <span class="blind">button close popup</span>
+                    </button>
+                </div>
+                <form class="form_search overflow-hidden relative w-full h-13 mt-8">
+                    <input class="form_input py-3 pl-4 pr-16 w-full h-full border border-transparent bg-surface" type="text" placeholder="Search..." required />
+                    <button class="flex items-center justify-end absolute top-0 right-4 w-8 h-full aspect-square">
+                        <span class="ph ph-magnifying-glass text-2xl"></span>
+                    </button>
+                </form>
+                <ul class="menu_mobile_nav flex flex-col gap-3 mt-6">
+                    <li>
+                        <a href="#!" class="menu_link btn_toggle flex items-center justify-between w-full py-3 border-b border-outline">
+                            <strong class="heading6">Home</strong>
+                            <span class="ph ph-caret-down text-xl"></span>
+                        </a>
+                        <ul class="menu_sub_nav px-4 pt-2">
+                            <li>
+                                <a href="index.html" class="menu_sub_link py-2 txt-button">Homepage 01</a>
+                            </li>
+                            <li>
+                                <a href="home2.html" class="menu_sub_link py-2 txt-button">Homepage 02</a>
+                            </li>
+                            <li>
+                                <a href="home3.html" class="menu_sub_link py-2 txt-button">Homepage 03</a>
+                            </li>
+                            <li>
+                                <a href="home4.html" class="menu_sub_link py-2 txt-button">Homepage 04</a>
+                            </li>
+                            <li>
+                                <a href="rtl.html" class="menu_sub_link py-2 txt-button">Homepage RTL</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#!" class="menu_link btn_toggle flex items-center justify-between w-full py-3 border-b border-outline">
+                            <strong class="heading6">Services</strong>
+                            <span class="ph ph-caret-down text-xl"></span>
+                        </a>
+                        <ul class="menu_sub_nav px-4 pt-2">
+                            <li>
+                                <a href="services-detail.html" class="menu_sub_link py-2 txt-button">Renovation Services</a>
+                            </li>
+                            <li>
+                                <a href="services-detail.html" class="menu_sub_link py-2 txt-button">Electrical Services</a>
+                            </li>
+                            <li>
+                                <a href="services-detail.html" class="menu_sub_link py-2 txt-button">Plumbing Services</a>
+                            </li>
+                            <li>
+                                <a href="services-detail.html" class="menu_sub_link py-2 txt-button">HVAC Services</a>
+                            </li>
+                            <li>
+                                <a href="services-detail.html" class="menu_sub_link py-2 txt-button">Painting and Drywall</a>
+                            </li>
+                            <li>
+                                <a href="services-detail.html" class="menu_sub_link py-2 txt-button">Roofing Services</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#!" class="menu_link btn_toggle flex items-center justify-between w-full py-3 border-b border-outline">
+                            <strong class="heading6">Blog</strong>
+                            <span class="ph ph-caret-down text-xl"></span>
+                        </a>
+                        <ul class="menu_sub_nav px-4 pt-2">
+                            <li>
+                                <a href="blog-default.html" class="menu_sub_link py-2 txt-button">Blog Default</a>
+                            </li>
+                            <li>
+                                <a href="blog-list.html" class="menu_sub_link py-2 txt-button active">Blog List</a>
+                            </li>
+                            <li>
+                                <a href="blog-grid.html" class="menu_sub_link py-2 txt-button">Blog Grid</a>
+                            </li>
+                            <li>
+                                <a href="blog-detail1.html" class="menu_sub_link py-2 txt-button">Blog Detail 1</a>
+                            </li>
+                            <li>
+                                <a href="blog-detail2.html" class="menu_sub_link py-2 txt-button">Blog Detail 2</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#!" class="menu_link btn_toggle flex items-center justify-between w-full py-3 border-b border-outline">
+                            <strong class="heading6">Shop</strong>
+                            <span class="ph ph-caret-down text-xl"></span>
+                        </a>
+                        <ul class="menu_sub_nav px-4 pt-2">
+                            <li>
+                                <a href="our-products.html" class="menu_sub_link py-2 txt-button">Our Products</a>
+                            </li>
+                            <li>
+                                <a href="product-detail.html" class="menu_sub_link py-2 txt-button">Product Details</a>
+                            </li>
+                            <li>
+                                <a href="cart.html" class="menu_sub_link py-2 txt-button">Shopping Cart</a>
+                            </li>
+                            <li>
+                                <a href="checkout.html" class="menu_sub_link py-2 txt-button">Check Out</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#!" class="menu_link btn_toggle flex items-center justify-between w-full py-3 border-b border-outline">
+                            <strong class="heading6">Pages</strong>
+                            <span class="ph ph-caret-down text-xl"></span>
+                        </a>
+                        <ul class="menu_sub_nav px-4 pt-2">
+                            <li>
+                                <a href="about-us.html" class="menu_sub_link py-2 txt-button">About Us</a>
+                            </li>
+                            <li>
+                                <a href="our-services.html" class="menu_sub_link py-2 txt-button">Our Services</a>
+                            </li>
+                            <li>
+                                <a href="our-projects1.html" class="menu_sub_link py-2 txt-button">Our Projects 1</a>
+                            </li>
+                            <li>
+                                <a href="our-projects2.html" class="menu_sub_link py-2 txt-button">Our Projects 2</a>
+                            </li>
+                            <li>
+                                <a href="projects-detail.html" class="menu_sub_link py-2 txt-button">Projects Details</a>
+                            </li>
+                            <li>
+                                <a href="our-pricing.html" class="menu_sub_link py-2 txt-button">Our Pricings</a>
+                            </li>
+                            <li>
+                                <a href="our-testimonials.html" class="menu_sub_link py-2 txt-button">Our Testimonials</a>
+                            </li>
+                            <li>
+                                <a href="book-appointment.html" class="menu_sub_link py-2 txt-button">Book Appointment</a>
+                            </li>
+                            <li>
+                                <a href="404.html" class="menu_sub_link py-2 txt-button">404 Page</a>
+                            </li>
+                            <li>
+                                <a href="faqs.html" class="menu_sub_link py-2 txt-button">Faqs</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="contact.html" class="btn_toggle flex items-center justify-between w-full py-3 border-b border-outline">
+                            <strong class="heading6">Contact</strong>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Popup Search -->
+        <div id="popup_search" class='popup_item popup_search absolute top-0 left-0 w-full h-full bg-black bg-opacity-90 duration-500 hidden'>
+            <button class="btn_close_popup js_btn_close_popup absolute top-16 left-[87vw]">
+                <span class="ph ph-x text-white text-5xl"></span>
+                <span class="blind">button close popup</span>
+            </button>
+            <form class="form_search overflow-hidden absolute top-1/2 left-1/2 w-[80vw] -translate-x-1/2 -translate-y-1/2">
+                <input class="form_input py-5 lg:pr-28 pr-18 w-full h-full border-b-2 border-variant1 lg:text-6xl text-4xl text-white" type="text" placeholder="Search..." required />
+                <button class="flex items-center justify-end absolute top-0 right-0 lg:w-20 w-14 h-full aspect-square text-white">
+                    <span class="ph ph-magnifying-glass lg:text-6xl text-4xl"></span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Popup Wishlist -->
+        <div id="popup_wishlist" class='popup_item popup_wishlist absolute top-0 right-0 sm:w-[500px] w-[80vw] h-full bg-white translate-x-full duration-500'>
+            <div class='popup_wishlist_inner flex flex-col h-full p-6'>
+                <div class="heading flex flex-shrink-0 items-center justify-between w-full pb-5">
+                    <h5 class="heading5">Wishlist</h5>
+                    <button class="btn_close_popup js_btn_close_popup flex items-center justify-center w-7 h-7 rounded-full bg-black text-white">
+                        <span class="ph ph-x text-lg"></span>
+                        <span class="blind">button close popup</span>
+                    </button>
+                </div>
+                <ul class="wishlist_list overflow-x-hidden w-full h-full max-h-max">
+                    <li class="product_item flex items-center justify-between mt-5 pb-5 border-b border-outline w-full">
+                        <a href="product-detail.html" class="flex items-center gap-4">
+                            <div class="bg-img flex-shrink-0 overflow-hidden md:w-[100px] w-20 aspect-square">
+                                <img src="./assets/images/products/1.jpg" alt="Real Steel Sledge Hammer" class='w-full h-full object-cover' />
+                            </div>
+                            <div class="pr-4">
+                                <span class="product_name txt-button line-clamp-2 mb-1">Real Steel Sledge Hammer</span>
+                                <span class="product_price txt-button">$<span>50</span>.00</span>
+                            </div>
+                        </a>
+                        <button class='btn_remove_product rounded-full bg-transparent text-xl max-md:text-base text-red duration-300 hover:bg-red hover:text-white'>
+                            <span class="ph ph-x-circle text-xl"></span>
+                            <span class="blind">button remove product</span>
+                        </button>
+                    </li>
+                    <li class="product_item flex items-center justify-between mt-5 pb-5 border-b border-outline w-full">
+                        <a href="product-detail.html" class="flex items-center gap-4">
+                            <div class="bg-img flex-shrink-0 overflow-hidden md:w-[100px] w-20 aspect-square">
+                                <img src="./assets/images/products/2.jpg" alt="Dewalt Flooring Knee Pads" class='w-full h-full object-cover' />
+                            </div>
+                            <div class="pr-4">
+                                <span class="product_name txt-button line-clamp-2 mb-1">Dewalt Flooring Knee Pads</span>
+                                <span class="product_price txt-button">$<span>40</span>.00</span>
+                            </div>
+                        </a>
+                        <button class='btn_remove_product rounded-full bg-transparent text-xl max-md:text-base text-red duration-300 hover:bg-red hover:text-white'>
+                            <span class="ph ph-x-circle text-xl"></span>
+                            <span class="blind">button remove product</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Popup Cart -->
+        <div id="popup_cart" class='popup_item popup_cart absolute top-0 right-0 sm:w-[500px] w-[80vw] h-full bg-white translate-x-full duration-500'>
+            <div class='popup_cart_inner flex flex-col h-full p-6'>
+                <div class="heading flex flex-shrink-0 items-center justify-between w-full pb-5">
+                    <h5 class="heading5">Cart</h5>
+                    <button class="btn_close_popup js_btn_close_popup flex items-center justify-center w-7 h-7 rounded-full bg-black text-white">
+                        <span class="ph ph-x text-lg"></span>
+                        <span class="blind">button close popup</span>
+                    </button>
+                </div>
+                <ul class="cart_list overflow-x-hidden w-full h-full max-h-max">
+                    <li class="product_item flex items-center justify-between mt-5 pb-5 border-b border-outline w-full">
+                        <div class="flex gap-4">
+                            <a href="product-detail.html" class="bg-img flex-shrink-0 overflow-hidden md:w-[100px] md:h-[100px] w-24 h-24">
+                                <img src="./assets/images/products/1.jpg" alt="Real Steel Sledge Hammer" class='w-full h-full object-cover' />
+                            </a>
+                            <div class="w-full">
+                                <a href="product-detail.html" class="block pr-4">
+                                    <span class="product_name txt-button line-clamp-2 mb-1">Real Steel Sledge Hammer</span>
+                                    <span class="product_price txt-button">$<span>50</span>.00</span>
+                                </a>
+                                <div class="quantity_form flex items-center gap-5 w-fit mt-4 p-2 border border-outline">
+                                    <button class="btn_decrease_quantity" disabled>
+                                        <span class="ph ph-minus text-xl"></span>
+                                        <span class="blind">button decrease quantity</span>
+                                    </button>
+                                    <span class="quantity -mt-0.5 sm:text-xl text-lg font-bold">1</span>
+                                    <button class="btn_increase_quantity">
+                                        <span class="ph ph-plus text-xl"></span>
+                                        <span class="blind">button increase quantity</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class='btn_remove_product rounded-full bg-transparent text-xl max-md:text-base text-red duration-300 hover:bg-red hover:text-white'>
+                            <span class="ph ph-x-circle text-xl"></span>
+                            <span class="blind">button remove product</span>
+                        </button>
+                    </li>
+                    <li class="product_item flex items-center justify-between mt-5 pb-5 border-b border-outline w-full">
+                        <div class="flex gap-4">
+                            <a href="product-detail.html" class="bg-img flex-shrink-0 overflow-hidden md:w-[100px] md:h-[100px] w-24 h-24">
+                                <img src="./assets/images/products/2.jpg" alt="Dewalt Flooring Knee Pads" class='w-full h-full object-cover' />
+                            </a>
+                            <div class="w-full">
+                                <a href="product-detail.html" class="block pr-4">
+                                    <span class="product_name txt-button line-clamp-2 mb-1">Dewalt Flooring Knee Pads</span>
+                                    <span class="product_price txt-button">$<span>40</span>.00</span>
+                                </a>
+                                <div class="quantity_form flex items-center gap-5 w-fit mt-4 p-2 border border-outline">
+                                    <button class="btn_decrease_quantity" disabled>
+                                        <span class="ph ph-minus text-xl"></span>
+                                        <span class="blind">button decrease quantity</span>
+                                    </button>
+                                    <span class="quantity -mt-0.5 sm:text-xl text-lg font-bold">1</span>
+                                    <button class="btn_increase_quantity">
+                                        <span class="ph ph-plus text-xl"></span>
+                                        <span class="blind">button increase quantity</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class='btn_remove_product rounded-full bg-transparent text-xl max-md:text-base text-red duration-300 hover:bg-red hover:text-white'>
+                            <span class="ph ph-x-circle text-xl"></span>
+                            <span class="blind">button remove product</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="./assets/js/jquery.min.js"></script>
+    <script src="./assets/js/phosphor-icons.js"></script>
+    <script src="./assets/js/scrollSmooth.min.js"></script>
+    <script src="./assets/js/swiper-bundle.min.js"></script>
+    <script src="./assets/js/slick.min.js"></script>
+    <script src="./assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,351 @@
+/***
+
+====================================================================
+    Team Section
+====================================================================
+
+***/
+
+.teams-section {
+  position: relative;
+  padding: 120px 15px 90px;
+  @include media-breakpoint-down(lg){
+    padding: 100px 15px 70px;
+  }
+  .outer-box {
+    max-width: 1768px;
+    margin: 0 auto;
+    .sec-title {
+      margin-bottom: 45px;
+      .title {
+        max-width: 795px;
+        margin: 0 auto;
+      }
+    }
+  }
+}
+
+.team-block {
+  .inner-block {
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+    margin-bottom: 30px;
+    &:hover {
+      &:after {
+        height: calc(100% - 33px);
+      }  
+      .social-links {
+        transform: scaleY(1);
+        opacity: 1;
+        visibility: visible;
+      }
+      .image-box {
+        .image {
+          img {
+          }
+        }
+      }
+      .info-box {
+        .name {
+        }
+        .designation {
+        }
+      }
+    }
+    &:before {
+      content: '';
+      position: absolute;
+      background-color: #F4F4F4;
+      border-radius: 40px;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: calc(100% - 33px);
+      pointer-events: none;
+      z-index: -2;
+      @include transition(all 400ms ease);
+    }
+    &:after {
+      content: '';
+      position: absolute;
+      background-color: var(--theme-color1);
+      border-radius: 40px;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      pointer-events: none;
+      z-index: -1;
+      @include transition(all 400ms ease);
+    }
+    .image-box {
+      .image {
+        margin-bottom: 0;
+        overflow: hidden;
+        img{
+          width: 100%;
+          height: 100%;
+          @include transition(all 400ms ease);
+        }
+      }
+    }
+    .info-box {
+      background: #ffffff;
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      padding: 9px 10px 10px 31px;
+      right: 30px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      @include media-breakpoint-down(sm){
+        left: 12px;
+        right: 12px;
+      }
+      .name {
+        margin-bottom: 0;
+      }
+      .designation {
+        font-size: 14px;
+        @include transition(all 400ms ease);
+      }
+      .icon {
+        background-color: var(--theme-color1);
+        border-radius: 50%;
+        font-size: 18px;
+        height: 50px;
+        line-height: 50px;
+        text-align: center;
+        width: 50px;
+        min-width: 50px;
+        @include media-breakpoint-down(sm){
+          font-size: 16px;
+          height: 35px;
+          line-height: 33px;
+          width: 35px;
+          min-width: 35px;
+        }
+      }
+    }
+    .social-links {
+      position: absolute;
+      right: 18px;
+      margin-top: 0;
+      bottom: 85px;
+      align-items: center;
+      flex-direction: column;
+      transform-origin: bottom;
+      display: flex;
+      gap: 0;
+      visibility: hidden;
+      transform: scaleY(0);
+      opacity: 0;
+      z-index: 3;
+      @include transition(all 400ms ease);
+      a {
+        position: relative;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        font-size: 18px;
+        background-color: var(--theme-color-white);
+        color: var(--headings-color);
+        display: inline-block;
+        @include transition(all 300ms ease);
+        &:first-child{
+          margin-top: 0;
+          margin-left: 0;
+        }
+        &:hover {
+          color: var(--theme-color1-text-color);
+          background-color: var(--theme-color1);
+        }
+      }
+    }
+  }
+}
+
+/***
+
+====================================================================
+    Team Section Two
+====================================================================
+
+***/
+
+.team-section-two {
+  padding: 120px 0 160px;
+  position: relative;
+  @include media-breakpoint-down(xl){
+    padding: 120px 0 90px;
+  }
+  @include media-breakpoint-down(xl){
+    padding: 100px 0 70px;
+  }
+  .sec-title {
+    margin-bottom: 50px;
+    @include media-breakpoint-down(lg){
+      margin-bottom: 35px;
+    }
+    .title {
+      @include media-breakpoint-down(lg){
+        br {
+          display: none;
+        }
+      }
+    }
+  }
+}
+.team-block-two {
+  .inner-box {
+    background-color: var(--theme-color-white);
+    border: 1px solid var(--theme-color-lighter);
+    border-radius: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    @include transition(all 400ms ease);
+    @include media-breakpoint-down(xl){
+      margin-bottom: 100px;
+    }
+    &:hover {
+      background-color: var(--theme-color-light);
+      .shape-1 {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .shape-2 {
+        opacity: 1;
+        visibility: visible;
+      }
+      .image-box {
+        background-color: #16309F;
+        img{
+          transform: scale(1.1);
+        }
+      }
+      .social-links {
+        opacity: 1;
+        -webkit-transform: translateY(-20px);
+        visibility: visible;
+      }
+      .content-box {
+        background-color: var(--theme-color-lighter);
+      }
+    }
+    .shape-1 {
+      position: absolute;
+      top: 0;
+      left: 24px;
+      z-index: 1;
+      opacity: 1;
+      visibility: visible;
+      @include transition(all 300ms ease);
+    }
+    .shape-2 {
+      position: absolute;
+      top: 0;
+      left: 24px;
+      z-index: 1;
+      opacity: 0;
+      visibility: hidden;
+      @include transition(all 300ms ease);
+    }
+    .image-box {
+      background-color: #E1E7FD;
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+      @include transition(all 400ms ease);
+      .image {
+        margin-bottom: 0;
+        position: relative;
+        z-index: 2;
+        img {
+          height: 100%;
+          object-fit: cover;
+          position: relative;
+          width: 100%;
+          @include transition(all 1200ms ease);
+        }
+      }
+    }
+    .social-links {
+      bottom: 0;
+      left: 0;
+      margin: 0 auto;
+      opacity: 0;
+      position: absolute;
+      right: 0;
+      text-align: center;
+      transform: translateY(30px);
+      visibility: hidden;
+      @include transition(all 300ms ease);
+      z-index: 3;
+      a {
+        background-color: var(--theme-color-white);
+        backdrop-filter: blur(33.9px);
+        border-radius: 50%;
+        color: var(--headings-color);
+        display: inline-block;
+        font-size: 14px;
+        height: 40px;
+        line-height: 40px;
+        position: relative;
+        text-align: center;
+        width: 40px;
+        @include transition(all 300ms ease);
+        &:hover {
+          color: var(--theme-color1-text-color);
+          background-color: var(--theme-color1);
+        }
+      }
+    }
+    .content-box {
+      border: 1px solid var(--theme-color-lighter);
+      margin-bottom: 0;
+      mask-image: url(../images/resource/team-masking-img.png);
+      mask-size: cover;
+      mask-position: top;
+      mask-repeat: no-repeat;
+      background-color: var(--theme-color-white);
+      padding: 25px 0 30px;
+      position: absolute;
+      border-radius: 10px 10px 30px 30px;
+      bottom: -70px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 2;
+      @include transition(all 400ms ease);
+      @include media-breakpoint-only(md) {
+      }
+      .name {
+        margin-bottom: 5px;
+        position: relative;
+        a:hover {
+          color: var(--theme-color2);
+        }
+      }
+      .designation {
+        font-size: 12px;
+        line-height: 16px;
+        padding-bottom: 0;
+        position: relative;
+        @include transition(all 300ms ease);
+      }
+    }
+    &:hover {
+      .icon {
+        transform: scale(-1);
+      }
+    }
+  }
+}

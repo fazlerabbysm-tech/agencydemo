@@ -24,6 +24,22 @@ const nextConfig: NextConfig = {
       { source: "/case-studies/:path*", destination: "/packages", permanent: false },
     ];
   },
+  async headers() {
+    return [
+      {
+        source: "/demos/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        ],
+      },
+      {
+        source: "/preview/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
