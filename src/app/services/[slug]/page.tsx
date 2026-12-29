@@ -11,6 +11,7 @@ import {
 import PageShell from "@/components/site/page-shell";
 import FinalCTA from "@/components/site/final-cta";
 import EditorialFaq from "@/components/site/editorial-faq";
+import ServiceExpertiseShowcase from "@/components/site/service-expertise-showcase";
 import {
   CORE_SERVICES,
   getCoreServiceBySlug,
@@ -238,6 +239,9 @@ export default async function CoreServiceDetailPage({
             </div>
           </div>
         </section>
+
+        {/* Platforms, Tech Stack Icons & Deep Expertise */}
+        <ServiceExpertiseShowcase slug={service.slug} />
 
         {/* Deliverables */}
         <section className="py-10 sm:py-12">
