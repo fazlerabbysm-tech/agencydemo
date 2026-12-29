@@ -190,6 +190,15 @@ export default function Footer({ className = "" }: { className?: string }) {
               <li>
                 <Link
                     prefetch={false}
+                  href="/partners"
+                  className="text-sm text-white/75 hover:text-white transition-colors"
+                >
+                  Partner Program
+                </Link>
+              </li>
+              <li>
+                <Link
+                    prefetch={false}
                   href="/contact"
                   className="text-sm text-white/75 hover:text-white transition-colors"
                 >

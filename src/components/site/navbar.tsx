@@ -183,6 +183,7 @@ export default function Navbar() {
               className={`inline-flex items-center gap-1 cursor-pointer ${navLinkClass(
                 pathname.startsWith("/about") ||
                   pathname.startsWith("/blog") ||
+                  pathname.startsWith("/partners") ||
                   pathname.startsWith("/contact")
               )}`}
             >
@@ -211,6 +212,14 @@ export default function Navbar() {
                       className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 transition-colors"
                     >
                       About Us
+                    </Link>
+                    <Link
+          prefetch={false}
+                      href="/partners"
+                      onClick={() => setCompanyDropdownOpen(false)}
+                      className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-[#EB0F38]/18 transition-colors"
+                    >
+                      Partner Program
                     </Link>
                     <Link
           prefetch={false}
@@ -361,6 +370,14 @@ export default function Navbar() {
                       className="py-1 text-sm text-white/80 hover:text-white"
                     >
                       About Us
+                    </Link>
+                    <Link
+          prefetch={false}
+                      href="/partners"
+                      onClick={() => setMobileOpenForPath(null)}
+                      className="py-1 text-sm text-white/80 hover:text-white"
+                    >
+                      Partner Program
                     </Link>
                     <Link
           prefetch={false}
