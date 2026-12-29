@@ -25,22 +25,6 @@ const nextConfig: NextConfig = {
       { source: "/services/website-maintenance", destination: "/services/website-development", permanent: true },
     ];
   },
-  async headers() {
-    return [
-      {
-        source: "/demos/:path*",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-        ],
-      },
-      {
-        source: "/preview/:path*",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-        ],
-      },
-    ];
-  },
 };
 
 export default nextConfig;

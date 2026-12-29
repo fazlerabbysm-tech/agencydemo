@@ -12,7 +12,6 @@ import PageShell from "@/components/site/page-shell";
 import FinalCTA from "@/components/site/final-cta";
 import EditorialFaq from "@/components/site/editorial-faq";
 import ServiceExpertiseShowcase from "@/components/site/service-expertise-showcase";
-import WebDemosShowcase from "@/components/site/web-demos-showcase";
 import {
   CORE_SERVICES,
   getCoreServiceBySlug,
@@ -280,8 +279,6 @@ export default async function CoreServiceDetailPage({
             </div>
           </div>
         </section>
-
-        {service.slug === "website-development" && <WebDemosShowcase />}
 
         {/* 4-Step Execution Process */}
         <section className="py-10 sm:py-12">
