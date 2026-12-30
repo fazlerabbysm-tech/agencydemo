@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { CORE_SERVICES, type CoreServiceDetail } from "@/data/packages";
 
 const CARD_TITLES: Record<string, [string, string]> = {
@@ -22,34 +23,27 @@ function ServiceCardMedia({ svc }: { svc: CoreServiceDetail }) {
 }
 
 function DesktopServiceCard({ svc }: { svc: CoreServiceDetail }) {
-  const [line1, line2] = CARD_TITLES[svc.slug] || [svc.shortTitle, ""];
   return (
-    <div className="relative shrink-0 w-[440px] lg:w-[500px] mr-6 lg:mr-8">
+    <div className="relative shrink-0 w-[440px] lg:w-[500px] snap-start">
       <Link
         href={svc.path}
         className="group relative block rounded-3xl overflow-hidden border border-white/18 hover:border-[#FF5C7F]/70 bg-[#070204] aspect-[16/10] shadow-[0_24px_70px_rgba(0,0,0,0.65)] hover:shadow-[0_24px_70px_rgba(214,27,68,0.28)] transition-all duration-300"
       >
         <ServiceCardMedia svc={svc} />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#040102]/95 via-[#1c0309]/45 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#040102]/90 via-[#040102]/45 to-transparent" />
 
         {/* Top Badge */}
-        <span className="absolute top-5 left-6 rounded-full border border-white/20 bg-[#050203]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF8CA4]">
+        <span className="absolute top-4 left-5 rounded-full border border-white/20 bg-[#050203]/75 backdrop-blur-md px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF8CA4]">
           {svc.no} · {svc.shortTitle}
         </span>
 
-        {/* Bottom Content */}
-        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4">
-          <div className="min-w-0">
-            <h3 className="font-display font-extrabold text-2xl sm:text-3xl leading-[1.08] text-white tracking-tight">
-              <span className="block">{line1}</span>
-              {line2 && <span className="block">{line2}</span>}
-            </h3>
-            <p className="text-sm sm:text-base text-white/75 mt-2 line-clamp-1">
-              {svc.shortDesc}
-            </p>
-          </div>
+        {/* Bottom Content: Clean 1-line headline + Arrow */}
+        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-center justify-between gap-4">
+          <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-tight text-white tracking-tight truncate">
+            {svc.shortTitle}
+          </h3>
 
-          <span className="h-12 w-12 shrink-0 rounded-full bg-[#D61B44] group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors shadow-[0_6px_18px_rgba(214,27,68,0.45)]">
+          <span className="h-11 w-11 shrink-0 rounded-full bg-[#D61B44] group-hover:bg-white text-white group-hover:text-[#050203] flex items-center justify-center transition-colors shadow-[0_6px_18px_rgba(214,27,68,0.45)]">
             <ArrowRight className="h-5 w-5" />
           </span>
         </div>
@@ -59,6 +53,41 @@ function DesktopServiceCard({ svc }: { svc: CoreServiceDetail }) {
 }
 
 export default function Services() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const scrollToCard = (idx: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const total = CORE_SERVICES.length;
+    const targetIdx = ((idx % total) + total) % total;
+    const card = el.children[targetIdx] as HTMLElement | undefined;
+    if (card) {
+      el.scrollTo({
+        left: card.offsetLeft,
+        behavior: "smooth",
+      });
+      setActiveIdx(targetIdx);
+    }
+  };
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => {
+        const next = (prev + 1) % CORE_SERVICES.length;
+        const el = trackRef.current;
+        const card = el?.children[next] as HTMLElement | undefined;
+        if (el && card) {
+          el.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+        }
+        return next;
+      });
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [paused]);
+
   return (
     <section
       id="services"
@@ -67,9 +96,9 @@ export default function Services() {
       data-ay="0.52"
       className="relative"
     >
-      {/* Desktop: Smooth Dynamic Auto-Moving Showcase (zero scroll-blocking, pauses on hover) */}
+      {/* Desktop: Interactive Horizontal Showcase with Prev/Next Navigation */}
       <div className="hidden md:block py-12 lg:py-16 overflow-hidden">
-        {/* Header */}
+        {/* Header + Navigation Arrows */}
         <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12 mb-8 flex items-end justify-between gap-4">
           <div>
             <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-white/70 mb-3">
@@ -81,28 +110,80 @@ export default function Services() {
             </h2>
           </div>
 
-          <Link
-            href="/services"
-            className="text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors shrink-0"
-          >
-            All Details →
-          </Link>
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollToCard(activeIdx - 1)}
+                aria-label="Previous service"
+                className="h-10 w-10 rounded-full border border-white/20 bg-white/[0.06] hover:bg-[#EB0F38] hover:border-[#FF5C7F] text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToCard(activeIdx + 1)}
+                aria-label="Next service"
+                className="h-10 w-10 rounded-full border border-white/20 bg-white/[0.06] hover:bg-[#EB0F38] hover:border-[#FF5C7F] text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+
+            <Link
+              href="/services"
+              className="text-sm font-semibold text-[#FF5C7F] hover:text-white transition-colors ml-2"
+            >
+              All Details →
+            </Link>
+          </div>
         </div>
 
-        {/* Continuous Dynamic Horizontal Track (pauses on hover) */}
-        <div className="mx-auto w-full max-w-[1440px] px-8 md:px-12">
-          <div className="relative overflow-hidden py-3 marquee-pause">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-14 kd-marquee-fade-left z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-14 kd-marquee-fade-right z-10" />
+        {/* Scrollable Horizontal Cards Track */}
+        <div
+          className="mx-auto w-full max-w-[1440px] px-8 md:px-12 relative"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <div
+            ref={trackRef}
+            onScroll={() => {
+              const el = trackRef.current;
+              if (!el) return;
+              const children = Array.from(el.children) as HTMLElement[];
+              let closest = 0;
+              let minDiff = Infinity;
+              children.forEach((child, i) => {
+                const diff = Math.abs(child.offsetLeft - el.scrollLeft);
+                if (diff < minDiff) {
+                  minDiff = diff;
+                  closest = i;
+                }
+              });
+              setActiveIdx(closest);
+            }}
+            className="flex gap-6 lg:gap-8 overflow-x-auto snap-x snap-mandatory py-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {CORE_SERVICES.map((svc) => (
+              <DesktopServiceCard key={svc.slug} svc={svc} />
+            ))}
+          </div>
 
-            <div className="flex w-max marquee-track-left-slow">
-              {[...CORE_SERVICES, ...CORE_SERVICES].map((svc, idx) => (
-                <DesktopServiceCard
-                  key={`${svc.slug}-${idx}`}
-                  svc={svc}
-                />
-              ))}
-            </div>
+          {/* Interactive Dot Indicators */}
+          <div className="mt-5 flex items-center justify-center gap-2">
+            {CORE_SERVICES.map((svc, idx) => (
+              <button
+                key={svc.slug}
+                type="button"
+                onClick={() => scrollToCard(idx)}
+                aria-label={`View ${svc.shortTitle}`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  activeIdx === idx
+                    ? "w-7 bg-[#EB0F38]"
+                    : "w-2 bg-white/25 hover:bg-white/50"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </div>
