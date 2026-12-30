@@ -12,6 +12,7 @@ import PageShell from "@/components/site/page-shell";
 import FinalCTA from "@/components/site/final-cta";
 import EditorialFaq from "@/components/site/editorial-faq";
 import ServiceExpertiseShowcase from "@/components/site/service-expertise-showcase";
+import HeroVideoPlayer from "@/components/site/hero-video-player";
 import {
   CORE_SERVICES,
   getCoreServiceBySlug,
@@ -87,16 +88,10 @@ function ServiceDetailHeroMedia({
 }) {
   if (isHero && service.slug === "seo") {
     return (
-      <video
+      <HeroVideoPlayer
         src="/videos/seo-hero.mp4"
         poster={service.heroImage}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label={`${service.name} — Katella Digital`}
-        className="h-full w-full object-cover"
+        label={`${service.name} — Katella Digital`}
       />
     );
   }
@@ -176,16 +171,16 @@ export default async function CoreServiceDetailPage({
               <span className="text-white/90 font-medium">{service.name}</span>
             </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <div className="lg:col-span-7 space-y-5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-6 space-y-5">
                 <p className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-[#FF2E55]">
                   <span className="h-[2px] w-6 bg-[#EB0F38] inline-block" />
                   {service.no} · {service.eyebrow}
                 </p>
-                <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] text-4xl sm:text-5xl lg:text-[58px] text-white text-balance">
+                <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.04] text-4xl sm:text-5xl lg:text-[52px] text-white text-balance">
                   {service.headline}
                 </h1>
-                <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
                   {service.summary}
                 </p>
 
@@ -208,15 +203,15 @@ export default async function CoreServiceDetailPage({
                 </div>
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="kd-brand-glass rounded-3xl overflow-hidden p-1.5 shadow-[0_24px_70px_rgba(150,8,36,0.28)]">
+              <div className="lg:col-span-6">
+                <div className="kd-obsidian-card rounded-[28px] overflow-hidden p-3 sm:p-4 border border-white/25 shadow-[0_28px_80px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.42),inset_1px_0_0_rgba(255,255,255,0.18)]">
                   <div
-                    className={`relative rounded-[20px] overflow-hidden ${
+                    className={`relative rounded-[20px] overflow-hidden ring-1 ring-white/20 ${
                       service.slug === "seo" ? "aspect-video" : "aspect-[4/3]"
                     }`}
                   >
                     <ServiceDetailHeroMedia service={service} isHero />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160206]/60 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160206]/45 via-transparent to-transparent" />
                   </div>
                 </div>
               </div>
