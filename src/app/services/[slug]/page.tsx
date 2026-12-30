@@ -204,14 +204,14 @@ export default async function CoreServiceDetailPage({
               </div>
 
               <div className="lg:col-span-6">
-                <div className="kd-obsidian-card rounded-[28px] overflow-hidden p-3 sm:p-4 border border-white/25 shadow-[0_28px_80px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.42),inset_1px_0_0_rgba(255,255,255,0.18)]">
+                <div className="rounded-[26px] overflow-hidden p-2 border border-white/20 bg-white/[0.03] backdrop-blur-md shadow-[0_24px_70px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)]">
                   <div
-                    className={`relative rounded-[20px] overflow-hidden ring-1 ring-white/20 ${
+                    className={`relative rounded-[18px] overflow-hidden ${
                       service.slug === "seo" ? "aspect-video" : "aspect-[4/3]"
                     }`}
                   >
                     <ServiceDetailHeroMedia service={service} isHero />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160206]/45 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160206]/35 via-transparent to-transparent" />
                   </div>
                 </div>
               </div>
