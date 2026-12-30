@@ -14,22 +14,6 @@ export const metadata: Metadata = {
 };
 
 function ServiceHubMedia({ svc }: { svc: CoreServiceDetail }) {
-  if (svc.slug === "paid-ads") {
-    return (
-      <div className="grid grid-cols-2 h-full w-full">
-        <img
-          src="/images/services/svc-google-ads.png"
-          alt="Google Ads — Katella Digital"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-        <img
-          src="/images/services/svc-meta-ads.png"
-          alt="Meta Ads — Katella Digital"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 border-l border-white/10"
-        />
-      </div>
-    );
-  }
   return (
     <img
       src={svc.heroImage}

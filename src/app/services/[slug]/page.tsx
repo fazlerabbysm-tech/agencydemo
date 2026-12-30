@@ -79,22 +79,6 @@ export async function generateMetadata({
 }
 
 function ServiceDetailHeroMedia({ service }: { service: CoreServiceDetail }) {
-  if (service.slug === "paid-ads") {
-    return (
-      <div className="grid grid-cols-2 h-full w-full">
-        <img
-          src="/images/services/svc-google-ads.png"
-          alt="Google Ads — Katella Digital"
-          className="h-full w-full object-cover"
-        />
-        <img
-          src="/images/services/svc-meta-ads.png"
-          alt="Meta Ads — Katella Digital"
-          className="h-full w-full object-cover border-l border-white/10"
-        />
-      </div>
-    );
-  }
   return (
     <img
       src={service.heroImage}
