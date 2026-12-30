@@ -549,7 +549,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     name: "Google & Social Media Ads",
     shortTitle: "Google & Social Ads",
     path: "/services/paid-ads",
-    heroImage: "/images/services/svc-google-ads.png?v=2",
+    heroImage: "/images/services/svc-google-ads.png?v=3",
     eyebrow: "Google Search Ads · Meta Lead Ads · Fast Pipeline",
     headline: "Fill your estimate calendar fast with targeted paid campaigns.",
     summary:
