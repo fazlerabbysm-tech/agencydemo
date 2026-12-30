@@ -361,7 +361,7 @@ export const CORE_SERVICES: CoreServiceDetail[] = [
     name: "Website Development",
     shortTitle: "Website Development",
     path: "/services/website-development",
-    heroImage: "/images/services/svc-web-design.png?v=2",
+    heroImage: "/images/services/svc-web-design.png?v=3",
     eyebrow: "New Contractor Builds · Ongoing Care · Conversion UX",
     headline: "A fast, trustworthy website that turns visitors into booked jobs.",
     summary:
