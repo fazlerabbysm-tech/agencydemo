@@ -78,7 +78,28 @@ export async function generateMetadata({
   };
 }
 
-function ServiceDetailHeroMedia({ service }: { service: CoreServiceDetail }) {
+function ServiceDetailHeroMedia({
+  service,
+  isHero = false,
+}: {
+  service: CoreServiceDetail;
+  isHero?: boolean;
+}) {
+  if (isHero && service.slug === "seo") {
+    return (
+      <video
+        src="/videos/seo-hero.mp4"
+        poster={service.heroImage}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={`${service.name} — Katella Digital`}
+        className="h-full w-full object-cover"
+      />
+    );
+  }
   return (
     <img
       src={service.heroImage}
@@ -189,9 +210,13 @@ export default async function CoreServiceDetailPage({
 
               <div className="lg:col-span-5">
                 <div className="kd-brand-glass rounded-3xl overflow-hidden p-1.5 shadow-[0_24px_70px_rgba(150,8,36,0.28)]">
-                  <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden">
-                    <ServiceDetailHeroMedia service={service} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#160206]/80 via-transparent to-transparent" />
+                  <div
+                    className={`relative rounded-[20px] overflow-hidden ${
+                      service.slug === "seo" ? "aspect-video" : "aspect-[4/3]"
+                    }`}
+                  >
+                    <ServiceDetailHeroMedia service={service} isHero />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160206]/60 via-transparent to-transparent" />
                   </div>
                 </div>
               </div>
